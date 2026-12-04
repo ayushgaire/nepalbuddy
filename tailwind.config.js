@@ -6,17 +6,17 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#fdf3ef',
-          100: '#fce4da',
-          200: '#f8c6b2',
-          300: '#f3a281',
-          400: '#ed7a4f',
-          500: '#e2571e', // Terracotta / burnt orange (primary accent)
-          600: '#c2410c',
-          700: '#9a3412',
-          800: '#7c2d12',
-          900: '#682814',
-          950: '#3a1508',
+          50: '#fbf3ee',
+          100: '#f6e1d5',
+          200: '#ebc2ac',
+          300: '#dc9b78',
+          400: '#cf7345',
+          500: '#c85a2e', // Refined terracotta (primary accent)
+          600: '#a8481f',
+          700: '#88391b',
+          800: '#6e2f18',
+          900: '#5a2814',
+          950: '#311407',
         },
         flagblue: {
           DEFAULT: '#003893',

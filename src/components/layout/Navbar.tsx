@@ -17,7 +17,6 @@ const NAV = [
 
 export default function Navbar() {
   const location = useLocation()
-  const isHome = location.pathname === '/'
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { saved } = useWishlist()
@@ -32,16 +31,14 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [location.pathname])
 
-  const solid = scrolled || !isHome || open
-  // The site is a light, map-first tool — the nav is always dark-text on light.
+  // Clean, solid white header everywhere — dark text on light, orange CTA.
   const onDark = false
 
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        !solid && 'bg-transparent',
-        solid && 'border-b border-ink-900/[0.07] bg-white/90 backdrop-blur-md',
+        'fixed inset-x-0 top-0 z-50 border-b border-ink-900/[0.07] bg-white transition-shadow duration-300',
+        scrolled ? 'shadow-md' : 'shadow-sm',
       )}
     >
       <nav className="container-px flex h-16 items-center justify-between gap-4">

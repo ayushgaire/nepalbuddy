@@ -2,86 +2,6 @@ import type { CSSProperties } from 'react'
 
 type MotifProps = { className?: string; style?: CSSProperties }
 
-/**
- * Swayambhunath stupa — the "Monkey Temple" above Kathmandu. The white dome,
- * the harmika with the all-seeing Buddha eyes and stylised "ek" nose, the
- * thirteen gilded tiers (the stages to enlightenment) and the crowning gajur.
- * A clean, self-contained illustration for decorating open space.
- */
-export function SwayambhunathStupa({ className, style }: MotifProps) {
-  const gold = '#e3b23c'
-  const goldDark = '#c9992f'
-  const ink = '#1b2433'
-  const terra = '#e2571e'
-  const steps = Array.from({ length: 12 }, (_, i) => {
-    const y = 158 - i * 7.2
-    const t = (164 - y) / (164 - 74)
-    const halfW = 23 - t * 10
-    return (
-      <line
-        key={i}
-        x1={120 - halfW}
-        y1={y}
-        x2={120 + halfW}
-        y2={y}
-        stroke={goldDark}
-        strokeWidth="1"
-        strokeOpacity="0.55"
-      />
-    )
-  })
-  return (
-    <svg viewBox="0 0 240 320" className={className} style={style} aria-hidden fill="none">
-      <defs>
-        <linearGradient id="stupa-gold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#000000" stopOpacity="0.12" />
-        </linearGradient>
-        <linearGradient id="stupa-dome" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#ece7dd" />
-        </linearGradient>
-      </defs>
-
-      {/* stepped base */}
-      <g stroke="#cbbda6" strokeWidth="1">
-        <rect x="40" y="288" width="160" height="14" rx="3" fill="#e7ddcf" />
-        <rect x="54" y="276" width="132" height="13" rx="3" fill="#ece3d5" />
-        <rect x="68" y="266" width="104" height="12" rx="2" fill="#f1e9dc" />
-      </g>
-
-      {/* dome */}
-      <path d="M62 266 A58 54 0 0 1 178 266 Z" fill="url(#stupa-dome)" stroke="#d8d2c6" strokeWidth="1.5" />
-
-      {/* harmika cornice + eye box */}
-      <rect x="86" y="164" width="68" height="9" rx="2" fill={gold} />
-      <rect x="90" y="173" width="60" height="45" rx="2" fill="#ffffff" stroke={ink} strokeWidth="1.5" />
-
-      {/* Buddha eyes */}
-      <path d="M100 185 Q108 180.5 116 185" stroke={ink} strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      <path d="M124 185 Q132 180.5 140 185" stroke={ink} strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      <path d="M100 191 C104 187 112 187 116 191 C112 195 104 195 100 191 Z" fill="#fff" stroke={ink} strokeWidth="1.4" />
-      <path d="M124 191 C128 187 136 187 140 191 C136 195 128 195 124 191 Z" fill="#fff" stroke={ink} strokeWidth="1.4" />
-      <ellipse cx="108" cy="191.4" rx="2.4" ry="3" fill={ink} />
-      <ellipse cx="132" cy="191.4" rx="2.4" ry="3" fill={ink} />
-      {/* urna (third eye) */}
-      <circle cx="120" cy="183" r="1.9" fill={terra} />
-      {/* stylised 'ek' nose */}
-      <path d="M120 197 q-5 4 -1.5 8 q4 3.5 1.5 6.5" stroke={terra} strokeWidth="2.3" fill="none" strokeLinecap="round" />
-
-      {/* thirteen gilded tiers */}
-      <path d="M96 164 L144 164 L130 74 L110 74 Z" fill={gold} />
-      <path d="M96 164 L144 164 L130 74 L110 74 Z" fill="url(#stupa-gold)" />
-      {steps}
-
-      {/* pinnacle / gajur */}
-      <path d="M104 74 L136 74 L120 58 Z" fill={gold} stroke={goldDark} strokeWidth="0.8" />
-      <rect x="117.5" y="40" width="5" height="20" rx="2" fill={gold} />
-      <circle cx="120" cy="37.5" r="3.4" fill={gold} stroke={goldDark} strokeWidth="0.6" />
-    </svg>
-  )
-}
-
 /* One multi-tiered Newari pagoda, drawn as a silhouette path (local origin at
    its base centre, rising in −y). Reused across the skyline. */
 const PAGODA =
@@ -127,6 +47,72 @@ export function DurbarSkyline({ className, style }: MotifProps) {
           <rect x="-2.5" y="-170" width="5" height="20" rx="2" />
           <circle cx="0" cy="-172" r="5" />
         </g>
+      </g>
+    </svg>
+  )
+}
+
+/**
+ * A wide "one line of Nepal" scene — the Himalaya skyline, a few Newari pagodas,
+ * the double-pennant national flag on its pole, a Pokhara paraglider and a
+ * Chitwan one-horned rhino — all as a single faint silhouette. Meant to sit
+ * full-width along the base of an otherwise empty (white) section to ground it.
+ */
+export function NepalScene({ className, style }: MotifProps) {
+  const ink = '#16213b'
+  return (
+    <svg
+      viewBox="0 0 1600 320"
+      preserveAspectRatio="xMidYMax meet"
+      className={className}
+      style={style}
+      aria-hidden
+      fill={ink}
+    >
+      {/* far Himalaya range */}
+      <path
+        opacity="0.05"
+        d="M0 320 L0 190 L150 96 L270 176 L430 70 L580 186 L740 48 L910 176 L1060 96 L1230 186 L1370 108 L1510 186 L1600 140 L1600 320 Z"
+      />
+      {/* near range */}
+      <path
+        opacity="0.08"
+        d="M0 320 L0 236 L190 158 L350 244 L530 158 L710 252 L890 158 L1070 244 L1250 166 L1430 252 L1600 186 L1600 320 Z"
+      />
+
+      {/* foreground silhouettes */}
+      <g opacity="0.11">
+        {/* pagoda temples along the base */}
+        {[
+          { x: 250, s: 0.72 },
+          { x: 520, s: 0.95 },
+          { x: 1080, s: 0.66 },
+        ].map((t, i) => (
+          <g key={i} transform={`translate(${t.x} 320) scale(${t.s})`}>
+            <path d={PAGODA} />
+            <rect x="-2" y="-188" width="4" height="20" rx="2" />
+            <circle cx="0" cy="-190" r="4" />
+          </g>
+        ))}
+
+        {/* national flag — the double pennant on its pole */}
+        <rect x="762" y="120" width="4" height="200" />
+        <path d="M766 124 L826 152 L780 164 L836 202 L766 216 Z" />
+
+        {/* Chitwan one-horned rhino, grazing at the base */}
+        <g transform="translate(1300 320)">
+          <path d="M-60 0 L-60 -26 Q-58 -58 -20 -62 L36 -62 Q58 -60 60 -34 L64 -36 L58 -20 L52 -30 Q50 -24 44 -22 L44 0 L34 0 L34 -20 L-32 -20 L-32 0 L-42 0 L-42 -22 Q-54 -22 -60 -14 Z" />
+          {/* horn */}
+          <path d="M60 -34 L74 -40 L63 -30 Z" />
+        </g>
+      </g>
+
+      {/* Pokhara paraglider, drifting over the range */}
+      <g opacity="0.1">
+        <path d="M1150 74 Q1200 44 1250 74" fill="none" stroke={ink} strokeWidth="3.5" />
+        <line x1="1162" y1="78" x2="1198" y2="116" stroke={ink} strokeWidth="2" />
+        <line x1="1238" y1="78" x2="1202" y2="116" stroke={ink} strokeWidth="2" />
+        <circle cx="1200" cy="122" r="6" />
       </g>
     </svg>
   )

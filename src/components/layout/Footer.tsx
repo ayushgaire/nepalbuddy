@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Instagram, Facebook, Youtube, Mail, ArrowRight } from 'lucide-react'
+import { Instagram, Facebook, Youtube, Mail, ArrowRight, Mountain } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { localImage } from '@/lib/images'
 
@@ -113,22 +113,19 @@ export default function Footer() {
 
       {/* ── links ── */}
       <div className="relative z-10 container-px grid grid-cols-2 gap-10 py-14 md:grid-cols-5">
-        <div className="relative col-span-2">
-          {/* friendly trek buddy greeting travellers, standing on the footer base */}
-          <div className="pointer-events-none absolute bottom-0 right-2 z-10 hidden select-none lg:block">
-            <div className="relative">
-              <span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-bold text-ink-900 shadow-lift">
-                Namaste 🙏
-              </span>
-              <img
-                src="/images/mascot.png"
-                alt="Your NepalBuddy trek companion"
-                className="relative z-10 h-60 w-auto"
-              />
-              {/* contact shadow so the feet read as grounded */}
-              <span className="absolute inset-x-0 bottom-0 z-0 mx-auto h-3.5 w-24 rounded-[50%] bg-black/45 blur-md" />
-            </div>
+        {/* friendly trek buddy, standing at the far-right edge of the footer */}
+        <div className="pointer-events-none absolute bottom-0 right-0 z-0 hidden select-none lg:block">
+          <div className="relative">
+            <img
+              src="/images/mascot.png"
+              alt="Your NepalBuddy trek companion"
+              className="relative z-10 h-60 w-auto opacity-95"
+            />
+            {/* contact shadow so the feet read as grounded */}
+            <span className="absolute inset-x-0 bottom-0 z-0 mx-auto h-3.5 w-24 rounded-[50%] bg-black/45 blur-md" />
           </div>
+        </div>
+        <div className="relative z-10 col-span-2">
           <Link to="/" className="flex items-center gap-2.5">
             <LogoMark size={38} />
             <span className="flex items-end text-[19px] font-extrabold tracking-tight text-white">
@@ -145,7 +142,7 @@ export default function Footer() {
             all in one place.
           </p>
           <p className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-ink-400">
-            <span className="text-brand-400">◆</span> Made with care for the Himalaya
+            <Mountain size={13} className="text-brand-400" /> Made with care for the Himalaya
           </p>
           <div className="mt-5 flex gap-2">
             {[Instagram, Facebook, Youtube, Mail].map((Icon, i) => (
@@ -161,7 +158,7 @@ export default function Footer() {
         </div>
 
         {COLS.map((col) => (
-          <div key={col.title}>
+          <div key={col.title} className="relative z-10">
             <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-ink-400">{col.title}</h4>
             <ul className="mt-4 space-y-2.5">
               {col.links.map((l) => (

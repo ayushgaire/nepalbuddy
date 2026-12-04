@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { ArrowRight, Search, MapPin, Mountain, Clock, Compass, Menu } from 'lucide-react'
+import { ArrowRight, Search, MapPin, Mountain, Clock, Compass, Menu, X } from 'lucide-react'
 
 const IMG = (s: string) => `/images/${s}.jpg`
 
 // Nepal flag palette
-const RED = '#E2571E'
+const RED = '#C85A2E'
 const BLUE = '#003893'
 const PAPER = '#f6f4ef'
 const INK = '#16213b'
@@ -60,7 +60,7 @@ export default function ConceptsPage() {
         <div className="fixed bottom-4 left-1/2 z-[200] -translate-x-1/2 px-4">
           <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-black/80 px-4 py-2.5 text-sm text-white/80 backdrop-blur-md">
             <span>20 layouts, same flag palette. Tell me the number you want.</span>
-            <button onClick={() => setOpen(false)} className="text-white/50 hover:text-white">✕</button>
+            <button onClick={() => setOpen(false)} aria-label="Dismiss" className="text-white/50 hover:text-white"><X size={16} /></button>
           </div>
         </div>
       )}

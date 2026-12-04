@@ -9,7 +9,7 @@ const BLUE = '#003893'
 
 // A distinct, natural (non-neon) colour per service/category.
 export const CATEGORY_COLOR: Record<Category, string> = {
-  Treks: '#E2571E',
+  Treks: '#C85A2E',
   'Day Hikes': '#2f9e44',
   'Religious Sites': '#E8912D',
   'Heritage & Cities': '#003893',
@@ -229,7 +229,7 @@ export default function NepalMap({
     () =>
       places.map((p) => {
         const active = p.slug === selectedSlug
-        const color = colorByCategory ? categoryColor(p.category) : active ? '#E2571E' : BLUE
+        const color = colorByCategory ? categoryColor(p.category) : active ? '#C85A2E' : BLUE
         return (
           <Marker
             key={p.slug}
