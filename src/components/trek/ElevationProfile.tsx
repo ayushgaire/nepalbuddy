@@ -81,8 +81,8 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
           aria-label={`Altitude by day for ${name}: from ${minAlt} to ${maxAlt} metres.`}>
           <defs>
             <linearGradient id={`g-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#E2571E" stopOpacity="0.28" />
-              <stop offset="1" stopColor="#E2571E" stopOpacity="0.02" />
+              <stop offset="0" stopColor="#C85A2E" stopOpacity="0.28" />
+              <stop offset="1" stopColor="#C85A2E" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -112,7 +112,7 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
           ))}
 
           <path d={area} fill={`url(#g-${uid})`} />
-          <path d={line} fill="none" stroke="#E2571E" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={line} fill="none" stroke="#C85A2E" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
 
           {/* points */}
           {pts.map((p, i) => (
@@ -120,7 +120,7 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
               {p.acclim && <circle cx={x(i)} cy={y(p.alt)} r="7" fill="#1f74b8" opacity="0.14" />}
               <circle
                 cx={x(i)} cy={y(p.alt)} r={hover === i ? 5.5 : 4}
-                fill={p.fast ? '#d83a2c' : p.acclim ? '#1f74b8' : '#E2571E'}
+                fill={p.fast ? '#d83a2c' : p.acclim ? '#1f74b8' : '#C85A2E'}
                 stroke="#fff" strokeWidth="1.6"
               />
               <text x={x(i)} y={H - 16} textAnchor="middle" className="fill-ink-400" fontSize="9.5">
@@ -156,7 +156,7 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
 
       {/* legend */}
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink-500">
-        <span className="inline-flex items-center gap-1.5"><Dot c="#E2571E" /> Altitude reached</span>
+        <span className="inline-flex items-center gap-1.5"><Dot c="#C85A2E" /> Altitude reached</span>
         <span className="inline-flex items-center gap-1.5"><Dot c="#1f74b8" /> Acclimatisation day</span>
         <span className="inline-flex items-center gap-1.5"><Dot c="#d83a2c" /> Fast ascent (&gt;500 m above 3,000 m)</span>
       </div>

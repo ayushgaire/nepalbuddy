@@ -4,7 +4,7 @@ import { ArrowRight, Search, MapPin, Mountain, Clock, Compass, Menu, X } from 'l
 const IMG = (s: string) => `/images/${s}.jpg`
 
 // Nepal flag palette
-const RED = '#E2571E'
+const RED = '#C85A2E'
 const BLUE = '#003893'
 const PAPER = '#f6f4ef'
 const INK = '#16213b'

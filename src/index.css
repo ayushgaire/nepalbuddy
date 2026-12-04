@@ -66,7 +66,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-brand-500 px-5 py-2.5 text-white shadow-[0_8px_24px_-8px_rgba(244,90,18,0.6)]
+    @apply btn bg-brand-500 px-5 py-2.5 text-white shadow-[0_8px_24px_-8px_rgba(200,90,46,0.6)]
       hover:bg-brand-600;
   }
 
@@ -125,12 +125,12 @@
 
   /* Warm radial "ember" glow used behind headings / imagery on the dark canvas */
   .ember-glow {
-    background: radial-gradient(60% 60% at 50% 40%, rgba(244, 90, 18, 0.22), transparent 70%);
+    background: radial-gradient(60% 60% at 50% 40%, rgba(200, 90, 46, 0.22), transparent 70%);
   }
 
   /* Gradient-filled display text */
   .text-gradient-warm {
-    background: linear-gradient(100deg, #ffffff 0%, #fad9cb 50%, #e2571e 100%);
+    background: linear-gradient(100deg, #ffffff 0%, #fad9cb 50%, #c85a2e 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

@@ -92,7 +92,7 @@ export default function Explorer() {
         {/* heading */}
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#E2571E]">
+            <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#C85A2E]">
               <Navigation size={13} /> Live map
             </p>
             <h2
@@ -124,7 +124,7 @@ export default function Explorer() {
                 onClick={() => setCat(c.key)}
                 className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-semibold transition ${
                   active
-                    ? 'border-transparent bg-[#E2571E] text-white shadow-sm'
+                    ? 'border-transparent bg-[#C85A2E] text-white shadow-sm'
                     : 'border-[#e4e6ec] bg-white text-[#16213b] hover:border-[#16213b]/30'
                 }`}
               >
@@ -170,7 +170,7 @@ export default function Explorer() {
                         onClick={() => pick(m.slug)}
                         className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-[14px] hover:bg-[#f6f4ef]"
                       >
-                        <MapPin size={14} className="shrink-0 text-[#E2571E]" />
+                        <MapPin size={14} className="shrink-0 text-[#C85A2E]" />
                         <span className="truncate font-semibold text-[#16213b]">
                           {m.shortName ?? m.name}
                         </span>
@@ -211,7 +211,7 @@ export default function Explorer() {
 function EmptyView({ onPick }: { onPick: (slug: string) => void }) {
   return (
     <div>
-      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#E2571E]/10 text-[#E2571E]">
+      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#C85A2E]/10 text-[#C85A2E]">
         <Compass size={22} />
       </span>
       <h3 className="mt-4 text-xl font-bold text-[#16213b]">Start anywhere</h3>
@@ -230,7 +230,7 @@ function EmptyView({ onPick }: { onPick: (slug: string) => void }) {
             <button
               key={s}
               onClick={() => onPick(s)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e6ec] bg-[#f6f4ef] px-3.5 py-2 text-[13px] font-semibold text-[#16213b] transition hover:border-[#E2571E]/40 hover:text-[#E2571E]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e6ec] bg-[#f6f4ef] px-3.5 py-2 text-[13px] font-semibold text-[#16213b] transition hover:border-[#C85A2E]/40 hover:text-[#C85A2E]"
             >
               <MapPin size={13} /> {d.shortName ?? d.name}
             </button>
@@ -274,7 +274,7 @@ function SelectedView({
       {/* header */}
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[12px] font-bold uppercase tracking-wider text-[#E2571E]">
+          <p className="text-[12px] font-bold uppercase tracking-wider text-[#C85A2E]">
             {dest.category}
           </p>
           <h3 className="mt-0.5 text-xl font-extrabold leading-tight text-[#16213b]">
@@ -290,8 +290,8 @@ function SelectedView({
             aria-label={saved ? 'Saved' : 'Save'}
             className={`grid h-9 w-9 place-items-center rounded-full border transition ${
               saved
-                ? 'border-[#E2571E] bg-[#E2571E] text-white'
-                : 'border-[#e4e6ec] text-[#55607a] hover:border-[#E2571E]/50'
+                ? 'border-[#C85A2E] bg-[#C85A2E] text-white'
+                : 'border-[#e4e6ec] text-[#55607a] hover:border-[#C85A2E]/50'
             }`}
           >
             <Heart size={16} className={saved ? 'fill-white' : ''} />
@@ -351,7 +351,7 @@ function SelectedView({
                   </span>
                 </span>
                 <span className="shrink-0 text-right">
-                  <span className="block text-[13px] font-bold text-[#E2571E]">
+                  <span className="block text-[13px] font-bold text-[#C85A2E]">
                     {Math.round(n.km)} km
                   </span>
                   <span className="text-[11px] text-[#9aa3b8]">away</span>
@@ -373,7 +373,7 @@ function SelectedView({
               <Link
                 key={a.slug}
                 to="/activities"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e6ec] px-3 py-1.5 text-[12.5px] font-semibold text-[#16213b] transition hover:border-[#E2571E]/40 hover:text-[#E2571E]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e6ec] px-3 py-1.5 text-[12.5px] font-semibold text-[#16213b] transition hover:border-[#C85A2E]/40 hover:text-[#C85A2E]"
               >
                 {a.name}
               </Link>
@@ -392,7 +392,7 @@ function SelectedView({
         </Link>
         <Link
           to="/plan"
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#E2571E] px-4 py-2.5 text-[14px] font-semibold text-[#E2571E] transition hover:bg-[#E2571E] hover:text-white"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#C85A2E] px-4 py-2.5 text-[14px] font-semibold text-[#C85A2E] transition hover:bg-[#C85A2E] hover:text-white"
         >
           Build a trip
         </Link>

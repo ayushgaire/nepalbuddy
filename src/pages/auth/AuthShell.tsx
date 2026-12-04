@@ -32,7 +32,7 @@ export default function AuthShell({
           <p className="mt-1.5 text-sm text-ink-500">{subtitle}</p>
           <div className="mt-6">{children}</div>
         </div>
-        <style>{`.nb-auth{width:100%;border-radius:0.75rem;border:1px solid rgba(27,28,32,0.12);background:#fff;padding:0.7rem 0.9rem;font-size:0.9rem;outline:none}.nb-auth:focus{border-color:#ff7e37;box-shadow:0 0 0 3px rgba(244,90,18,0.15)}`}</style>
+        <style>{`.nb-auth{width:100%;border-radius:0.75rem;border:1px solid rgba(27,28,32,0.12);background:#fff;padding:0.7rem 0.9rem;font-size:0.9rem;outline:none}.nb-auth:focus{border-color:#ff7e37;box-shadow:0 0 0 3px rgba(200,90,46,0.15)}`}</style>
       </div>
     </div>
   )

@@ -117,9 +117,6 @@ export default function Footer() {
           {/* friendly trek buddy greeting travellers, standing on the footer base */}
           <div className="pointer-events-none absolute bottom-0 right-2 z-10 hidden select-none lg:block">
             <div className="relative">
-              <span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-bold text-ink-900 shadow-lift">
-                Namaste
-              </span>
               <img
                 src="/images/mascot.png"
                 alt="Your NepalBuddy trek companion"

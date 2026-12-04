@@ -27,10 +27,10 @@ export default function LiveStrip() {
         to="/conditions"
         className="group flex items-center gap-4 overflow-x-auto rounded-2xl border border-[#e4e6ec] bg-white px-4 py-3 no-scrollbar"
       >
-        <span className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-[#E2571E]">
+        <span className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-[#C85A2E]">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E2571E] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E2571E]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C85A2E] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C85A2E]" />
           </span>
           Live
         </span>
@@ -59,7 +59,7 @@ export default function LiveStrip() {
           <Item>
             {alerts.data.length > 0 ? (
               <>
-                <AlertTriangle size={14} className="text-[#E2571E]" />
+                <AlertTriangle size={14} className="text-[#C85A2E]" />
                 <span className="max-w-[220px] truncate text-[#55607a]">{alerts.data[0].title}</span>
               </>
             ) : (
@@ -68,7 +68,7 @@ export default function LiveStrip() {
           </Item>
         )}
 
-        <span className="ml-auto hidden shrink-0 items-center gap-1 text-[13px] font-bold text-[#16213b] transition group-hover:text-[#E2571E] sm:inline-flex">
+        <span className="ml-auto hidden shrink-0 items-center gap-1 text-[13px] font-bold text-[#16213b] transition group-hover:text-[#C85A2E] sm:inline-flex">
           Nepal right now <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
         </span>
       </Link>

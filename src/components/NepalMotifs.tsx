@@ -12,7 +12,7 @@ export function SwayambhunathStupa({ className, style }: MotifProps) {
   const gold = '#e3b23c'
   const goldDark = '#c9992f'
   const ink = '#1b2433'
-  const terra = '#e2571e'
+  const terra = '#c85a2e'
   const steps = Array.from({ length: 12 }, (_, i) => {
     const y = 158 - i * 7.2
     const t = (164 - y) / (164 - 74)
