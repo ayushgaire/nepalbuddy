@@ -104,8 +104,8 @@ export default function MascotCompanion() {
           src="/images/mascot.png"
           alt=""
           draggable={false}
-          className="nb-sprite absolute left-0 top-0 h-[70px] w-[30px] drop-shadow-xl"
-          style={{ transform: 'translate(-50%,-14%)' }}
+          className="nb-sprite absolute left-0 top-0 max-w-none drop-shadow-xl"
+          style={{ width: '30px', height: '70px', transform: 'translate(-50%,-14%)' }}
         />
       </div>
 
