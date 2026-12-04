@@ -5,7 +5,7 @@ import { getDestination } from '@/data/destinations'
 import type { Destination } from '@/data/types'
 import { photo } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
-import PrayerGarland from '@/components/PrayerGarland'
+import prayerFlags from '@/assets/illustrations/prayer-flags.webp'
 import { cn } from '@/lib/utils'
 
 /* Nepal's most-walked routes. Everest Base Camp sits mid-list so it opens
@@ -54,18 +54,19 @@ export default function HeroCarousel() {
     return () => window.removeEventListener('keydown', onKey)
   }, [active, go])
 
-  // keep the active card centred in the filmstrip as it changes / on small screens
+  // Centre the active card within the filmstrip as it changes. We scroll the
+  // strip's own horizontal axis only — never scrollIntoView — so auto-advance
+  // can't yank the whole page back up to the hero once the reader has scrolled.
+  const stripRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
   useEffect(() => {
+    const strip = stripRef.current
     const card = cardRefs.current[active]
-    if (!card) return
-    const raf = requestAnimationFrame(() =>
-      card.scrollIntoView({
-        inline: 'center',
-        block: 'nearest',
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      }),
-    )
+    if (!strip || !card) return
+    const raf = requestAnimationFrame(() => {
+      const target = card.offsetLeft - (strip.clientWidth - card.offsetWidth) / 2
+      strip.scrollTo({ left: Math.max(0, target), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    })
     return () => cancelAnimationFrame(raf)
   }, [active])
 
@@ -107,14 +108,13 @@ export default function HeroCarousel() {
         className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-black/70 via-black/25 to-transparent lg:w-[65%]"
       />
 
-      {/* prayer-flag garland, strung corner to corner at the header / photo seam */}
-      <PrayerGarland
-        className="pointer-events-none absolute inset-x-0 top-[4.25rem] z-20 w-full select-none"
-        count={28}
-        from={{ x: 14, y: 10 }}
-        to={{ x: 1386, y: 10 }}
-        sag={44}
-        viewBox="0 0 1400 120"
+      {/* realistic prayer-flag strand at the white-header / photo seam, stretched
+          edge to edge across the hero's full width with its natural proportions */}
+      <img
+        src={prayerFlags}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-[4.25rem] z-20 h-auto w-full select-none"
       />
 
       {/* content: headline left, filmstrip right */}
@@ -146,7 +146,10 @@ export default function HeroCarousel() {
           </div>
 
           {/* filmstrip — six cards fill the strip on desktop; swipeable on mobile */}
-          <div className="relative flex items-center gap-3 overflow-x-auto py-2 snap-x snap-proximity lg:min-w-0 lg:flex-1 lg:snap-none lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div
+            ref={stripRef}
+            className="relative flex items-center gap-3 overflow-x-auto py-2 snap-x snap-proximity lg:min-w-0 lg:flex-1 lg:snap-none lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {ITEMS.map((dest, i) => (
               <FilmCard
                 key={dest.slug}
