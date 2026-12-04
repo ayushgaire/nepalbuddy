@@ -1,28 +1,190 @@
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, Map, FileText, HeartPulse, CalendarCheck, ClipboardList, Clock,
-  TrendingUp, Gauge, Heart, Leaf, Sprout, Snowflake, CloudRain,
+  ArrowRight, Map, FileText, HeartPulse, ClipboardList, Clock, TrendingUp,
+  Gauge, Heart, SlidersHorizontal, Scale, X, CalendarCheck,
 } from 'lucide-react'
-import { byDurationBucket, getDestination } from '@/data/destinations'
-import type { Destination } from '@/data/types'
-import Explorer from '@/components/home/Explorer'
+import { destinations, getDestination } from '@/data/destinations'
+import type { Destination, Difficulty } from '@/data/types'
 import HeroCarousel from '@/components/home/HeroCarousel'
-import { DurbarSkyline } from '@/components/NepalMotifs'
 import { photo } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
 
 const RED = '#C85A2E'
 const BLUE = '#003893'
 
+const ALL_TREKS = destinations.filter((d) => d.category === 'Treks')
+
 export default function HomePage() {
   return (
     <div className="bg-[#f6f4ef] text-[#16213b]">
       <HeroCarousel />
+      <FindYourTrek />
       <TopTreks />
-      <Explorer />
+      <CompareTreks />
       <PlanYourTrip />
-      <DurationPicker />
-      <SeasonGuide />
+    </div>
+  )
+}
+
+/* ───────────── Find your trek — live filter (à la AllTrails / Travelstride) ───────────── */
+type DurKey = 'any' | 'weekend' | 'week' | 'long'
+type DiffKey = 'any' | 'Easy' | 'Moderate' | 'Challenging' | 'Difficult'
+type RegionKey = 'any' | 'Everest' | 'Annapurna' | 'Langtang' | 'Manaslu' | 'Other'
+
+const DUR: { key: DurKey; label: string }[] = [
+  { key: 'any', label: 'Any length' },
+  { key: 'weekend', label: '1–3 days' },
+  { key: 'week', label: '4–9 days' },
+  { key: 'long', label: '10+ days' },
+]
+const DIFF: { key: DiffKey; label: string }[] = [
+  { key: 'any', label: 'Any' },
+  { key: 'Easy', label: 'Easy' },
+  { key: 'Moderate', label: 'Moderate' },
+  { key: 'Challenging', label: 'Challenging' },
+  { key: 'Difficult', label: 'Hard' },
+]
+const REGION: { key: RegionKey; label: string }[] = [
+  { key: 'any', label: 'All Nepal' },
+  { key: 'Everest', label: 'Everest' },
+  { key: 'Annapurna', label: 'Annapurna' },
+  { key: 'Langtang', label: 'Langtang' },
+  { key: 'Manaslu', label: 'Manaslu' },
+  { key: 'Other', label: 'Off the beaten path' },
+]
+
+function inRegion(d: Destination, r: RegionKey): boolean {
+  if (r === 'any') return true
+  const reg = d.region.toLowerCase()
+  const known = ['everest', 'khumbu', 'annapurna', 'langtang', 'manaslu']
+  if (r === 'Other') return !known.some((k) => reg.includes(k))
+  if (r === 'Everest') return reg.includes('everest') || reg.includes('khumbu')
+  return reg.includes(r.toLowerCase())
+}
+function inDifficulty(d: Destination, f: DiffKey): boolean {
+  if (f === 'any') return true
+  if (f === 'Difficult') return d.difficulty === 'Difficult' || d.difficulty === 'Extreme'
+  return d.difficulty === (f as Difficulty)
+}
+
+function FindYourTrek() {
+  const [dur, setDur] = useState<DurKey>('any')
+  const [diff, setDiff] = useState<DiffKey>('any')
+  const [region, setRegion] = useState<RegionKey>('any')
+
+  const matches = useMemo(
+    () =>
+      ALL_TREKS.filter(
+        (d) =>
+          (dur === 'any' || d.durationBucket === dur) &&
+          inDifficulty(d, diff) &&
+          inRegion(d, region),
+      ),
+    [dur, diff, region],
+  )
+
+  return (
+    <section className="py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-6">
+          <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
+            <SlidersHorizontal size={13} /> Find your trek
+          </p>
+          <h2
+            className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
+            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+          >
+            Match a route to your trip
+          </h2>
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
+            Pick how long you have, how hard you want it and where — we’ll show the routes that fit,
+            with the real numbers.
+          </p>
+        </div>
+
+        {/* filter controls */}
+        <div className="space-y-4 rounded-3xl border border-[#e4e6ec] bg-white p-5 sm:p-6">
+          <ChipRow label="Duration" options={DUR} value={dur} onChange={setDur} />
+          <ChipRow label="Difficulty" options={DIFF} value={diff} onChange={setDiff} />
+          <ChipRow label="Region" options={REGION} value={region} onChange={setRegion} />
+        </div>
+
+        {/* results */}
+        <div className="mt-6 flex items-center justify-between">
+          <p className="text-[14px] font-semibold text-[#55607a]">
+            <span className="text-[#16213b]">{matches.length}</span>{' '}
+            {matches.length === 1 ? 'trek' : 'treks'} match
+          </p>
+          <Link
+            to="/explore?cat=Treks"
+            className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
+          >
+            Open in Explore <ArrowRight size={16} />
+          </Link>
+        </div>
+
+        {matches.length === 0 ? (
+          <div className="mt-4 rounded-3xl border border-dashed border-[#d7d4cc] bg-white p-10 text-center">
+            <p className="text-[15px] font-semibold text-[#16213b]">No treks match that combination.</p>
+            <button
+              onClick={() => {
+                setDur('any')
+                setDiff('any')
+                setRegion('any')
+              }}
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-brand-600"
+            >
+              Reset filters
+            </button>
+          </div>
+        ) : (
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {matches.slice(0, 8).map((d) => (
+              <TrekCard key={d.slug} dest={d} />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function ChipRow<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string
+  options: { key: T; label: string }[]
+  value: T
+  onChange: (v: T) => void
+}) {
+  return (
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+      <span className="w-24 shrink-0 text-[12px] font-bold uppercase tracking-wide text-[#9aa3b8]">
+        {label}
+      </span>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => {
+          const on = o.key === value
+          return (
+            <button
+              key={o.key}
+              onClick={() => onChange(o.key)}
+              aria-pressed={on}
+              className={
+                on
+                  ? 'rounded-full bg-brand-500 px-3.5 py-1.5 text-[13px] font-bold text-white'
+                  : 'rounded-full border border-[#e4e6ec] bg-[#f6f4ef] px-3.5 py-1.5 text-[13px] font-semibold text-[#55607a] transition hover:border-brand-500/40 hover:text-[#16213b]'
+              }
+            >
+              {o.label}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
@@ -42,7 +204,7 @@ const TOP_TREK_SLUGS = [
 function TopTreks() {
   const treks = TOP_TREK_SLUGS.map(getDestination).filter((d): d is Destination => Boolean(d))
   return (
-    <section className="py-16 sm:py-20">
+    <section className="pb-16 sm:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -55,10 +217,6 @@ function TopTreks() {
             >
               Top treks in Nepal
             </h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
-              The routes most people come for — each with the real days, altitude and daily budget,
-              not a sales pitch. Tap the heart to save one for later.
-            </p>
           </div>
           <Link
             to="/explore?cat=Treks"
@@ -78,24 +236,23 @@ function TopTreks() {
   )
 }
 
+function money(d: Destination): string | null {
+  if (d.costPerDayMin && d.costPerDayMax) return `$${d.costPerDayMin}–${d.costPerDayMax}`
+  if (d.costPerDayMin) return `$${d.costPerDayMin}+`
+  return null
+}
+
 function TrekCard({ dest }: { dest: Destination }) {
   const { isSaved, toggle } = useWishlist()
   const saved = isSaved(dest.slug)
-  const cost =
-    dest.costPerDayMin && dest.costPerDayMax
-      ? `$${dest.costPerDayMin}–${dest.costPerDayMax}`
-      : dest.costPerDayMin
-        ? `$${dest.costPerDayMin}+`
-        : null
+  const cost = money(dest)
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white transition hover:-translate-y-1 hover:shadow-lift">
-      {/* stretched link — the whole card navigates; the heart stays separate */}
       <Link
         to={`/destinations/${dest.slug}`}
         aria-label={`${dest.name} — view trek`}
         className="absolute inset-0 z-10"
       />
-
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={photo(dest.slug, 800, 600)}
@@ -104,7 +261,6 @@ function TrekCard({ dest }: { dest: Destination }) {
           className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-
         {dest.difficulty && (
           <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
             {dest.difficulty}
@@ -118,7 +274,6 @@ function TrekCard({ dest }: { dest: Destination }) {
         >
           <Heart size={16} className={saved ? 'fill-brand-500 text-brand-500' : ''} />
         </button>
-
         <div className="absolute inset-x-0 bottom-0 p-4">
           <h3 className="text-[17px] font-extrabold leading-tight text-white">
             {dest.shortName ?? dest.name}
@@ -126,8 +281,6 @@ function TrekCard({ dest }: { dest: Destination }) {
           <p className="mt-0.5 text-[12.5px] font-medium text-white/80">{dest.region}</p>
         </div>
       </div>
-
-      {/* key facts — all from real data */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3.5 text-[12.5px] font-semibold text-[#55607a]">
         {dest.durationDays && (
           <span className="inline-flex items-center gap-1.5">
@@ -147,6 +300,152 @@ function TrekCard({ dest }: { dest: Destination }) {
         )}
       </div>
     </article>
+  )
+}
+
+/* ───────────── Compare treks — side-by-side (à la Highland Expeditions) ───────────── */
+const COMPARE_POOL = [
+  'everest-base-camp',
+  'annapurna-base-camp',
+  'annapurna-circuit',
+  'manaslu-circuit',
+  'langtang-valley',
+  'everest-three-passes',
+  'ghorepani-poon-hill',
+  'mardi-himal',
+  'upper-mustang',
+]
+
+const COMPARE_ROWS: { label: string; icon: typeof Clock; get: (d: Destination) => string }[] = [
+  { label: 'Duration', icon: Clock, get: (d) => d.durationDays ?? '—' },
+  { label: 'Max altitude', icon: TrendingUp, get: (d) => d.maxAltitude ?? '—' },
+  { label: 'Difficulty', icon: Gauge, get: (d) => d.difficulty ?? '—' },
+  { label: 'Best season', icon: CalendarCheck, get: (d) => d.bestSeason ?? '—' },
+  { label: 'Cost / day', icon: Gauge, get: (d) => money(d) ?? '—' },
+  { label: 'Permits', icon: FileText, get: (d) => (d.permits?.length ? `${d.permits.length} needed` : '—') },
+]
+
+function CompareTreks() {
+  const pool = COMPARE_POOL.map(getDestination).filter((d): d is Destination => Boolean(d))
+  const [picked, setPicked] = useState<string[]>([
+    'everest-base-camp',
+    'annapurna-base-camp',
+    'manaslu-circuit',
+  ])
+  const chosen = picked.map(getDestination).filter((d): d is Destination => Boolean(d))
+
+  const toggle = (slug: string) =>
+    setPicked((prev) =>
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : prev.length >= 3 ? prev : [...prev, slug],
+    )
+
+  return (
+    <section className="pb-16 sm:pb-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-6">
+          <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
+            <Scale size={13} /> Compare treks
+          </p>
+          <h2
+            className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
+            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+          >
+            Put them side by side
+          </h2>
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
+            Pick up to three routes and see the days, altitude, difficulty, season, budget and permits
+            together — the facts, nothing invented.
+          </p>
+        </div>
+
+        {/* pick chips */}
+        <div className="mb-5 flex flex-wrap gap-2">
+          {pool.map((d) => {
+            const on = picked.includes(d.slug)
+            const full = picked.length >= 3 && !on
+            return (
+              <button
+                key={d.slug}
+                onClick={() => toggle(d.slug)}
+                disabled={full}
+                aria-pressed={on}
+                className={
+                  on
+                    ? 'rounded-full bg-brand-500 px-3.5 py-1.5 text-[13px] font-bold text-white'
+                    : full
+                      ? 'cursor-not-allowed rounded-full border border-[#e4e6ec] bg-[#f6f4ef] px-3.5 py-1.5 text-[13px] font-semibold text-[#c2c6d0]'
+                      : 'rounded-full border border-[#e4e6ec] bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#55607a] transition hover:border-brand-500/40 hover:text-[#16213b]'
+                }
+              >
+                {d.shortName ?? d.name}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* comparison table */}
+        {chosen.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-[#d7d4cc] bg-white p-10 text-center text-[15px] font-semibold text-[#55607a]">
+            Pick a trek above to start comparing.
+          </div>
+        ) : (
+          <div className="overflow-x-auto rounded-3xl border border-[#e4e6ec] bg-white">
+            <table className="w-full min-w-[560px] border-collapse text-left">
+              <thead>
+                <tr>
+                  <th className="w-36 p-4" />
+                  {chosen.map((d) => (
+                    <th key={d.slug} className="border-l border-[#eceae4] p-4 align-top">
+                      <div className="relative overflow-hidden rounded-xl">
+                        <img
+                          src={photo(d.slug, 320, 200)}
+                          alt={d.name}
+                          loading="lazy"
+                          className="h-20 w-full object-cover"
+                        />
+                        <button
+                          onClick={() => toggle(d.slug)}
+                          aria-label={`Remove ${d.name}`}
+                          className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-black/55 text-white transition hover:bg-black/75"
+                        >
+                          <X size={13} />
+                        </button>
+                      </div>
+                      <Link
+                        to={`/destinations/${d.slug}`}
+                        className="mt-2 block text-[14px] font-extrabold leading-tight text-[#16213b] hover:text-brand-500"
+                      >
+                        {d.shortName ?? d.name}
+                      </Link>
+                      <span className="text-[11.5px] text-[#9aa3b8]">{d.region}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE_ROWS.map((row) => (
+                  <tr key={row.label} className="border-t border-[#eceae4]">
+                    <td className="p-4 align-top">
+                      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-wide text-[#9aa3b8]">
+                        <row.icon size={14} className="text-brand-500" /> {row.label}
+                      </span>
+                    </td>
+                    {chosen.map((d) => (
+                      <td
+                        key={d.slug}
+                        className="border-l border-[#eceae4] p-4 align-top text-[14px] font-semibold text-[#16213b]"
+                      >
+                        {row.get(d)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </section>
   )
 }
 
@@ -187,7 +486,7 @@ function PlanYourTrip() {
     },
   ]
   return (
-    <section className="py-14 sm:py-16">
+    <section className="pb-20 sm:pb-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
@@ -221,155 +520,6 @@ function PlanYourTrip() {
                 <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
               </span>
             </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ─────────────────────── How long do you have? ─────────────────────── */
-function DurationPicker() {
-  const buckets = [
-    { key: 'weekend' as const, title: 'A weekend', sub: '1–3 days', color: RED },
-    { key: 'week' as const, title: 'About a week', sub: '4–9 days', color: BLUE },
-    { key: 'long' as const, title: 'Two weeks +', sub: 'The big ones', color: RED },
-  ]
-  return (
-    <section className="py-4 pb-16 sm:pb-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[2rem] border border-[#e4e6ec] bg-white p-6 sm:p-10">
-          <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#003893]">
-            <Clock size={13} /> Short on time?
-          </p>
-          <h2
-            className="text-3xl font-extrabold leading-tight sm:text-4xl"
-            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-          >
-            How long do you have?
-          </h2>
-
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
-            {buckets.map((b) => {
-              const count = byDurationBucket(b.key).length
-              return (
-                <Link
-                  key={b.key}
-                  to="/explore"
-                  className="group flex items-center justify-between rounded-2xl border border-[#e4e6ec] bg-[#f6f4ef] px-5 py-5 transition hover:border-transparent hover:shadow-md"
-                  style={{ borderLeftWidth: 4, borderLeftColor: b.color }}
-                >
-                  <span>
-                    <span className="block text-[18px] font-bold">{b.title}</span>
-                    <span className="block text-[13px] text-[#55607a]">{b.sub}</span>
-                  </span>
-                  <span className="text-right">
-                    <span className="block text-2xl font-extrabold" style={{ color: b.color }}>
-                      {count}
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-[#9aa3b8]">
-                      ideas
-                    </span>
-                  </span>
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ───────────────── When to go — season guide ───────────────── */
-function SeasonGuide() {
-  const seasons = [
-    {
-      name: 'Autumn',
-      months: 'Oct – Nov',
-      tag: 'Peak season',
-      best: true,
-      note: 'Clearest skies and stable weather — the top pick for Everest, Annapurna and the high passes.',
-      icon: Leaf,
-      color: RED,
-    },
-    {
-      name: 'Spring',
-      months: 'Mar – May',
-      tag: 'Second peak',
-      note: 'Rhododendrons in bloom and the best window for peak climbing. Warm, with some haze later on.',
-      icon: Sprout,
-      color: BLUE,
-    },
-    {
-      name: 'Winter',
-      months: 'Dec – Feb',
-      tag: 'Quiet & clear',
-      note: 'Cold nights, empty trails. Great for lower treks, valley towns and Bardia\'s tigers.',
-      icon: Snowflake,
-      color: '#16213b',
-    },
-    {
-      name: 'Monsoon',
-      months: 'Jun – Sep',
-      tag: 'Low season',
-      note: 'Rain on most trails — but the rain-shadow north (Mustang, Dolpo) stays dry, cheap and crowd-free.',
-      icon: CloudRain,
-      color: '#55607a',
-    },
-  ]
-  return (
-    <section className="relative overflow-hidden pb-20 sm:pb-28" id="when-to-go">
-      <DurbarSkyline className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-[150px] w-full select-none sm:block" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
-              <CalendarCheck size={13} /> When to go
-            </p>
-            <h2
-              className="max-w-lg text-3xl font-extrabold leading-tight sm:text-4xl"
-              style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-            >
-              Don't pick a date. Pick a season.
-            </h2>
-            <p className="mt-2 max-w-md text-[15px] text-[#55607a]">
-              The weather decides more than your calendar does. Here's what each season
-              really looks like in Nepal.
-            </p>
-          </div>
-          <Link
-            to="/permits"
-            className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
-          >
-            Season & permit guide <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {seasons.map((s) => (
-            <div
-              key={s.name}
-              className="relative overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white p-6"
-              style={{ borderTopWidth: 4, borderTopColor: s.color }}
-            >
-              {s.best && (
-                <span className="absolute right-4 top-4 rounded-full bg-brand-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                  Best overall
-                </span>
-              )}
-              <span
-                className="grid h-11 w-11 place-items-center rounded-2xl"
-                style={{ background: `${s.color}15`, color: s.color }}
-              >
-                <s.icon size={22} />
-              </span>
-              <h3 className="mt-4 text-[19px] font-bold text-[#16213b]">{s.name}</h3>
-              <p className="text-[13px] font-semibold text-[#55607a]">
-                {s.months} · {s.tag}
-              </p>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-[#55607a]">{s.note}</p>
-            </div>
           ))}
         </div>
       </div>

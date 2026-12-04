@@ -5,22 +5,25 @@ import { getDestination } from '@/data/destinations'
 import type { Destination } from '@/data/types'
 import { photo } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
+import PrayerGarland from '@/components/PrayerGarland'
 import { cn } from '@/lib/utils'
 
-/* The six marquee treks — Nepal's most-walked routes, each with a real photo.
-   Order roughly follows popularity / search demand. */
-const HERO_SLUGS = [
-  'everest-base-camp',
-  'everest-three-passes',
-  'annapurna-circuit',
-  'manaslu-circuit',
-  'annapurna-base-camp',
-  'langtang-valley',
+/* The six marquee treks — Nepal's most-walked routes. `img` can override the
+   background/card photo per slide where a trek's own asset isn't a scenic shot. */
+const HERO: { slug: string; img?: string }[] = [
+  { slug: 'everest-base-camp' },
+  { slug: 'everest-three-passes' },
+  { slug: 'annapurna-circuit' },
+  { slug: 'manaslu-circuit' },
+  { slug: 'annapurna-base-camp' },
+  { slug: 'langtang-valley' },
 ]
 
-const ITEMS: Destination[] = HERO_SLUGS.map(getDestination).filter(
-  (d): d is Destination => Boolean(d),
-)
+type Item = { dest: Destination; img: string }
+const ITEMS: Item[] = HERO.map(({ slug, img }) => {
+  const dest = getDestination(slug)
+  return dest ? { dest, img: img ?? slug } : null
+}).filter((x): x is Item => Boolean(x))
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -31,7 +34,6 @@ export default function HeroCarousel() {
 
   const go = useCallback((i: number) => setActive(((i % n) + n) % n), [n])
 
-  // Auto-advance, unless paused or the viewer prefers reduced motion.
   const pausedRef = useRef(paused)
   pausedRef.current = paused
   useEffect(() => {
@@ -42,7 +44,6 @@ export default function HeroCarousel() {
     return () => clearInterval(id)
   }, [n])
 
-  // Arrow-key navigation.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') go(active + 1)
@@ -53,11 +54,11 @@ export default function HeroCarousel() {
   }, [active, go])
 
   if (n === 0) return null
-  const cur = ITEMS[active]
+  const cur = ITEMS[active].dest
 
   return (
     <section
-      className="relative h-[90vh] min-h-[600px] max-h-[880px] w-full overflow-hidden bg-ink-950"
+      className="relative h-[92vh] min-h-[620px] max-h-[900px] w-full overflow-hidden bg-ink-950"
       aria-roledescription="carousel"
       aria-label="Featured treks in Nepal"
       onMouseEnter={() => setPaused(true)}
@@ -65,11 +66,11 @@ export default function HeroCarousel() {
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      {/* crossfading backgrounds */}
-      {ITEMS.map((d, i) => (
+      {/* crossfading mountain backgrounds */}
+      {ITEMS.map((it, i) => (
         <img
-          key={d.slug}
-          src={photo(d.slug, 2000, 1200)}
+          key={it.dest.slug}
+          src={photo(it.img, 2000, 1200)}
           alt=""
           aria-hidden
           className={cn(
@@ -78,17 +79,30 @@ export default function HeroCarousel() {
           )}
         />
       ))}
-      {/* legibility washes */}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25" />
+
+      {/* legibility scrims — keep the nav (top) and headline (left) readable on any photo */}
+      <div aria-hidden className="absolute inset-0 bg-black/25" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/60 to-transparent" />
+
+      {/* prayer-flag garland strung across the top, left → right, under the nav */}
+      <PrayerGarland
+        className="pointer-events-none absolute inset-x-0 top-[3.6rem] z-30 h-auto w-full max-h-[2.75rem] select-none"
+        count={46}
+        from={{ x: 16, y: 10 }}
+        to={{ x: 1984, y: 10 }}
+        sag={7}
+        viewBox="0 0 2000 60"
+      />
 
       {/* vertical progress dots */}
       <div className="absolute left-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2.5 sm:left-6 sm:flex">
-        {ITEMS.map((d, i) => (
+        {ITEMS.map((it, i) => (
           <button
-            key={d.slug}
+            key={it.dest.slug}
             onClick={() => go(i)}
-            aria-label={`Show ${d.shortName ?? d.name}`}
+            aria-label={`Show ${it.dest.shortName ?? it.dest.name}`}
             aria-current={i === active}
             className={cn(
               'w-1.5 rounded-full transition-all duration-300',
@@ -103,7 +117,7 @@ export default function HeroCarousel() {
         <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_auto]">
           {/* left: the pitch */}
           <div className="max-w-xl pt-16">
-            <p className="mb-5 flex flex-wrap items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white/80">
+            <p className="mb-5 flex flex-wrap items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white/85">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 backdrop-blur-sm">
                 <Mountain size={13} /> {cur.region}
               </span>
@@ -114,12 +128,12 @@ export default function HeroCarousel() {
               )}
             </p>
             <h1
-              className="text-balance text-5xl font-extrabold uppercase leading-[0.92] tracking-tight text-white drop-shadow-sm sm:text-6xl xl:text-7xl"
+              className="text-balance text-5xl font-extrabold uppercase leading-[0.92] tracking-tight text-white drop-shadow-lg sm:text-6xl xl:text-7xl"
               style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
             >
               {cur.shortName ?? cur.name}
             </h1>
-            <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/85 sm:text-[16px]">
+            <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/90 drop-shadow sm:text-[16px]">
               {cur.summary}
             </p>
 
@@ -133,7 +147,7 @@ export default function HeroCarousel() {
                   <ArrowRight size={18} />
                 </span>
               </Link>
-              <span className="text-[15px] font-semibold tabular-nums tracking-wider text-white/80">
+              <span className="text-[15px] font-semibold tabular-nums tracking-wider text-white/85">
                 {pad(active + 1)} <span className="text-white/40">/</span> {pad(n)}
               </span>
             </div>
@@ -141,8 +155,8 @@ export default function HeroCarousel() {
 
           {/* right: filmstrip of featured treks */}
           <div className="hidden items-stretch gap-3 justify-self-end lg:flex">
-            {ITEMS.map((d, i) => (
-              <FilmCard key={d.slug} dest={d} active={i === active} onSelect={() => go(i)} />
+            {ITEMS.map((it, i) => (
+              <FilmCard key={it.dest.slug} dest={it.dest} img={it.img} active={i === active} onSelect={() => go(i)} />
             ))}
           </div>
         </div>
@@ -153,10 +167,12 @@ export default function HeroCarousel() {
 
 function FilmCard({
   dest,
+  img,
   active,
   onSelect,
 }: {
   dest: Destination
+  img: string
   active: boolean
   onSelect: () => void
 }) {
@@ -182,7 +198,7 @@ function FilmCard({
       )}
     >
       <img
-        src={photo(dest.slug, 640, 960)}
+        src={photo(img, 640, 960)}
         alt={dest.name}
         className="h-full w-full object-cover"
         loading="lazy"
