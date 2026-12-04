@@ -7,6 +7,7 @@ import {
 import { destinations, getDestination } from '@/data/destinations'
 import type { Destination, Difficulty } from '@/data/types'
 import HeroCarousel from '@/components/home/HeroCarousel'
+import { DurbarSkyline, NepalScene } from '@/components/NepalMotifs'
 import { photo } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
 
@@ -85,8 +86,9 @@ function FindYourTrek() {
   )
 
   return (
-    <section className="py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden pt-16 pb-28 sm:pt-20 sm:pb-32">
+      <DurbarSkyline className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full select-none opacity-80 sm:h-24" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
           <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
             <SlidersHorizontal size={13} /> Find your trek
@@ -486,8 +488,9 @@ function PlanYourTrip() {
     },
   ]
   return (
-    <section className="pb-20 sm:pb-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden pb-44 sm:pb-52">
+      <NepalScene className="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full select-none opacity-90 sm:h-52" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
             Everything in one place

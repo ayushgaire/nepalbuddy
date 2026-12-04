@@ -113,19 +113,19 @@ export default function Footer() {
 
       {/* ── links ── */}
       <div className="relative z-10 container-px grid grid-cols-2 gap-10 py-14 md:grid-cols-5">
-        <div className="relative col-span-2">
-          {/* friendly trek buddy greeting travellers, standing on the footer base */}
-          <div className="pointer-events-none absolute bottom-0 right-2 z-10 hidden select-none lg:block">
-            <div className="relative">
-              <img
-                src="/images/mascot.png"
-                alt="Your NepalBuddy trek companion"
-                className="relative z-10 h-60 w-auto"
-              />
-              {/* contact shadow so the feet read as grounded */}
-              <span className="absolute inset-x-0 bottom-0 z-0 mx-auto h-3.5 w-24 rounded-[50%] bg-black/45 blur-md" />
-            </div>
+        {/* friendly trek buddy, standing at the far-right edge of the footer */}
+        <div className="pointer-events-none absolute bottom-0 right-0 z-0 hidden select-none lg:block">
+          <div className="relative">
+            <img
+              src="/images/mascot.png"
+              alt="Your NepalBuddy trek companion"
+              className="relative z-10 h-60 w-auto opacity-95"
+            />
+            {/* contact shadow so the feet read as grounded */}
+            <span className="absolute inset-x-0 bottom-0 z-0 mx-auto h-3.5 w-24 rounded-[50%] bg-black/45 blur-md" />
           </div>
+        </div>
+        <div className="relative z-10 col-span-2">
           <Link to="/" className="flex items-center gap-2.5">
             <LogoMark size={38} />
             <span className="flex items-end text-[19px] font-extrabold tracking-tight text-white">
@@ -158,7 +158,7 @@ export default function Footer() {
         </div>
 
         {COLS.map((col) => (
-          <div key={col.title}>
+          <div key={col.title} className="relative z-10">
             <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-ink-400">{col.title}</h4>
             <ul className="mt-4 space-y-2.5">
               {col.links.map((l) => (
