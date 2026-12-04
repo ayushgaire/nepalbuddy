@@ -5,7 +5,7 @@ import { getDestination } from '@/data/destinations'
 import type { Destination } from '@/data/types'
 import { photo } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
-import PrayerGarland from '@/components/PrayerGarland'
+import prayerFlags from '@/assets/illustrations/prayer-flags.webp'
 import { cn } from '@/lib/utils'
 
 /* Nepal's most-walked routes. Everest Base Camp sits mid-list so it opens
@@ -108,14 +108,13 @@ export default function HeroCarousel() {
         className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-black/70 via-black/25 to-transparent lg:w-[65%]"
       />
 
-      {/* prayer-flag garland, strung corner to corner at the header / photo seam */}
-      <PrayerGarland
-        className="pointer-events-none absolute inset-x-0 top-[4.25rem] z-20 w-full select-none"
-        count={28}
-        from={{ x: 14, y: 10 }}
-        to={{ x: 1386, y: 10 }}
-        sag={44}
-        viewBox="0 0 1400 120"
+      {/* realistic prayer-flag strand at the white-header / photo seam, stretched
+          edge to edge across the hero's full width with its natural proportions */}
+      <img
+        src={prayerFlags}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-[4.25rem] z-20 h-auto w-full select-none"
       />
 
       {/* content: headline left, filmstrip right */}

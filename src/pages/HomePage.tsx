@@ -7,7 +7,8 @@ import {
 import { destinations, getDestination } from '@/data/destinations'
 import type { Destination, Difficulty } from '@/data/types'
 import HeroCarousel from '@/components/home/HeroCarousel'
-import { DurbarSkyline, NepalScene } from '@/components/NepalMotifs'
+import topTreksArt from '@/assets/illustrations/top-treks-panorama.webp'
+import valleyArt from '@/assets/illustrations/valley-landscape.webp'
 import { photo } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
 
@@ -86,9 +87,8 @@ function FindYourTrek() {
   )
 
   return (
-    <section className="relative overflow-hidden pt-16 pb-28 sm:pt-20 sm:pb-32">
-      <DurbarSkyline className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full select-none opacity-80 sm:h-24" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="pt-16 pb-6 sm:pt-20 sm:pb-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
           <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
             <SlidersHorizontal size={13} /> Find your trek
@@ -207,6 +207,18 @@ function TopTreks() {
   const treks = TOP_TREK_SLUGS.map(getDestination).filter((d): d is Destination => Boolean(d))
   return (
     <section className="pb-16 sm:pb-20">
+      {/* full-bleed Himalayan panorama, seated right below the trek cards above;
+          its cream edges fade into the page, top and bottom. Desktop shows the
+          whole illustration edge to edge; narrower screens crop to the stupa
+          and pagodas on the centre-right. */}
+      <img
+        src={topTreksArt}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none mb-7 block h-36 w-full select-none object-cover object-[68%_50%] [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] sm:h-44 lg:mb-9 lg:h-auto lg:aspect-[2172/259]"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -488,9 +500,8 @@ function PlanYourTrip() {
     },
   ]
   return (
-    <section className="relative overflow-hidden pb-44 sm:pb-52">
-      <NepalScene className="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full select-none opacity-90 sm:h-52" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="pb-0">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
             Everything in one place
@@ -526,6 +537,18 @@ function PlanYourTrip() {
           ))}
         </div>
       </div>
+
+      {/* full-bleed valley landscape below the cards. Only the bottom fades into
+          the cream, for a tight hand-off to the footer. Desktop shows it all
+          edge to edge; narrower screens crop to the village and pagoda. */}
+      <img
+        src={valleyArt}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none mt-8 block h-56 w-full select-none object-cover object-center [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_8%,#000_84%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_8%,#000_84%,transparent)] sm:h-64 lg:mt-10 lg:h-auto lg:aspect-[1974/346]"
+      />
     </section>
   )
 }

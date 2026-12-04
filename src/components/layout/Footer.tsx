@@ -49,7 +49,7 @@ const GLIMPSE = [
 export default function Footer() {
   const backdrop = localImage('annapurna-base-camp')
   return (
-    <footer className="relative mt-24 overflow-hidden bg-ink-950 text-ink-200">
+    <footer className="relative mt-12 overflow-hidden bg-ink-950 text-ink-200">
       {/* real Himalaya backdrop, darkened so text stays crisp */}
       <div aria-hidden className="absolute inset-0">
         {backdrop && (
