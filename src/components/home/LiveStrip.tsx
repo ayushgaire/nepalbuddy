@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Clock, ArrowRight, AlertTriangle } from 'lucide-react'
 import { useAsync } from '@/hooks/useAsync'
 import { fetchWeather, fetchForex, fetchAlerts, weatherLabel, nepalNow } from '@/lib/live'
+import WeatherIcon from '@/components/WeatherIcon'
 
 /** Thin live bar under the hero — a taste of /conditions. Real data only. */
 export default function LiveStrip() {
@@ -42,7 +43,7 @@ export default function LiveStrip() {
 
         {w && ktm && (
           <Item>
-            <span>{w.emoji}</span>
+            <WeatherIcon code={ktm.code} size={15} className="text-[#55607a]" />
             <b className="tabular-nums">{ktm.tempC != null ? Math.round(ktm.tempC) : '—'}°</b>
             <span className="text-[#9aa3b8]">Kathmandu</span>
           </Item>

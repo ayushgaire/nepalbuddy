@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Instagram, Facebook, Youtube, Mail, ArrowRight } from 'lucide-react'
+import { Instagram, Facebook, Youtube, Mail, ArrowRight, Mountain } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { localImage } from '@/lib/images'
 
@@ -118,7 +118,7 @@ export default function Footer() {
           <div className="pointer-events-none absolute bottom-0 right-2 z-10 hidden select-none lg:block">
             <div className="relative">
               <span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-bold text-ink-900 shadow-lift">
-                Namaste 🙏
+                Namaste
               </span>
               <img
                 src="/images/mascot.png"
@@ -145,7 +145,7 @@ export default function Footer() {
             all in one place.
           </p>
           <p className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-ink-400">
-            <span className="text-brand-400">◆</span> Made with care for the Himalaya
+            <Mountain size={13} className="text-brand-400" /> Made with care for the Himalaya
           </p>
           <div className="mt-5 flex gap-2">
             {[Instagram, Facebook, Youtube, Mail].map((Icon, i) => (

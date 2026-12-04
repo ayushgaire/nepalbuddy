@@ -147,7 +147,7 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
             <p className="mt-0.5 text-white/75">{hp.name}</p>
             {hp.gain !== 0 && (
               <p className={`mt-0.5 font-semibold ${hp.fast ? 'text-[#ff9a8d]' : 'text-white/60'}`}>
-                {hp.gain > 0 ? '▲ +' : '▼ '}{Math.abs(hp.gain).toLocaleString()} m vs previous day
+                {hp.gain > 0 ? '+' : '−'}{Math.abs(hp.gain).toLocaleString()} m vs previous day
               </p>
             )}
           </div>

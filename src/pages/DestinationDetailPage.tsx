@@ -30,6 +30,7 @@ import BookingModal from '@/components/BookingModal'
 import NepalMap from '@/components/map/NepalMap'
 import Reveal from '@/components/Reveal'
 import ElevationProfile from '@/components/trek/ElevationProfile'
+import WeatherIcon from '@/components/WeatherIcon'
 
 const TABS = ['Overview', 'Route & elevation', 'Agencies', 'Weather & map', 'Permits & costs', 'Good to know'] as const
 type Tab = (typeof TABS)[number]
@@ -397,7 +398,7 @@ function WeatherTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
             </div>
           ) : (
             <>
-              <span className="text-4xl leading-none">{w!.emoji}</span>
+              <WeatherIcon code={weather.data.code} size={36} className="text-sky-600" strokeWidth={1.75} />
               <div>
                 <p className="text-3xl font-extrabold text-ink-900">
                   {weather.data.tempC != null ? Math.round(weather.data.tempC) : '—'}°C

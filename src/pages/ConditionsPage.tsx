@@ -7,6 +7,7 @@ import {
   fetchWeather, fetchForex, fetchQuakes, fetchAlerts,
   weatherLabel, nepalNow, offsetLabel,
 } from '@/lib/live'
+import WeatherIcon from '@/components/WeatherIcon'
 
 const RED = '#E2571E'
 const INK = '#16213b'
@@ -152,7 +153,7 @@ function Weather() {
             const w = weatherLabel(c.code)
             return (
               <div key={c.name} className="flex items-center gap-3 rounded-2xl bg-[#f6f4ef] p-3">
-                <span className="text-3xl leading-none">{w.emoji}</span>
+                <WeatherIcon code={c.code} size={28} className="shrink-0 text-[#55607a]" strokeWidth={1.75} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[14px] font-bold">{c.name}</p>
                   <p className="text-[12px] text-[#55607a]">{w.label}</p>

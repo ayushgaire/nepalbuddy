@@ -57,19 +57,20 @@ export async function fetchPointWeather(lat: number, lng: number): Promise<CityW
   }
 }
 
-// WMO weather codes → short label + emoji (Open-Meteo convention).
-export function weatherLabel(code: number): { label: string; emoji: string } {
-  if (code === 0) return { label: 'Clear', emoji: '☀️' }
-  if (code <= 2) return { label: 'Partly cloudy', emoji: '🌤️' }
-  if (code === 3) return { label: 'Overcast', emoji: '☁️' }
-  if (code <= 48) return { label: 'Fog', emoji: '🌫️' }
-  if (code <= 57) return { label: 'Drizzle', emoji: '🌦️' }
-  if (code <= 67) return { label: 'Rain', emoji: '🌧️' }
-  if (code <= 77) return { label: 'Snow', emoji: '🌨️' }
-  if (code <= 82) return { label: 'Showers', emoji: '🌧️' }
-  if (code <= 86) return { label: 'Snow showers', emoji: '🌨️' }
-  if (code >= 95) return { label: 'Thunderstorm', emoji: '⛈️' }
-  return { label: 'Unknown', emoji: '🌡️' }
+// WMO weather codes → short label (Open-Meteo convention).
+// The matching icon lives in components/WeatherIcon (weatherIconFor).
+export function weatherLabel(code: number): { label: string } {
+  if (code === 0) return { label: 'Clear' }
+  if (code <= 2) return { label: 'Partly cloudy' }
+  if (code === 3) return { label: 'Overcast' }
+  if (code <= 48) return { label: 'Fog' }
+  if (code <= 57) return { label: 'Drizzle' }
+  if (code <= 67) return { label: 'Rain' }
+  if (code <= 77) return { label: 'Snow' }
+  if (code <= 82) return { label: 'Showers' }
+  if (code <= 86) return { label: 'Snow showers' }
+  if (code >= 95) return { label: 'Thunderstorm' }
+  return { label: 'Unknown' }
 }
 
 // ─────────────────────────── Currency (Nepal Rastra Bank) ───────────────────────────
