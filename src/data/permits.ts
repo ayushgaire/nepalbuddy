@@ -1,0 +1,112 @@
+import type { Permit } from './types'
+
+/**
+ * Permit fees change periodically and vary by season and nationality (SAARC vs
+ * foreign). Figures are indicative — confirm current rates with the Nepal
+ * Tourism Board or a licensed agency before you travel.
+ */
+export const permits: Permit[] = [
+  {
+    slug: 'tims',
+    name: 'TIMS Card',
+    region: 'Most trekking regions',
+    cost: '~NPR 2,000 ($15) foreign / NPR 1,000 SAARC',
+    issuedBy: 'Nepal Tourism Board / TAAN',
+    requiredFor: 'General trekking areas (Annapurna, Langtang and others)',
+    notes: 'Trekkers Information Management System card. Carry passport photos.',
+  },
+  {
+    slug: 'acap',
+    name: 'ACAP Entry Permit',
+    region: 'Annapurna Conservation Area',
+    cost: '~NPR 3,000 ($23) foreign',
+    issuedBy: 'National Trust for Nature Conservation',
+    requiredFor: 'ABC, Annapurna Circuit, Poon Hill, Mardi Himal, Tilicho',
+    notes: 'Buy in Kathmandu or Pokhara before you start.',
+  },
+  {
+    slug: 'sagarmatha-np',
+    name: 'Sagarmatha National Park Entry',
+    region: 'Everest / Khumbu',
+    cost: '~NPR 3,000 ($23) foreign',
+    issuedBy: 'Department of National Parks',
+    requiredFor: 'Everest Base Camp, Gokyo, Three Passes',
+    notes: 'Paired with the Khumbu Pasang Lhamu local permit.',
+  },
+  {
+    slug: 'khumbu-local',
+    name: 'Khumbu Pasang Lhamu Rural Municipality Permit',
+    region: 'Everest / Khumbu',
+    cost: '~NPR 2,000 ($15)',
+    issuedBy: 'Khumbu Pasang Lhamu Rural Municipality',
+    requiredFor: 'All trekking in the Khumbu (replaces TIMS there)',
+    notes: 'Bought at Lukla or Monjo; cash only.',
+  },
+  {
+    slug: 'langtang-np',
+    name: 'Langtang National Park Entry',
+    region: 'Langtang / Rasuwa',
+    cost: '~NPR 3,000 ($23) foreign',
+    issuedBy: 'Department of National Parks',
+    requiredFor: 'Langtang Valley, Gosaikunda, Helambu',
+  },
+  {
+    slug: 'manaslu-rap',
+    name: 'Manaslu Restricted Area Permit',
+    region: 'Manaslu / Gorkha',
+    cost: 'From ~$100/week (Sep–Nov), lower other months',
+    issuedBy: 'Department of Immigration (via agency)',
+    requiredFor: 'Manaslu Circuit, Tsum Valley',
+    notes: 'Requires a licensed guide and a minimum of two trekkers. No solo trekking.',
+  },
+  {
+    slug: 'upper-mustang-rap',
+    name: 'Upper Mustang Restricted Permit',
+    region: 'Upper Mustang',
+    cost: '$500 for 10 days, then $50/day',
+    issuedBy: 'Department of Immigration (via agency)',
+    requiredFor: 'Lo Manthang / Upper Mustang trek',
+    notes: 'Guide and two-trekker minimum required.',
+  },
+  {
+    slug: 'dolpo-rap',
+    name: 'Dolpo Restricted Permit',
+    region: 'Upper Dolpo',
+    cost: '$500 for 10 days (Upper); Lower Dolpo lower',
+    issuedBy: 'Department of Immigration (via agency)',
+    requiredFor: 'Upper and Lower Dolpo treks',
+  },
+  {
+    slug: 'kanchenjunga-rap',
+    name: 'Kanchenjunga Restricted Permit',
+    region: 'Kanchenjunga / Taplejung',
+    cost: 'From ~$20/week',
+    issuedBy: 'Department of Immigration (via agency)',
+    requiredFor: 'Kanchenjunga Base Camp treks',
+  },
+  {
+    slug: 'nar-phu-rap',
+    name: 'Nar Phu Restricted Permit',
+    region: 'Annapurna / Manang',
+    cost: 'From ~$100/week (Sep–Nov)',
+    issuedBy: 'Department of Immigration (via agency)',
+    requiredFor: 'Nar Phu Valley trek',
+  },
+  {
+    slug: 'chitwan-np',
+    name: 'Chitwan National Park Entry',
+    region: 'Chitwan',
+    cost: '~NPR 2,000 ($15) per entry',
+    issuedBy: 'Department of National Parks',
+    requiredFor: 'Jeep, canoe and walking safaris in Chitwan',
+  },
+  {
+    slug: 'visa',
+    name: 'Nepal Tourist Visa',
+    region: 'Country-wide',
+    cost: '$30 / 15 days · $50 / 30 days · $125 / 90 days',
+    issuedBy: 'Department of Immigration (on arrival or online)',
+    requiredFor: 'All foreign visitors (most nationalities get visa-on-arrival)',
+    notes: 'Bring USD cash and a passport photo for the fastest airport queue.',
+  },
+]

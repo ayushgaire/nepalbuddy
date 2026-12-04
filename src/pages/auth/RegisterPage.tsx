@@ -1,0 +1,66 @@
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Mountain } from 'lucide-react'
+import { useAuth } from '@/context/AuthContext'
+import AuthShell from './AuthShell'
+
+export default function RegisterPage() {
+  const { signUp, enabled } = useAuth()
+  const navigate = useNavigate()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [done, setDone] = useState(false)
+  const [busy, setBusy] = useState(false)
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault()
+    setBusy(true)
+    setError(null)
+    const { error } = await signUp(name, email, password)
+    setBusy(false)
+    if (error) setError(error)
+    else setDone(true)
+  }
+
+  return (
+    <AuthShell title="Create your account" subtitle="Save trips, build plans and request bookings.">
+      {!enabled && (
+        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+          Sign-up runs once Supabase is connected (add keys to <code>.env.local</code>). You can use the whole
+          site as a guest meanwhile.
+        </div>
+      )}
+      {done ? (
+        <div className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-700">
+          Check your inbox to confirm your email, then sign in.
+          <Link to="/auth/login" className="mt-3 block font-semibold underline">
+            Go to sign in
+          </Link>
+        </div>
+      ) : (
+        <>
+          <form onSubmit={submit} className="space-y-3">
+            <input required placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} className="nb-auth" />
+            <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="nb-auth" />
+            <input type="password" required minLength={6} placeholder="Password (min 6 chars)" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth" />
+            {error && <p className="text-sm text-red-600">{error}</p>}
+            <button type="submit" disabled={busy} className="btn-primary w-full py-3">
+              {busy ? 'Creating…' : 'Get started'}
+            </button>
+          </form>
+          <p className="mt-5 text-center text-sm text-ink-500">
+            Already have an account?{' '}
+            <Link to="/auth/login" className="font-semibold text-brand-600 hover:text-brand-700">
+              Sign in
+            </Link>
+          </p>
+        </>
+      )}
+      <span className="pointer-events-none absolute left-6 top-6 flex items-center gap-1.5 text-sm font-extrabold">
+        <Mountain size={16} className="text-brand-500" /> NepalBuddy
+      </span>
+    </AuthShell>
+  )
+}

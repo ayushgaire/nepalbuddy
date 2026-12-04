@@ -1,0 +1,333 @@
+import { useMemo, useState } from 'react'
+import { Link, useSearchParams, useNavigate } from 'react-router-dom'
+import { LayoutGrid, List, Map as MapIcon, X, MapPin, Clock, Mountain, Check } from 'lucide-react'
+import { destinations } from '@/data/destinations'
+import type { Category, Difficulty } from '@/data/types'
+import { cn, formatPriceRange } from '@/lib/utils'
+import { categoryGradient } from '@/lib/images'
+import DestinationCard from '@/components/DestinationCard'
+import SmartImage from '@/components/SmartImage'
+import WishlistButton from '@/components/WishlistButton'
+import NepalMap, { categoryColor } from '@/components/map/NepalMap'
+
+const CATEGORIES: Category[] = [
+  'Treks',
+  'Day Hikes',
+  'Religious Sites',
+  'Heritage & Cities',
+  'Wildlife & Safari',
+  'Lakes',
+  'Viewpoints',
+  'Waterfalls',
+  'Caves',
+  'Adventure',
+]
+const DIFFICULTIES: Difficulty[] = ['Easy', 'Moderate', 'Challenging', 'Difficult', 'Extreme']
+
+const altitudeNum = (s?: string) => (s ? parseInt(s.replace(/[^\d]/g, ''), 10) || 0 : 0)
+const durationNum = (s?: string) => (s ? parseInt(s.replace(/[^\d]/g, ''), 10) || 0 : 999)
+
+export default function ExplorePage() {
+  const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
+  const [query, setQuery] = useState('')
+  const [sort, setSort] = useState<'featured' | 'name' | 'duration' | 'altitude'>('featured')
+  const [view, setView] = useState<'grid' | 'list' | 'map'>('grid')
+  const [difficulty, setDifficulty] = useState<Difficulty | null>(null)
+  const [hiddenCats, setHiddenCats] = useState<Set<Category>>(new Set())
+
+  const category = (params.get('cat') as Category | null) ?? null
+  const setCategory = (c: Category | null) => {
+    const next = new URLSearchParams(params)
+    if (c) next.set('cat', c)
+    else next.delete('cat')
+    setParams(next, { replace: true })
+  }
+
+  const results = useMemo(() => {
+    let list = destinations.filter((d) => {
+      if (category && d.category !== category) return false
+      if (difficulty && d.difficulty !== difficulty) return false
+      if (query) {
+        const q = query.toLowerCase()
+        const hay = `${d.name} ${d.region} ${d.category} ${d.summary} ${d.difficulty ?? ''}`.toLowerCase()
+        if (!hay.includes(q)) return false
+      }
+      return true
+    })
+    list = [...list].sort((a, b) => {
+      switch (sort) {
+        case 'name':
+          return a.name.localeCompare(b.name)
+        case 'duration':
+          return durationNum(a.durationDays) - durationNum(b.durationDays)
+        case 'altitude':
+          return altitudeNum(b.maxAltitude) - altitudeNum(a.maxAltitude)
+        default:
+          return Number(b.featured ?? false) - Number(a.featured ?? false)
+      }
+    })
+    return list
+  }, [category, difficulty, query, sort])
+
+  const mappedResults = useMemo(
+    () => results.filter((d) => d.lat != null && d.lng != null),
+    [results],
+  )
+  const presentCats = useMemo(
+    () => CATEGORIES.filter((c) => mappedResults.some((d) => d.category === c)),
+    [mappedResults],
+  )
+  const visiblePins = useMemo(
+    () => mappedResults.filter((d) => !hiddenCats.has(d.category)),
+    [mappedResults, hiddenCats],
+  )
+  const allHidden = presentCats.length > 0 && presentCats.every((c) => hiddenCats.has(c))
+  const toggleCat = (c: Category) =>
+    setHiddenCats((prev) => {
+      const n = new Set(prev)
+      if (n.has(c)) n.delete(c)
+      else n.add(c)
+      return n
+    })
+
+  return (
+    <div className="pt-16">
+      {/* Header */}
+      <div className="border-b border-ink-900/[0.07] bg-white">
+        <div className="container-px py-10">
+          <h1 className="font-display text-3xl font-bold text-ink-900 sm:text-4xl">Explore Nepal</h1>
+          <p className="mt-2 text-ink-500">
+            {destinations.length}+ destinations with route intel, permits and honest advice.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search this list — name, region, “easy trek”, “sunrise”…"
+              aria-label="Filter destinations"
+              className="h-11 min-w-0 flex-1 rounded-full border border-ink-900/10 bg-[#faf8f5] px-5 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            />
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as typeof sort)}
+              aria-label="Sort"
+              className="h-11 rounded-full border border-ink-900/10 bg-white px-4 text-sm font-medium focus:border-brand-400 focus:outline-none"
+            >
+              <option value="featured">Featured first</option>
+              <option value="name">Name A–Z</option>
+              <option value="duration">Shortest first</option>
+              <option value="altitude">Highest first</option>
+            </select>
+            <div className="flex h-11 items-center rounded-full border border-ink-900/10 bg-white p-1">
+              <button
+                onClick={() => setView('grid')}
+                className={cn('grid h-9 w-9 place-items-center rounded-full', view === 'grid' ? 'bg-ink-900 text-white' : 'text-ink-500')}
+                aria-label="Grid view"
+              >
+                <LayoutGrid size={16} />
+              </button>
+              <button
+                onClick={() => setView('list')}
+                className={cn('grid h-9 w-9 place-items-center rounded-full', view === 'list' ? 'bg-ink-900 text-white' : 'text-ink-500')}
+                aria-label="List view"
+              >
+                <List size={16} />
+              </button>
+              <button
+                onClick={() => setView('map')}
+                className={cn('grid h-9 w-9 place-items-center rounded-full', view === 'map' ? 'bg-ink-900 text-white' : 'text-ink-500')}
+                aria-label="Map view"
+              >
+                <MapIcon size={16} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="container-px grid gap-8 py-10 lg:grid-cols-[260px_1fr]">
+        {/* Sidebar */}
+        <aside className="lg:sticky lg:top-24 lg:self-start">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">Filters</h2>
+            {(category || difficulty) && (
+              <button
+                onClick={() => {
+                  setCategory(null)
+                  setDifficulty(null)
+                }}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600"
+              >
+                <X size={13} /> Clear
+              </button>
+            )}
+          </div>
+
+          <FilterGroup title="Category">
+            <FilterChip active={!category} onClick={() => setCategory(null)}>
+              All
+            </FilterChip>
+            {CATEGORIES.map((c) => (
+              <FilterChip key={c} active={category === c} onClick={() => setCategory(category === c ? null : c)}>
+                {c}
+              </FilterChip>
+            ))}
+          </FilterGroup>
+
+          <FilterGroup title="Difficulty">
+            {DIFFICULTIES.map((dlev) => (
+              <FilterChip
+                key={dlev}
+                active={difficulty === dlev}
+                onClick={() => setDifficulty(difficulty === dlev ? null : dlev)}
+              >
+                {dlev}
+              </FilterChip>
+            ))}
+          </FilterGroup>
+        </aside>
+
+        {/* Results */}
+        <div>
+          <p className="mb-5 text-sm text-ink-500">
+            <span className="font-bold text-ink-900">{results.length}</span> destinations
+          </p>
+
+          {results.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-ink-900/15 p-12 text-center text-ink-500">
+              No destinations match those filters. Try clearing one.
+            </div>
+          ) : view === 'map' ? (
+            <div>
+              {/* Show on map — category toggles, above the map (doesn't cover the country) */}
+              {presentCats.length > 0 && (
+                <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-ink-900/[0.06] bg-white px-4 py-3 shadow-sm">
+                  <span className="mr-1 text-[11px] font-bold uppercase tracking-wide text-ink-500">Show on map</span>
+                  {presentCats.map((c) => {
+                    const on = !hiddenCats.has(c)
+                    const count = mappedResults.filter((d) => d.category === c).length
+                    return (
+                      <button
+                        key={c}
+                        onClick={() => toggleCat(c)}
+                        className="flex items-center gap-1.5 text-[12px] font-medium"
+                      >
+                        <span
+                          className={cn(
+                            'grid h-4 w-4 shrink-0 place-items-center rounded border',
+                            on ? 'border-transparent text-white' : 'border-ink-900/25 text-transparent',
+                          )}
+                          style={{ background: on ? categoryColor(c) : 'transparent' }}
+                        >
+                          <Check size={11} strokeWidth={3} />
+                        </span>
+                        <span className={on ? 'text-ink-700' : 'text-ink-400'}>{c}</span>
+                        <span className="text-[11px] text-ink-400">{count}</span>
+                      </button>
+                    )
+                  })}
+                  <button
+                    onClick={() => setHiddenCats(allHidden ? new Set() : new Set(presentCats))}
+                    className="ml-auto text-[12px] font-semibold text-brand-600 hover:text-brand-700"
+                  >
+                    {allHidden ? 'Show all' : 'Clear all'}
+                  </button>
+                </div>
+              )}
+              <div className="relative h-[72vh] min-h-[460px] overflow-hidden rounded-2xl border border-ink-900/[0.06] shadow-card">
+                <NepalMap
+                  places={visiblePins}
+                  selectedSlug={null}
+                  onSelect={(s) => navigate(`/destinations/${s}`)}
+                  colorByCategory
+                  scrollZoom
+                  showTooltip
+                  className="h-full w-full"
+                />
+                <div className="pointer-events-none absolute bottom-3 left-3 z-[500] rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-medium text-ink-500 shadow">
+                  Scroll or pinch to zoom · drag to pan · tap a pin to open
+                </div>
+              </div>
+            </div>
+          ) : view === 'grid' ? (
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {results.map((d) => (
+                <DestinationCard key={d.slug} dest={d} />
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-3">
+              {results.map((d) => {
+                const price = formatPriceRange(d.costPerDayMin, d.costPerDayMax)
+                return (
+                  <Link
+                    key={d.slug}
+                    to={`/destinations/${d.slug}`}
+                    className="group relative flex gap-4 overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white p-3 shadow-card transition hover:shadow-lift"
+                  >
+                    <SmartImage
+                      src={d.image}
+                      alt={d.name}
+                      gradient={categoryGradient(d.category)}
+                      className="h-28 w-36 shrink-0 rounded-xl"
+                    />
+                    <div className="min-w-0 flex-1 py-1">
+                      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-brand-600">
+                        {d.category}
+                      </div>
+                      <h3 className="mt-1 text-[15px] font-bold text-ink-900 group-hover:text-brand-600">{d.name}</h3>
+                      <p className="mt-1 line-clamp-1 text-[13px] text-ink-500">{d.summary}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-500">
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin size={12} /> {d.region}
+                        </span>
+                        {d.durationDays && (
+                          <span className="inline-flex items-center gap-1">
+                            <Clock size={12} /> {d.durationDays}
+                          </span>
+                        )}
+                        {d.maxAltitude && (
+                          <span className="inline-flex items-center gap-1">
+                            <Mountain size={12} /> {d.maxAltitude}
+                          </span>
+                        )}
+                        {price && <span className="font-semibold text-ink-700">{price}</span>}
+                      </div>
+                    </div>
+                    <WishlistButton slug={d.slug} className="absolute right-3 top-3 h-8 w-8" size={15} />
+                  </Link>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="mt-6">
+      <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-ink-400">{title}</h3>
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </div>
+  )
+}
+
+function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      className={cn(
+        'rounded-full border px-3 py-1.5 text-xs font-semibold transition',
+        active
+          ? 'border-brand-500 bg-brand-500 text-white'
+          : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25',
+      )}
+    >
+      {children}
+    </button>
+  )
+}

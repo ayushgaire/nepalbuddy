@@ -1,0 +1,168 @@
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Search, Heart, Menu, X } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { LogoMark } from '@/components/Logo'
+import { useWishlist } from '@/context/WishlistContext'
+import { useAuth } from '@/context/AuthContext'
+
+const NAV = [
+  { to: '/explore', label: 'Explore' },
+  { to: '/agencies', label: 'Trek Agencies' },
+  { to: '/hotels', label: 'Hotels' },
+  { to: '/activities', label: 'Activities' },
+  { to: '/conditions', label: 'Nepal Now' },
+  { to: '/permits', label: 'Traveller Info' },
+]
+
+export default function Navbar() {
+  const location = useLocation()
+  const isHome = location.pathname === '/'
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const { saved } = useWishlist()
+  const { user, signOut } = useAuth()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => setOpen(false), [location.pathname])
+
+  const solid = scrolled || !isHome || open
+  // The site is a light, map-first tool — the nav is always dark-text on light.
+  const onDark = false
+
+  return (
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+        !solid && 'bg-transparent',
+        solid && 'border-b border-ink-900/[0.07] bg-white/90 backdrop-blur-md',
+      )}
+    >
+      <nav className="container-px flex h-16 items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="NepalBuddy — home">
+          <LogoMark size={38} />
+          <span className="flex items-end text-[19px] font-extrabold tracking-tight">
+            <span className={onDark ? 'text-white' : 'text-ink-900'}>Nepal</span>
+            <span className="text-brand-500">Buddy</span>
+          </span>
+        </Link>
+
+        <div className="hidden items-center gap-1 lg:flex">
+          {NAV.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                cn(
+                  'rounded-full px-3.5 py-2 text-sm font-semibold transition',
+                  onDark
+                    ? 'text-white/85 hover:bg-white/10 hover:text-white'
+                    : 'text-ink-600 hover:bg-ink-900/5 hover:text-ink-900',
+                  isActive && (onDark ? 'text-white' : 'text-brand-600'),
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <Link
+            to="/search"
+            aria-label="Search"
+            className={cn(
+              'grid h-9 w-9 place-items-center rounded-full transition',
+              onDark ? 'text-white hover:bg-white/10' : 'text-ink-700 hover:bg-ink-900/5',
+            )}
+          >
+            <Search size={18} />
+          </Link>
+          <Link
+            to="/saved"
+            aria-label="Saved destinations"
+            className={cn(
+              'relative grid h-9 w-9 place-items-center rounded-full transition',
+              onDark ? 'text-white hover:bg-white/10' : 'text-ink-700 hover:bg-ink-900/5',
+            )}
+          >
+            <Heart size={18} />
+            {saved.length > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-bold text-white">
+                {saved.length}
+              </span>
+            )}
+          </Link>
+
+          <div className="ml-1 hidden items-center gap-2 sm:flex">
+            {user ? (
+              <button onClick={() => signOut()} className="btn-ghost text-sm">
+                Sign out
+              </button>
+            ) : (
+              <Link
+                to="/auth/login"
+                className={cn('text-sm font-semibold', onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
+              >
+                Sign in
+              </Link>
+            )}
+            <Link to={user ? '/plan' : '/auth/register'} className="btn-primary text-sm">
+              {user ? 'My trip' : 'Get started'}
+            </Link>
+          </div>
+
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Menu"
+            className={cn(
+              'grid h-9 w-9 place-items-center rounded-full transition lg:hidden',
+              onDark ? 'text-white hover:bg-white/10' : 'text-ink-700 hover:bg-ink-900/5',
+            )}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div className={cn('lg:hidden', 'border-t border-ink-900/10 bg-white')}>
+          <div className="container-px flex flex-col py-3">
+            {NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={cn(
+                  'rounded-lg px-2 py-2.5 text-sm font-semibold',
+                  'text-ink-700 hover:bg-ink-900/5',
+                )}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            <div className={cn('mt-2 flex gap-2 border-t pt-3', 'border-ink-900/10')}>
+              {user ? (
+                <button onClick={() => signOut()} className="btn-outline flex-1 text-sm">
+                  Sign out
+                </button>
+              ) : (
+                <Link to="/auth/login" className="btn-outline flex-1 text-sm">
+                  Sign in
+                </Link>
+              )}
+              <Link to={user ? '/plan' : '/auth/register'} className="btn-primary flex-1 text-sm">
+                {user ? 'My trip' : 'Get started'}
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  )
+}
