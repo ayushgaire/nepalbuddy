@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { randomLoadingMessage } from '@/lib/utils'
 import { LogoMark } from '@/components/Logo'
-import PrayerGarland from '@/components/PrayerGarland'
 
 export default function LoadingSplash() {
   const [message] = useState(randomLoadingMessage)
@@ -25,16 +24,6 @@ export default function LoadingSplash() {
         leaving ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
-      {/* fluttering prayer-flag garland */}
-      <PrayerGarland
-        className="nb-sway h-10 w-56 select-none"
-        count={11}
-        from={{ x: 24, y: 24 }}
-        to={{ x: 736, y: 24 }}
-        sag={40}
-        viewBox="0 0 760 150"
-      />
-
       {/* mark with a soft warm glow */}
       <div className="relative mt-5 grid h-20 place-items-center">
         <span aria-hidden className="nb-glow absolute h-24 w-24 rounded-full bg-brand-500/20 blur-2xl" />
@@ -58,10 +47,8 @@ export default function LoadingSplash() {
         @keyframes loadbar{0%{left:-35%}100%{left:100%}}
         @keyframes nbfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
         @keyframes nbglow{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
-        @keyframes nbsway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
         .nb-float{animation:nbfloat 2.2s ease-in-out infinite}
         .nb-glow{animation:nbglow 2.4s ease-in-out infinite}
-        .nb-sway{transform-origin:top center;animation:nbsway 3s ease-in-out infinite}
       `}</style>
     </div>
   )
