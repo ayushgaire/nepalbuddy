@@ -38,6 +38,9 @@ export default function LoginPage() {
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
+      <Link to="/auth/forgot" className="mt-3 block text-center text-sm text-ink-500 hover:text-brand-600">
+        Forgot your password?
+      </Link>
       <p className="mt-5 text-center text-sm text-ink-500">
         New here?{' '}
         <Link to="/auth/register" className="font-semibold text-brand-600 hover:text-brand-700">

@@ -20,7 +20,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { saved } = useWishlist()
-  const { user, signOut } = useAuth()
+  const { user } = useAuth()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -99,9 +99,12 @@ export default function Navbar() {
 
           <div className="ml-1 hidden items-center gap-2 sm:flex">
             {user ? (
-              <button onClick={() => signOut()} className="btn-ghost text-sm">
-                Sign out
-              </button>
+              <Link
+                to="/account"
+                className={cn('text-sm font-semibold', onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
+              >
+                Account
+              </Link>
             ) : (
               <Link
                 to="/auth/login"
@@ -145,9 +148,9 @@ export default function Navbar() {
             ))}
             <div className={cn('mt-2 flex gap-2 border-t pt-3', 'border-ink-900/10')}>
               {user ? (
-                <button onClick={() => signOut()} className="btn-outline flex-1 text-sm">
-                  Sign out
-                </button>
+                <Link to="/account" className="btn-outline flex-1 text-sm">
+                  Account
+                </Link>
               ) : (
                 <Link to="/auth/login" className="btn-outline flex-1 text-sm">
                   Sign in
