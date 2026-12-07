@@ -20,7 +20,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { saved } = useWishlist()
-  const { user } = useAuth()
+  const { user, isAdmin } = useAuth()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -98,6 +98,14 @@ export default function Navbar() {
           </Link>
 
           <div className="ml-1 hidden items-center gap-2 sm:flex">
+            {user && isAdmin && (
+              <Link
+                to="/admin"
+                className={cn('text-sm font-semibold', onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
+              >
+                Admin
+              </Link>
+            )}
             {user ? (
               <Link
                 to="/account"

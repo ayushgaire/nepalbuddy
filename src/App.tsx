@@ -15,6 +15,7 @@ import SearchPage from '@/pages/SearchPage'
 import SavedPage from '@/pages/SavedPage'
 import PlanPage from '@/pages/PlanPage'
 import AccountPage from '@/pages/AccountPage'
+import AdminPage from '@/pages/admin/AdminPage'
 import LoginPage from '@/pages/auth/LoginPage'
 import RegisterPage from '@/pages/auth/RegisterPage'
 import ForgotPasswordPage from '@/pages/auth/ForgotPasswordPage'
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/saved" element={<SavedPage />} />
             <Route path="/plan" element={<PlanPage />} />
             <Route path="/account" element={<AccountPage />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="/conditions" element={<ConditionsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
