@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom'
+import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
 
 export default function PrivacyPage() {
   return (
     <div className="pt-16">
+      <Seo
+        title="Privacy & booking terms"
+        description="How NepalBuddy handles your data and how booking enquiries work."
+      />
       <PageHeader
         eyebrow="Privacy & booking terms"
         title="Your data and how booking works"

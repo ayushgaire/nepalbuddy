@@ -4,6 +4,7 @@ import { hotels } from '@/data/hotels'
 import { cn } from '@/lib/utils'
 import { categoryGradient } from '@/lib/images'
 import SmartImage from '@/components/SmartImage'
+import Seo from '@/components/Seo'
 import BookingModal, { type BookingSubject } from '@/components/BookingModal'
 
 const TIERS = ['All', 'Luxury', 'Boutique', 'Resort', 'Mid-range', 'Lodge'] as const
@@ -18,6 +19,10 @@ export default function HotelsPage() {
 
   return (
     <div className="pt-16">
+      <Seo
+        title="Hotels across Nepal"
+        description="Heritage palaces, lakeside resorts and mountain lodges across Nepal — browse and enquire direct."
+      />
       <PageHeader
         eyebrow="Where to stay"
         title="Hotels across Nepal"

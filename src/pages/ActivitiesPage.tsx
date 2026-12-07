@@ -4,12 +4,17 @@ import { activities } from '@/data/activities'
 import { categoryGradient } from '@/lib/images'
 import SmartImage from '@/components/SmartImage'
 import BookingModal, { type BookingSubject } from '@/components/BookingModal'
+import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
 
 export default function ActivitiesPage() {
   const [inquiry, setInquiry] = useState<BookingSubject | null>(null)
   return (
     <div className="pt-16">
+      <Seo
+        title="Things to do in Nepal"
+        description="Rafting, paragliding, jungle safaris, peak climbing and more adventures across Nepal."
+      />
       <PageHeader
         eyebrow="Things to do in Nepal"
         title="Adventures beyond the trail"
