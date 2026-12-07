@@ -209,6 +209,7 @@ export default function PlanPage() {
             </div>
 
             <dl className="mt-5 space-y-2.5 border-t border-ink-900/5 pt-5 text-sm">
+              <Row label="Season" value={when === 'flexible' ? `Flexible · ${suggested}` : when} />
               <Row label="Destinations" value={`${items.length}`} />
               <Row
                 label="Estimated days"
@@ -243,14 +244,23 @@ export default function PlanPage() {
               Request quotes
             </button>
             <p className="mt-3 text-center text-xs text-ink-400">
-              Land-cost estimate only (permits, lodging, food, guide). Excludes international flights & gear.
+              Land-cost estimate (permits, lodging, food, guide) — the same across seasons. A verified
+              operator prices your chosen season when they reply. Excludes international flights & gear.
             </p>
           </div>
         </aside>
       </div>
 
       {quoting && (
-        <BookingModal subject={{ kind: 'tour', label: tripLabel }} onClose={() => setQuoting(false)} />
+        <BookingModal
+          subject={{
+            kind: 'tour',
+            label: items.length
+              ? `${tripLabel} · ${when === 'flexible' ? `Flexible (${suggested} suggested)` : when}`
+              : tripLabel,
+          }}
+          onClose={() => setQuoting(false)}
+        />
       )}
     </div>
   )

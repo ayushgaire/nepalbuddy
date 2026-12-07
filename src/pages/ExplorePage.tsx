@@ -10,6 +10,11 @@ import SmartImage from '@/components/SmartImage'
 import WishlistButton from '@/components/WishlistButton'
 import NepalMap, { categoryColor } from '@/components/map/NepalMap'
 import Seo from '@/components/Seo'
+import {
+  inDuration, inRegion, inDifficulty,
+  asDurKey, asDiffKey, asRegionKey,
+  durLabel, diffLabel, regionLabel,
+} from '@/lib/trekFilters'
 
 const CATEGORIES: Category[] = [
   'Treks',
@@ -45,10 +50,42 @@ export default function ExplorePage() {
     setParams(next, { replace: true })
   }
 
+  // Trek filters carried over from the home "Find your trek" section via the URL.
+  // Applied with the same predicates as the home preview, so the "View all N treks"
+  // count there matches the number of results here.
+  const carriedDur = asDurKey(params.get('dur'))
+  const carriedRegion = asRegionKey(params.get('region'))
+  const carriedDiff = asDiffKey(params.get('diff'))
+  const hasCarried = Boolean(carriedDur || carriedRegion || carriedDiff)
+
+  const clearParam = (key: string) => {
+    const next = new URLSearchParams(params)
+    next.delete(key)
+    setParams(next, { replace: true })
+  }
+  const clearAll = () => {
+    const next = new URLSearchParams(params)
+    next.delete('dur')
+    next.delete('region')
+    next.delete('diff')
+    setParams(next, { replace: true })
+    setCategory(null)
+    setDifficulty(null)
+  }
+  // The sidebar difficulty and a carried "diff" both constrain difficulty, so a
+  // sidebar choice clears the carried one to avoid two conflicting constraints.
+  const chooseDifficulty = (d: Difficulty | null) => {
+    setDifficulty(d)
+    if (carriedDiff) clearParam('diff')
+  }
+
   const results = useMemo(() => {
     let list = destinations.filter((d) => {
       if (category && d.category !== category) return false
       if (difficulty && d.difficulty !== difficulty) return false
+      if (carriedDur && !inDuration(d, carriedDur)) return false
+      if (carriedRegion && !inRegion(d, carriedRegion)) return false
+      if (carriedDiff && !inDifficulty(d, carriedDiff)) return false
       if (query) {
         const q = query.toLowerCase()
         const hay = `${d.name} ${d.region} ${d.category} ${d.summary} ${d.difficulty ?? ''}`.toLowerCase()
@@ -69,7 +106,7 @@ export default function ExplorePage() {
       }
     })
     return list
-  }, [category, difficulty, query, sort])
+  }, [category, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff])
 
   const mappedResults = useMemo(
     () => results.filter((d) => d.lat != null && d.lng != null),
@@ -156,12 +193,9 @@ export default function ExplorePage() {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">Filters</h2>
-            {(category || difficulty) && (
+            {(category || difficulty || hasCarried) && (
               <button
-                onClick={() => {
-                  setCategory(null)
-                  setDifficulty(null)
-                }}
+                onClick={clearAll}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600"
               >
                 <X size={13} /> Clear
@@ -185,7 +219,7 @@ export default function ExplorePage() {
               <FilterChip
                 key={dlev}
                 active={difficulty === dlev}
-                onClick={() => setDifficulty(difficulty === dlev ? null : dlev)}
+                onClick={() => chooseDifficulty(difficulty === dlev ? null : dlev)}
               >
                 {dlev}
               </FilterChip>
@@ -195,9 +229,20 @@ export default function ExplorePage() {
 
         {/* Results */}
         <div>
-          <p className="mb-5 text-sm text-ink-500">
+          <p className="mb-3 text-sm text-ink-500">
             <span className="font-bold text-ink-900">{results.length}</span> destinations
           </p>
+
+          {hasCarried && (
+            <div className="mb-5 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-ink-400">Filtered:</span>
+              {carriedDur && <CarriedChip label={durLabel(carriedDur)} onRemove={() => clearParam('dur')} />}
+              {carriedRegion && (
+                <CarriedChip label={regionLabel(carriedRegion)} onRemove={() => clearParam('region')} />
+              )}
+              {carriedDiff && <CarriedChip label={diffLabel(carriedDiff)} onRemove={() => clearParam('diff')} />}
+            </div>
+          )}
 
           {results.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-ink-900/15 p-12 text-center text-ink-500">
@@ -309,6 +354,22 @@ export default function ExplorePage() {
         </div>
       </div>
     </div>
+  )
+}
+
+function CarriedChip({ label, onRemove }: { label: string; onRemove: () => void }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border border-brand-500/30 bg-brand-500/10 py-1 pl-3 pr-1 text-xs font-bold text-brand-700">
+      {label}
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label={`Remove ${label} filter`}
+        className="grid h-5 w-5 place-items-center rounded-full text-brand-600 hover:bg-brand-500/20"
+      >
+        <X size={12} />
+      </button>
+    </span>
   )
 }
 

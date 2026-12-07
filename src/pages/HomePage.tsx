@@ -1,17 +1,24 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Map, FileText, HeartPulse, ClipboardList, Clock, TrendingUp,
-  Gauge, Heart, SlidersHorizontal, Scale, X, CalendarCheck,
+  Gauge, Heart, SlidersHorizontal, Scale, X, CalendarCheck, ChevronDown, ChevronLeft, ChevronRight,
 } from 'lucide-react'
 import { destinations, getDestination } from '@/data/destinations'
-import type { Destination, Difficulty } from '@/data/types'
+import type { Destination } from '@/data/types'
 import HeroCarousel from '@/components/home/HeroCarousel'
 import topTreksArt from '@/assets/illustrations/top-treks-panorama.webp'
 import valleyArt from '@/assets/illustrations/valley-landscape.webp'
 import { photo } from '@/lib/images'
+import { cn } from '@/lib/utils'
 import { useWishlist } from '@/context/WishlistContext'
 import Seo from '@/components/Seo'
+import {
+  DUR_OPTIONS, DIFF_OPTIONS, REGION_OPTIONS,
+  inDuration, inDifficulty, inRegion, trekExploreHref,
+  durLabel, diffLabel, regionLabel,
+  type DurKey, type DiffKey, type RegionKey,
+} from '@/lib/trekFilters'
 
 const RED = '#C85A2E'
 const BLUE = '#003893'
@@ -31,61 +38,46 @@ export default function HomePage() {
   )
 }
 
-/* ───────────── Find your trek — live filter (à la AllTrails / Travelstride) ───────────── */
-type DurKey = 'any' | 'weekend' | 'week' | 'long'
-type DiffKey = 'any' | 'Easy' | 'Moderate' | 'Challenging' | 'Difficult'
-type RegionKey = 'any' | 'Everest' | 'Annapurna' | 'Langtang' | 'Manaslu' | 'Other'
-
-const DUR: { key: DurKey; label: string }[] = [
-  { key: 'any', label: 'Any length' },
-  { key: 'weekend', label: '1–3 days' },
-  { key: 'week', label: '4–9 days' },
-  { key: 'long', label: '10+ days' },
-]
-const DIFF: { key: DiffKey; label: string }[] = [
-  { key: 'any', label: 'Any' },
-  { key: 'Easy', label: 'Easy' },
-  { key: 'Moderate', label: 'Moderate' },
-  { key: 'Challenging', label: 'Challenging' },
-  { key: 'Difficult', label: 'Hard' },
-]
-const REGION: { key: RegionKey; label: string }[] = [
-  { key: 'any', label: 'All Nepal' },
-  { key: 'Everest', label: 'Everest' },
-  { key: 'Annapurna', label: 'Annapurna' },
-  { key: 'Langtang', label: 'Langtang' },
-  { key: 'Manaslu', label: 'Manaslu' },
-  { key: 'Other', label: 'Off the beaten path' },
-]
-
-function inRegion(d: Destination, r: RegionKey): boolean {
-  if (r === 'any') return true
-  const reg = d.region.toLowerCase()
-  const known = ['everest', 'khumbu', 'annapurna', 'langtang', 'manaslu']
-  if (r === 'Other') return !known.some((k) => reg.includes(k))
-  if (r === 'Everest') return reg.includes('everest') || reg.includes('khumbu')
-  return reg.includes(r.toLowerCase())
-}
-function inDifficulty(d: Destination, f: DiffKey): boolean {
-  if (f === 'any') return true
-  if (f === 'Difficult') return d.difficulty === 'Difficult' || d.difficulty === 'Extreme'
-  return d.difficulty === (f as Difficulty)
-}
+/* ───────────── Find your trek — live filter (à la AllTrails / Travelstride) ─────────────
+   Desktop keeps the expanded three-row filter card and a 4-up grid. Below lg the
+   section adapts: iPad shows 2–3 columns with the filters still visible; phones
+   collapse the filters under one button (with removable chips) and turn the preview
+   into a swipeable one-card-at-a-time row. All widths share one filter state and the
+   trekFilters predicates, so "View all N treks" always matches Explore's result count. */
 
 function FindYourTrek() {
   const [dur, setDur] = useState<DurKey>('any')
   const [diff, setDiff] = useState<DiffKey>('any')
   const [region, setRegion] = useState<RegionKey>('any')
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const scrollerRef = useRef<HTMLUListElement>(null)
 
   const matches = useMemo(
-    () =>
-      ALL_TREKS.filter(
-        (d) =>
-          (dur === 'any' || d.durationBucket === dur) &&
-          inDifficulty(d, diff) &&
-          inRegion(d, region),
-      ),
+    () => ALL_TREKS.filter((d) => inDuration(d, dur) && inDifficulty(d, diff) && inRegion(d, region)),
     [dur, diff, region],
+  )
+
+  const activeCount = (dur !== 'any' ? 1 : 0) + (diff !== 'any' ? 1 : 0) + (region !== 'any' ? 1 : 0)
+  const resetAll = () => {
+    setDur('any')
+    setDiff('any')
+    setRegion('any')
+  }
+  const exploreHref = trekExploreHref(dur, diff, region)
+
+  const scrollByCard = (dir: 1 | -1) => {
+    const el = scrollerRef.current
+    if (!el) return
+    const card = el.querySelector('li')
+    const step = card ? card.getBoundingClientRect().width + 16 : el.clientWidth * 0.85
+    el.scrollBy({ left: dir * step, behavior: 'smooth' })
+  }
+
+  const count = (
+    <p className="text-[14px] font-semibold text-[#55607a]">
+      <span className="text-[#16213b]">{matches.length}</span>{' '}
+      {matches.length === 1 ? 'trek' : 'treks'} match
+    </p>
   )
 
   return (
@@ -107,50 +99,144 @@ function FindYourTrek() {
           </p>
         </div>
 
-        {/* filter controls */}
-        <div className="space-y-4 rounded-3xl border border-[#e4e6ec] bg-white p-5 sm:p-6">
-          <ChipRow label="Duration" options={DUR} value={dur} onChange={setDur} />
-          <ChipRow label="Difficulty" options={DIFF} value={diff} onChange={setDiff} />
-          <ChipRow label="Region" options={REGION} value={region} onChange={setRegion} />
+        {/* Filters — desktop: expanded card (unchanged) */}
+        <div className="hidden space-y-4 rounded-3xl border border-[#e4e6ec] bg-white p-5 sm:p-6 lg:block">
+          <ChipRow label="Duration" options={DUR_OPTIONS} value={dur} onChange={setDur} />
+          <ChipRow label="Difficulty" options={DIFF_OPTIONS} value={diff} onChange={setDiff} />
+          <ChipRow label="Region" options={REGION_OPTIONS} value={region} onChange={setRegion} />
         </div>
 
-        {/* results */}
-        <div className="mt-6 flex items-center justify-between">
-          <p className="text-[14px] font-semibold text-[#55607a]">
-            <span className="text-[#16213b]">{matches.length}</span>{' '}
-            {matches.length === 1 ? 'trek' : 'treks'} match
-          </p>
+        {/* Filters — phone: one "Filters" button + removable chips; iPad: compact, always shown */}
+        <div className="lg:hidden">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((o) => !o)}
+            aria-expanded={filtersOpen}
+            aria-controls="trek-filter-panel"
+            className="flex w-full items-center justify-between rounded-2xl border border-[#e4e6ec] bg-white px-4 py-3 text-[14px] font-bold text-[#16213b] sm:hidden"
+          >
+            <span className="inline-flex items-center gap-2">
+              <SlidersHorizontal size={16} /> Filters{activeCount > 0 ? ` · ${activeCount}` : ''}
+            </span>
+            <ChevronDown size={18} className={cn('transition-transform', filtersOpen && 'rotate-180')} />
+          </button>
+
+          <div
+            id="trek-filter-panel"
+            className={cn(
+              'space-y-3 rounded-2xl border border-[#e4e6ec] bg-white p-4 sm:space-y-4 sm:p-5',
+              filtersOpen ? 'mt-2' : 'hidden sm:block',
+            )}
+          >
+            <ChipRow label="Duration" options={DUR_OPTIONS} value={dur} onChange={setDur} />
+            <ChipRow label="Difficulty" options={DIFF_OPTIONS} value={diff} onChange={setDiff} />
+            <ChipRow label="Region" options={REGION_OPTIONS} value={region} onChange={setRegion} />
+          </div>
+
+          {/* Applied filters as removable chips — phone only (iPad keeps the chip rows visible) */}
+          {activeCount > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-2 sm:hidden">
+              {dur !== 'any' && <AppliedChip label={durLabel(dur)} onRemove={() => setDur('any')} />}
+              {diff !== 'any' && <AppliedChip label={diffLabel(diff)} onRemove={() => setDiff('any')} />}
+              {region !== 'any' && <AppliedChip label={regionLabel(region)} onRemove={() => setRegion('any')} />}
+              <button
+                type="button"
+                onClick={resetAll}
+                className="text-[12px] font-bold text-brand-600 underline-offset-2 hover:underline"
+              >
+                Clear all
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Results header — desktop: count + "Open in Explore" (unchanged position) */}
+        <div className="mt-6 hidden items-center justify-between lg:flex">
+          {count}
           <Link
-            to="/explore?cat=Treks"
+            to={exploreHref}
             className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
           >
             Open in Explore <ArrowRight size={16} />
           </Link>
         </div>
 
+        {/* Results header — phone + iPad: "View all N treks" above the preview */}
+        <div className="mt-5 flex items-center justify-between gap-3 lg:hidden">
+          {count}
+          {matches.length > 0 && (
+            <Link
+              to={exploreHref}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#16213b] px-4 py-2 text-[13px] font-bold text-white transition hover:bg-brand-600"
+            >
+              View all {matches.length} {matches.length === 1 ? 'trek' : 'treks'} <ArrowRight size={15} />
+            </Link>
+          )}
+        </div>
+
         {matches.length === 0 ? (
           <div className="mt-4 rounded-3xl border border-dashed border-[#d7d4cc] bg-white p-10 text-center">
             <p className="text-[15px] font-semibold text-[#16213b]">No treks match that combination.</p>
             <button
-              onClick={() => {
-                setDur('any')
-                setDiff('any')
-                setRegion('any')
-              }}
+              type="button"
+              onClick={resetAll}
               className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-brand-600"
             >
               Reset filters
             </button>
           </div>
         ) : (
-          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {matches.slice(0, 8).map((d) => (
-              <TrekCard key={d.slug} dest={d} />
-            ))}
+          <div className="relative mt-4">
+            {/* Swipe controls — phone only */}
+            <div className="mb-3 flex justify-end gap-2 sm:hidden">
+              <button
+                type="button"
+                onClick={() => scrollByCard(-1)}
+                aria-label="Previous trek"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#e4e6ec] bg-white text-[#16213b] transition hover:border-brand-500/40 active:scale-95"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByCard(1)}
+                aria-label="Next trek"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#e4e6ec] bg-white text-[#16213b] transition hover:border-brand-500/40 active:scale-95"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+
+            <ul
+              ref={scrollerRef}
+              className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible md:grid-cols-3 lg:grid-cols-4"
+            >
+              {matches.slice(0, 8).map((d) => (
+                <li key={d.slug} className="w-[82%] shrink-0 snap-start sm:w-auto">
+                  <TrekCard dest={d} />
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>
     </section>
+  )
+}
+
+function AppliedChip({ label, onRemove }: { label: string; onRemove: () => void }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border border-brand-500/30 bg-brand-500/10 py-1 pl-3 pr-1 text-[12px] font-bold text-brand-700">
+      {label}
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label={`Remove ${label} filter`}
+        className="grid h-5 w-5 place-items-center rounded-full text-brand-600 hover:bg-brand-500/20"
+      >
+        <X size={12} />
+      </button>
+    </span>
   )
 }
 
