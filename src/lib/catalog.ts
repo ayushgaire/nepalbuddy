@@ -70,10 +70,9 @@ function fromHotel(slug: string): CatalogItem | null {
     kind: 'hotel',
     slug: h.slug,
     name: h.name,
-    sub: `${h.tier} · ${h.location}`,
+    sub: `${h.category} · ${h.location}`,
     image: h.image,
     gradient: categoryGradient('Heritage & Cities'),
-    perNight: h.pricePerNight,
   }
 }
 
@@ -84,7 +83,7 @@ function fromActivity(slug: string): CatalogItem | null {
     kind: 'activity',
     slug: a.slug,
     name: a.name,
-    sub: a.locations.slice(0, 2).join(', '),
+    sub: a.location,
     image: a.image,
     gradient: categoryGradient('Adventure'),
   }

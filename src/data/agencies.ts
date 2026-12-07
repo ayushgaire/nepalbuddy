@@ -8,33 +8,151 @@ export const AGENCY_DIRECTORIES = [
   {
     name: "TAAN — Trekking Agencies' Association of Nepal",
     desc: 'Official directory of ~2,300 licensed member operators.',
-    url: 'https://www.taan.org.np/members',
+    url: 'https://www.taan.org.np/',
   },
   {
     name: 'Nepal Tourism Board',
-    desc: 'Government tourism authority — operator and permit information.',
+    desc: 'Government tourism authority — operator, TIMS and permit information.',
     url: 'https://ntb.gov.np',
   },
 ]
 
-function ag(name: string, website: string): Agency {
+/** Before paying a deposit, verify the operator and the route against these. */
+export const AGENCY_VERIFY_LINKS = [
+  { label: 'TAAN agency verification', url: 'https://www.taan.org.np/' },
+  { label: 'Nepal Tourism Board TIMS guidance', url: 'https://ntb.gov.np/plan-your-trip/before-you-come/tims-card' },
+  { label: 'Restricted-area trekking permits', url: 'https://ntb.gov.np/en/plan-your-trip/before-you-come/trekking-permit' },
+]
+
+function ag(a: Omit<Agency, 'maps'> & { maps?: string }): Agency {
   return {
-    name,
-    website,
-    maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ', Kathmandu, Nepal')}`,
+    ...a,
+    maps: a.maps ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.name + ', Nepal')}`,
   }
 }
 
 /**
- * A few established, independently-run Nepal trekking companies. Each official
- * website was verified to resolve. This is NOT an endorsement, and ratings are
- * deliberately not reproduced here — read genuine reviews on each company's
- * Google listing, and confirm current licensing via TAAN before booking.
+ * Real, TAAN-listed trekking operators, chosen for route coverage and specialty.
+ * "Direct Book" links to the operator's own fixed-departure, itinerary or booking
+ * page where one exists, otherwise to its official enquiry channel (bookingKind:
+ * 'request'). This isn't an endorsement — read genuine Google reviews and confirm
+ * current licensing via TAAN before paying any deposit. Checked 7 December 2026.
  */
 export const agencies: Agency[] = [
-  ag('Ace the Himalaya', 'https://www.acethehimalaya.com'),
-  ag('Himalayan Glacier', 'https://www.himalayanglacier.com'),
-  ag('Nepal Hiking Team', 'https://www.nepalhikingteam.com'),
-  ag('Himalayan Masters', 'https://himalayan-masters.com'),
-  ag('Welcome Nepal Treks', 'https://welcomenepaltreks.com'),
+  ag({
+    slug: 'nepal-hiking-team',
+    name: 'Nepal Hiking Team',
+    base: 'Kathmandu',
+    bestFit: 'A good first comparison for scheduled Everest, Annapurna, Manaslu and Langtang departures.',
+    website: 'https://www.nepalhikingteam.com/',
+    bookingUrl: 'https://www.nepalhikingteam.com/fixed-departure',
+    bookingKind: 'book',
+    whatsapp: '+977 9851058678',
+    email: 'sales@nepalhikingteam.com',
+    tags: ['Everest', 'Annapurna', 'Manaslu', 'Langtang'],
+  }),
+  ag({
+    slug: '3-sisters-adventure-trekking',
+    name: '3 Sisters Adventure Trekking',
+    base: 'Pokhara',
+    bestFit: 'Women-led guiding and Annapurna trips — the company trains and employs women guides and assistants.',
+    website: 'https://www.3sistersadventuretrek.com/welcome',
+    bookingUrl: 'https://www.3sistersadventuretrek.com/welcome',
+    bookingKind: 'request',
+    bookingNote: 'Booking request',
+    phones: [{ value: '+977 61 452066' }, { value: '+977 61 455515' }],
+    email: 'info@3sisters.com.np',
+    tags: ['Women-led', 'Annapurna'],
+  }),
+  ag({
+    slug: 'nepal-eco-adventure',
+    name: 'Nepal Eco Adventure',
+    base: 'Thamel, Kathmandu',
+    bestFit: 'Short Mardi Himal itineraries and alternatives for travellers comparing trek duration or Everest access.',
+    website: 'https://nepalecoadventure.com/contact-us/',
+    bookingUrl: 'https://nepalecoadventure.com/trip/5-days-mardi-himal-trek/',
+    bookingKind: 'book',
+    phones: [{ value: '+977 1 4701526' }, { value: '+977 9851170646' }],
+    email: 'mail@nepalecoadventure.com',
+    tags: ['Mardi Himal', 'Everest'],
+  }),
+  ag({
+    slug: 'discovery-world-trekking',
+    name: 'Discovery World Trekking',
+    base: 'Kathmandu',
+    bestFit: 'Upper Mustang and other established trekking routes, with detailed itineraries online.',
+    website: 'https://www.discoveryworldtrekking.com/',
+    bookingUrl: 'https://www.discoveryworldtrekking.com/trips/upper-mustang-trek',
+    bookingKind: 'book',
+    whatsapp: '+977 9840055491',
+    email: 'info@discoveryworldtrekking.com',
+    tags: ['Upper Mustang'],
+  }),
+  ag({
+    slug: 'royal-mountain-travel',
+    name: 'Royal Mountain Travel',
+    base: 'Kathmandu',
+    bestFit: 'Pikey Peak and custom culture-plus-trekking itineraries. Gold at the 2022 WTM Responsible Tourism Awards.',
+    website: 'https://royalmt.com.np/contact-us/',
+    bookingUrl: 'https://royalmt.com.np/package/pikey-peak-trek/',
+    bookingKind: 'book',
+    phones: [{ value: '+977 1 4544376' }],
+    email: 'info@royalmt.com.np',
+    sources: [
+      { label: 'Award record', url: 'https://responsibletourismpartnership.org/wtm-rest-of-the-world-responsible-tourism-awards-2022/' },
+    ],
+    tags: ['Pikey Peak', 'Custom'],
+  }),
+  ag({
+    slug: 'explore-dolpo-treks',
+    name: 'Explore Dolpo Treks & Expedition',
+    base: 'Boudha, Kathmandu',
+    bestFit: 'Upper and Lower Dolpo, Phoksundo and remote western routes — start here when the itinerary needs more logistics.',
+    website: 'https://www.exploredolpotrekking.com/contact-us/',
+    bookingUrl: 'https://www.exploredolpotrekking.com/upper-dolpo-trek/',
+    bookingKind: 'book',
+    phones: [{ value: '+977 9851025066' }],
+    email: 'enquiry@exploredolpotrekking.com',
+    tags: ['Dolpo', 'Western Nepal'],
+  }),
+  ag({
+    slug: 'nepal-adventure-team',
+    name: 'Nepal Adventure Team',
+    base: 'Thamel, Kathmandu',
+    bestFit: 'Kanchenjunga Circuit in far-eastern Nepal, with a published itinerary covering both base camps.',
+    website: 'https://nepaladventureteam.com/contact-us',
+    bookingUrl: 'https://nepaladventureteam.com/trip/classic-kanchenjunga-circuit-trek',
+    bookingKind: 'book',
+    phones: [{ value: '+977 1 4516777' }],
+    whatsapp: '+977 9851234322',
+    email: 'info@nepaladventureteam.com',
+    tags: ['Kanchenjunga'],
+  }),
+  ag({
+    slug: 'nepal-sanctuary-treks',
+    name: 'Nepal Sanctuary Treks',
+    base: 'Chandol, Kathmandu',
+    bestFit: 'Custom and school-group trekking, with published booking terms and dedicated school-trip planning.',
+    website: 'https://www.nepalsanctuarytreks.com/',
+    bookingUrl: 'https://www.nepalsanctuarytreks.com/contact-us/',
+    bookingKind: 'request',
+    bookingNote: 'Booking request',
+    phones: [{ value: '+977 1 4531610' }],
+    whatsapp: '+977 9851023043',
+    email: 'info@nepalsanctuarytreks.com',
+    tags: ['Custom', 'School groups'],
+  }),
+  ag({
+    slug: 'asian-trekking',
+    name: 'Asian Trekking',
+    base: 'Thamel, Kathmandu',
+    bestFit: 'Tailor-made trekking, peak climbing and expedition logistics — a specialist for technical objectives.',
+    website: 'https://asian-trekking.com/nepal/',
+    bookingUrl: 'https://asian-trekking.com/booking/',
+    bookingKind: 'request',
+    bookingNote: 'Booking request',
+    phones: [{ value: '+977 1 4524249' }],
+    email: 'contact@asian-trekking.com',
+    tags: ['Expeditions', 'Peak climbing'],
+  }),
 ]
