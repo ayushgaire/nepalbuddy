@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { X, Plus, Calendar, Users, Wallet, Clock, MapPin, Sparkles } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { X, Plus, Calendar, Users, Wallet, Clock, MapPin, Sparkles, Map, Loader2 } from 'lucide-react'
 import { useWishlist } from '@/context/WishlistContext'
+import { useAuth } from '@/context/AuthContext'
 import { getDestination } from '@/data/destinations'
 import { categoryGradient } from '@/lib/images'
 import SmartImage from '@/components/SmartImage'
 import EmptyState from '@/components/EmptyState'
 import BookingModal from '@/components/BookingModal'
+import { createTrip, addTripItem } from '@/lib/trips'
 
 const durationNum = (s?: string) => (s ? parseInt(s.replace(/[^\d]/g, ''), 10) || 0 : 0)
 
@@ -21,11 +23,30 @@ const WHENS = ['flexible', 'Spring', 'Autumn', 'Winter', 'Monsoon'] as const
 
 export default function PlanPage() {
   const { saved, toggle } = useWishlist()
+  const { user } = useAuth()
+  const navigate = useNavigate()
   const [people, setPeople] = useState(2)
   const [when, setWhen] = useState<string>('flexible')
   const [quoting, setQuoting] = useState(false)
+  const [savingTrip, setSavingTrip] = useState(false)
 
   const items = saved.map(getDestination).filter(Boolean)
+
+  async function saveAsTrip() {
+    if (!user || items.length === 0) return
+    setSavingTrip(true)
+    try {
+      const trip = await createTrip(user.id, tripLabel)
+      await Promise.all(
+        items.map((d, i) =>
+          addTripItem(trip.id, { kind: 'destination', slug: d!.slug, day_index: null, position: i }),
+        ),
+      )
+      navigate(`/trips/${trip.id}`)
+    } catch {
+      setSavingTrip(false)
+    }
+  }
 
   const tripLabel =
     items.length === 0
@@ -204,10 +225,20 @@ export default function PlanPage() {
               />
             </dl>
 
+            {user && (
+              <button
+                disabled={items.length === 0 || savingTrip}
+                onClick={saveAsTrip}
+                className="btn-outline mt-5 w-full py-3 disabled:opacity-50"
+              >
+                {savingTrip ? <Loader2 size={16} className="animate-spin" /> : <Map size={16} />}
+                Save as a trip
+              </button>
+            )}
             <button
               disabled={items.length === 0}
               onClick={() => setQuoting(true)}
-              className="btn-primary mt-5 w-full py-3 disabled:opacity-50"
+              className={`btn-primary w-full py-3 disabled:opacity-50 ${user ? 'mt-3' : 'mt-5'}`}
             >
               Request quotes
             </button>

@@ -14,6 +14,9 @@ import PermitsPage from '@/pages/PermitsPage'
 import SearchPage from '@/pages/SearchPage'
 import SavedPage from '@/pages/SavedPage'
 import PlanPage from '@/pages/PlanPage'
+import TripsPage from '@/pages/TripsPage'
+import TripBuilderPage from '@/pages/TripBuilderPage'
+import SharedTripPage from '@/pages/SharedTripPage'
 import AccountPage from '@/pages/AccountPage'
 import AdminPage from '@/pages/admin/AdminPage'
 import PrivacyPage from '@/pages/PrivacyPage'
@@ -42,6 +45,9 @@ export default function App() {
             <Route path="/search" element={<SearchPage />} />
             <Route path="/saved" element={<SavedPage />} />
             <Route path="/plan" element={<PlanPage />} />
+            <Route path="/trips" element={<TripsPage />} />
+            <Route path="/trips/:id" element={<TripBuilderPage />} />
+            <Route path="/trip/:token" element={<SharedTripPage />} />
             <Route path="/account" element={<AccountPage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="/conditions" element={<ConditionsPage />} />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
-import { Shield, LogOut, Trash2, Check } from 'lucide-react'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Shield, LogOut, Trash2, Check, Map, ChevronRight } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { supabase } from '@/lib/supabase'
 
@@ -98,8 +98,23 @@ export default function AccountPage() {
       </div>
       <p className="mt-1 text-sm text-ink-500">Signed in as {user.email}</p>
 
+      {/* Your trips */}
+      <Link
+        to="/trips"
+        className="mt-8 flex items-center gap-3 rounded-2xl border border-ink-900/10 bg-white p-5 transition hover:border-brand-300 hover:shadow-card"
+      >
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-500/10 text-brand-600">
+          <Map size={18} />
+        </span>
+        <span className="flex-1">
+          <span className="block font-semibold text-ink-900">Your trips</span>
+          <span className="block text-sm text-ink-500">Build day-by-day itineraries, budgets and share links.</span>
+        </span>
+        <ChevronRight size={18} className="text-ink-400" />
+      </Link>
+
       {/* Profile */}
-      <section className="mt-8 rounded-2xl border border-ink-900/10 bg-white p-6">
+      <section className="mt-5 rounded-2xl border border-ink-900/10 bg-white p-6">
         <h2 className="text-sm font-bold uppercase tracking-wide text-ink-500">Profile</h2>
         <form onSubmit={saveName} className="mt-4 space-y-3">
           <label className="block">

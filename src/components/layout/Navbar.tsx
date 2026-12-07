@@ -121,8 +121,8 @@ export default function Navbar() {
                 Sign in
               </Link>
             )}
-            <Link to={user ? '/plan' : '/auth/register'} className="btn-primary text-sm">
-              {user ? 'My trip' : 'Get started'}
+            <Link to={user ? '/trips' : '/auth/register'} className="btn-primary text-sm">
+              {user ? 'My trips' : 'Get started'}
             </Link>
           </div>
 
@@ -164,8 +164,8 @@ export default function Navbar() {
                   Sign in
                 </Link>
               )}
-              <Link to={user ? '/plan' : '/auth/register'} className="btn-primary flex-1 text-sm">
-                {user ? 'My trip' : 'Get started'}
+              <Link to={user ? '/trips' : '/auth/register'} className="btn-primary flex-1 text-sm">
+                {user ? 'My trips' : 'Get started'}
               </Link>
             </div>
           </div>
