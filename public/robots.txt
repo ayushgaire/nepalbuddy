@@ -6,5 +6,7 @@ Disallow: /account
 Disallow: /admin
 Disallow: /auth/
 Disallow: /search
+Disallow: /trips
+Disallow: /trip/
 
 Sitemap: https://nepalbuddy.com/sitemap.xml

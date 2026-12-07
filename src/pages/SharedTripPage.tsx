@@ -4,6 +4,7 @@ import { Calendar, Users, Wallet, MapPin, Map } from 'lucide-react'
 import SmartImage from '@/components/SmartImage'
 import { getSharedTrip, type SharedTrip } from '@/lib/trips'
 import { resolveItem, estimateBudget, kindLabel, type CatalogItem } from '@/lib/catalog'
+import Seo from '@/components/Seo'
 
 export default function SharedTripPage() {
   const { token = '' } = useParams()
@@ -58,6 +59,7 @@ export default function SharedTripPage() {
 
   return (
     <div className="pt-16">
+      <Seo title={trip.title} description={`A shared Nepal itinerary: ${trip.items.length} places.`} noindex />
       <div className="border-b border-ink-900/[0.07] bg-white">
         <div className="container-px py-10">
           <p className="eyebrow mb-2 inline-flex items-center gap-2">
