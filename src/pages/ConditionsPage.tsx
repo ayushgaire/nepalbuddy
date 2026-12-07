@@ -8,6 +8,7 @@ import {
   weatherLabel, nepalNow, offsetLabel,
 } from '@/lib/live'
 import WeatherIcon from '@/components/WeatherIcon'
+import Seo from '@/components/Seo'
 
 const RED = '#C85A2E'
 const INK = '#16213b'
@@ -15,6 +16,10 @@ const INK = '#16213b'
 export default function ConditionsPage() {
   return (
     <div className="min-h-screen bg-[#f6f4ef] pt-16 text-[#16213b]">
+      <Seo
+        title="Nepal now — weather, forex & alerts"
+        description="Live weather, exchange rates, recent earthquakes and travel alerts for Nepal."
+      />
       {/* header */}
       <div className="border-b border-[#e4e6ec] bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

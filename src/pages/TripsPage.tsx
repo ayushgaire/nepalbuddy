@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Plus, MapPin, Calendar, Users, Trash2, Loader2, Map } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { listTrips, createTrip, deleteTrip, listTripItems, type Trip } from '@/lib/trips'
+import Seo from '@/components/Seo'
 
 interface TripRow extends Trip {
   itemCount: number
@@ -64,6 +65,7 @@ export default function TripsPage() {
 
   return (
     <div className="pt-16">
+      <Seo title="Your trips" noindex />
       <div className="border-b border-ink-900/[0.07] bg-white">
         <div className="container-px flex flex-wrap items-end justify-between gap-4 py-10">
           <div>

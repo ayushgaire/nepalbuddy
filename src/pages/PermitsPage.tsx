@@ -2,6 +2,7 @@ import { FileText, Phone, Activity, CloudSun, AlertTriangle, Mountain } from 'lu
 import { permits } from '@/data/permits'
 import { PageHeader } from './HotelsPage'
 import Reveal from '@/components/Reveal'
+import Seo from '@/components/Seo'
 
 const EMERGENCY = [
   { label: 'Police', number: '100' },
@@ -28,6 +29,10 @@ const AMS = [
 export default function PermitsPage() {
   return (
     <div className="pt-16">
+      <Seo
+        title="Permits & traveller info"
+        description="Trekking permits and costs, safety contacts and the best seasons for travelling in Nepal."
+      />
       <PageHeader
         eyebrow="Traveller info"
         title="Permits, costs & safety"

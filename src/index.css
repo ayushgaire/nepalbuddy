@@ -24,6 +24,25 @@
   h1, h2, h3, h4 {
     @apply tracking-tight;
   }
+
+  /* Fast taps on touch devices (no 300ms double-tap delay) and no grey flash. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  a,
+  button,
+  [role='button'],
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+
+  /* App-wide visible keyboard focus. :where() keeps specificity at 0, so any
+     element that defines its own focus-visible style still overrides this. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid theme('colors.brand.500');
+    outline-offset: 2px;
+  }
 }
 
 @layer components {

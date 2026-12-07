@@ -31,6 +31,7 @@ import NepalMap from '@/components/map/NepalMap'
 import Reveal from '@/components/Reveal'
 import ElevationProfile from '@/components/trek/ElevationProfile'
 import WeatherIcon from '@/components/WeatherIcon'
+import Seo from '@/components/Seo'
 
 const TABS = ['Overview', 'Route & elevation', 'Agencies', 'Weather & map', 'Permits & costs', 'Good to know'] as const
 type Tab = (typeof TABS)[number]
@@ -62,6 +63,7 @@ export default function DestinationDetailPage() {
 
   return (
     <div className="pt-16">
+      <Seo title={dest.name} description={dest.summary} path={`/destinations/${dest.slug}`} />
       {/* Hero */}
       <section className="relative h-[62vh] min-h-[440px] w-full overflow-hidden bg-ink-950">
         <SmartImage

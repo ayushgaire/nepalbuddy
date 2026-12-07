@@ -31,9 +31,9 @@ export default function LoginPage() {
         </div>
       )}
       <form onSubmit={submit} className="space-y-3">
-        <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="nb-auth" />
-        <input type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth" />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        <input type="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="nb-auth" aria-label="Email" name="email" autoComplete="email" autoCapitalize="off" spellCheck={false} inputMode="email" />
+        <input type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth" aria-label="Password" name="password" autoComplete="current-password" />
+        {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
         <button type="submit" disabled={busy} className="btn-primary w-full py-3">
           {busy ? 'Signing in…' : 'Sign in'}
         </button>

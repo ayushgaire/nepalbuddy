@@ -12,6 +12,7 @@ import {
   type Trip, type TripItem,
 } from '@/lib/trips'
 import { resolveItem, catalog, estimateBudget, kindLabel, type ItemKind, type CatalogItem } from '@/lib/catalog'
+import Seo from '@/components/Seo'
 
 const KINDS: ItemKind[] = ['destination', 'hotel', 'activity']
 
@@ -147,6 +148,7 @@ export default function TripBuilderPage() {
 
   return (
     <div className="pt-16">
+      <Seo title={trip.title} noindex />
       <div className="border-b border-ink-900/[0.07] bg-white">
         <div className="container-px py-6">
           <Link to="/trips" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-500 hover:text-brand-600">

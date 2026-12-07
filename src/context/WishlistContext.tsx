@@ -34,6 +34,13 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<string[]>(readStored)
   const userId = user?.id ?? null
   const syncedFor = useRef<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const errorTimer = useRef<number | null>(null)
+  const notify = (msg: string) => {
+    setError(msg)
+    if (errorTimer.current) window.clearTimeout(errorTimer.current)
+    errorTimer.current = window.setTimeout(() => setError(null), 4000)
+  }
 
   // Guests persist to localStorage; signed-in users rely on the account.
   useEffect(() => {
@@ -93,17 +100,24 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   const isSaved = (slug: string) => saved.includes(slug)
 
   const toggle = (slug: string) => {
-    setSaved((prev) => {
-      const has = prev.includes(slug)
-      if (supabase && userId) {
-        if (has) {
-          void supabase.from('saved_items').delete().eq('kind', KIND).eq('slug', slug)
-        } else {
-          void supabase.from('saved_items').insert({ user_id: userId, kind: KIND, slug })
-        }
+    const has = saved.includes(slug)
+    // Optimistic: reflect the change in the UI right away.
+    setSaved((prev) => (has ? prev.filter((s) => s !== slug) : [...prev, slug]))
+    if (!supabase || !userId) return
+    // Persist for signed-in users; if the write fails, roll the UI back and say so.
+    void (async () => {
+      const { error: writeError } = has
+        ? await supabase!.from('saved_items').delete().eq('kind', KIND).eq('slug', slug)
+        : await supabase!.from('saved_items').insert({ user_id: userId, kind: KIND, slug })
+      if (writeError) {
+        setSaved((prev) => (has ? Array.from(new Set([...prev, slug])) : prev.filter((s) => s !== slug)))
+        notify(
+          has
+            ? "Couldn't remove that — check your connection and try again."
+            : "Couldn't save that — check your connection and try again.",
+        )
       }
-      return has ? prev.filter((s) => s !== slug) : [...prev, slug]
-    })
+    })()
   }
 
   const clear = () => {
@@ -112,7 +126,19 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <WishlistContext.Provider value={{ saved, isSaved, toggle, clear }}>{children}</WishlistContext.Provider>
+    <WishlistContext.Provider value={{ saved, isSaved, toggle, clear }}>
+      {children}
+      {error && (
+        <div
+          role="alert"
+          className="pointer-events-none fixed inset-x-0 bottom-4 z-[200] flex justify-center px-4"
+        >
+          <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-ink-900 px-4 py-2.5 text-sm font-medium text-white shadow-lift">
+            {error}
+          </div>
+        </div>
+      )}
+    </WishlistContext.Provider>
   )
 }
 
