@@ -42,10 +42,10 @@ export default function RegisterPage() {
       ) : (
         <>
           <form onSubmit={submit} className="space-y-3">
-            <input required placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} className="nb-auth" />
-            <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="nb-auth" />
-            <input type="password" required minLength={6} placeholder="Password (min 6 chars)" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth" />
-            {error && <p className="text-sm text-red-600">{error}</p>}
+            <input required placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} className="nb-auth" aria-label="Full name" name="name" autoComplete="name" />
+            <input type="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="nb-auth" aria-label="Email" name="email" autoComplete="email" autoCapitalize="off" spellCheck={false} inputMode="email" />
+            <input type="password" required minLength={6} placeholder="At least 6 characters" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth" aria-label="Password" name="password" autoComplete="new-password" />
+            {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
             <button type="submit" disabled={busy} className="btn-primary w-full py-3">
               {busy ? 'Creating…' : 'Get started'}
             </button>
