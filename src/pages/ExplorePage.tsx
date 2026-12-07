@@ -9,6 +9,7 @@ import DestinationCard from '@/components/DestinationCard'
 import SmartImage from '@/components/SmartImage'
 import WishlistButton from '@/components/WishlistButton'
 import NepalMap, { categoryColor } from '@/components/map/NepalMap'
+import Seo from '@/components/Seo'
 
 const CATEGORIES: Category[] = [
   'Treks',
@@ -93,6 +94,10 @@ export default function ExplorePage() {
 
   return (
     <div className="pt-16">
+      <Seo
+        title="Explore Nepal"
+        description="Browse 106 destinations across Nepal — treks, day hikes, temples, lakes, safaris and heritage cities."
+      />
       {/* Header */}
       <div className="border-b border-ink-900/[0.07] bg-white">
         <div className="container-px py-10">

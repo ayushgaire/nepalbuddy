@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Private / thin utility routes — no SEO value, keep out of the index
+Disallow: /account
+Disallow: /admin
+Disallow: /auth/
+Disallow: /search
+
+Sitemap: https://nepalbuddy.com/sitemap.xml

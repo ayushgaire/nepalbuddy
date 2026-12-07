@@ -1,10 +1,15 @@
 import { ShieldCheck, Globe, MapPin, ArrowUpRight } from 'lucide-react'
 import { agencies, AGENCY_DIRECTORIES } from '@/data/agencies'
+import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
 
 export default function AgenciesPage() {
   return (
     <div className="pt-16">
+      <Seo
+        title="Trek agencies in Nepal"
+        description="Trekking agencies for Nepal, each linked to its official site and real Google reviews — nothing fabricated."
+      />
       <PageHeader
         eyebrow="Trek agencies"
         title="Find a licensed operator"

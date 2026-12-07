@@ -11,6 +11,7 @@ import topTreksArt from '@/assets/illustrations/top-treks-panorama.webp'
 import valleyArt from '@/assets/illustrations/valley-landscape.webp'
 import { photo } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
+import Seo from '@/components/Seo'
 
 const RED = '#C85A2E'
 const BLUE = '#003893'
@@ -20,6 +21,7 @@ const ALL_TREKS = destinations.filter((d) => d.category === 'Treks')
 export default function HomePage() {
   return (
     <div className="bg-[#f6f4ef] text-[#16213b]">
+      <Seo path="/" />
       <HeroCarousel />
       <FindYourTrek />
       <TopTreks />
