@@ -4,23 +4,51 @@ import { supabase, supabaseEnabled } from '@/lib/supabase'
 interface AuthUser {
   id: string
   email: string
-  name?: string
+}
+
+export interface Profile {
+  id: string
+  full_name: string | null
+  avatar_url: string | null
+  role: 'user' | 'admin'
+}
+
+interface Result {
+  error?: string
 }
 
 interface AuthContextValue {
   user: AuthUser | null
+  profile: Profile | null
   loading: boolean
   enabled: boolean
-  signIn: (email: string, password: string) => Promise<{ error?: string }>
-  signUp: (name: string, email: string, password: string) => Promise<{ error?: string }>
+  isAdmin: boolean
+  signIn: (email: string, password: string) => Promise<Result>
+  signUp: (name: string, email: string, password: string) => Promise<Result>
   signOut: () => Promise<void>
+  resetPassword: (email: string) => Promise<Result>
+  updatePassword: (password: string) => Promise<Result>
+  updateProfile: (patch: { full_name?: string }) => Promise<Result>
+  deleteAccount: () => Promise<Result>
+  refreshProfile: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null)
+  const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
+
+  async function loadProfile(userId: string) {
+    if (!supabase) return
+    const { data } = await supabase
+      .from('profiles')
+      .select('id, full_name, avatar_url, role')
+      .eq('id', userId)
+      .maybeSingle()
+    if (data) setProfile(data as Profile)
+  }
 
   useEffect(() => {
     if (!supabase) {
@@ -30,16 +58,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(({ data }) => {
       const s = data.session
       if (s?.user) {
-        setUser({ id: s.user.id, email: s.user.email ?? '', name: s.user.user_metadata?.name })
+        setUser({ id: s.user.id, email: s.user.email ?? '' })
+        void loadProfile(s.user.id)
       }
       setLoading(false)
     })
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      setUser(
-        session?.user
-          ? { id: session.user.id, email: session.user.email ?? '', name: session.user.user_metadata?.name }
-          : null,
-      )
+      if (session?.user) {
+        setUser({ id: session.user.id, email: session.user.email ?? '' })
+        void loadProfile(session.user.id)
+      } else {
+        setUser(null)
+        setProfile(null)
+      }
     })
     return () => sub.subscription.unsubscribe()
   }, [])
@@ -52,17 +83,74 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function signUp(name: string, email: string, password: string) {
     if (!supabase) return { error: 'Sign-up needs Supabase to be configured (see .env.local).' }
-    const { error } = await supabase.auth.signUp({ email, password, options: { data: { name } } })
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { name },
+        emailRedirectTo: `${window.location.origin}/auth/login`,
+      },
+    })
     return { error: error?.message }
   }
 
   async function signOut() {
     if (supabase) await supabase.auth.signOut()
     setUser(null)
+    setProfile(null)
+  }
+
+  async function resetPassword(email: string) {
+    if (!supabase) return { error: 'Password reset needs Supabase to be configured.' }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/auth/reset`,
+    })
+    return { error: error?.message }
+  }
+
+  async function updatePassword(password: string) {
+    if (!supabase) return { error: 'Not available in guest mode.' }
+    const { error } = await supabase.auth.updateUser({ password })
+    return { error: error?.message }
+  }
+
+  async function updateProfile(patch: { full_name?: string }) {
+    if (!supabase || !user) return { error: 'Not signed in.' }
+    const { error } = await supabase.from('profiles').update(patch).eq('id', user.id)
+    if (!error) await loadProfile(user.id)
+    return { error: error?.message }
+  }
+
+  async function deleteAccount() {
+    if (!supabase || !user) return { error: 'Not signed in.' }
+    const { error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
+    if (error) return { error: error.message }
+    await signOut()
+    return {}
+  }
+
+  async function refreshProfile() {
+    if (user) await loadProfile(user.id)
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, enabled: supabaseEnabled, signIn, signUp, signOut }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        profile,
+        loading,
+        enabled: supabaseEnabled,
+        isAdmin: profile?.role === 'admin',
+        signIn,
+        signUp,
+        signOut,
+        resetPassword,
+        updatePassword,
+        updateProfile,
+        deleteAccount,
+        refreshProfile,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   )

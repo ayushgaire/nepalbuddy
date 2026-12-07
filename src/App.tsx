@@ -14,8 +14,12 @@ import PermitsPage from '@/pages/PermitsPage'
 import SearchPage from '@/pages/SearchPage'
 import SavedPage from '@/pages/SavedPage'
 import PlanPage from '@/pages/PlanPage'
+import AccountPage from '@/pages/AccountPage'
+import AdminPage from '@/pages/admin/AdminPage'
 import LoginPage from '@/pages/auth/LoginPage'
 import RegisterPage from '@/pages/auth/RegisterPage'
+import ForgotPasswordPage from '@/pages/auth/ForgotPasswordPage'
+import ResetPasswordPage from '@/pages/auth/ResetPasswordPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import ConceptsPage from '@/pages/ConceptsPage'
 import ConditionsPage from '@/pages/ConditionsPage'
@@ -37,11 +41,15 @@ export default function App() {
             <Route path="/search" element={<SearchPage />} />
             <Route path="/saved" element={<SavedPage />} />
             <Route path="/plan" element={<PlanPage />} />
+            <Route path="/account" element={<AccountPage />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="/conditions" element={<ConditionsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
           <Route path="/auth/login" element={<LoginPage />} />
           <Route path="/auth/register" element={<RegisterPage />} />
+          <Route path="/auth/forgot" element={<ForgotPasswordPage />} />
+          <Route path="/auth/reset" element={<ResetPasswordPage />} />
           <Route path="/concepts" element={<ConceptsPage />} />
         </Routes>
       </WishlistProvider>

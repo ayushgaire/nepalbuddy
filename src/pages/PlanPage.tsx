@@ -6,6 +6,7 @@ import { getDestination } from '@/data/destinations'
 import { categoryGradient } from '@/lib/images'
 import SmartImage from '@/components/SmartImage'
 import EmptyState from '@/components/EmptyState'
+import BookingModal from '@/components/BookingModal'
 
 const durationNum = (s?: string) => (s ? parseInt(s.replace(/[^\d]/g, ''), 10) || 0 : 0)
 
@@ -22,8 +23,16 @@ export default function PlanPage() {
   const { saved, toggle } = useWishlist()
   const [people, setPeople] = useState(2)
   const [when, setWhen] = useState<string>('flexible')
+  const [quoting, setQuoting] = useState(false)
 
   const items = saved.map(getDestination).filter(Boolean)
+
+  const tripLabel =
+    items.length === 0
+      ? 'Custom Nepal trip'
+      : `Custom trip — ${items.slice(0, 3).map((d) => d!.name).join(', ')}${
+          items.length > 3 ? ` +${items.length - 3} more` : ''
+        }`
 
   // Suggest the season from the user's saved picks, rather than forcing a date.
   const suggested = useMemo(() => {
@@ -197,6 +206,7 @@ export default function PlanPage() {
 
             <button
               disabled={items.length === 0}
+              onClick={() => setQuoting(true)}
               className="btn-primary mt-5 w-full py-3 disabled:opacity-50"
             >
               Request quotes
@@ -207,6 +217,10 @@ export default function PlanPage() {
           </div>
         </aside>
       </div>
+
+      {quoting && (
+        <BookingModal subject={{ kind: 'tour', label: tripLabel }} onClose={() => setQuoting(false)} />
+      )}
     </div>
   )
 }
