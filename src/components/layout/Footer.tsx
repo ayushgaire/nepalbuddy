@@ -176,7 +176,12 @@ export default function Footer() {
       {/* ── bottom bar ── */}
       <div className="relative z-10 border-t border-white/10 bg-ink-950/40 backdrop-blur-sm">
         <div className="container-px flex flex-col items-center justify-between gap-3 py-6 text-xs text-ink-400 sm:flex-row">
-          <p>© 2027 NepalBuddy · Built with care.</p>
+          <p>
+            © 2027 NepalBuddy ·{' '}
+            <Link to="/privacy" className="transition hover:text-ink-200">
+              Privacy &amp; terms
+            </Link>
+          </p>
           <p className="text-ink-500">
             Please check the latest ticket, permit and entry-fee details before you travel.
           </p>
