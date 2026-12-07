@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Map, FileText, HeartPulse, ClipboardList, Clock, TrendingUp,
@@ -291,8 +291,73 @@ const TOP_TREK_SLUGS = [
   'upper-mustang',
 ]
 
+/**
+ * Columns from the section's own measured width (not the viewport), so the grid is
+ * right in iPad portrait, landscape and Split View. 0 = phone carousel; the desktop
+ * four-column grid is preserved at full width.
+ */
+function colsForWidth(w: number): 0 | 2 | 3 | 4 {
+  if (w < 560) return 0
+  if (w < 864) return 2
+  if (w < 1200) return 3 // iPad landscape (incl. 11" at 1194) stays 3-up; desktop goes 4-up
+  return 4
+}
+
 function TopTreks() {
   const treks = TOP_TREK_SLUGS.map(getDestination).filter((d): d is Destination => Boolean(d))
+
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const scrollerRef = useRef<HTMLUListElement>(null)
+  const [cols, setCols] = useState<0 | 2 | 3 | 4>(4)
+  const isCarousel = cols === 0
+
+  // Measure the section's content width and pick a column count.
+  useLayoutEffect(() => {
+    const el = wrapRef.current
+    if (!el) return
+    const measure = () => setCols(colsForWidth(el.clientWidth))
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  // Carousel overflow + end state for the Previous/Next controls.
+  const [overflow, setOverflow] = useState(false)
+  const [atStart, setAtStart] = useState(true)
+  const [atEnd, setAtEnd] = useState(false)
+  const syncScroll = useCallback(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    const max = el.scrollWidth - el.clientWidth
+    setOverflow(max > 1)
+    setAtStart(el.scrollLeft <= 1)
+    setAtEnd(el.scrollLeft >= max - 1)
+  }, [])
+  useEffect(() => {
+    if (!isCarousel) return
+    const el = scrollerRef.current
+    if (!el) return
+    syncScroll()
+    el.addEventListener('scroll', syncScroll, { passive: true })
+    window.addEventListener('resize', syncScroll)
+    return () => {
+      el.removeEventListener('scroll', syncScroll)
+      window.removeEventListener('resize', syncScroll)
+    }
+  }, [isCarousel, syncScroll])
+
+  const scrollByCard = (dir: 1 | -1) => {
+    const el = scrollerRef.current
+    if (!el) return
+    const card = el.querySelector('li')
+    const step = card ? card.getBoundingClientRect().width + 16 : el.clientWidth * 0.85
+    el.scrollBy({ left: dir * step, behavior: 'smooth' })
+  }
+
+  const ctrl =
+    'grid h-10 w-10 place-items-center rounded-full border border-[#e4e6ec] bg-white text-[#16213b] transition hover:border-brand-500/40 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#e4e6ec]'
+
   return (
     <section className="pb-16 sm:pb-20">
       {/* full-bleed Himalayan panorama, seated right below the trek cards above;
@@ -307,7 +372,7 @@ function TopTreks() {
         decoding="async"
         className="pointer-events-none mb-7 block h-36 w-full select-none object-cover object-[68%_50%] [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] sm:h-44 lg:mb-9 lg:h-auto lg:aspect-[2172/259]"
       />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div ref={wrapRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
@@ -320,6 +385,7 @@ function TopTreks() {
               Top treks in Nepal
             </h2>
           </div>
+          {/* Kept above the cards at every width, so the full catalogue is one tap away. */}
           <Link
             to="/explore?cat=Treks"
             className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
@@ -328,11 +394,50 @@ function TopTreks() {
           </Link>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {treks.map((d) => (
-            <TrekCard key={d.slug} dest={d} />
-          ))}
-        </div>
+        {isCarousel ? (
+          <div>
+            {overflow && (
+              <div className="mb-3 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollByCard(-1)}
+                  disabled={atStart}
+                  aria-label="Previous trek"
+                  className={ctrl}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollByCard(1)}
+                  disabled={atEnd}
+                  aria-label="Next trek"
+                  className={ctrl}
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+            )}
+            <ul
+              ref={scrollerRef}
+              className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none]"
+            >
+              {treks.map((d) => (
+                <li key={d.slug} className="w-[82%] shrink-0 snap-start">
+                  <TrekCard dest={d} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <ul className="grid gap-5" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+            {treks.map((d) => (
+              <li key={d.slug}>
+                <TrekCard dest={d} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   )
