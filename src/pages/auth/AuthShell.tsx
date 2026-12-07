@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { categoryGradient } from '@/lib/images'
+import authHero from '@/assets/illustrations/auth-hero.webp'
 
 export default function AuthShell({
   title,
@@ -13,8 +13,9 @@ export default function AuthShell({
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       {/* Visual side */}
-      <div className="relative hidden lg:block" style={{ backgroundImage: categoryGradient('Treks') }}>
-        <div className="absolute inset-0 bg-ink-950/30" />
+      <div className="relative hidden lg:block">
+        <img src={authHero} alt="" className="absolute inset-0 h-full w-full select-none object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/25 to-ink-950/10" />
         <div className="absolute inset-0 flex flex-col justify-end p-12 text-white">
           <h2 className="font-display max-w-sm text-4xl font-bold leading-tight">
             Your Nepal trip, guided from landing to leaving.
