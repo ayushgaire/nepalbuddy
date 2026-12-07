@@ -204,7 +204,12 @@ export default function DestinationDetailPage() {
         </section>
       )}
 
-      {booking && <BookingModal destination={dest.name} onClose={() => setBooking(false)} />}
+      {booking && (
+        <BookingModal
+          subject={{ kind: 'destination', slug: dest.slug, label: dest.name }}
+          onClose={() => setBooking(false)}
+        />
+      )}
     </div>
   )
 }

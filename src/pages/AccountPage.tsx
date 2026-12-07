@@ -2,6 +2,23 @@ import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Shield, LogOut, Trash2, Check } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
+import { supabase } from '@/lib/supabase'
+
+interface Inquiry {
+  id: string
+  reference: string
+  subject_label: string | null
+  status: string
+  created_at: string
+}
+
+const STATUS_LABEL: Record<string, string> = {
+  new: 'Received',
+  acknowledged: 'Acknowledged',
+  sent: 'Sent to operator',
+  responded: 'Operator responded',
+  closed: 'Closed',
+}
 
 export default function AccountPage() {
   const { user, profile, loading, isAdmin, updateProfile, updatePassword, deleteAccount, signOut } = useAuth()
@@ -14,10 +31,26 @@ export default function AccountPage() {
   const [busy, setBusy] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [inquiries, setInquiries] = useState<Inquiry[]>([])
 
   useEffect(() => {
     if (profile?.full_name) setName(profile.full_name)
   }, [profile?.full_name])
+
+  useEffect(() => {
+    if (!supabase || !user) return
+    let cancelled = false
+    supabase
+      .from('inquiries')
+      .select('id, reference, subject_label, status, created_at')
+      .order('created_at', { ascending: false })
+      .then(({ data }) => {
+        if (!cancelled && data) setInquiries(data as Inquiry[])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [user])
 
   if (loading) return <div className="container-px py-24 text-center text-ink-400">Loading…</div>
   if (!user) return <Navigate to="/auth/login" replace />
@@ -111,6 +144,34 @@ export default function AccountPage() {
             {pwMsg && <span className="text-sm text-ink-500">{pwMsg}</span>}
           </div>
         </form>
+      </section>
+
+      {/* Booking requests */}
+      <section className="mt-5 rounded-2xl border border-ink-900/10 bg-white p-6">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-ink-500">Your booking requests</h2>
+        {inquiries.length === 0 ? (
+          <p className="mt-3 text-sm text-ink-400">
+            No requests yet. Send one from any destination or your trip plan.
+          </p>
+        ) : (
+          <ul className="mt-4 divide-y divide-ink-900/5">
+            {inquiries.map((q) => (
+              <li key={q.id} className="flex items-center justify-between gap-3 py-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-ink-800">
+                    {q.subject_label ?? 'Trip enquiry'}
+                  </p>
+                  <p className="text-xs text-ink-400">
+                    <code>{q.reference}</code> · {new Date(q.created_at).toLocaleDateString()}
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-ink-900/5 px-2.5 py-1 text-xs font-semibold text-ink-600">
+                  {STATUS_LABEL[q.status] ?? q.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {/* Danger zone */}
