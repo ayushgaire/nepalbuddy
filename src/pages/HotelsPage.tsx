@@ -4,11 +4,13 @@ import { hotels } from '@/data/hotels'
 import { cn } from '@/lib/utils'
 import { categoryGradient } from '@/lib/images'
 import SmartImage from '@/components/SmartImage'
+import BookingModal, { type BookingSubject } from '@/components/BookingModal'
 
 const TIERS = ['All', 'Luxury', 'Boutique', 'Resort', 'Mid-range', 'Lodge'] as const
 
 export default function HotelsPage() {
   const [tier, setTier] = useState<(typeof TIERS)[number]>('All')
+  const [inquiry, setInquiry] = useState<BookingSubject | null>(null)
   const list = useMemo(
     () => (tier === 'All' ? hotels : hotels.filter((h) => h.tier === tier)),
     [tier],
@@ -59,7 +61,12 @@ export default function HotelsPage() {
                   <span className="text-sm text-ink-500">
                     from <span className="text-base font-extrabold text-ink-900">${h.pricePerNight}</span>/night
                   </span>
-                  <button className="btn-outline px-4 py-2 text-sm">View deal</button>
+                  <button
+                    onClick={() => setInquiry({ kind: 'hotel', slug: h.slug, label: h.name })}
+                    className="btn-outline px-4 py-2 text-sm"
+                  >
+                    Enquire
+                  </button>
                 </div>
               </div>
             </div>
@@ -69,6 +76,8 @@ export default function HotelsPage() {
           Rates are approximate published prices and change by season. Book direct with the property.
         </p>
       </div>
+
+      {inquiry && <BookingModal subject={inquiry} onClose={() => setInquiry(null)} />}
     </div>
   )
 }

@@ -1,11 +1,13 @@
-import { Link } from 'react-router-dom'
-import { MapPin, Calendar, ArrowRight } from 'lucide-react'
+import { useState } from 'react'
+import { MapPin, Calendar } from 'lucide-react'
 import { activities } from '@/data/activities'
 import { categoryGradient } from '@/lib/images'
 import SmartImage from '@/components/SmartImage'
+import BookingModal, { type BookingSubject } from '@/components/BookingModal'
 import { PageHeader } from './HotelsPage'
 
 export default function ActivitiesPage() {
+  const [inquiry, setInquiry] = useState<BookingSubject | null>(null)
   return (
     <div className="pt-16">
       <PageHeader
@@ -37,15 +39,20 @@ export default function ActivitiesPage() {
                       <Calendar size={12} /> {act.season}
                     </span>
                   )}
-                  <Link to="/explore" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
-                    Find spots <ArrowRight size={14} />
-                  </Link>
+                  <button
+                    onClick={() => setInquiry({ kind: 'activity', slug: act.slug, label: act.name })}
+                    className="btn-outline px-4 py-2 text-sm"
+                  >
+                    Enquire
+                  </button>
                 </div>
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      {inquiry && <BookingModal subject={inquiry} onClose={() => setInquiry(null)} />}
     </div>
   )
 }
