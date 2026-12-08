@@ -1,8 +1,33 @@
 import type { Activity } from './types'
 import { photo } from '@/lib/images'
 
+/**
+ * Best-matching real local photo (from /public/images, Wikimedia-sourced) for each
+ * activity, keyed by activity slug → destination/image slug. Strong matches where we
+ * have them (the Everest scenic flight, Trishuli rafting, Chitwan safari, Lumbini);
+ * a representative regional scene otherwise — always a real Nepal photo, never a
+ * random placeholder. Any activity not listed falls back to its own seed.
+ */
+const ACTIVITY_IMAGE: Record<string, string> = {
+  'sunrise-paragliding': 'phewa-lake',
+  'highground-adventures': 'pokhara',
+  'the-last-resort': 'langtang-valley',
+  'the-cliff-nepal': 'mardi-himal',
+  'grg-adventure-kayaking': 'trishuli-rafting',
+  'buddha-air-everest-experience': 'mountain-flight-everest',
+  'himalayan-single-track': 'pikey-peak',
+  'socialtours-cook-like-a-local': 'kathmandu-durbar-square',
+  'community-homestay-panauti': 'bhaktapur-durbar-square',
+  'tiger-tops': 'chitwan-national-park',
+  'koshi-tappu-wildlife-camp': 'bardia-national-park',
+  'lumbini-development-trust': 'lumbini',
+  'manakamana-cable-car': 'helambu',
+  'yeti-travels': 'boudhanath-stupa',
+}
+
 function a(act: Omit<Activity, 'image'> & { image?: string }): Activity {
-  return { ...act, image: act.image ?? photo('act-' + act.slug) }
+  const mapped = ACTIVITY_IMAGE[act.slug]
+  return { ...act, image: act.image ?? photo(mapped ?? 'act-' + act.slug) }
 }
 
 /**
