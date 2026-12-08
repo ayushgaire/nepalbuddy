@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Heart, Mountain } from 'lucide-react'
+import { ArrowRight, Heart, MapPin } from 'lucide-react'
 import { getDestination } from '@/data/destinations'
 import type { Destination } from '@/data/types'
 import { photo } from '@/lib/images'
@@ -9,14 +9,15 @@ import prayerFlags from '@/assets/illustrations/prayer-flags.webp'
 import { cn } from '@/lib/utils'
 import MarketplaceSearch from '@/components/home/MarketplaceSearch'
 
-/* Nepal's most-walked routes. Everest Base Camp sits mid-list so it opens
-   centred in the filmstrip, with peeks either side. */
+/* Nepal beyond the mountains: iconic peaks interleaved with the temples and
+   heritage that define Kathmandu Valley. Everest Base Camp sits mid-list so it
+   opens centred in the filmstrip, with peeks either side. */
 const HERO_SLUGS = [
   'annapurna-circuit',
-  'everest-three-passes',
-  'manaslu-circuit',
+  'boudhanath-stupa',
+  'pashupatinath-temple',
   'everest-base-camp',
-  'annapurna-base-camp',
+  'bhaktapur-durbar-square',
   'langtang-valley',
 ]
 
@@ -79,14 +80,14 @@ export default function HeroCarousel() {
       <section
         className="relative h-[64vh] min-h-[460px] w-full overflow-hidden bg-ink-950 lg:h-[92vh] lg:min-h-[640px] lg:max-h-[920px]"
         aria-roledescription="carousel"
-        aria-label="Featured treks in Nepal"
+        aria-label="Featured destinations in Nepal"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
         onBlurCapture={() => setPaused(false)}
       >
-        {/* crossfading mountain backgrounds — first paints eagerly, the rest lazily.
-            Crop sits a touch higher on small screens so the main peak stays in view. */}
+        {/* crossfading destination backgrounds — first paints eagerly, the rest lazily.
+            Crop sits a touch higher on small screens so the subject stays in view. */}
         {ITEMS.map((dest, i) => (
           <img
             key={dest.slug}
@@ -128,7 +129,7 @@ export default function HeroCarousel() {
             <div className="lg:w-[38%] lg:max-w-lg lg:shrink-0">
               <p className="mb-4 lg:mb-5">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-                  <Mountain size={13} /> {cur.region}
+                  <MapPin size={13} /> {cur.region}
                 </span>
               </p>
               <h1
