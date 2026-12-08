@@ -245,21 +245,23 @@ const FilmCard = ({
       {active && (
         <>
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/5" />
-          <button
-            onClick={(e) => {
-              e.stopPropagation()
-              toggle(dest.slug)
-            }}
-            aria-label={saved ? `Remove ${dest.name} from saved` : `Save ${dest.name}`}
-            aria-pressed={saved}
-            className="absolute right-3.5 top-3.5 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink-900 shadow transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:scale-95"
-          >
-            <Heart size={16} className={saved ? 'fill-brand-500 text-brand-500' : ''} />
-          </button>
-          <div className="absolute inset-x-0 bottom-0 p-4">
-            <p className="text-[17px] font-extrabold leading-tight text-white drop-shadow">
+          {/* Title + save sit at the bottom of the card, clear of the prayer-flag
+              strand that drapes over the top of the hero. */}
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+            <p className="min-w-0 text-[17px] font-extrabold leading-tight text-white drop-shadow">
               {dest.shortName ?? dest.name}
             </p>
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                toggle(dest.slug)
+              }}
+              aria-label={saved ? `Remove ${dest.name} from saved` : `Save ${dest.name}`}
+              aria-pressed={saved}
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/90 text-ink-900 shadow transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:scale-95"
+            >
+              <Heart size={16} className={saved ? 'fill-brand-500 text-brand-500' : ''} />
+            </button>
           </div>
         </>
       )}
