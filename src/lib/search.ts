@@ -27,10 +27,6 @@ export const SEARCH_CATEGORIES: CategoryDef[] = [
   { key: 'Transport', label: 'Transport', enabled: false },
 ]
 
-export function isEnabledCategory(key: SearchCategory): boolean {
-  return SEARCH_CATEGORIES.find((c) => c.key === key)?.enabled ?? false
-}
-
 export function placeholderFor(category: SearchCategory): string {
   switch (category) {
     case 'Treks':
