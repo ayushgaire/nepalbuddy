@@ -2443,15 +2443,9 @@ export function getDestination(slug: string) {
   return destinations.find((d) => d.slug === slug)
 }
 
-export const featuredDestinations = destinations.filter((d) => d.featured)
-export const popularTreks = destinations.filter((d) => d.popular && d.category === 'Treks')
 export const gems = destinations.filter((d) => d.gem)
 export const safaris = destinations.filter((d) => d.category === 'Wildlife & Safari')
 export const temples = destinations.filter((d) => d.category === 'Religious Sites')
-
-export function byDurationBucket(bucket: 'weekend' | 'week' | 'long') {
-  return destinations.filter((d) => d.durationBucket === bucket)
-}
 
 // ─────────────────────────── Geography ───────────────────────────
 /** Every destination that has real coordinates — safe to plot on a map. */
