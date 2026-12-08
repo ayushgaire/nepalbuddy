@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
-import { LayoutGrid, List, Map as MapIcon, X, MapPin, Clock, Mountain, Check } from 'lucide-react'
-import { destinations } from '@/data/destinations'
+import { LayoutGrid, List, Map as MapIcon, X, MapPin, Clock, Mountain, Check, LocateFixed } from 'lucide-react'
+import { destinations, distanceKm } from '@/data/destinations'
 import type { Category, Difficulty } from '@/data/types'
 import { cn, formatPriceRange } from '@/lib/utils'
 import { categoryGradient } from '@/lib/images'
@@ -36,7 +36,17 @@ const durationNum = (s?: string) => (s ? parseInt(s.replace(/[^\d]/g, ''), 10) |
 export default function ExplorePage() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
-  const [query, setQuery] = useState('')
+  // Search query lives in the URL so hero searches deep-link here and Back
+  // restores the same results. A local mirror keeps typing snappy.
+  const [query, setQuery] = useState(params.get('q') ?? '')
+  useEffect(() => setQuery(params.get('q') ?? ''), [params])
+  const writeQuery = (v: string) => {
+    setQuery(v)
+    const next = new URLSearchParams(params)
+    if (v) next.set('q', v)
+    else next.delete('q')
+    setParams(next, { replace: true })
+  }
   const [sort, setSort] = useState<'featured' | 'name' | 'duration' | 'altitude'>('featured')
   const [view, setView] = useState<'grid' | 'list' | 'map'>('grid')
   const [difficulty, setDifficulty] = useState<Difficulty | null>(null)
@@ -57,6 +67,21 @@ export default function ExplorePage() {
   const carriedRegion = asRegionKey(params.get('region'))
   const carriedDiff = asDiffKey(params.get('diff'))
   const hasCarried = Boolean(carriedDur || carriedRegion || carriedDiff)
+
+  // "Search nearby": coordinates are stashed in sessionStorage (never the URL) by
+  // the hero search; here we read them to sort by real distance, nearest first.
+  const nearPoint = useMemo<[number, number] | null>(() => {
+    if (params.get('near') !== 'me') return null
+    try {
+      const raw = sessionStorage.getItem('nb:near')
+      if (!raw) return null
+      const [la, ln] = raw.split(',').map(Number)
+      if (Number.isFinite(la) && Number.isFinite(ln)) return [la, ln]
+    } catch {
+      /* storage unavailable */
+    }
+    return null
+  }, [params])
 
   const clearParam = (key: string) => {
     const next = new URLSearchParams(params)
@@ -93,20 +118,27 @@ export default function ExplorePage() {
       }
       return true
     })
-    list = [...list].sort((a, b) => {
-      switch (sort) {
-        case 'name':
-          return a.name.localeCompare(b.name)
-        case 'duration':
-          return durationNum(a.durationDays) - durationNum(b.durationDays)
-        case 'altitude':
-          return altitudeNum(b.maxAltitude) - altitudeNum(a.maxAltitude)
-        default:
-          return Number(b.featured ?? false) - Number(a.featured ?? false)
-      }
-    })
+    if (nearPoint) {
+      // Nearest first; places without coordinates fall to the end.
+      const dist = (d: (typeof list)[number]) =>
+        d.lat != null && d.lng != null ? distanceKm(nearPoint, [d.lat, d.lng]) : Infinity
+      list = [...list].sort((a, b) => dist(a) - dist(b))
+    } else {
+      list = [...list].sort((a, b) => {
+        switch (sort) {
+          case 'name':
+            return a.name.localeCompare(b.name)
+          case 'duration':
+            return durationNum(a.durationDays) - durationNum(b.durationDays)
+          case 'altitude':
+            return altitudeNum(b.maxAltitude) - altitudeNum(a.maxAltitude)
+          default:
+            return Number(b.featured ?? false) - Number(a.featured ?? false)
+        }
+      })
+    }
     return list
-  }, [category, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff])
+  }, [category, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff, nearPoint])
 
   const mappedResults = useMemo(
     () => results.filter((d) => d.lat != null && d.lng != null),
@@ -145,16 +177,18 @@ export default function ExplorePage() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => writeQuery(e.target.value)}
               placeholder="Search this list — name, region, “easy trek”, “sunrise”…"
               aria-label="Filter destinations"
               className="h-11 min-w-0 flex-1 rounded-full border border-ink-900/10 bg-[#faf8f5] px-5 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
             <select
-              value={sort}
+              value={nearPoint ? 'featured' : sort}
               onChange={(e) => setSort(e.target.value as typeof sort)}
+              disabled={!!nearPoint}
               aria-label="Sort"
-              className="h-11 rounded-full border border-ink-900/10 bg-white px-4 text-sm font-medium focus:border-brand-400 focus:outline-none"
+              title={nearPoint ? 'Sorted by distance — clear “Nearest to you” to change' : undefined}
+              className="h-11 rounded-full border border-ink-900/10 bg-white px-4 text-sm font-medium focus:border-brand-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             >
               <option value="featured">Featured first</option>
               <option value="name">Name A–Z</option>
@@ -231,7 +265,24 @@ export default function ExplorePage() {
         <div>
           <p className="mb-3 text-sm text-ink-500">
             <span className="font-bold text-ink-900">{results.length}</span> destinations
+            {query.trim() && <> for “<span className="font-semibold text-ink-700">{query.trim()}</span>”</>}
           </p>
+
+          {nearPoint && (
+            <div className="mb-5 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 py-1 pl-3 pr-1 text-xs font-bold text-brand-700">
+                <LocateFixed size={13} /> Nearest to you
+                <button
+                  type="button"
+                  onClick={() => clearParam('near')}
+                  aria-label="Clear nearest-to-you sort"
+                  className="grid h-5 w-5 place-items-center rounded-full text-brand-600 hover:bg-brand-500/20"
+                >
+                  <X size={12} />
+                </button>
+              </span>
+            </div>
+          )}
 
           {hasCarried && (
             <div className="mb-5 flex flex-wrap items-center gap-2">
@@ -245,8 +296,31 @@ export default function ExplorePage() {
           )}
 
           {results.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-ink-900/15 p-12 text-center text-ink-500">
-              No destinations match those filters. Try clearing one.
+            <div className="rounded-2xl border border-dashed border-ink-900/15 p-10 text-center">
+              <p className="text-[15px] font-semibold text-ink-900">
+                {query.trim() ? <>Nothing matched “{query.trim()}”.</> : 'No destinations match those filters.'}
+              </p>
+              <p className="mt-1 text-sm text-ink-500">
+                Edit your search above{category ? ', or clear the category.' : ', or clear a filter.'}
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {category && (
+                  <button
+                    onClick={() => setCategory(null)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-brand-600"
+                  >
+                    Clear category ({category})
+                  </button>
+                )}
+                {query.trim() && (
+                  <button
+                    onClick={() => writeQuery('')}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-ink-900/15 bg-white px-4 py-2 text-[13px] font-bold text-ink-700 transition hover:border-ink-900/30"
+                  >
+                    Clear search
+                  </button>
+                )}
+              </div>
             </div>
           ) : view === 'map' ? (
             <div>
