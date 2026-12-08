@@ -1,15 +1,19 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Map, FileText, HeartPulse, ClipboardList, Clock, TrendingUp,
-  Gauge, Heart, SlidersHorizontal, Scale, X, CalendarCheck, ChevronDown, ChevronLeft, ChevronRight,
+  Gauge, Heart, SlidersHorizontal, X, ChevronDown, ChevronLeft, ChevronRight,
+  Compass, Landmark, MapPin, Ticket, ExternalLink,
 } from 'lucide-react'
 import { destinations, getDestination } from '@/data/destinations'
-import type { Destination } from '@/data/types'
+import { activities } from '@/data/activities'
+import type { Activity, Destination } from '@/data/types'
 import HeroCarousel from '@/components/home/HeroCarousel'
+import SmartImage from '@/components/SmartImage'
+import BookingActions from '@/components/listings/BookingActions'
 import topTreksArt from '@/assets/illustrations/top-treks-panorama.webp'
 import valleyArt from '@/assets/illustrations/valley-landscape.webp'
-import { photo } from '@/lib/images'
+import { photo, categoryGradient } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { useWishlist } from '@/context/WishlistContext'
 import Seo from '@/components/Seo'
@@ -31,8 +35,8 @@ export default function HomePage() {
       <Seo path="/" />
       <HeroCarousel />
       <FindYourTrek />
-      <TopTreks />
-      <CompareTreks />
+      <ThingsToDo />
+      <CulturePilgrimage />
       <PlanYourTrip />
     </div>
   )
@@ -279,165 +283,93 @@ function ChipRow<T extends string>({
   )
 }
 
-/* ───────────────────── Top treks — real, curated routes ───────────────────── */
-const TOP_TREK_SLUGS = [
-  'everest-base-camp',
-  'annapurna-base-camp',
-  'annapurna-circuit',
-  'manaslu-circuit',
-  'langtang-valley',
-  'ghorepani-poon-hill',
-  'mardi-himal',
-  'upper-mustang',
+/* ───────────── Things to do — real, bookable experiences ─────────────
+   Drawn from the activities catalogue (operator details checked 7 Dec 2026).
+   A deliberately varied set — air, sky, water, jungle, food, gorge — so the home
+   page reads as more than trekking. Each card opens the listing and books direct
+   through the shared BookingActions; nothing here is invented inventory. */
+const EXPERIENCE_SLUGS = [
+  'buddha-air-everest-experience',
+  'sunrise-paragliding',
+  'grg-adventure-kayaking',
+  'tiger-tops',
+  'socialtours-cook-like-a-local',
+  'the-last-resort',
 ]
 
-/**
- * Columns from the section's own measured width (not the viewport), so the grid is
- * right in iPad portrait, landscape and Split View. 0 = phone carousel; the desktop
- * four-column grid is preserved at full width.
- */
-function colsForWidth(w: number): 0 | 2 | 3 | 4 {
-  if (w < 560) return 0
-  if (w < 864) return 2
-  if (w < 1200) return 3 // iPad landscape (incl. 11" at 1194) stays 3-up; desktop goes 4-up
-  return 4
-}
-
-function TopTreks() {
-  const treks = TOP_TREK_SLUGS.map(getDestination).filter((d): d is Destination => Boolean(d))
-
-  const wrapRef = useRef<HTMLDivElement>(null)
-  const scrollerRef = useRef<HTMLUListElement>(null)
-  const [cols, setCols] = useState<0 | 2 | 3 | 4>(4)
-  const isCarousel = cols === 0
-
-  // Measure the section's content width and pick a column count.
-  useLayoutEffect(() => {
-    const el = wrapRef.current
-    if (!el) return
-    const measure = () => setCols(colsForWidth(el.clientWidth))
-    measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-
-  // Carousel overflow + end state for the Previous/Next controls.
-  const [overflow, setOverflow] = useState(false)
-  const [atStart, setAtStart] = useState(true)
-  const [atEnd, setAtEnd] = useState(false)
-  const syncScroll = useCallback(() => {
-    const el = scrollerRef.current
-    if (!el) return
-    const max = el.scrollWidth - el.clientWidth
-    setOverflow(max > 1)
-    setAtStart(el.scrollLeft <= 1)
-    setAtEnd(el.scrollLeft >= max - 1)
-  }, [])
-  useEffect(() => {
-    if (!isCarousel) return
-    const el = scrollerRef.current
-    if (!el) return
-    syncScroll()
-    el.addEventListener('scroll', syncScroll, { passive: true })
-    window.addEventListener('resize', syncScroll)
-    return () => {
-      el.removeEventListener('scroll', syncScroll)
-      window.removeEventListener('resize', syncScroll)
-    }
-  }, [isCarousel, syncScroll])
-
-  const scrollByCard = (dir: 1 | -1) => {
-    const el = scrollerRef.current
-    if (!el) return
-    const card = el.querySelector('li')
-    const step = card ? card.getBoundingClientRect().width + 16 : el.clientWidth * 0.85
-    el.scrollBy({ left: dir * step, behavior: 'smooth' })
-  }
-
-  const ctrl =
-    'grid h-10 w-10 place-items-center rounded-full border border-[#e4e6ec] bg-white text-[#16213b] transition hover:border-brand-500/40 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#e4e6ec]'
+function ThingsToDo() {
+  const picks = EXPERIENCE_SLUGS.map((slug) => activities.find((a) => a.slug === slug)).filter(
+    (a): a is Activity => Boolean(a),
+  )
 
   return (
     <section className="pb-16 sm:pb-20">
-      {/* full-bleed Himalayan panorama, seated right below the trek cards above;
-          its cream edges fade into the page, top and bottom. Desktop shows the
-          whole illustration edge to edge; narrower screens crop to the stupa
-          and pagodas on the centre-right. */}
-      <img
-        src={topTreksArt}
-        alt=""
-        aria-hidden
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none mb-7 block h-36 w-full select-none object-cover object-[68%_50%] [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] sm:h-44 lg:mb-9 lg:h-auto lg:aspect-[2172/259]"
-      />
-      <div ref={wrapRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
-              Most-walked routes
+            <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
+              <Compass size={13} /> Beyond the trail
             </p>
             <h2
               className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
               style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
             >
-              Top treks in Nepal
+              Things to do in Nepal
             </h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
+              Fly the Everest skyline, glide over Phewa Lake, raft the Trishuli or cook a Newar meal —
+              each run by a named operator you book direct.
+            </p>
           </div>
-          {/* Kept above the cards at every width, so the full catalogue is one tap away. */}
           <Link
-            to="/explore?cat=Treks"
-            className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
+            to="/activities"
+            className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
           >
-            Browse all treks <ArrowRight size={16} />
+            Browse all experiences <ArrowRight size={16} />
           </Link>
         </div>
 
-        {isCarousel ? (
-          <div>
-            {overflow && (
-              <div className="mb-3 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollByCard(-1)}
-                  disabled={atStart}
-                  aria-label="Previous trek"
-                  className={ctrl}
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollByCard(1)}
-                  disabled={atEnd}
-                  aria-label="Next trek"
-                  className={ctrl}
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </div>
-            )}
-            <ul
-              ref={scrollerRef}
-              className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none]"
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {picks.map((act) => (
+            <li
+              key={act.slug}
+              className="group flex flex-col overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white transition hover:-translate-y-1 hover:shadow-lift"
             >
-              {treks.map((d) => (
-                <li key={d.slug} className="w-[82%] shrink-0 snap-start">
-                  <TrekCard dest={d} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <ul className="grid gap-5" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
-            {treks.map((d) => (
-              <li key={d.slug}>
-                <TrekCard dest={d} />
-              </li>
-            ))}
-          </ul>
-        )}
+              <Link
+                to={`/activities#${act.slug}`}
+                aria-label={`${act.name} — ${act.operator}`}
+                className="relative block aspect-[16/10] overflow-hidden"
+              >
+                <SmartImage
+                  src={act.image}
+                  alt={act.name}
+                  gradient={categoryGradient('Adventure')}
+                  className="h-full w-full"
+                  imgClassName="transition duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+                <h3 className="absolute inset-x-0 bottom-0 p-4 text-[17px] font-extrabold leading-tight text-white drop-shadow">
+                  {act.name}
+                </h3>
+              </Link>
+              <div className="flex flex-1 flex-col p-5">
+                <p className="text-[13px] font-bold text-[#16213b]">{act.operator}</p>
+                <p className="mt-1 inline-flex items-center gap-1 text-[12px] text-[#9aa3b8]">
+                  <MapPin size={12} /> {act.location}
+                </p>
+                <p className="mt-2 text-[13px] leading-relaxed text-[#55607a]">{act.description}</p>
+                <div className="mt-4 border-t border-[#eceae4] pt-4 [margin-top:auto]">
+                  <BookingActions info={act} name={`${act.name} — ${act.operator}`} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-6 max-w-3xl text-[12px] leading-relaxed text-[#9aa3b8]">
+          Operator details are provider-published and were checked on 7 December 2026. You book and pay
+          each operator directly — NepalBuddy takes no payment.
+        </p>
       </div>
     </section>
   )
@@ -510,147 +442,128 @@ function TrekCard({ dest }: { dest: Destination }) {
   )
 }
 
-/* ───────────── Compare treks — side-by-side (à la Highland Expeditions) ───────────── */
-const COMPARE_POOL = [
-  'everest-base-camp',
-  'annapurna-base-camp',
-  'annapurna-circuit',
-  'manaslu-circuit',
-  'langtang-valley',
-  'everest-three-passes',
-  'ghorepani-poon-hill',
-  'mardi-himal',
-  'upper-mustang',
+/* ───────────── Culture & pilgrimage — real heritage, honest links ─────────────
+   UNESCO-inscribed sites and great pilgrimage places from the destinations
+   catalogue. Cards open the real guide; where an official online ticket exists
+   (Lumbini's Development Trust), a "Book tickets" link points straight to it.
+   The panorama above — a stupa and valley pagodas — leads the eye into the theme. */
+const CULTURE_SLUGS = [
+  'pashupatinath-temple',
+  'boudhanath-stupa',
+  'bhaktapur-durbar-square',
+  'patan-durbar-square',
+  'swayambhunath',
+  'lumbini',
 ]
 
-const COMPARE_ROWS: { label: string; icon: typeof Clock; get: (d: Destination) => string }[] = [
-  { label: 'Duration', icon: Clock, get: (d) => d.durationDays ?? '—' },
-  { label: 'Max altitude', icon: TrendingUp, get: (d) => d.maxAltitude ?? '—' },
-  { label: 'Difficulty', icon: Gauge, get: (d) => d.difficulty ?? '—' },
-  { label: 'Best season', icon: CalendarCheck, get: (d) => d.bestSeason ?? '—' },
-  { label: 'Cost / day', icon: Gauge, get: (d) => money(d) ?? '—' },
-  { label: 'Permits', icon: FileText, get: (d) => (d.permits?.length ? `${d.permits.length} needed` : '—') },
-]
+/** Heritage site → the real official ticket page in the activities catalogue. */
+const CULTURE_TICKET: Record<string, string> = {
+  lumbini: 'lumbini-development-trust',
+}
 
-function CompareTreks() {
-  const pool = COMPARE_POOL.map(getDestination).filter((d): d is Destination => Boolean(d))
-  const [picked, setPicked] = useState<string[]>([
-    'everest-base-camp',
-    'annapurna-base-camp',
-    'manaslu-circuit',
-  ])
-  const chosen = picked.map(getDestination).filter((d): d is Destination => Boolean(d))
-
-  const toggle = (slug: string) =>
-    setPicked((prev) =>
-      prev.includes(slug) ? prev.filter((s) => s !== slug) : prev.length >= 3 ? prev : [...prev, slug],
-    )
+function CulturePilgrimage() {
+  const sites = CULTURE_SLUGS.map(getDestination).filter((d): d is Destination => Boolean(d))
 
   return (
     <section className="pb-16 sm:pb-20">
+      {/* full-bleed Himalayan panorama (stupa + valley pagodas), fading into the
+          cream top and bottom — the hand-off from "things to do" into culture. */}
+      <img
+        src={topTreksArt}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none mb-9 block h-36 w-full select-none object-cover object-[68%_50%] [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] sm:h-44 lg:mb-12 lg:h-auto lg:aspect-[2172/259]"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
-            <Scale size={13} /> Compare treks
-          </p>
-          <h2
-            className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
-            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
+              <Landmark size={13} /> Temples & heritage
+            </p>
+            <h2
+              className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
+              style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+            >
+              Culture &amp; pilgrimage
+            </h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
+              The valley’s UNESCO World Heritage squares and stupas, and the Buddha’s birthplace at
+              Lumbini — every one a real place with its own guide.
+            </p>
+          </div>
+          <Link
+            to="/explore?cat=Religious%20Sites"
+            className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
           >
-            Put them side by side
-          </h2>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
-            Pick up to three routes and see the days, altitude, difficulty, season, budget and permits
-            together — the facts, nothing invented.
-          </p>
+            Browse all sites <ArrowRight size={16} />
+          </Link>
         </div>
 
-        {/* pick chips */}
-        <div className="mb-5 flex flex-wrap gap-2">
-          {pool.map((d) => {
-            const on = picked.includes(d.slug)
-            const full = picked.length >= 3 && !on
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {sites.map((d) => {
+            const ticketSlug = CULTURE_TICKET[d.slug]
+            const ticket = ticketSlug ? activities.find((a) => a.slug === ticketSlug) : undefined
             return (
-              <button
+              <li
                 key={d.slug}
-                onClick={() => toggle(d.slug)}
-                disabled={full}
-                aria-pressed={on}
-                className={
-                  on
-                    ? 'rounded-full bg-brand-500 px-3.5 py-1.5 text-[13px] font-bold text-white'
-                    : full
-                      ? 'cursor-not-allowed rounded-full border border-[#e4e6ec] bg-[#f6f4ef] px-3.5 py-1.5 text-[13px] font-semibold text-[#c2c6d0]'
-                      : 'rounded-full border border-[#e4e6ec] bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#55607a] transition hover:border-brand-500/40 hover:text-[#16213b]'
-                }
+                className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white transition hover:-translate-y-1 hover:shadow-lift"
               >
-                {d.shortName ?? d.name}
-              </button>
+                <Link
+                  to={`/destinations/${d.slug}`}
+                  aria-label={`${d.name} — view guide`}
+                  className="absolute inset-0 z-10"
+                />
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img
+                    src={photo(d.slug, 800, 500)}
+                    alt={d.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
+                    UNESCO World Heritage
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <h3 className="text-[17px] font-extrabold leading-tight text-white drop-shadow">
+                      {d.shortName ?? d.name}
+                    </h3>
+                    <p className="mt-0.5 text-[12.5px] font-medium text-white/80">{d.region}</p>
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="flex-1 text-[13.5px] leading-relaxed text-[#55607a]">{d.tagline}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <Link
+                      to={`/destinations/${d.slug}`}
+                      className="relative z-20 inline-flex items-center gap-1.5 text-[13px] font-bold text-brand-600 hover:text-brand-700"
+                    >
+                      Plan a visit <ArrowRight size={15} />
+                    </Link>
+                    {ticket && (
+                      <a
+                        href={ticket.bookingUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Book tickets — ${ticket.operator}`}
+                        className="relative z-20 inline-flex items-center gap-1.5 rounded-full border border-[#e4e6ec] px-3 py-1 text-[12px] font-bold text-[#16213b] transition hover:border-brand-500/40 hover:text-brand-600"
+                      >
+                        <Ticket size={13} /> Book tickets <ExternalLink size={12} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </li>
             )
           })}
-        </div>
+        </ul>
 
-        {/* comparison table */}
-        {chosen.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-[#d7d4cc] bg-white p-10 text-center text-[15px] font-semibold text-[#55607a]">
-            Pick a trek above to start comparing.
-          </div>
-        ) : (
-          <div className="overflow-x-auto rounded-3xl border border-[#e4e6ec] bg-white">
-            <table className="w-full min-w-[560px] border-collapse text-left">
-              <thead>
-                <tr>
-                  <th className="w-36 p-4" />
-                  {chosen.map((d) => (
-                    <th key={d.slug} className="border-l border-[#eceae4] p-4 align-top">
-                      <div className="relative overflow-hidden rounded-xl">
-                        <img
-                          src={photo(d.slug, 320, 200)}
-                          alt={d.name}
-                          loading="lazy"
-                          className="h-20 w-full object-cover"
-                        />
-                        <button
-                          onClick={() => toggle(d.slug)}
-                          aria-label={`Remove ${d.name}`}
-                          className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-black/55 text-white transition hover:bg-black/75"
-                        >
-                          <X size={13} />
-                        </button>
-                      </div>
-                      <Link
-                        to={`/destinations/${d.slug}`}
-                        className="mt-2 block text-[14px] font-extrabold leading-tight text-[#16213b] hover:text-brand-500"
-                      >
-                        {d.shortName ?? d.name}
-                      </Link>
-                      <span className="text-[11.5px] text-[#9aa3b8]">{d.region}</span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARE_ROWS.map((row) => (
-                  <tr key={row.label} className="border-t border-[#eceae4]">
-                    <td className="p-4 align-top">
-                      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-wide text-[#9aa3b8]">
-                        <row.icon size={14} className="text-brand-500" /> {row.label}
-                      </span>
-                    </td>
-                    {chosen.map((d) => (
-                      <td
-                        key={d.slug}
-                        className="border-l border-[#eceae4] p-4 align-top text-[14px] font-semibold text-[#16213b]"
-                      >
-                        {row.get(d)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+        <p className="mt-6 max-w-3xl text-[12px] leading-relaxed text-[#9aa3b8]">
+          All six are inscribed on the UNESCO World Heritage List. Entry tickets are sold on site; where an
+          official online ticket exists, “Book tickets” links straight to it.
+        </p>
       </div>
     </section>
   )
