@@ -4,14 +4,6 @@ export function cn(...inputs: ClassValue[]) {
   return clsx(inputs)
 }
 
-export function slugify(input: string) {
-  return input
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '')
-}
-
 const LOADING_MESSAGES = [
   'Warming up the yaks…',
   'Tightening the bootlaces…',
