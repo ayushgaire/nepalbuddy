@@ -129,6 +129,26 @@
   }
 }
 
+/* Brief highlight when a listing suggestion deep-links to a card (#slug). */
+@keyframes nb-hash-flash {
+  0%,
+  60% {
+    box-shadow: 0 0 0 3px theme('colors.brand.500');
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 90, 46, 0);
+  }
+}
+.nb-hash-flash {
+  animation: nb-hash-flash 2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-hash-flash {
+    animation: none;
+    box-shadow: 0 0 0 3px theme('colors.brand.500');
+  }
+}
+
 /* ---- Cinematic / immersive layer ---- */
 @layer components {
   /* Fixed film-grain overlay for cinematic texture */

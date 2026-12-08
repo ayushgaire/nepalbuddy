@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
-import { MapPin } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { MapPin, Search as SearchIcon, X } from 'lucide-react'
 import { hotels } from '@/data/hotels'
 import type { StayCategory } from '@/data/types'
 import { cn } from '@/lib/utils'
 import { categoryGradient } from '@/lib/images'
+import { useHashHighlight } from '@/lib/useHashHighlight'
 import SmartImage from '@/components/SmartImage'
 import Seo from '@/components/Seo'
 import BookingActions from '@/components/listings/BookingActions'
@@ -18,11 +20,28 @@ const CATEGORIES: ('All' | StayCategory)[] = [
 ]
 
 export default function HotelsPage() {
+  const [params, setParams] = useSearchParams()
   const [category, setCategory] = useState<'All' | StayCategory>('All')
-  const list = useMemo(
-    () => (category === 'All' ? hotels : hotels.filter((h) => h.category === category)),
-    [category],
-  )
+  const [query, setQuery] = useState(params.get('q') ?? '')
+  useEffect(() => setQuery(params.get('q') ?? ''), [params])
+  const writeQuery = (v: string) => {
+    setQuery(v)
+    const next = new URLSearchParams(params)
+    if (v) next.set('q', v)
+    else next.delete('q')
+    setParams(next, { replace: true })
+  }
+
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return hotels.filter((h) => {
+      if (category !== 'All' && h.category !== category) return false
+      if (q && !`${h.name} ${h.location} ${h.category} ${h.description}`.toLowerCase().includes(q)) return false
+      return true
+    })
+  }, [category, query])
+
+  useHashHighlight([list.length])
 
   return (
     <div className="pt-16">
@@ -36,6 +55,27 @@ export default function HotelsPage() {
         subtitle="Heritage luxury in Kathmandu, lakeside boutiques in Pokhara, and lodges and wildlife camps across the hills and Terai — each booked direct with the property."
       />
       <div className="container-px py-8">
+        <div className="mb-5 flex max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
+          <SearchIcon size={18} className="shrink-0 text-ink-400" />
+          <input
+            value={query}
+            onChange={(e) => writeQuery(e.target.value)}
+            placeholder="Search stays — name, city, “lodge”, “Pokhara”…"
+            aria-label="Search stays"
+            className="min-w-0 flex-1 bg-transparent text-[15px] focus:outline-none"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => writeQuery('')}
+              aria-label="Clear search"
+              className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-ink-400 hover:bg-ink-900/5 hover:text-ink-900"
+            >
+              <X size={15} />
+            </button>
+          )}
+        </div>
+
         <div className="mb-6 flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
@@ -53,11 +93,37 @@ export default function HotelsPage() {
           ))}
         </div>
 
+        {list.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-ink-900/15 p-10 text-center">
+            <p className="text-[15px] font-semibold text-ink-900">
+              {query.trim() ? <>No stays matched “{query.trim()}”.</> : 'No stays in this category.'}
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {query.trim() && (
+                <button
+                  onClick={() => writeQuery('')}
+                  className="rounded-full border border-ink-900/15 bg-white px-4 py-2 text-[13px] font-bold text-ink-700 hover:border-ink-900/30"
+                >
+                  Clear search
+                </button>
+              )}
+              {category !== 'All' && (
+                <button
+                  onClick={() => setCategory('All')}
+                  className="rounded-full bg-ink-900 px-4 py-2 text-[13px] font-bold text-white hover:bg-brand-600"
+                >
+                  Show all stays
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((h) => (
             <div
               key={h.slug}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
+              id={h.slug}
+              className="group flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
             >
               <div className="relative aspect-[16/10]">
                 <SmartImage
@@ -84,6 +150,7 @@ export default function HotelsPage() {
             </div>
           ))}
         </div>
+        )}
 
         <p className="mt-6 text-xs text-ink-400">
           Details are provider-published and were checked on 7 December 2026. Prices, availability and

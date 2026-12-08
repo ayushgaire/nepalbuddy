@@ -1,6 +1,9 @@
-import { MapPin } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { MapPin, Search as SearchIcon, X } from 'lucide-react'
 import { activities } from '@/data/activities'
 import { categoryGradient } from '@/lib/images'
+import { useHashHighlight } from '@/lib/useHashHighlight'
 import SmartImage from '@/components/SmartImage'
 import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
@@ -8,6 +11,27 @@ import BookingActions from '@/components/listings/BookingActions'
 import SectionCallout from '@/components/listings/SectionCallout'
 
 export default function ActivitiesPage() {
+  const [params, setParams] = useSearchParams()
+  const [query, setQuery] = useState(params.get('q') ?? '')
+  useEffect(() => setQuery(params.get('q') ?? ''), [params])
+  const writeQuery = (v: string) => {
+    setQuery(v)
+    const next = new URLSearchParams(params)
+    if (v) next.set('q', v)
+    else next.delete('q')
+    setParams(next, { replace: true })
+  }
+
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return activities
+    return activities.filter((a) =>
+      `${a.name} ${a.operator} ${a.location} ${a.description}`.toLowerCase().includes(q),
+    )
+  }, [query])
+
+  useHashHighlight([list.length])
+
   return (
     <div className="pt-16">
       <Seo
@@ -20,11 +44,44 @@ export default function ActivitiesPage() {
         subtitle="Soar over Pokhara, raft the Trishuli, fly the Everest skyline or cook a Newar meal — each run by a named operator you book direct."
       />
       <div className="container-px py-8">
+        <div className="mb-6 flex max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
+          <SearchIcon size={18} className="shrink-0 text-ink-400" />
+          <input
+            value={query}
+            onChange={(e) => writeQuery(e.target.value)}
+            placeholder="Search experiences — activity, operator, place…"
+            aria-label="Search experiences"
+            className="min-w-0 flex-1 bg-transparent text-[15px] focus:outline-none"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => writeQuery('')}
+              aria-label="Clear search"
+              className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-ink-400 hover:bg-ink-900/5 hover:text-ink-900"
+            >
+              <X size={15} />
+            </button>
+          )}
+        </div>
+
+        {list.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-ink-900/15 p-10 text-center">
+            <p className="text-[15px] font-semibold text-ink-900">No experiences matched “{query.trim()}”.</p>
+            <button
+              onClick={() => writeQuery('')}
+              className="mt-4 rounded-full bg-ink-900 px-4 py-2 text-[13px] font-bold text-white hover:bg-brand-600"
+            >
+              Clear search
+            </button>
+          </div>
+        ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {activities.map((act) => (
+          {list.map((act) => (
             <div
               key={act.slug}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
+              id={act.slug}
+              className="group flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
             >
               <div className="relative aspect-[16/10]">
                 <SmartImage
@@ -52,6 +109,7 @@ export default function ActivitiesPage() {
             </div>
           ))}
         </div>
+        )}
 
         <p className="mt-6 text-xs text-ink-400">
           Operator details are provider-published and were checked on 7 December 2026. Confirm prices, dates
