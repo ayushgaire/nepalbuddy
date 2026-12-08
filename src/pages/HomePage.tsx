@@ -3,20 +3,16 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight, Map, FileText, HeartPulse, ClipboardList, Clock, TrendingUp,
   Gauge, Heart, SlidersHorizontal, X, ChevronDown, ChevronLeft, ChevronRight,
-  Compass, Landmark, MapPin, Ticket, ExternalLink, CalendarDays,
+  MapPin, PawPrint, Zap, Waves, ExternalLink,
 } from 'lucide-react'
 import { destinations, getDestination } from '@/data/destinations'
 import { activities } from '@/data/activities'
-import type { Activity, Destination } from '@/data/types'
-import {
-  upcomingEvents, monthShort, dayNum, formatRange, countdownLabel, isSoon, CATEGORY_COLOR,
-} from '@/lib/events'
+import type { Activity, Destination, Category } from '@/data/types'
 import HeroCarousel from '@/components/home/HeroCarousel'
 import SmartImage from '@/components/SmartImage'
 import BookingActions from '@/components/listings/BookingActions'
-import topTreksArt from '@/assets/illustrations/top-treks-panorama.webp'
 import valleyArt from '@/assets/illustrations/valley-landscape.webp'
-import { photo, categoryGradient } from '@/lib/images'
+import { photo, categoryGradient, localImage } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { useWishlist } from '@/context/WishlistContext'
 import Seo from '@/components/Seo'
@@ -38,9 +34,9 @@ export default function HomePage() {
       <Seo path="/" />
       <HeroCarousel />
       <FindYourTrek />
-      <ThingsToDo />
-      <CulturePilgrimage />
-      <WhatsHappening />
+      <WildlifeSafari />
+      <AdventureNepal />
+      <LakesOutdoors />
       <PlanYourTrip />
     </div>
   )
@@ -287,54 +283,179 @@ function ChipRow<T extends string>({
   )
 }
 
-/* ───────────── Things to do — real, bookable experiences ─────────────
-   Drawn from the activities catalogue (operator details checked 7 Dec 2026).
-   A deliberately varied set — air, sky, water, jungle, food, gorge — so the home
-   page reads as more than trekking. Each card opens the listing and books direct
-   through the shared BookingActions; nothing here is invented inventory. */
-const EXPERIENCE_SLUGS = [
-  'buddha-air-everest-experience',
-  'sunrise-paragliding',
+/* Section header shared by the three "other side of Nepal" collections below. */
+function SectionHead({
+  icon: Icon, eyebrow, title, blurb, to, cta,
+}: {
+  icon: typeof PawPrint
+  eyebrow: string
+  title: string
+  blurb: string
+  to: string
+  cta: string
+}) {
+  return (
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
+          <Icon size={13} /> {eyebrow}
+        </p>
+        <h2
+          className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
+          style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+        >
+          {title}
+        </h2>
+        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">{blurb}</p>
+      </div>
+      <Link
+        to={to}
+        className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
+      >
+        {cta} <ArrowRight size={16} />
+      </Link>
+    </div>
+  )
+}
+
+/* A place card (destination) with a real local photo or a themed gradient — never a
+   random placeholder. Opens the guide, with an optional "book direct" chip. */
+function PlaceCard({
+  dest, gradientCat, action, book,
+}: {
+  dest: Destination
+  gradientCat: Category
+  action: string
+  book?: { label: string; url: string }
+}) {
+  const src = localImage(dest.slug)
+  return (
+    <li className="group relative flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white transition hover:-translate-y-1 hover:shadow-lift sm:w-auto">
+      <Link to={`/destinations/${dest.slug}`} aria-label={`${dest.name} — view guide`} className="absolute inset-0 z-10" />
+      <div className="relative aspect-[16/10] overflow-hidden" style={{ backgroundImage: categoryGradient(gradientCat) }}>
+        {src && (
+          <img
+            src={src}
+            alt={dest.name}
+            loading="lazy"
+            className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-4">
+          <h3 className="text-[17px] font-extrabold leading-tight text-white drop-shadow">
+            {dest.shortName ?? dest.name}
+          </h3>
+          <p className="mt-0.5 text-[12.5px] font-medium text-white/80">{dest.region}</p>
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="flex-1 text-[13.5px] leading-relaxed text-[#55607a]">{dest.tagline}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link
+            to={`/destinations/${dest.slug}`}
+            className="relative z-20 inline-flex items-center gap-1.5 text-[13px] font-bold text-brand-600 hover:text-brand-700"
+          >
+            {action} <ArrowRight size={15} />
+          </Link>
+          {book && (
+            <a
+              href={book.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={book.label}
+              className="relative z-20 inline-flex items-center gap-1.5 rounded-full border border-[#e4e6ec] px-3 py-1 text-[12px] font-bold text-[#16213b] transition hover:border-brand-500/40 hover:text-brand-600"
+            >
+              {book.label} <ExternalLink size={12} />
+            </a>
+          )}
+        </div>
+      </div>
+    </li>
+  )
+}
+
+/* ───────────── Wildlife & jungle safari — the Terai lowlands ─────────────
+   The non-mountain Nepal: sal forest and grassland national parks with real
+   wildlife. Each card opens the park guide; where a lodge/operator takes direct
+   bookings (Tiger Tops, Koshi Tappu camp) a "Book a safari" chip links to it. */
+const WILDLIFE_SLUGS = ['chitwan-national-park', 'bardia-national-park', 'koshi-tappu']
+/** Park → the real safari operator in the activities catalogue. */
+const WILDLIFE_BOOK: Record<string, string> = {
+  'chitwan-national-park': 'tiger-tops',
+  'bardia-national-park': 'tiger-tops',
+  'koshi-tappu': 'koshi-tappu-wildlife-camp',
+}
+
+function WildlifeSafari() {
+  const parks = WILDLIFE_SLUGS.map(getDestination).filter((d): d is Destination => Boolean(d))
+
+  return (
+    <section className="pb-16 sm:pb-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHead
+          icon={PawPrint}
+          eyebrow="Into the jungle"
+          title="Wildlife & jungle safari"
+          blurb="Trade the peaks for sal forest and grassland. In the Terai lowlands you can track one-horned rhinos, look for a wild Bengal tiger and spot hundreds of birds — jeep, canoe or on foot."
+          to="/explore?cat=Wildlife%20%26%20Safari"
+          cta="Browse all parks"
+        />
+
+        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-3">
+          {parks.map((d) => {
+            const opSlug = WILDLIFE_BOOK[d.slug]
+            const op = opSlug ? activities.find((a) => a.slug === opSlug) : undefined
+            return (
+              <PlaceCard
+                key={d.slug}
+                dest={d}
+                gradientCat="Wildlife & Safari"
+                action="Explore the park"
+                book={op ? { label: 'Book a safari', url: op.bookingUrl } : undefined}
+              />
+            )
+          })}
+        </ul>
+
+        <p className="mt-6 max-w-3xl text-[12px] leading-relaxed text-[#9aa3b8]">
+          Park entry and guides are arranged on site or through your lodge. “Book a safari” links straight
+          to the operator — you book and pay them directly.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+/* ───────────── Adventure & adrenaline — bookable experiences ─────────────
+   Water, air and gorge adventures from the activities catalogue (operator details
+   checked 7 Dec 2026). Each card books direct through the shared BookingActions. */
+const ADVENTURE_SLUGS = [
   'grg-adventure-kayaking',
-  'tiger-tops',
-  'socialtours-cook-like-a-local',
   'the-last-resort',
+  'sunrise-paragliding',
+  'the-cliff-nepal',
+  'highground-adventures',
+  'himalayan-single-track',
 ]
 
-function ThingsToDo() {
-  const picks = EXPERIENCE_SLUGS.map((slug) => activities.find((a) => a.slug === slug)).filter(
+function AdventureNepal() {
+  const picks = ADVENTURE_SLUGS.map((slug) => activities.find((a) => a.slug === slug)).filter(
     (a): a is Activity => Boolean(a),
   )
 
   return (
     <section className="pb-16 sm:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
-              <Compass size={13} /> Beyond the trail
-            </p>
-            <h2
-              className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
-              style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-            >
-              Things to do in Nepal
-            </h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
-              Fly the Everest skyline, glide over Phewa Lake, raft the Trishuli or cook a Newar meal —
-              each run by a named operator you book direct.
-            </p>
-          </div>
-          <Link
-            to="/activities"
-            className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
-          >
-            Browse all experiences <ArrowRight size={16} />
-          </Link>
-        </div>
+        <SectionHead
+          icon={Zap}
+          eyebrow="Get the blood going"
+          title="Adventure & adrenaline"
+          blurb="Raft the Trishuli, leap off a gorge bridge at Kushma, fly a tandem glider over Phewa Lake or ride singletrack in the hills — each run by a named operator you book direct."
+          to="/activities"
+          cta="Browse all experiences"
+        />
 
-        {/* Phone: a swipeable collection with the next card peeking (Airbnb/Klook
-            style) — not a tall single-column stack. Tablet/desktop: a grid. */}
         <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-3">
           {picks.map((act) => (
             <li
@@ -376,6 +497,36 @@ function ThingsToDo() {
           Operator details are provider-published and were checked on 7 December 2026. You book and pay
           each operator directly — NepalBuddy takes no payment.
         </p>
+      </div>
+    </section>
+  )
+}
+
+/* ───────────── Lakes & the outdoors — slow days away from the peaks ─────────────
+   Pokhara's lakes, remote Rara and the tea-hill ponds. Real place guides; photos
+   where we have them, a themed water gradient where we don't. */
+const LAKE_SLUGS = ['phewa-lake', 'begnas-lake', 'rara-lake', 'mai-pokhari']
+
+function LakesOutdoors() {
+  const lakes = LAKE_SLUGS.map(getDestination).filter((d): d is Destination => Boolean(d))
+
+  return (
+    <section className="pb-16 sm:pb-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHead
+          icon={Waves}
+          eyebrow="Still water"
+          title="Lakes & the outdoors"
+          blurb="Not every day needs a summit. Row out on a Pokhara lake, find the quiet of Begnas, or make the long trip to Rara in the far west — calm days on the water."
+          to="/explore?cat=Lakes"
+          cta="Browse all lakes"
+        />
+
+        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4">
+          {lakes.map((d) => (
+            <PlaceCard key={d.slug} dest={d} gradientCat="Lakes" action="Plan a visit" />
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -445,217 +596,6 @@ function TrekCard({ dest }: { dest: Destination }) {
         )}
       </div>
     </article>
-  )
-}
-
-/* ───────────── Culture & pilgrimage — real heritage, honest links ─────────────
-   UNESCO-inscribed sites and great pilgrimage places from the destinations
-   catalogue. Cards open the real guide; where an official online ticket exists
-   (Lumbini's Development Trust), a "Book tickets" link points straight to it.
-   The panorama above — a stupa and valley pagodas — leads the eye into the theme. */
-const CULTURE_SLUGS = [
-  'pashupatinath-temple',
-  'boudhanath-stupa',
-  'bhaktapur-durbar-square',
-  'patan-durbar-square',
-  'swayambhunath',
-  'lumbini',
-]
-
-/** Heritage site → the real official ticket page in the activities catalogue. */
-const CULTURE_TICKET: Record<string, string> = {
-  lumbini: 'lumbini-development-trust',
-}
-
-function CulturePilgrimage() {
-  const sites = CULTURE_SLUGS.map(getDestination).filter((d): d is Destination => Boolean(d))
-
-  return (
-    <section className="pb-16 sm:pb-20">
-      {/* full-bleed Himalayan panorama (stupa + valley pagodas), fading into the
-          cream top and bottom — the hand-off from "things to do" into culture. */}
-      <img
-        src={topTreksArt}
-        alt=""
-        aria-hidden
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none mb-9 block h-36 w-full select-none object-cover object-[68%_50%] [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)] sm:h-44 lg:mb-12 lg:h-auto lg:aspect-[2172/259]"
-      />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
-              <Landmark size={13} /> Temples & heritage
-            </p>
-            <h2
-              className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
-              style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-            >
-              Culture &amp; pilgrimage
-            </h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
-              The valley’s UNESCO World Heritage squares and stupas, and the Buddha’s birthplace at
-              Lumbini — every one a real place with its own guide.
-            </p>
-          </div>
-          <Link
-            to="/explore?cat=Religious%20Sites"
-            className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
-          >
-            Browse all sites <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        {/* Phone: swipeable collection with the next card peeking. Tablet/desktop: grid. */}
-        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-3">
-          {sites.map((d) => {
-            const ticketSlug = CULTURE_TICKET[d.slug]
-            const ticket = ticketSlug ? activities.find((a) => a.slug === ticketSlug) : undefined
-            return (
-              <li
-                key={d.slug}
-                className="group relative flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white transition hover:-translate-y-1 hover:shadow-lift sm:w-auto"
-              >
-                <Link
-                  to={`/destinations/${d.slug}`}
-                  aria-label={`${d.name} — view guide`}
-                  className="absolute inset-0 z-10"
-                />
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <img
-                    src={photo(d.slug, 800, 500)}
-                    alt={d.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                  <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
-                    UNESCO World Heritage
-                  </span>
-                  <div className="absolute inset-x-0 bottom-0 p-4">
-                    <h3 className="text-[17px] font-extrabold leading-tight text-white drop-shadow">
-                      {d.shortName ?? d.name}
-                    </h3>
-                    <p className="mt-0.5 text-[12.5px] font-medium text-white/80">{d.region}</p>
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="flex-1 text-[13.5px] leading-relaxed text-[#55607a]">{d.tagline}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <Link
-                      to={`/destinations/${d.slug}`}
-                      className="relative z-20 inline-flex items-center gap-1.5 text-[13px] font-bold text-brand-600 hover:text-brand-700"
-                    >
-                      Plan a visit <ArrowRight size={15} />
-                    </Link>
-                    {ticket && (
-                      <a
-                        href={ticket.bookingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Book tickets — ${ticket.operator}`}
-                        className="relative z-20 inline-flex items-center gap-1.5 rounded-full border border-[#e4e6ec] px-3 py-1 text-[12px] font-bold text-[#16213b] transition hover:border-brand-500/40 hover:text-brand-600"
-                      >
-                        <Ticket size={13} /> Book tickets <ExternalLink size={12} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-
-        <p className="mt-6 max-w-3xl text-[12px] leading-relaxed text-[#9aa3b8]">
-          All six are inscribed on the UNESCO World Heritage List. Entry tickets are sold on site; where an
-          official online ticket exists, “Book tickets” links straight to it.
-        </p>
-      </div>
-    </section>
-  )
-}
-
-/* ───────────── What's happening — the next few real festivals ─────────────
-   A teaser into the /events calendar. Dates are the cross-referenced estimates
-   from the events catalogue (lunar calendar — reconfirmed closer to the time),
-   and past festivals fall off on their own, so this never shows stale dates. */
-function WhatsHappening() {
-  const happening = upcomingEvents().slice(0, 4)
-  if (happening.length === 0) return null
-
-  return (
-    <section className="pb-16 sm:pb-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
-              <CalendarDays size={13} /> Festivals &amp; events
-            </p>
-            <h2
-              className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
-              style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-            >
-              What’s happening in Nepal
-            </h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
-              Time your trip with a festival. These are the next few coming up — estimated dates that
-              follow the lunar calendar, so reconfirm before you book.
-            </p>
-          </div>
-          <Link
-            to="/events"
-            className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
-          >
-            See the full calendar <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        {/* Phone: swipeable strip with the next card peeking. Tablet/desktop: grid. */}
-        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4">
-          {happening.map((ev) => {
-            const color = CATEGORY_COLOR[ev.category]
-            const soon = isSoon(ev)
-            return (
-              <li key={ev.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
-                <Link
-                  to="/events"
-                  aria-label={`${ev.name} — ${formatRange(ev)}`}
-                  className="group flex h-full gap-3.5 rounded-3xl border bg-white p-4 transition hover:-translate-y-1 hover:shadow-lift"
-                  style={{ borderColor: soon ? `${color}55` : '#e4e6ec' }}
-                >
-                  <div
-                    className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl"
-                    style={{ background: `${color}14`, color }}
-                  >
-                    <span className="text-[10px] font-bold uppercase tracking-wide">{monthShort(ev)}</span>
-                    <span className="text-xl font-extrabold leading-none tabular-nums">{dayNum(ev)}</span>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    {soon ? (
-                      <span className="inline-block rounded-full bg-brand-500 px-2 py-0.5 text-[10.5px] font-bold text-white">
-                        {countdownLabel(ev)}
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-bold uppercase tracking-wide" style={{ color }}>
-                        {ev.category}
-                      </span>
-                    )}
-                    <h3 className="mt-1.5 text-[15px] font-extrabold leading-tight text-[#16213b] group-hover:text-brand-600">
-                      {ev.name}
-                    </h3>
-                    <p className="mt-1 text-[12px] font-semibold text-[#55607a]">{formatRange(ev)}</p>
-                    <p className="mt-0.5 inline-flex items-center gap-1 text-[11.5px] text-[#9aa3b8]">
-                      <MapPin size={11} className="shrink-0" /> <span className="truncate">{ev.location}</span>
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-    </section>
   )
 }
 
