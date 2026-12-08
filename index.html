@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Preload the home hero (LCP) image so it paints as early as possible -->
+    <link rel="preload" as="image" href="/images/everest-base-camp.jpg" fetchpriority="high" />
+
     <meta
       name="description"
       content="NepalBuddy — your Nepal trip, guided from landing to leaving. Treks, hikes, safaris, temples, hotels, permits and route intel in one place."
@@ -14,6 +18,7 @@
 
     <!-- Open Graph / social preview (per-route values are set at runtime by <Seo />) -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="NepalBuddy" />
     <meta property="og:title" content="NepalBuddy: Your Nepal trip, guided from landing to leaving" />
     <meta
@@ -22,6 +27,7 @@
     />
     <meta property="og:url" content="https://nepalbuddy.com/" />
     <meta property="og:image" content="https://nepalbuddy.com/images/everest.jpg" />
+    <meta property="og:image:alt" content="Mount Everest and the Himalaya in Nepal" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="NepalBuddy: Your Nepal trip, guided from landing to leaving" />
     <meta
@@ -29,6 +35,32 @@
       content="Treks, hikes, safaris, temples, hotels, permits and route intel for Nepal — in one place."
     />
     <meta name="twitter:image" content="https://nepalbuddy.com/images/everest.jpg" />
+    <meta name="twitter:image:alt" content="Mount Everest and the Himalaya in Nepal" />
+
+    <!-- Structured data: who the site is, for rich results -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://nepalbuddy.com/#organization",
+            "name": "NepalBuddy",
+            "url": "https://nepalbuddy.com/",
+            "logo": "https://nepalbuddy.com/favicon.svg",
+            "description": "Trip planning for Nepal — treks, hikes, safaris, temples, hotels, permits and route intel in one place."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://nepalbuddy.com/#website",
+            "name": "NepalBuddy",
+            "url": "https://nepalbuddy.com/",
+            "publisher": { "@id": "https://nepalbuddy.com/#organization" },
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

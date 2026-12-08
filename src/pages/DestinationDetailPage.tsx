@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 import { destinations, getDestination, nearby } from '@/data/destinations'
 import { agencies, AGENCY_DIRECTORIES } from '@/data/agencies'
-import { categoryGradient } from '@/lib/images'
+import { categoryGradient, localImage } from '@/lib/images'
 import { formatPriceRange } from '@/lib/utils'
 import { fetchPointWeather, weatherLabel } from '@/lib/live'
 import { useAsync } from '@/hooks/useAsync'
@@ -61,9 +61,41 @@ export default function DestinationDetailPage() {
 
   const price = formatPriceRange(dest.costPerDayMin, dest.costPerDayMax)
 
+  const SITE = 'https://nepalbuddy.com'
+  const destPath = `/destinations/${dest.slug}`
+  const ogImage = localImage(dest.slug) ?? '/images/everest.jpg'
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'TouristAttraction',
+      name: dest.name,
+      description: dest.summary,
+      url: `${SITE}${destPath}`,
+      image: `${SITE}${ogImage}`,
+      address: { '@type': 'PostalAddress', addressRegion: dest.region, addressCountry: 'NP' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Explore', item: `${SITE}/explore` },
+        { '@type': 'ListItem', position: 3, name: dest.name, item: `${SITE}${destPath}` },
+      ],
+    },
+  ]
+
   return (
     <div className="pt-16">
-      <Seo title={dest.name} description={dest.summary} path={`/destinations/${dest.slug}`} />
+      <Seo
+        title={dest.name}
+        description={dest.summary}
+        path={destPath}
+        image={ogImage}
+        imageAlt={dest.name}
+        type="article"
+        jsonLd={structuredData}
+      />
       {/* Hero */}
       <section className="relative h-[62vh] min-h-[440px] w-full overflow-hidden bg-ink-950">
         <SmartImage
