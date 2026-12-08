@@ -31,7 +31,6 @@ const RegisterPage = lazy(() => import('@/pages/auth/RegisterPage'))
 const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'))
 const ResetPasswordPage = lazy(() => import('@/pages/auth/ResetPasswordPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
-const ConceptsPage = lazy(() => import('@/pages/ConceptsPage'))
 const ConditionsPage = lazy(() => import('@/pages/ConditionsPage'))
 
 function RouteFallback() {
@@ -73,7 +72,6 @@ export default function App() {
             <Route path="/auth/register" element={<RegisterPage />} />
             <Route path="/auth/forgot" element={<ForgotPasswordPage />} />
             <Route path="/auth/reset" element={<ResetPasswordPage />} />
-            <Route path="/concepts" element={<ConceptsPage />} />
           </Routes>
         </Suspense>
       </WishlistProvider>
