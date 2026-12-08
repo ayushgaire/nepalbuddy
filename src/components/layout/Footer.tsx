@@ -8,7 +8,6 @@ const COLS = [
     title: 'Explore',
     links: [
       { label: 'All destinations', to: '/explore' },
-      { label: 'Festivals & events', to: '/events' },
       { label: 'Popular treks', to: '/explore?cat=Treks' },
       { label: 'Day hikes', to: '/explore?cat=Day%20Hikes' },
       { label: 'Temples', to: '/explore?cat=Religious%20Sites' },
