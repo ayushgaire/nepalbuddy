@@ -13,14 +13,22 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false)
 
   async function submit(e: React.FormEvent) {
-    e.preventDefault()
-    setBusy(true)
-    setError(null)
-    const { error } = await signIn(email, password)
-    setBusy(false)
+  e.preventDefault()
+  if (busy || !enabled) return
+
+  setBusy(true)
+  setError(null)
+
+  try {
+    const { error } = await signIn(email.trim(), password)
     if (error) setError(error)
     else navigate('/')
+  } catch {
+    setError('Unable to sign in. Please try again.')
+  } finally {
+    setBusy(false)
   }
+}
 
   return (
     <AuthShell title="Welcome back" subtitle="Sign in to sync your saved trips and plans.">
@@ -34,8 +42,7 @@ export default function LoginPage() {
         <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="nb-auth" />
         <input type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth" />
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <button type="submit" disabled={busy} className="btn-primary w-full py-3">
-          {busy ? 'Signing in…' : 'Sign in'}
+        <button type="submit" disabled={busy || !enabled} className="btn-primary w-full py-3">          {busy ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
       <Link to="/auth/forgot" className="mt-3 block text-center text-sm text-ink-500 hover:text-brand-600">
