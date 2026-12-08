@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight, Map, FileText, HeartPulse, ClipboardList, Clock, TrendingUp,
   Gauge, Heart, SlidersHorizontal, X, ChevronDown, ChevronLeft, ChevronRight,
-  Compass, Landmark, MapPin, Ticket, ExternalLink,
+  Compass, Landmark, MapPin, Ticket, ExternalLink, CalendarDays,
 } from 'lucide-react'
 import { destinations, getDestination } from '@/data/destinations'
 import { activities } from '@/data/activities'
 import type { Activity, Destination } from '@/data/types'
+import {
+  upcomingEvents, monthShort, dayNum, formatRange, countdownLabel, isSoon, CATEGORY_COLOR,
+} from '@/lib/events'
 import HeroCarousel from '@/components/home/HeroCarousel'
 import SmartImage from '@/components/SmartImage'
 import BookingActions from '@/components/listings/BookingActions'
@@ -37,6 +40,7 @@ export default function HomePage() {
       <FindYourTrek />
       <ThingsToDo />
       <CulturePilgrimage />
+      <WhatsHappening />
       <PlanYourTrip />
     </div>
   )
@@ -567,6 +571,89 @@ function CulturePilgrimage() {
           All six are inscribed on the UNESCO World Heritage List. Entry tickets are sold on site; where an
           official online ticket exists, “Book tickets” links straight to it.
         </p>
+      </div>
+    </section>
+  )
+}
+
+/* ───────────── What's happening — the next few real festivals ─────────────
+   A teaser into the /events calendar. Dates are the cross-referenced estimates
+   from the events catalogue (lunar calendar — reconfirmed closer to the time),
+   and past festivals fall off on their own, so this never shows stale dates. */
+function WhatsHappening() {
+  const happening = upcomingEvents().slice(0, 4)
+  if (happening.length === 0) return null
+
+  return (
+    <section className="pb-16 sm:pb-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
+              <CalendarDays size={13} /> Festivals &amp; events
+            </p>
+            <h2
+              className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl"
+              style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+            >
+              What’s happening in Nepal
+            </h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#55607a]">
+              Time your trip with a festival. These are the next few coming up — estimated dates that
+              follow the lunar calendar, so reconfirm before you book.
+            </p>
+          </div>
+          <Link
+            to="/events"
+            className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-bold text-[#16213b] hover:text-brand-500"
+          >
+            See the full calendar <ArrowRight size={16} />
+          </Link>
+        </div>
+
+        {/* Phone: swipeable strip with the next card peeking. Tablet/desktop: grid. */}
+        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4">
+          {happening.map((ev) => {
+            const color = CATEGORY_COLOR[ev.category]
+            const soon = isSoon(ev)
+            return (
+              <li key={ev.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
+                <Link
+                  to="/events"
+                  aria-label={`${ev.name} — ${formatRange(ev)}`}
+                  className="group flex h-full gap-3.5 rounded-3xl border bg-white p-4 transition hover:-translate-y-1 hover:shadow-lift"
+                  style={{ borderColor: soon ? `${color}55` : '#e4e6ec' }}
+                >
+                  <div
+                    className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl"
+                    style={{ background: `${color}14`, color }}
+                  >
+                    <span className="text-[10px] font-bold uppercase tracking-wide">{monthShort(ev)}</span>
+                    <span className="text-xl font-extrabold leading-none tabular-nums">{dayNum(ev)}</span>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    {soon ? (
+                      <span className="inline-block rounded-full bg-brand-500 px-2 py-0.5 text-[10.5px] font-bold text-white">
+                        {countdownLabel(ev)}
+                      </span>
+                    ) : (
+                      <span className="text-[11px] font-bold uppercase tracking-wide" style={{ color }}>
+                        {ev.category}
+                      </span>
+                    )}
+                    <h3 className="mt-1.5 text-[15px] font-extrabold leading-tight text-[#16213b] group-hover:text-brand-600">
+                      {ev.name}
+                    </h3>
+                    <p className="mt-1 text-[12px] font-semibold text-[#55607a]">{formatRange(ev)}</p>
+                    <p className="mt-0.5 inline-flex items-center gap-1 text-[11.5px] text-[#9aa3b8]">
+                      <MapPin size={11} className="shrink-0" /> <span className="truncate">{ev.location}</span>
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )

@@ -16,6 +16,7 @@ const DestinationDetailPage = lazy(() => import('@/pages/DestinationDetailPage')
 const AgenciesPage = lazy(() => import('@/pages/AgenciesPage'))
 const HotelsPage = lazy(() => import('@/pages/HotelsPage'))
 const ActivitiesPage = lazy(() => import('@/pages/ActivitiesPage'))
+const EventsPage = lazy(() => import('@/pages/EventsPage'))
 const PermitsPage = lazy(() => import('@/pages/PermitsPage'))
 const SearchPage = lazy(() => import('@/pages/SearchPage'))
 const SavedPage = lazy(() => import('@/pages/SavedPage'))
@@ -56,6 +57,7 @@ export default function App() {
               <Route path="/agencies" element={<AgenciesPage />} />
               <Route path="/hotels" element={<HotelsPage />} />
               <Route path="/activities" element={<ActivitiesPage />} />
+              <Route path="/events" element={<EventsPage />} />
               <Route path="/permits" element={<PermitsPage />} />
               <Route path="/search" element={<SearchPage />} />
               <Route path="/saved" element={<SavedPage />} />
