@@ -198,7 +198,7 @@ export default function DestinationDetailPage() {
       {related.length > 0 && (
         <section className="container-px py-10">
           <h2 className="font-display mb-6 text-2xl font-bold text-ink-900">You might also like</h2>
-          <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {related.map((d) => (
               <DestinationCard key={d.slug} dest={d} />
             ))}

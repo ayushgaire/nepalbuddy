@@ -118,7 +118,7 @@ export default function HotelsPage() {
             </div>
           </div>
         ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {list.map((h) => (
             <div
               key={h.slug}
@@ -137,12 +137,12 @@ export default function HotelsPage() {
                   {h.category}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-base font-bold text-ink-900">{h.name}</h3>
-                <p className="mt-1 flex items-center gap-1 text-sm text-ink-400">
-                  <MapPin size={13} /> {h.location}
+              <div className="flex flex-1 flex-col p-3 sm:p-5">
+                <h3 className="text-[15px] font-bold leading-tight text-ink-900 sm:text-base">{h.name}</h3>
+                <p className="mt-1 flex items-center gap-1 text-[13px] text-ink-400 sm:text-sm">
+                  <MapPin size={13} className="shrink-0" /> {h.location}
                 </p>
-                <p className="mt-2 text-[13px] leading-relaxed text-ink-500">{h.description}</p>
+                <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-ink-500 sm:line-clamp-none">{h.description}</p>
                 <div className="mt-4 border-t border-ink-900/5 pt-4 [margin-top:auto]">
                   <BookingActions info={h} name={h.name} />
                 </div>

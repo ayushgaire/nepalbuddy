@@ -76,7 +76,7 @@ export default function ActivitiesPage() {
             </button>
           </div>
         ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {list.map((act) => (
             <div
               key={act.slug}
@@ -92,16 +92,16 @@ export default function ActivitiesPage() {
                   imgClassName="transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <h3 className="absolute bottom-3 left-4 right-4 text-lg font-bold leading-tight text-white">
+                <h3 className="absolute inset-x-3 bottom-2.5 text-[15px] font-bold leading-tight text-white sm:inset-x-4 sm:bottom-3 sm:text-lg">
                   {act.name}
                 </h3>
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-sm font-bold text-ink-900">{act.operator}</p>
+              <div className="flex flex-1 flex-col p-3 sm:p-5">
+                <p className="text-[13px] font-bold text-ink-900 sm:text-sm">{act.operator}</p>
                 <p className="mt-1 flex items-center gap-1 text-xs text-ink-400">
-                  <MapPin size={12} /> {act.location}
+                  <MapPin size={12} className="shrink-0" /> {act.location}
                 </p>
-                <p className="mt-2 text-[13px] leading-relaxed text-ink-500">{act.description}</p>
+                <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-ink-500 sm:line-clamp-none">{act.description}</p>
                 <div className="mt-4 border-t border-ink-900/5 pt-4 [margin-top:auto]">
                   <BookingActions info={act} name={`${act.name} — ${act.operator}`} />
                 </div>

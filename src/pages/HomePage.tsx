@@ -329,11 +329,13 @@ function ThingsToDo() {
           </Link>
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Phone: a swipeable collection with the next card peeking (Airbnb/Klook
+            style) — not a tall single-column stack. Tablet/desktop: a grid. */}
+        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-3">
           {picks.map((act) => (
             <li
               key={act.slug}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white transition hover:-translate-y-1 hover:shadow-lift"
+              className="group flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white transition hover:-translate-y-1 hover:shadow-lift sm:w-auto"
             >
               <Link
                 to={`/activities#${act.slug}`}
@@ -501,14 +503,15 @@ function CulturePilgrimage() {
           </Link>
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Phone: swipeable collection with the next card peeking. Tablet/desktop: grid. */}
+        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-3">
           {sites.map((d) => {
             const ticketSlug = CULTURE_TICKET[d.slug]
             const ticket = ticketSlug ? activities.find((a) => a.slug === ticketSlug) : undefined
             return (
               <li
                 key={d.slug}
-                className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white transition hover:-translate-y-1 hover:shadow-lift"
+                className="group relative flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#e4e6ec] bg-white transition hover:-translate-y-1 hover:shadow-lift sm:w-auto"
               >
                 <Link
                   to={`/destinations/${d.slug}`}
@@ -620,12 +623,12 @@ function PlanYourTrip() {
           </h2>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {tools.map((t) => (
             <Link
               key={t.title}
               to={t.to}
-              className="group flex flex-col rounded-3xl border border-[#e4e6ec] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
+              className="group flex flex-col rounded-3xl border border-[#e4e6ec] bg-white p-4 transition hover:-translate-y-1 hover:shadow-lg sm:p-6"
             >
               <span
                 className="grid h-12 w-12 place-items-center rounded-2xl"

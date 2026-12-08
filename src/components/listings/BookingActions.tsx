@@ -23,7 +23,7 @@ export default function BookingActions({ info, name }: { info: BookingInfo; name
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Direct Book — ${name}`}
-        className="btn-primary flex w-full items-center justify-center gap-1.5 py-2.5 text-sm"
+        className="btn-primary flex w-full items-center justify-center gap-1.5 whitespace-nowrap py-2.5 text-[13px] sm:text-sm"
       >
         Direct Book <ExternalLink size={14} />
       </a>
