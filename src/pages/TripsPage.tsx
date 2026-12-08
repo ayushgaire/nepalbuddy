@@ -103,11 +103,11 @@ export default function TripsPage() {
             </button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {trips.map((t) => (
               <div
                 key={t.id}
-                className="group relative rounded-2xl border border-ink-900/[0.07] bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift"
+                className="group relative rounded-2xl border border-ink-900/[0.07] bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift sm:p-5"
               >
                 <Link to={`/trips/${t.id}`} className="block">
                   <h3 className="font-display text-lg font-bold text-ink-900 group-hover:text-brand-600">
@@ -147,7 +147,7 @@ export default function TripsPage() {
                   <button
                     onClick={() => setConfirmDelete(t.id)}
                     aria-label="Delete trip"
-                    className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-ink-300 opacity-0 transition hover:bg-red-50 hover:text-red-500 group-hover:opacity-100"
+                    className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-ink-300 opacity-100 transition hover:bg-red-50 hover:text-red-500 sm:opacity-0 sm:group-hover:opacity-100"
                   >
                     <Trash2 size={15} />
                   </button>

@@ -22,6 +22,12 @@ interface SeoProps {
   image?: string
   /** Canonical path override; defaults to the current pathname. */
   path?: string
+  /** og:type — use 'article' for content pages like destinations. Default 'website'. */
+  type?: 'website' | 'article'
+  /** Alt text describing the social preview image. */
+  imageAlt?: string
+  /** JSON-LD structured data for this route (object or array), swapped on navigation. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   /** Keep this route out of search results (private / thin utility pages). */
   noindex?: boolean
 }
@@ -47,17 +53,19 @@ function upsertLink(rel: string, href: string) {
   el.setAttribute('href', href)
 }
 
-export default function Seo({ title, description, image, path, noindex }: SeoProps) {
+export default function Seo({ title, description, image, path, type = 'website', imageAlt, jsonLd, noindex }: SeoProps) {
   const location = useLocation()
   const fullTitle = title ? `${title} · NepalBuddy` : DEFAULT_TITLE
   const desc = description ?? DEFAULT_DESC
   const url = `${SITE}${path ?? location.pathname}`
   const img = image ? (image.startsWith('http') ? image : `${SITE}${image}`) : DEFAULT_IMAGE
+  const ld = jsonLd ? JSON.stringify(jsonLd) : null
 
   useEffect(() => {
     document.title = fullTitle
     upsertMeta('name', 'description', desc)
     upsertLink('canonical', url)
+    upsertMeta('property', 'og:type', type)
     upsertMeta('property', 'og:title', fullTitle)
     upsertMeta('property', 'og:description', desc)
     upsertMeta('property', 'og:url', url)
@@ -65,6 +73,22 @@ export default function Seo({ title, description, image, path, noindex }: SeoPro
     upsertMeta('name', 'twitter:title', fullTitle)
     upsertMeta('name', 'twitter:description', desc)
     upsertMeta('name', 'twitter:image', img)
+    if (imageAlt) {
+      upsertMeta('property', 'og:image:alt', imageAlt)
+      upsertMeta('name', 'twitter:image:alt', imageAlt)
+    }
+
+    // Per-route JSON-LD, kept separate from the static site-wide block in index.html.
+    const existing = document.head.querySelector<HTMLScriptElement>('script[data-route-jsonld]')
+    if (ld) {
+      const el = existing ?? document.createElement('script')
+      el.setAttribute('type', 'application/ld+json')
+      el.setAttribute('data-route-jsonld', '')
+      el.textContent = ld
+      if (!existing) document.head.appendChild(el)
+    } else if (existing) {
+      existing.remove()
+    }
 
     const robots = document.head.querySelector('meta[name="robots"]')
     if (noindex) {
@@ -72,7 +96,7 @@ export default function Seo({ title, description, image, path, noindex }: SeoPro
     } else if (robots) {
       robots.remove()
     }
-  }, [fullTitle, desc, url, img, noindex])
+  }, [fullTitle, desc, url, img, type, imageAlt, ld, noindex])
 
   return null
 }
