@@ -14,12 +14,20 @@ export default function LoginPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
+    if (busy || !enabled) return
+
     setBusy(true)
     setError(null)
-    const { error } = await signIn(email, password)
-    setBusy(false)
-    if (error) setError(error)
-    else navigate('/')
+
+    try {
+      const { error } = await signIn(email.trim(), password)
+      if (error) setError(error)
+      else navigate('/')
+    } catch {
+      setError('Unable to sign in. Please try again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -34,7 +42,7 @@ export default function LoginPage() {
         <input type="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="nb-auth" aria-label="Email" name="email" autoComplete="email" autoCapitalize="off" spellCheck={false} inputMode="email" />
         <input type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth" aria-label="Password" name="password" autoComplete="current-password" />
         {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-        <button type="submit" disabled={busy} className="btn-primary w-full py-3">
+        <button type="submit" disabled={busy || !enabled} className="btn-primary w-full py-3">
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
       </form>

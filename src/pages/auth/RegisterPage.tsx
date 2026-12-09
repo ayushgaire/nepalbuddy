@@ -1,12 +1,12 @@
+
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Mountain } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
 
 export default function RegisterPage() {
   const { signUp, enabled } = useAuth()
-  const navigate = useNavigate()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -16,12 +16,26 @@ export default function RegisterPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
-    setBusy(true)
+    if (busy || !enabled) return
+
     setError(null)
-    const { error } = await signUp(name, email, password)
-    setBusy(false)
-    if (error) setError(error)
-    else setDone(true)
+
+    if (!name.trim()) {
+      setError('Please enter your full name.')
+      return
+    }
+
+    setBusy(true)
+
+    try {
+      const { error } = await signUp(name.trim(), email.trim(), password)
+      if (error) setError(error)
+      else setDone(true)
+    } catch {
+      setError('Unable to create your account. Please try again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -42,11 +56,48 @@ export default function RegisterPage() {
       ) : (
         <>
           <form onSubmit={submit} className="space-y-3">
-            <input required placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} className="nb-auth" aria-label="Full name" name="name" autoComplete="name" />
-            <input type="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="nb-auth" aria-label="Email" name="email" autoComplete="email" autoCapitalize="off" spellCheck={false} inputMode="email" />
-            <input type="password" required minLength={6} placeholder="At least 6 characters" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth" aria-label="Password" name="password" autoComplete="new-password" />
-            {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-            <button type="submit" disabled={busy} className="btn-primary w-full py-3">
+            <input
+              required
+              placeholder="Full name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="nb-auth"
+              aria-label="Full name"
+              name="name"
+              autoComplete="name"
+            />
+            <input
+              type="email"
+              required
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="nb-auth"
+              aria-label="Email"
+              name="email"
+              autoComplete="email"
+              autoCapitalize="off"
+              spellCheck={false}
+              inputMode="email"
+            />
+            <input
+              type="password"
+              required
+              minLength={6}
+              placeholder="At least 6 characters"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="nb-auth"
+              aria-label="Password"
+              name="password"
+              autoComplete="new-password"
+            />
+            {error && (
+              <p className="text-sm text-red-600" role="alert">
+                {error}
+              </p>
+            )}
+            <button type="submit" disabled={busy || !enabled} className="btn-primary w-full py-3">
               {busy ? 'Creating…' : 'Get started'}
             </button>
           </form>
