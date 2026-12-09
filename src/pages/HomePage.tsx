@@ -8,7 +8,7 @@ import {
 import { destinations, getDestination } from '@/data/destinations'
 import { activities } from '@/data/activities'
 import type { Activity, Destination, Category } from '@/data/types'
-import AskNepalHero from '@/components/home/AskNepalHero'
+import HeroCarousel from '@/components/home/HeroCarousel'
 import NepalRightNow from '@/components/home/NepalRightNow'
 import DiscoveryRail from '@/components/discovery/DiscoveryRail'
 import SmartImage from '@/components/SmartImage'
@@ -33,7 +33,7 @@ export default function HomePage() {
   return (
     <div className="bg-paper text-ink">
       <Seo path="/" />
-      <AskNepalHero />
+      <HeroCarousel />
       <NepalRightNow />
       <FindYourTrek />
       <BeyondThePeaks />

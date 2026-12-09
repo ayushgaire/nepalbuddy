@@ -10,7 +10,7 @@ import { hotels } from '@/data/hotels'
 import { activities } from '@/data/activities'
 import type { Category, Destination, Difficulty } from '@/data/types'
 
-export type SearchCategory = 'All' | 'Treks' | 'Stays' | 'Experiences'
+export type SearchCategory = 'All' | 'Treks' | 'Stays' | 'Experiences' | 'Tickets' | 'Transport'
 
 /* ─────────────────────────── Result routes ───────────────────────────
    Keep the query and category in the URL so results pages can restore state and
@@ -36,6 +36,167 @@ export function buildResultsHref(query: string, category: SearchCategory): strin
 /** Case-insensitive substring match over a destination/listing haystack. */
 function matches(hay: string, q: string): boolean {
   return hay.toLowerCase().includes(q)
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Hero marketplace search — the category chips, quick shortcuts and typeahead
+   suggestions behind the home hero's search box. Everything is derived from the
+   existing src/data catalogue; categories without searchable inventory yet
+   (Tickets, Transport) are declared as proposed and rendered disabled.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export interface CategoryDef {
+  key: SearchCategory
+  label: string
+  /** False = proposed category, shown but not selectable until inventory exists. */
+  enabled: boolean
+}
+
+/** The chips in the hero search panel. Order matches the design. */
+export const SEARCH_CATEGORIES: CategoryDef[] = [
+  { key: 'All', label: 'All', enabled: true },
+  { key: 'Treks', label: 'Treks', enabled: true },
+  { key: 'Stays', label: 'Stays', enabled: true },
+  { key: 'Experiences', label: 'Experiences', enabled: true },
+  { key: 'Tickets', label: 'Tickets', enabled: false },
+  { key: 'Transport', label: 'Transport', enabled: false },
+]
+
+export function placeholderFor(category: SearchCategory): string {
+  switch (category) {
+    case 'Treks':
+      return 'Search treks — name, region, difficulty…'
+    case 'Stays':
+      return 'Search stays — hotels, lodges, a place…'
+    case 'Experiences':
+      return 'Search experiences — activity or place…'
+    default:
+      return 'Search places, treks, stays and more'
+  }
+}
+
+/* Quick shortcuts — shown when the field is empty. Each resolves to a real
+   result route (or the geolocation flow), so there are no dead chips. */
+
+export interface Shortcut {
+  label: string
+  kind: 'nearby' | 'query'
+  category?: SearchCategory
+  query?: string
+}
+
+export const QUICK_SHORTCUTS: Shortcut[] = [
+  { label: 'Search nearby', kind: 'nearby' },
+  { label: 'Stays in Pokhara', kind: 'query', category: 'Stays', query: 'Pokhara' },
+  { label: 'Experiences in Kathmandu', kind: 'query', category: 'Experiences', query: 'Kathmandu' },
+  { label: 'Chitwan wildlife', kind: 'query', category: 'All', query: 'Chitwan' },
+  { label: 'Everest treks', kind: 'query', category: 'Treks', query: 'Everest' },
+]
+
+/** Human label for the "See all … matching" row. */
+export function resultsLabel(category: SearchCategory): string {
+  switch (category) {
+    case 'Treks':
+      return 'treks'
+    case 'Stays':
+      return 'stays'
+    case 'Experiences':
+      return 'experiences'
+    default:
+      return 'results'
+  }
+}
+
+/* Suggestions — while typing, match real catalog items scoped to the selected
+   category. A specific item opens its own page; a trailing "See all … matching"
+   row opens the filtered results list. */
+
+export type SuggestionKind = 'detail' | 'results'
+
+export interface Suggestion {
+  id: string
+  label: string
+  sub: string
+  /** Short type label shown on the row, e.g. "Trek", "Stay", "Activity". */
+  type: string
+  href: string
+  kind: SuggestionKind
+}
+
+export function searchSuggestions(
+  query: string,
+  category: SearchCategory,
+  limit = 6,
+): Suggestion[] {
+  const q = query.trim().toLowerCase()
+  if (!q) return []
+
+  const out: Suggestion[] = []
+
+  const wantDestinations = category === 'All' || category === 'Treks'
+  const wantStays = category === 'All' || category === 'Stays'
+  const wantExperiences = category === 'All' || category === 'Experiences'
+
+  if (wantDestinations) {
+    const pool =
+      category === 'Treks' ? destinations.filter((d) => d.category === 'Treks') : destinations
+    for (const d of pool) {
+      if (matches(`${d.name} ${d.shortName ?? ''} ${d.region} ${d.category}`, q)) {
+        out.push({
+          id: `dest-${d.slug}`,
+          label: d.shortName ?? d.name,
+          sub: d.region,
+          type: d.category === 'Treks' ? 'Trek' : d.category,
+          href: `/destinations/${d.slug}`,
+          kind: 'detail',
+        })
+      }
+    }
+  }
+
+  if (wantStays) {
+    for (const h of hotels) {
+      if (matches(`${h.name} ${h.location} ${h.category}`, q)) {
+        out.push({
+          id: `stay-${h.slug}`,
+          label: h.name,
+          sub: h.location,
+          type: 'Stay',
+          href: `/hotels#${h.slug}`,
+          kind: 'detail',
+        })
+      }
+    }
+  }
+
+  if (wantExperiences) {
+    for (const a of activities) {
+      if (matches(`${a.name} ${a.operator} ${a.location}`, q)) {
+        out.push({
+          id: `act-${a.slug}`,
+          label: a.name,
+          sub: `${a.operator} · ${a.location}`,
+          type: 'Activity',
+          href: `/activities#${a.slug}`,
+          kind: 'detail',
+        })
+      }
+    }
+  }
+
+  const trimmed = out.slice(0, limit)
+
+  // Trailing row → the filtered results list for this query + category.
+  trimmed.push({
+    id: 'see-all',
+    label: `See all ${resultsLabel(category)} matching “${query.trim()}”`,
+    sub: '',
+    type: '',
+    href: buildResultsHref(query, category),
+    kind: 'results',
+  })
+
+  return trimmed
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
