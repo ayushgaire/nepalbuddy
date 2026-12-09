@@ -5,6 +5,16 @@ export default {
   theme: {
     extend: {
       colors: {
+        /* ── Semantic design tokens (single source of truth) ──
+           Named so components stop hard-coding brand hexes inline. These mirror
+           the CSS custom properties in index.css (:root). Brief §D palette:
+           orange #C85A2E · ink #16213b · paper #f6f4ef · Nepal blue #003893 · line #e4e6ec */
+        paper: '#f6f4ef', // warm page background
+        surface: '#ffffff', // cards / panels
+        line: '#e4e6ec', // hairline borders
+        muted: '#55607a', // secondary text
+        faint: '#9aa3b8', // tertiary text / icons
+        verified: '#1f7a4d', // trust accent (used sparingly, reserved)
         brand: {
           50: '#fbf3ee',
           100: '#f6e1d5',
@@ -24,6 +34,7 @@ export default {
           600: '#002d76',
         },
         ink: {
+          DEFAULT: '#16213b', // brand navy-ink: primary text (brief §D). Scale below is the neutral ramp.
           50: '#f6f6f7',
           100: '#e2e3e6',
           200: '#c5c7cd',
@@ -50,6 +61,10 @@ export default {
       },
       borderRadius: {
         xl2: '1.25rem',
+        // Named radius tokens (brief §D). Keep component corners on this ramp.
+        token: '0.75rem',
+        'token-lg': '1.25rem',
+        'token-xl': '1.75rem',
       },
       keyframes: {
         'fade-up': {

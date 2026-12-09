@@ -66,7 +66,9 @@ export default function ExplorePage() {
   const carriedDur = asDurKey(params.get('dur'))
   const carriedRegion = asRegionKey(params.get('region'))
   const carriedDiff = asDiffKey(params.get('diff'))
-  const hasCarried = Boolean(carriedDur || carriedRegion || carriedDiff)
+  // "Hidden gems" entry from the home strip (?gem=1) → lesser-known places only.
+  const gemOnly = params.get('gem') === '1'
+  const hasCarried = Boolean(carriedDur || carriedRegion || carriedDiff || gemOnly)
 
   // "Search nearby": coordinates are stashed in sessionStorage (never the URL) by
   // the hero search; here we read them to sort by real distance, nearest first.
@@ -93,6 +95,7 @@ export default function ExplorePage() {
     next.delete('dur')
     next.delete('region')
     next.delete('diff')
+    next.delete('gem')
     setParams(next, { replace: true })
     setCategory(null)
     setDifficulty(null)
@@ -111,6 +114,7 @@ export default function ExplorePage() {
       if (carriedDur && !inDuration(d, carriedDur)) return false
       if (carriedRegion && !inRegion(d, carriedRegion)) return false
       if (carriedDiff && !inDifficulty(d, carriedDiff)) return false
+      if (gemOnly && !d.gem) return false
       if (query) {
         const q = query.toLowerCase()
         const hay = `${d.name} ${d.region} ${d.category} ${d.summary} ${d.difficulty ?? ''}`.toLowerCase()
@@ -138,7 +142,7 @@ export default function ExplorePage() {
       })
     }
     return list
-  }, [category, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff, nearPoint])
+  }, [category, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff, gemOnly, nearPoint])
 
   const mappedResults = useMemo(
     () => results.filter((d) => d.lat != null && d.lng != null),
