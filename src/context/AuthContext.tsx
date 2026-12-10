@@ -6,11 +6,14 @@ interface AuthUser {
   email: string
 }
 
+export type AccountType = 'traveler' | 'business'
+
 export interface Profile {
   id: string
   full_name: string | null
   avatar_url: string | null
   role: 'user' | 'admin'
+  account_type: AccountType
 }
 
 interface Result {
@@ -23,8 +26,9 @@ interface AuthContextValue {
   loading: boolean
   enabled: boolean
   isAdmin: boolean
+  isBusiness: boolean
   signIn: (email: string, password: string) => Promise<Result>
-  signUp: (name: string, email: string, password: string) => Promise<Result>
+  signUp: (name: string, email: string, password: string, accountType: AccountType) => Promise<Result>
   signOut: () => Promise<void>
   resetPassword: (email: string) => Promise<Result>
   updatePassword: (password: string) => Promise<Result>
@@ -44,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!supabase) return
     const { data } = await supabase
       .from('profiles')
-      .select('id, full_name, avatar_url, role')
+      .select('id, full_name, avatar_url, role, account_type')
       .eq('id', userId)
       .maybeSingle()
     if (data) setProfile(data as Profile)
@@ -81,13 +85,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: error?.message }
   }
 
-  async function signUp(name: string, email: string, password: string) {
+  async function signUp(name: string, email: string, password: string, accountType: AccountType) {
     if (!supabase) return { error: 'Sign-up needs Supabase to be configured (see .env.local).' }
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: { name },
+        // account_type is read by the handle_new_user DB trigger to set the
+        // profile's account type. It is self-declared and never an authz claim.
+        data: { name, account_type: accountType },
         emailRedirectTo: `${window.location.origin}/auth/login`,
       },
     })
@@ -141,6 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         loading,
         enabled: supabaseEnabled,
         isAdmin: profile?.role === 'admin',
+        isBusiness: profile?.account_type === 'business',
         signIn,
         signUp,
         signOut,

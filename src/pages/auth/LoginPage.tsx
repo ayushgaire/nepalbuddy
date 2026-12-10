@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Mountain } from 'lucide-react'
+import { Mountain, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
 
@@ -9,6 +9,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPw, setShowPw] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -40,7 +41,12 @@ export default function LoginPage() {
       )}
       <form onSubmit={submit} className="space-y-3">
         <input type="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="nb-auth" aria-label="Email" name="email" autoComplete="email" autoCapitalize="off" spellCheck={false} inputMode="email" />
-        <input type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth" aria-label="Password" name="password" autoComplete="current-password" />
+        <div className="relative">
+          <input type={showPw ? 'text' : 'password'} required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="nb-auth pr-11" aria-label="Password" name="password" autoComplete="current-password" />
+          <button type="button" onClick={() => setShowPw((s) => !s)} aria-label={showPw ? 'Hide password' : 'Show password'} aria-pressed={showPw} className="absolute right-2.5 top-1/2 -translate-y-1/2 grid h-7 w-7 place-items-center rounded-md text-ink-400 hover:text-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40">
+            {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+          </button>
+        </div>
         {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
         <button type="submit" disabled={busy || !enabled} className="btn-primary w-full py-3">
           {busy ? 'Signing in…' : 'Sign in'}
