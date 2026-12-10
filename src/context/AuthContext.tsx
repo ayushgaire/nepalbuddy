@@ -46,12 +46,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function loadProfile(userId: string) {
     if (!supabase) return
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('profiles')
       .select('id, full_name, avatar_url, role, account_type')
       .eq('id', userId)
       .maybeSingle()
-    if (data) setProfile(data as Profile)
+    if (!error) {
+      if (data) setProfile(data as Profile)
+      return
+    }
+    // The account_type column may not exist yet (migration 0009 not applied).
+    // Fall back to the stable columns so sign-in never breaks; default the
+    // account type to 'traveler' until the migration lands.
+    const { data: base } = await supabase
+      .from('profiles')
+      .select('id, full_name, avatar_url, role')
+      .eq('id', userId)
+      .maybeSingle()
+    if (base) setProfile({ ...(base as Omit<Profile, 'account_type'>), account_type: 'traveler' })
   }
 
   useEffect(() => {
