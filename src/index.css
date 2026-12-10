@@ -5,6 +5,25 @@
 @layer base {
   :root {
     color-scheme: light;
+
+    /* ── Design tokens ──────────────────────────────────────────────
+       Single source for colours used outside Tailwind classes (inline
+       gradients, SVG strokes). Kept in step with tailwind.config.js. */
+    --nb-paper: #f6f4ef;
+    --nb-surface: #ffffff;
+    --nb-ink: #16213b; /* brand navy-ink — primary text */
+    --nb-muted: #55607a; /* secondary text */
+    --nb-faint: #9aa3b8; /* tertiary text / icons */
+    --nb-line: #e4e6ec; /* hairline borders */
+    --nb-orange: #c85a2e; /* actions + the Verified mark only */
+    --nb-blue: #003893; /* Nepal flag blue — structural accent */
+
+    /* Prayer-flag five-colour, as a brand seam (used once, not as decoration). */
+    --nb-flag-blue: #0057b7;
+    --nb-flag-white: #ffffff;
+    --nb-flag-red: #d7352b;
+    --nb-flag-green: #2f8f52;
+    --nb-flag-yellow: #e8b23a;
   }
 
   html {
@@ -126,6 +145,20 @@
   }
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Prayer-flag five-colour seam — a 2px brand rule. Used once per view as a
+     quiet nod to lungta, never as flapping decoration. */
+  .nb-flag-seam {
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      var(--nb-flag-blue) 0 20%,
+      var(--nb-flag-white) 20% 40%,
+      var(--nb-flag-red) 40% 60%,
+      var(--nb-flag-green) 60% 80%,
+      var(--nb-flag-yellow) 80% 100%
+    );
   }
 }
 

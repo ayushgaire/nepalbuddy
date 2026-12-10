@@ -5,9 +5,9 @@ import { getDestination } from '@/data/destinations'
 import type { Destination } from '@/data/types'
 import { photo } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
-import prayerFlags from '@/assets/illustrations/prayer-flags.webp'
 import { cn } from '@/lib/utils'
 import MarketplaceSearch from '@/components/home/MarketplaceSearch'
+import PrayerGarland from '@/components/home/PrayerGarland'
 
 /* Nepal beyond the mountains: iconic peaks interleaved with the temples and
    heritage that define Kathmandu Valley. Everest Base Camp sits mid-list so it
@@ -111,14 +111,9 @@ export default function HeroCarousel() {
           className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-black/70 via-black/25 to-transparent lg:w-[65%]"
         />
 
-        {/* realistic prayer-flag strand at the white-header / photo seam, stretched
-            edge to edge across the hero's full width with its natural proportions */}
-        <img
-          src={prayerFlags}
-          alt=""
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-[4.25rem] z-20 h-auto w-full select-none"
-        />
+        {/* clean prayer-flag strand at the white-header / photo seam — a tidy,
+            evenly-spaced garland in the five traditional colours, edge to edge */}
+        <PrayerGarland className="pointer-events-none absolute inset-x-0 top-[3.75rem] z-20 w-full select-none" />
 
         {/* content: headline left, filmstrip right. Extra bottom padding on desktop
             shifts the centred block up so it clears the search panel that overlaps
