@@ -6,20 +6,23 @@ import ConceptMap from '@/components/home/concepts/ConceptMap'
 import ConceptRightNow from '@/components/home/concepts/ConceptRightNow'
 import ConceptMood from '@/components/home/concepts/ConceptMood'
 import ConceptPromise from '@/components/home/concepts/ConceptPromise'
+import HeroCarousel from '@/components/home/HeroCarousel'
 import { cn } from '@/lib/utils'
 
-/* Dev-only comparison lab for the five Phase 1 hero concepts. Registered only in
-   DEV (see App.tsx) so it never ships to production. The owner can switch between
-   concepts here and ask for a different winner before it's final. */
+/* Dev-only comparison lab for the Phase 1 hero concepts. Registered only in DEV
+   (see App.tsx) so it never ships to production. Concept A (Ask Nepal) is the
+   confirmed live home hero; the earlier carousel hero is kept here (F) for
+   reference so it stays viewable without shipping on the home page. */
 
 type Concept = { id: string; name: string; note: string; render: () => JSX.Element; winner?: boolean }
 
 const CONCEPTS: Concept[] = [
-  { id: 'A', name: 'Ask Nepal', note: 'Natural-language ask → inline verified result board. Recommended winner.', render: () => <AskNepalHero />, winner: true },
+  { id: 'A', name: 'Ask Nepal', note: 'Natural-language ask → inline verified result board. Confirmed live home hero.', render: () => <AskNepalHero />, winner: true },
   { id: 'B', name: 'The Living Map', note: 'The hero is a data-driven map; every pin a real place.', render: () => <ConceptMap /> },
   { id: 'C', name: 'Nepal, right now', note: 'Honest live state — what’s in season this month.', render: () => <ConceptRightNow /> },
   { id: 'D', name: 'Travel by feeling', note: 'Mood-first tiles with verified counts.', render: () => <ConceptMood /> },
   { id: 'E', name: 'One promise, one photo', note: 'Radical restraint. Polish baseline.', render: () => <ConceptPromise /> },
+  { id: 'F', name: 'Carousel (previous)', note: 'The earlier Pashupatinath/Everest carousel + marketplace search, with the cleaned SVG prayer-flag garland. Kept for reference; not the live hero.', render: () => <HeroCarousel /> },
 ]
 
 export default function HeroLab() {
