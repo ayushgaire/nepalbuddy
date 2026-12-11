@@ -20,7 +20,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { saved } = useWishlist()
-  const { user, isAdmin } = useAuth()
+  const { user, isAdmin, isBusiness } = useAuth()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -98,6 +98,14 @@ export default function Navbar() {
           </Link>
 
           <div className="ml-1 hidden items-center gap-2 sm:flex">
+            {user && isBusiness && (
+              <Link
+                to="/business"
+                className={cn('text-sm font-semibold', onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
+              >
+                Business
+              </Link>
+            )}
             {user && isAdmin && (
               <Link
                 to="/admin"
@@ -154,6 +162,16 @@ export default function Navbar() {
                 {item.label}
               </NavLink>
             ))}
+            {user && isBusiness && (
+              <NavLink to="/business" className="rounded-lg px-2 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-900/5">
+                Business dashboard
+              </NavLink>
+            )}
+            {user && isAdmin && (
+              <NavLink to="/admin" className="rounded-lg px-2 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-900/5">
+                Admin
+              </NavLink>
+            )}
             <div className={cn('mt-2 flex gap-2 border-t pt-3', 'border-ink-900/10')}>
               {user ? (
                 <Link to="/account" className="btn-outline flex-1 text-sm">
