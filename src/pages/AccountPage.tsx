@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { Shield, LogOut, Trash2, Check, Map, ChevronRight } from 'lucide-react'
+import { Shield, LogOut, Trash2, Check, Map, ChevronRight, Building2 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { supabase } from '@/lib/supabase'
 
@@ -21,7 +21,7 @@ const STATUS_LABEL: Record<string, string> = {
 }
 
 export default function AccountPage() {
-  const { user, profile, loading, isAdmin, updateProfile, updatePassword, deleteAccount, signOut } = useAuth()
+  const { user, profile, loading, isAdmin, isBusiness, updateProfile, updatePassword, deleteAccount, signOut } = useAuth()
   const navigate = useNavigate()
 
   const [name, setName] = useState('')
@@ -43,6 +43,7 @@ export default function AccountPage() {
     supabase
       .from('inquiries')
       .select('id, reference, subject_label, status, created_at')
+      .eq('user_id', user.id)
       .order('created_at', { ascending: false })
       .then(({ data }) => {
         if (!cancelled && data) setInquiries(data as Inquiry[])
@@ -112,6 +113,23 @@ export default function AccountPage() {
         </span>
         <ChevronRight size={18} className="text-ink-400" />
       </Link>
+
+      {/* Business dashboard — only for business accounts */}
+      {isBusiness && (
+        <Link
+          to="/business"
+          className="mt-4 flex items-center gap-3 rounded-2xl border border-ink-900/10 bg-white p-5 transition hover:border-brand-300 hover:shadow-card"
+        >
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-500/10 text-brand-600">
+            <Building2 size={18} />
+          </span>
+          <span className="flex-1">
+            <span className="block font-semibold text-ink-900">Business dashboard</span>
+            <span className="block text-sm text-ink-500">Manage your listings and the booking requests travellers send you.</span>
+          </span>
+          <ChevronRight size={18} className="text-ink-400" />
+        </Link>
+      )}
 
       {/* Profile */}
       <section className="mt-5 rounded-2xl border border-ink-900/10 bg-white p-6">

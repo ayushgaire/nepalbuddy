@@ -1,0 +1,335 @@
+import { useEffect, useState } from 'react'
+import { Link, Navigate } from 'react-router-dom'
+import {
+  Store, Inbox, Plus, Trash2, RefreshCw, Building2, Clock, CheckCircle2, XCircle,
+} from 'lucide-react'
+import { useAuth } from '@/context/AuthContext'
+import { INQUIRY_STATUSES, PROVIDER_TYPES, type ProviderType, type Provider } from '@/lib/admin'
+import {
+  listMyListings, createMyListing, updateMyListing, deleteMyListing,
+  listListingInquiries, setListingInquiryStatus,
+  EMPTY_LISTING, toListingDraft, type ListingDraft, type ListingInquiry,
+} from '@/lib/business'
+
+const input =
+  'w-full rounded-lg border border-ink-900/12 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15'
+
+export default function BusinessPage() {
+  const { user, loading, isBusiness, isAdmin } = useAuth()
+  const [tab, setTab] = useState<'listings' | 'inquiries'>('listings')
+
+  if (loading) return <div className="container-px py-24 text-center text-ink-400">Loading…</div>
+  if (!user) return <Navigate to="/auth/login" replace />
+  if (!isBusiness && !isAdmin) return <BusinessOnly />
+
+  return (
+    <div className="container-px mx-auto max-w-5xl py-12">
+      <div className="flex items-center gap-2">
+        <Building2 size={22} className="text-brand-600" />
+        <h1 className="font-display text-2xl font-bold text-ink-900">Business dashboard</h1>
+      </div>
+      <p className="mt-1 text-sm text-ink-500">
+        List your agency, hotel or activity and manage the booking requests travellers send you.
+      </p>
+
+      <div className="mt-6 flex gap-2 border-b border-ink-900/10">
+        <TabBtn active={tab === 'listings'} onClick={() => setTab('listings')} icon={Store} label="My listings" />
+        <TabBtn active={tab === 'inquiries'} onClick={() => setTab('inquiries')} icon={Inbox} label="Inquiries" />
+      </div>
+      <div className="mt-6">{tab === 'listings' ? <ListingsPanel /> : <InquiriesPanel />}</div>
+    </div>
+  )
+}
+
+function BusinessOnly() {
+  return (
+    <div className="container-px mx-auto max-w-lg py-24 text-center">
+      <Building2 size={32} className="mx-auto text-ink-300" />
+      <h1 className="mt-4 font-display text-2xl font-bold text-ink-900">For business accounts</h1>
+      <p className="mt-2 text-ink-500">
+        The dashboard is for agencies, hotels and activity operators. Create a business account to list
+        your service and receive booking requests.
+      </p>
+      <div className="mt-6 flex justify-center gap-3">
+        <Link to="/auth/register" className="btn-primary text-sm">Create a business account</Link>
+        <Link to="/account" className="btn-ghost text-sm">Back to account</Link>
+      </div>
+    </div>
+  )
+}
+
+/* ── Listings ─────────────────────────────────────────────────────────────── */
+function ListingsPanel() {
+  const { user } = useAuth()
+  const [rows, setRows] = useState<Provider[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [editing, setEditing] = useState<{ id?: string; draft: ListingDraft } | null>(null)
+
+  async function load() {
+    if (!user) return
+    setLoading(true)
+    try {
+      setRows(await listMyListings(user.id))
+      setError(null)
+    } catch (e) {
+      setError(String((e as Error).message ?? e))
+    }
+    setLoading(false)
+  }
+  useEffect(() => {
+    void load()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id])
+
+  async function save() {
+    if (!editing || !user) return
+    const { error } = editing.id
+      ? await updateMyListing(editing.id, editing.draft)
+      : await createMyListing(user.id, editing.draft)
+    if (error) return setError(error)
+    setEditing(null)
+    void load()
+  }
+
+  async function remove(id: string) {
+    const { error } = await deleteMyListing(id)
+    if (error) setError(error)
+    else void load()
+  }
+
+  if (loading) return <p className="text-sm text-ink-400">Loading your listings…</p>
+
+  return (
+    <div className="space-y-4">
+      {error && <Err msg={error} onRetry={load} />}
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm text-ink-500">
+          New and edited listings are reviewed by NepalBuddy before they appear publicly.
+        </p>
+        {!editing && (
+          <button
+            onClick={() => setEditing({ draft: { ...EMPTY_LISTING } })}
+            className="btn-primary inline-flex shrink-0 items-center gap-1.5 text-sm"
+          >
+            <Plus size={15} /> Add listing
+          </button>
+        )}
+      </div>
+
+      {editing && (
+        <ListingForm
+          value={editing.draft}
+          isNew={!editing.id}
+          onChange={(draft) => setEditing({ ...editing, draft })}
+          onSave={save}
+          onCancel={() => setEditing(null)}
+        />
+      )}
+
+      {rows.length === 0 && !editing ? (
+        <div className="rounded-xl border border-dashed border-ink-900/15 bg-white p-10 text-center">
+          <Store size={26} className="mx-auto text-ink-300" />
+          <p className="mt-3 text-sm font-semibold text-ink-700">No listings yet</p>
+          <p className="mt-1 text-sm text-ink-400">Add your agency, hotel or activity to start receiving requests.</p>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {rows.map((p) => (
+            <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink-900/10 bg-white p-4">
+              <div className="min-w-0">
+                <p className="font-semibold text-ink-900">
+                  {p.name} <span className="text-xs font-normal text-ink-400">· {p.type}</span>
+                </p>
+                <p className="text-xs text-ink-500">
+                  {[p.phone, p.email, p.license_authority].filter(Boolean).join(' · ') || 'no contact yet'}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <OwnerStatus status={p.status} />
+                <button onClick={() => setEditing({ id: p.id, draft: toListingDraft(p) })} className="btn-ghost text-xs">
+                  Edit
+                </button>
+                {p.status !== 'verified' && (
+                  <button onClick={() => remove(p.id)} title="Delete" className="grid h-8 w-8 place-items-center rounded-full text-red-500 hover:bg-red-50">
+                    <Trash2 size={15} />
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ListingForm({
+  value, isNew, onChange, onSave, onCancel,
+}: {
+  value: ListingDraft
+  isNew: boolean
+  onChange: (d: ListingDraft) => void
+  onSave: () => void
+  onCancel: () => void
+}) {
+  const set = (k: keyof ListingDraft, v: string) => onChange({ ...value, [k]: v })
+  return (
+    <div className="rounded-xl border border-brand-200 bg-brand-50/30 p-4">
+      <p className="mb-3 text-sm font-semibold text-ink-800">{isNew ? 'New listing' : 'Edit listing'}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <L label="Business name">
+          <input className={input} value={value.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g. Himalayan Trails Pvt. Ltd." />
+        </L>
+        <L label="Type">
+          <select className={input} value={value.type} onChange={(e) => set('type', e.target.value as ProviderType)}>
+            {PROVIDER_TYPES.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
+        </L>
+        <L label="Website"><input className={input} value={value.website} onChange={(e) => set('website', e.target.value)} placeholder="https://" /></L>
+        <L label="Maps URL"><input className={input} value={value.maps_url} onChange={(e) => set('maps_url', e.target.value)} placeholder="https://maps.google.com/…" /></L>
+        <L label="Phone"><input className={input} value={value.phone} onChange={(e) => set('phone', e.target.value)} /></L>
+        <L label="WhatsApp"><input className={input} value={value.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} /></L>
+        <L label="Email"><input className={input} value={value.email} onChange={(e) => set('email', e.target.value)} /></L>
+        <L label="Licence no."><input className={input} value={value.license_no} onChange={(e) => set('license_no', e.target.value)} placeholder="e.g. tourism board reg." /></L>
+        <L label="Licence authority"><input className={input} value={value.license_authority} onChange={(e) => set('license_authority', e.target.value)} placeholder="e.g. Nepal Tourism Board" /></L>
+      </div>
+      <div className="mt-3 flex items-center gap-2">
+        <button onClick={onSave} disabled={!value.name.trim()} className="btn-primary text-sm disabled:opacity-50">
+          {isNew ? 'Submit for review' : 'Save changes'}
+        </button>
+        <button onClick={onCancel} className="btn-ghost text-sm">Cancel</button>
+      </div>
+      <p className="mt-2 text-xs text-ink-400">
+        A licence reference helps us verify your business faster. Listings go live once verified.
+      </p>
+    </div>
+  )
+}
+
+/* ── Inquiries for my listings ────────────────────────────────────────────── */
+function InquiriesPanel() {
+  const { user } = useAuth()
+  const [rows, setRows] = useState<ListingInquiry[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  async function load() {
+    if (!user) return
+    setLoading(true)
+    try {
+      const mine = await listMyListings(user.id)
+      setRows(await listListingInquiries(mine.map((m) => m.id)))
+      setError(null)
+    } catch (e) {
+      setError(String((e as Error).message ?? e))
+    }
+    setLoading(false)
+  }
+  useEffect(() => {
+    void load()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id])
+
+  async function change(id: string, status: string) {
+    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)))
+    const { error } = await setListingInquiryStatus(id, status)
+    if (error) setError(error)
+  }
+
+  if (loading) return <p className="text-sm text-ink-400">Loading inquiries…</p>
+  if (error) return <Err msg={error} onRetry={load} />
+  if (rows.length === 0)
+    return (
+      <div className="rounded-xl border border-dashed border-ink-900/15 bg-white p-10 text-center">
+        <Inbox size={26} className="mx-auto text-ink-300" />
+        <p className="mt-3 text-sm font-semibold text-ink-700">No inquiries yet</p>
+        <p className="mt-1 text-sm text-ink-400">Requests to your verified listings will show up here.</p>
+      </div>
+    )
+
+  return (
+    <div className="space-y-3">
+      <div className="flex justify-end">
+        <button onClick={load} className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-500 hover:text-ink-800">
+          <RefreshCw size={13} /> Refresh
+        </button>
+      </div>
+      {rows.map((q) => (
+        <div key={q.id} className="rounded-xl border border-ink-900/10 bg-white p-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-semibold text-ink-900">{q.subject_label ?? 'Booking request'}</p>
+              <p className="text-xs text-ink-400">
+                <code>{q.reference}</code> · {new Date(q.created_at).toLocaleString()}
+              </p>
+              <p className="mt-2 text-sm text-ink-700">
+                {q.name} · <a className="text-brand-600" href={`mailto:${q.email}`}>{q.email}</a>
+                {q.phone ? ` · ${q.phone}` : ''}
+              </p>
+              <p className="mt-1 text-xs text-ink-500">
+                {q.party_size ? `${q.party_size} travellers` : 'party size n/a'}
+                {q.travel_date ? ` · ${q.travel_date}` : ''}
+              </p>
+              {q.message && <p className="mt-2 rounded-lg bg-[#faf8f5] p-2 text-sm text-ink-600">{q.message}</p>}
+            </div>
+            <select
+              value={q.status}
+              onChange={(e) => change(q.id, e.target.value)}
+              className={`${input} w-auto`}
+              aria-label="Inquiry status"
+            >
+              {INQUIRY_STATUSES.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* ── small shared bits ────────────────────────────────────────────────────── */
+function TabBtn({ active, onClick, icon: Icon, label }: { active: boolean; onClick: () => void; icon: typeof Inbox; label: string }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold transition ${
+        active ? 'border-brand-500 text-brand-700' : 'border-transparent text-ink-500 hover:text-ink-800'
+      }`}
+    >
+      <Icon size={15} /> {label}
+    </button>
+  )
+}
+
+function OwnerStatus({ status }: { status: string }) {
+  if (status === 'verified')
+    return <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-700"><CheckCircle2 size={13} /> Live</span>
+  if (status === 'rejected')
+    return <span className="inline-flex items-center gap-1 rounded-full bg-ink-900/5 px-2.5 py-1 text-xs font-semibold text-ink-500"><XCircle size={13} /> Not approved</span>
+  return <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-700"><Clock size={13} /> In review</span>
+}
+
+function L({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-xs font-semibold text-ink-600">{label}</span>
+      {children}
+    </label>
+  )
+}
+
+function Err({ msg, onRetry }: { msg: string; onRetry: () => void }) {
+  return (
+    <div className="flex items-center justify-between rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+      <span>{msg}</span>
+      <button onClick={onRetry} className="inline-flex items-center gap-1 font-semibold">
+        <RefreshCw size={13} /> Retry
+      </button>
+    </div>
+  )
+}

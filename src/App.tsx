@@ -25,6 +25,7 @@ const TripBuilderPage = lazy(() => import('@/pages/TripBuilderPage'))
 const SharedTripPage = lazy(() => import('@/pages/SharedTripPage'))
 const AccountPage = lazy(() => import('@/pages/AccountPage'))
 const AdminPage = lazy(() => import('@/pages/admin/AdminPage'))
+const BusinessPage = lazy(() => import('@/pages/business/BusinessPage'))
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'))
 const LoginPage = lazy(() => import('@/pages/auth/LoginPage'))
 const RegisterPage = lazy(() => import('@/pages/auth/RegisterPage'))
@@ -65,6 +66,7 @@ export default function App() {
               <Route path="/trips/:id" element={<TripBuilderPage />} />
               <Route path="/trip/:token" element={<SharedTripPage />} />
               <Route path="/account" element={<AccountPage />} />
+              <Route path="/business" element={<BusinessPage />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route path="/conditions" element={<ConditionsPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />

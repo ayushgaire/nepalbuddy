@@ -5,6 +5,7 @@ import { askNepal, ASK_EXAMPLES, type AskResult, type AskFollowup } from '@/lib/
 import AskBar, { AskExamples } from '@/components/ask/AskBar'
 import AskResultBoard from '@/components/ask/AskResultBoard'
 import { Verified } from '@/components/trust/TrustChips'
+import PrayerGarland from '@/components/home/PrayerGarland'
 
 /* ── Concept A · "Ask Nepal" — the implemented home hero ──
    One calm, oversized question over a single authentic photo. Submitting renders
@@ -56,6 +57,13 @@ export default function AskNepalHero() {
             style={{ background: 'radial-gradient(60% 55% at 50% 45%, rgba(11,16,27,0.5), transparent 72%)' }}
           />
         )}
+
+        {/* lung ta — a prayer-flag garland strung across the top, the traditional
+            Nepali welcome. Hung just below the fixed header so it frames the photo
+            and clears the Ask bar — a brand motif, not clutter. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[60px] z-[6] sm:top-[64px]">
+          <PrayerGarland count={30} />
+        </div>
 
         <div className="relative z-10 mx-auto w-full max-w-3xl px-5 text-center sm:px-6">
           {!result && (
