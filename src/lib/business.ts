@@ -62,7 +62,17 @@ function payload(d: ListingDraft) {
   }
 }
 
-export async function listMyListings(ownerId: string): Promise<Provider[]> {
+export interface BusinessListing extends Provider {
+  booking_requests_enabled?: boolean
+}
+
+export async function setBookingRequestsEnabled(id: string, enabled: boolean) {
+  if (!supabase) return { error: 'No backend' }
+  const { error } = await supabase.from('providers').update({ booking_requests_enabled: enabled }).eq('id', id)
+  return { error: error?.message }
+}
+
+export async function listMyListings(ownerId: string): Promise<BusinessListing[]> {
   if (!supabase) return []
   const { data, error } = await supabase
     .from('providers')
@@ -70,7 +80,7 @@ export async function listMyListings(ownerId: string): Promise<Provider[]> {
     .eq('owner_id', ownerId)
     .order('created_at', { ascending: false })
   if (error) throw error
-  return (data ?? []) as Provider[]
+  return (data ?? []) as BusinessListing[]
 }
 
 export async function createMyListing(ownerId: string, d: ListingDraft) {

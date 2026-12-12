@@ -1,3 +1,4 @@
+import ProviderBooking, { HOTEL_TYPES } from '@/components/listings/ProviderBooking'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MapPin, Search as SearchIcon, X } from 'lucide-react'
@@ -55,6 +56,7 @@ export default function HotelsPage() {
         subtitle="Heritage luxury in Kathmandu, lakeside boutiques in Pokhara, and lodges and wildlife camps across the hills and Terai. Find an official booking page or contact the property directly."
       />
       <div className="container-px py-8">
+        <ProviderBooking types={HOTEL_TYPES} />
         <div className="mb-5 flex max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
           <SearchIcon size={18} className="shrink-0 text-ink-400" />
           <input

@@ -1,3 +1,4 @@
+import ProviderBooking, { AGENCY_TYPES } from '@/components/listings/ProviderBooking'
 import { ShieldCheck, Globe, MapPin, ArrowUpRight } from 'lucide-react'
 import { agencies, AGENCY_DIRECTORIES, AGENCY_VERIFY_LINKS } from '@/data/agencies'
 import Seo from '@/components/Seo'
@@ -21,6 +22,7 @@ export default function AgenciesPage() {
         subtitle="Book guided treks, peak climbs and tailor-made trips through a government-licensed Nepal operator, chosen for route coverage and specialty."
       />
       <div className="container-px py-8">
+        <ProviderBooking types={AGENCY_TYPES} />
         {/* Official, always-current directories */}
         <div className="grid gap-4 sm:grid-cols-2">
           {AGENCY_DIRECTORIES.map((d) => (

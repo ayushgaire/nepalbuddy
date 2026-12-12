@@ -1,3 +1,4 @@
+import ProviderBooking, { ACTIVITY_TYPES } from '@/components/listings/ProviderBooking'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MapPin, Search as SearchIcon, X } from 'lucide-react'
@@ -44,6 +45,7 @@ export default function ActivitiesPage() {
         subtitle="Soar over Pokhara, raft the Trishuli, fly the Everest skyline or cook a Newar meal — each run by a named operator you book direct."
       />
       <div className="container-px py-8">
+        <ProviderBooking types={ACTIVITY_TYPES} />
         <div className="mb-6 flex max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
           <SearchIcon size={18} className="shrink-0 text-ink-400" />
           <input
