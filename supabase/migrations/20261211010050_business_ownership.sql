@@ -1,19 +1,12 @@
--- 0011_business_ownership.sql
---
--- Role capabilities: travelers browse/save/plan/inquire; BUSINESS users own a
--- provider listing (agency/hotel/activity) that stays PENDING until an admin
--- verifies it, and can see inquiries addressed to their listing; ADMINS verify
--- or reject listings and manage everything.
---
--- Security model (see also 0009's note on account_type):
---   • account_type (traveler/business) NEVER grants privilege by itself — it is
---     self-declared at sign-up and only shapes the UI. A listing becomes public
---     ONLY when an admin sets status='verified'.
---   • Ownership and verification are enforced by RLS + the
---     protect_provider_verification trigger, never trusted from the client.
---   • Non-destructive and idempotent (safe to re-run).
+-- 0011: Business ownership of provider listings + role capabilities.
+-- Travelers browse/save/plan/inquire. Business users own a provider listing
+-- (agency/hotel/activity) that stays PENDING until an admin verifies it, and see
+-- inquiries addressed to their listing. Admins verify/reject and manage all.
+-- Security: account_type never grants privilege by itself — a listing is public
+-- only once an admin sets status='verified'. Ownership + verification are
+-- enforced by RLS and a trigger, never trusted from the client.
 
--- 1) Ownership column (nullable: the static public catalogue has no DB owner).
+-- 1) Ownership (nullable: the static public catalog has no DB owner).
 alter table public.providers
   add column if not exists owner_id uuid references auth.users(id) on delete set null;
 
@@ -21,7 +14,6 @@ create index if not exists providers_owner_id_idx on public.providers(owner_id);
 
 -- 2) Trigger: force ownership + pending status for non-admins; stamp the verifier
 --    for admins; block tampering with verification fields; bump updated_at.
---    Mirrors the protect_profile_role() pattern (SECURITY DEFINER, empty search_path).
 create or replace function public.protect_provider_verification()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare
@@ -33,7 +25,6 @@ begin
       new.status      := 'pending';
       new.verified_at := null;
       new.verified_by := null;
-      -- light anti-abuse cap on listings per account
       if (select count(*) from public.providers p where p.owner_id = auth.uid()) >= 10 then
         raise exception 'listing limit reached (max 10 per account)' using errcode = 'check_violation';
       end if;
@@ -64,8 +55,7 @@ create trigger protect_provider_verification
   for each row execute function public.protect_provider_verification();
 
 -- 3) RLS: owners manage their own listing (any status); public still sees only
---    verified (existing providers_public_verified); admins keep full control
---    (existing providers_admin_read / providers_admin_write).
+--    verified (existing providers_public_verified); admins keep full control.
 drop policy if exists providers_owner_read on public.providers;
 create policy providers_owner_read on public.providers
   for select to authenticated
@@ -87,8 +77,8 @@ create policy providers_owner_delete on public.providers
   for delete to authenticated
   using (owner_id = (select auth.uid()) and status <> 'verified');
 
--- 4) Inquiries: a listing owner can read and update (status only — see grant
---    below) inquiries addressed to their listing.
+-- 4) Inquiries: a listing owner can read and update (status only) inquiries
+--    addressed to their listing.
 drop policy if exists inquiries_select_provider_owner on public.inquiries;
 create policy inquiries_select_provider_owner on public.inquiries
   for select to authenticated
@@ -115,4 +105,4 @@ grant select, insert, update, delete on public.providers to authenticated;
 
 revoke all on public.inquiries from authenticated;
 grant select on public.inquiries to authenticated;
-grant update (status) on public.inquiries to authenticated;
+grant update (status) on public.inquiries to authenticated;;

@@ -1,12 +1,3 @@
--- Public, read-only trip sharing.
---
--- Trips are owner/admin-only under RLS (see 0002). A shared link must work for
--- anyone, including signed-out visitors, WITHOUT opening a blanket SELECT policy
--- on trips/trip_items. So we expose a single SECURITY DEFINER function that
--- returns a trip and its itinerary ONLY when the caller presents the trip's
--- secret share_token. The token is an unguessable uuid the owner sets (and can
--- clear) from their own trip; knowing it is the capability.
-
 create or replace function public.get_shared_trip(p_token uuid)
 returns jsonb
 language sql
@@ -42,7 +33,5 @@ as $$
   limit 1;
 $$;
 
--- Only expose it to the API roles explicitly (Supabase grants to anon/authenticated
--- by default; keep the surface deliberate). PUBLIC never gets execute.
 revoke execute on function public.get_shared_trip(uuid) from public;
-grant  execute on function public.get_shared_trip(uuid) to anon, authenticated;
+grant  execute on function public.get_shared_trip(uuid) to anon, authenticated;;
