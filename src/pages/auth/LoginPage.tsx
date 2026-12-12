@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Mountain, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
@@ -7,6 +7,9 @@ import AuthShell from './AuthShell'
 export default function LoginPage() {
   const { signIn, enabled } = useAuth()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const returnPath = params.get('next') ?? ''
+  const bookingPath = /^\/book\/(hotel|activity|agency|event)\/[a-z0-9-]{1,100}$/.test(returnPath) ? returnPath : '/'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPw, setShowPw] = useState(false)
@@ -23,7 +26,7 @@ export default function LoginPage() {
     try {
       const { error } = await signIn(email.trim(), password)
       if (error) setError(error)
-      else navigate('/')
+      else navigate(bookingPath, { replace: true })
     } catch {
       setError('Unable to sign in. Please try again.')
     } finally {

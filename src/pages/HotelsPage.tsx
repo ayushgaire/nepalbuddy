@@ -47,12 +47,12 @@ export default function HotelsPage() {
     <div className="pt-16">
       <Seo
         title="Where to stay in Nepal"
-        description="Heritage palaces, boutique houses, mountain lodges and wildlife camps across Nepal — book direct with each property."
+        description="Heritage palaces, boutique houses, mountain lodges and wildlife camps across Nepal, with official booking and enquiry links."
       />
       <PageHeader
         eyebrow="Where to stay"
         title="Stays across Nepal"
-        subtitle="Heritage luxury in Kathmandu, lakeside boutiques in Pokhara, and lodges and wildlife camps across the hills and Terai — each booked direct with the property."
+        subtitle="Heritage luxury in Kathmandu, lakeside boutiques in Pokhara, and lodges and wildlife camps across the hills and Terai. Find an official booking page or contact the property directly."
       />
       <div className="container-px py-8">
         <div className="mb-5 flex max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
@@ -144,7 +144,13 @@ export default function HotelsPage() {
                 </p>
                 <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-ink-500 sm:line-clamp-none">{h.description}</p>
                 <div className="mt-4 border-t border-ink-900/5 pt-4 [margin-top:auto]">
-                  <BookingActions info={h} name={h.name} />
+                  <BookingActions
+                    kind="hotel"
+                    slug={h.slug}
+                    info={h}
+                    name={h.name}
+                    label={h.bookingAction === 'Request a stay' ? 'Request on provider website' : h.bookingAction}
+                  />
                 </div>
               </div>
             </div>
@@ -153,8 +159,8 @@ export default function HotelsPage() {
         )}
 
         <p className="mt-6 text-xs text-ink-400">
-          Details are provider-published and were checked on 7 December 2026. Prices, availability and
-          seasonal rates are confirmed directly with each property — NepalBuddy takes no payment.
+          Details are provider-published and were checked on 7 December 2026. Providers confirm prices, availability, and reservations.
+          Any payment is arranged with the property.
         </p>
 
         <SectionCallout

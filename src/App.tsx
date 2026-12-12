@@ -1,3 +1,4 @@
+import { BookingListingsProvider } from '@/context/BookingListings'
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { AuthProvider } from '@/context/AuthContext'
@@ -36,6 +37,8 @@ const ConditionsPage = lazy(() => import('@/pages/ConditionsPage'))
 // Dev-only: the Phase 1 hero concept comparison lab. Excluded from production builds.
 const HeroLab = import.meta.env.DEV ? lazy(() => import('@/pages/dev/HeroLab')) : null
 
+const ProviderBookingPage = lazy(() => import('@/pages/ProviderBookingPage'))
+
 function RouteFallback() {
   return (
     <div className="grid min-h-[60vh] place-items-center text-sm text-ink-400" aria-busy="true">
@@ -48,37 +51,40 @@ export default function App() {
   return (
     <AuthProvider>
       <WishlistProvider>
-        <LoadingSplash />
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/explore" element={<ExplorePage />} />
-              <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
-              <Route path="/agencies" element={<AgenciesPage />} />
-              <Route path="/hotels" element={<HotelsPage />} />
-              <Route path="/activities" element={<ActivitiesPage />} />
-              <Route path="/permits" element={<PermitsPage />} />
-              <Route path="/search" element={<SearchPage />} />
-              <Route path="/saved" element={<SavedPage />} />
-              <Route path="/plan" element={<PlanPage />} />
-              <Route path="/trips" element={<TripsPage />} />
-              <Route path="/trips/:id" element={<TripBuilderPage />} />
-              <Route path="/trip/:token" element={<SharedTripPage />} />
-              <Route path="/account" element={<AccountPage />} />
-              <Route path="/business" element={<BusinessPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-              <Route path="/conditions" element={<ConditionsPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-            {HeroLab && <Route path="/dev/heroes" element={<HeroLab />} />}
-            <Route path="/auth/login" element={<LoginPage />} />
-            <Route path="/auth/register" element={<RegisterPage />} />
-            <Route path="/auth/forgot" element={<ForgotPasswordPage />} />
-            <Route path="/auth/reset" element={<ResetPasswordPage />} />
-          </Routes>
-        </Suspense>
+        <BookingListingsProvider>
+          <LoadingSplash />
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/explore" element={<ExplorePage />} />
+                <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
+                <Route path="/agencies" element={<AgenciesPage />} />
+                <Route path="/hotels" element={<HotelsPage />} />
+                <Route path="/activities" element={<ActivitiesPage />} />
+                <Route path="/book/:kind/:slug" element={<ProviderBookingPage />} />
+                <Route path="/permits" element={<PermitsPage />} />
+                <Route path="/search" element={<SearchPage />} />
+                <Route path="/saved" element={<SavedPage />} />
+                <Route path="/plan" element={<PlanPage />} />
+                <Route path="/trips" element={<TripsPage />} />
+                <Route path="/trips/:id" element={<TripBuilderPage />} />
+                <Route path="/trip/:token" element={<SharedTripPage />} />
+                <Route path="/account" element={<AccountPage />} />
+                <Route path="/business" element={<BusinessPage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="/conditions" element={<ConditionsPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
+              {HeroLab && <Route path="/dev/heroes" element={<HeroLab />} />}
+              <Route path="/auth/login" element={<LoginPage />} />
+              <Route path="/auth/register" element={<RegisterPage />} />
+              <Route path="/auth/forgot" element={<ForgotPasswordPage />} />
+              <Route path="/auth/reset" element={<ResetPasswordPage />} />
+            </Routes>
+          </Suspense>
+        </BookingListingsProvider>
       </WishlistProvider>
     </AuthProvider>
   )

@@ -1,3 +1,4 @@
+import BookingListingsPanel from './BookingListingsPanel'
 import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { Inbox, Store, ShieldCheck, Plus, Trash2, Check, X, RefreshCw } from 'lucide-react'
@@ -23,7 +24,7 @@ const input =
 
 export default function AdminPage() {
   const { user, loading, isAdmin } = useAuth()
-  const [tab, setTab] = useState<'inquiries' | 'providers'>('inquiries')
+  const [tab, setTab] = useState<'inquiries' | 'providers' | 'bookings'>('inquiries')
 
   if (loading) return <div className="container-px py-24 text-center text-ink-400">Loading…</div>
   if (!user) return <Navigate to="/auth/login" replace />
@@ -41,11 +42,12 @@ export default function AdminPage() {
         <ShieldCheck size={22} className="text-brand-600" />
         <h1 className="font-display text-2xl font-bold text-ink-900">Admin</h1>
       </div>
-      <div className="mt-6 flex gap-2 border-b border-ink-900/10">
+      <div className="mt-6 flex flex-wrap gap-2 border-b border-ink-900/10">
         <TabBtn active={tab === 'inquiries'} onClick={() => setTab('inquiries')} icon={Inbox} label="Inquiries" />
         <TabBtn active={tab === 'providers'} onClick={() => setTab('providers')} icon={Store} label="Providers" />
+        <TabBtn active={tab === 'bookings'} onClick={() => setTab('bookings')} icon={Check} label="Booking listings" />
       </div>
-      <div className="mt-6">{tab === 'inquiries' ? <InquiriesPanel /> : <ProvidersPanel />}</div>
+      <div className="mt-6">{tab === 'inquiries' ? <InquiriesPanel /> : tab === 'providers' ? <ProvidersPanel /> : <BookingListingsPanel />}</div>
     </div>
   )
 }

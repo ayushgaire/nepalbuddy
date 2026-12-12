@@ -1,4 +1,4 @@
-import { ShieldCheck, Globe, MapPin, ArrowUpRight } from 'lucide-react'
+import { ShieldCheck, MapPin, ArrowUpRight } from 'lucide-react'
 import { agencies, AGENCY_DIRECTORIES, AGENCY_VERIFY_LINKS } from '@/data/agencies'
 import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
@@ -76,11 +76,15 @@ export default function AgenciesPage() {
               <p className="mt-2 text-[13px] leading-relaxed text-ink-500">{a.bestFit}</p>
 
               <div className="mt-4 border-t border-ink-900/5 pt-4">
-                <BookingActions info={a} name={a.name} />
+                <BookingActions
+                  kind="agency"
+                  slug={a.slug}
+                  info={{ ...a, officialUrl: a.website }}
+                  name={a.name}
+                  label={a.slug === 'asian-trekking' || a.slug === '3-sisters-adventure-trekking'
+                    ? 'Request on provider website' : undefined}
+                />
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  <a href={a.website} target="_blank" rel="noopener noreferrer" className={chip}>
-                    <Globe size={12} /> Official site
-                  </a>
                   <a href={a.maps} target="_blank" rel="noopener noreferrer" className={chip}>
                     <MapPin size={12} /> Reviews on Google
                   </a>

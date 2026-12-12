@@ -1,12 +1,13 @@
+import BookingRequests from '@/components/listings/BookingRequests'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import {
   Store, Inbox, Plus, Trash2, RefreshCw, Building2, Clock, CheckCircle2, XCircle,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
-import { INQUIRY_STATUSES, PROVIDER_TYPES, type ProviderType, type Provider } from '@/lib/admin'
+import { INQUIRY_STATUSES, PROVIDER_TYPES, type ProviderType } from '@/lib/admin'
 import {
-  listMyListings, createMyListing, updateMyListing, deleteMyListing,
+  listMyListings, createMyListing, updateMyListing, deleteMyListing, setBookingRequestsEnabled, type BusinessListing,
   listListingInquiries, setListingInquiryStatus,
   EMPTY_LISTING, toListingDraft, type ListingDraft, type ListingInquiry,
 } from '@/lib/business'
@@ -16,7 +17,7 @@ const input =
 
 export default function BusinessPage() {
   const { user, loading, isBusiness, isAdmin } = useAuth()
-  const [tab, setTab] = useState<'listings' | 'inquiries'>('listings')
+  const [tab, setTab] = useState<'listings' | 'inquiries' | 'bookings'>('listings')
 
   if (loading) return <div className="container-px py-24 text-center text-ink-400">Loading…</div>
   if (!user) return <Navigate to="/auth/login" replace />
@@ -32,11 +33,12 @@ export default function BusinessPage() {
         List your agency, hotel or activity and manage the booking requests travellers send you.
       </p>
 
-      <div className="mt-6 flex gap-2 border-b border-ink-900/10">
+      <div className="mt-6 flex flex-wrap gap-2 border-b border-ink-900/10">
         <TabBtn active={tab === 'listings'} onClick={() => setTab('listings')} icon={Store} label="My listings" />
         <TabBtn active={tab === 'inquiries'} onClick={() => setTab('inquiries')} icon={Inbox} label="Inquiries" />
+        <TabBtn active={tab === 'bookings'} onClick={() => setTab('bookings')} icon={CheckCircle2} label="Bookings" />
       </div>
-      <div className="mt-6">{tab === 'listings' ? <ListingsPanel /> : <InquiriesPanel />}</div>
+      <div className="mt-6">{tab === 'listings' ? <ListingsPanel /> : tab === 'inquiries' ? <InquiriesPanel /> : <BookingRequests key={user.id} userId={user.id} inbox />}</div>
     </div>
   )
 }
@@ -61,7 +63,7 @@ function BusinessOnly() {
 /* ── Listings ─────────────────────────────────────────────────────────────── */
 function ListingsPanel() {
   const { user } = useAuth()
-  const [rows, setRows] = useState<Provider[]>([])
+  const [rows, setRows] = useState<BusinessListing[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [editing, setEditing] = useState<{ id?: string; draft: ListingDraft } | null>(null)
@@ -90,6 +92,12 @@ function ListingsPanel() {
     if (error) return setError(error)
     setEditing(null)
     void load()
+  }
+
+  async function toggleBookings(listing: BusinessListing) {
+    const result = await setBookingRequestsEnabled(listing.id, !listing.booking_requests_enabled)
+    if (result.error) setError(result.error)
+    else void load()
   }
 
   async function remove(id: string) {
@@ -147,6 +155,11 @@ function ListingsPanel() {
               </div>
               <div className="flex items-center gap-2">
                 <OwnerStatus status={p.status} />
+                {p.status === 'verified' && p.type !== 'transport' && p.booking_requests_enabled !== undefined && (
+                  <button type="button" className="btn-ghost text-xs" onClick={() => void toggleBookings(p)}>
+                    {p.booking_requests_enabled ? 'Pause new bookings' : 'Accept booking requests'}
+                  </button>
+                )}
                 <button onClick={() => setEditing({ id: p.id, draft: toListingDraft(p) })} className="btn-ghost text-xs">
                   Edit
                 </button>

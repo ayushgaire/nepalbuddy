@@ -1,3 +1,4 @@
+import BookingRequests from '@/components/listings/BookingRequests'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Shield, LogOut, Trash2, Check, Map, ChevronRight, Building2 } from 'lucide-react'
@@ -179,9 +180,13 @@ export default function AccountPage() {
         </form>
       </section>
 
-      {/* Booking requests */}
+      <div className="mt-5">
+        <BookingRequests key={user.id} userId={user.id} />
+      </div>
+
+      {/* Trip enquiries */}
       <section className="mt-5 rounded-2xl border border-ink-900/10 bg-white p-6">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-ink-500">Your booking requests</h2>
+        <h2 className="text-sm font-bold uppercase tracking-wide text-ink-500">Your trip enquiries</h2>
         {inquiries.length === 0 ? (
           <p className="mt-3 text-sm text-ink-400">
             No requests yet. Send one from any destination or your trip plan.
