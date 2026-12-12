@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, ChevronLeft, ChevronRight } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { askNepal, ASK_EXAMPLES, type AskResult, type AskFollowup } from '@/lib/search'
 import AskBar, { AskExamples } from '@/components/ask/AskBar'
 import AskResultBoard from '@/components/ask/AskResultBoard'
@@ -19,7 +19,9 @@ import HeroPlaceMap from '@/components/home/HeroPlaceMap'
 
    everest-base-camp stays first so index.html's LCP preload still applies. */
 
-const ROTATE_MS = 14000
+// Auto-advance only — no visible controls or counter, so the slideshow just
+// drifts through places without ever announcing how many there are.
+const ROTATE_MS = 7000
 
 function usePrefersReducedMotion(): boolean {
   const [reduce, setReduce] = useState(false)
@@ -127,12 +129,13 @@ function HeroStage({
       />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-ink/25" />
 
-      {/* Location chip — names the place and opens the map on tap. */}
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+      {/* Location chip — names the place and opens the map on tap. Sits above
+          the rising Ask sheet, which overlaps the photo's lower edge. */}
+      <div className="absolute inset-x-0 bottom-0 flex items-end p-4 pb-9 sm:p-5 sm:pb-11">
         <button
           type="button"
           onClick={() => onOpen(current)}
-          className="group/chip inline-flex max-w-[78%] items-center gap-2.5 rounded-full bg-ink/55 py-2 pl-3 pr-4 text-left ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="group/chip inline-flex max-w-[82%] items-center gap-2.5 rounded-full bg-ink/55 py-2 pl-3 pr-4 text-left ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           aria-label={`${current.shortName ?? current.name}, ${current.region} — see location and nearby places on the map`}
         >
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500 text-white">
@@ -147,30 +150,6 @@ function HeroStage({
             </span>
           </span>
         </button>
-
-        {places.length > 1 && !slim && (
-          <div className="flex shrink-0 items-center gap-2">
-            <span className="hidden rounded-full bg-ink/50 px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-white/80 ring-1 ring-inset ring-white/15 backdrop-blur sm:inline">
-              {i + 1} / {places.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => go(i - 1)}
-              aria-label="Previous place"
-              className="grid h-9 w-9 place-items-center rounded-full bg-ink/55 text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/70 active:scale-95"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(i + 1)}
-              aria-label="Next place"
-              className="grid h-9 w-9 place-items-center rounded-full bg-ink/55 text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/70 active:scale-95"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        )}
       </div>
     </div>
   )
@@ -200,9 +179,14 @@ export default function AskNepalHero() {
     <section aria-label="Ask Nepal">
       <HeroStage places={places} slim={!!result} onOpen={setOpenPlace} />
 
-      {/* The Ask box lives just under the photo, so the image reads clearly first. */}
-      <div ref={askRef} className="bg-paper">
-        <div className="mx-auto w-full max-w-3xl px-4 py-7 sm:px-6 sm:py-9">
+      {/* The Ask section rises over the photo's lower edge as a rounded sheet, so
+          the image flows straight into the question box rather than reading as a
+          separate block below a gap. */}
+      <div
+        ref={askRef}
+        className="relative z-10 -mt-6 rounded-t-[1.75rem] bg-paper sm:-mt-8 sm:rounded-t-[2.25rem]"
+      >
+        <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-8 sm:px-6 sm:pt-8 sm:pb-10">
           {!result && (
             <div className="mb-4 text-center">
               <h1
