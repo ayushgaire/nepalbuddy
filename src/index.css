@@ -175,6 +175,24 @@
 .nb-hash-flash {
   animation: nb-hash-flash 2s ease-out;
 }
+
+/* Hero slideshow — a slow crossfade as verified places rotate. */
+@keyframes nb-hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.nb-hero-fade {
+  animation: nb-hero-fade 950ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-hero-fade {
+    animation: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .nb-hash-flash {
     animation: none;
