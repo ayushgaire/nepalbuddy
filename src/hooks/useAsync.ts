@@ -4,6 +4,8 @@ export interface AsyncState<T> {
   data: T | null
   loading: boolean
   error: boolean
+  /** Epoch ms of the last successful fetch, or null until one succeeds. */
+  fetchedAt: number | null
   reload: () => void
 }
 
@@ -16,6 +18,7 @@ export function useAsync<T>(fetcher: () => Promise<T>, refreshMs = 0): AsyncStat
   const [data, setData] = useState<T | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
+  const [fetchedAt, setFetchedAt] = useState<number | null>(null)
   const fetcherRef = useRef(fetcher)
   fetcherRef.current = fetcher
 
@@ -25,6 +28,7 @@ export function useAsync<T>(fetcher: () => Promise<T>, refreshMs = 0): AsyncStat
     try {
       const d = await fetcherRef.current()
       setData(d)
+      setFetchedAt(Date.now())
     } catch {
       setError(true)
     } finally {
@@ -39,7 +43,10 @@ export function useAsync<T>(fetcher: () => Promise<T>, refreshMs = 0): AsyncStat
       setError(false)
       try {
         const d = await fetcherRef.current()
-        if (alive) setData(d)
+        if (alive) {
+          setData(d)
+          setFetchedAt(Date.now())
+        }
       } catch {
         if (alive) setError(true)
       } finally {
@@ -59,5 +66,5 @@ export function useAsync<T>(fetcher: () => Promise<T>, refreshMs = 0): AsyncStat
     }
   }, [refreshMs])
 
-  return { data, loading, error, reload: run }
+  return { data, loading, error, fetchedAt, reload: run }
 }
