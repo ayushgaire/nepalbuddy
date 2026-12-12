@@ -410,7 +410,7 @@ function Experiences() {
                 <p className="text-[13px] font-bold text-ink">{act.operator}</p>
                 <p className="mt-1 inline-flex items-center gap-1 text-[12px] text-faint"><MapPin size={12} /> {act.location}</p>
                 <div className="mt-4 border-t border-line pt-4 [margin-top:auto]">
-                  <BookingActions info={act} name={`${act.name} — ${act.operator}`} />
+                  <BookingActions kind="activity" slug={act.slug} info={act} name={`${act.name} — ${act.operator}`} />
                 </div>
               </div>
             </li>

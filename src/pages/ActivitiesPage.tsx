@@ -1,4 +1,4 @@
-import ProviderBooking, { ACTIVITY_TYPES } from '@/components/listings/ProviderBooking'
+import { formatEventSession, useBookingListings } from '@/context/BookingListings'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MapPin, Search as SearchIcon, X } from 'lucide-react'
@@ -12,6 +12,8 @@ import BookingActions from '@/components/listings/BookingActions'
 import SectionCallout from '@/components/listings/SectionCallout'
 
 export default function ActivitiesPage() {
+  const { listings } = useBookingListings()
+  const events = listings.filter((listing) => listing.kind === 'event')
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState(params.get('q') ?? '')
   useEffect(() => setQuery(params.get('q') ?? ''), [params])
@@ -45,7 +47,21 @@ export default function ActivitiesPage() {
         subtitle="Soar over Pokhara, raft the Trishuli, fly the Everest skyline or cook a Newar meal — each run by a named operator you book direct."
       />
       <div className="container-px py-8">
-        <ProviderBooking types={ACTIVITY_TYPES} />
+        {events.length > 0 && (
+          <section className="mb-8" aria-labelledby="events">
+            <h2 id="events" className="mb-3 font-display text-2xl font-bold">Upcoming events</h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {events.map((event) => event.event_start && event.official_url && (
+                <article key={event.slug} className="space-y-2 rounded-2xl border border-ink-900/10 bg-white p-4">
+                  <h3 className="font-semibold">{event.title}</h3>
+                  <p className="text-sm">{event.provider_name} · {formatEventSession(event.event_start)}</p>
+                  <BookingActions kind="event" slug={event.slug} name={event.title}
+                    info={{ bookingKind: 'request', bookingUrl: event.official_url }} label="Open event website" />
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
         <div className="mb-6 flex max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
           <SearchIcon size={18} className="shrink-0 text-ink-400" />
           <input
@@ -105,7 +121,7 @@ export default function ActivitiesPage() {
                 </p>
                 <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-ink-500 sm:line-clamp-none">{act.description}</p>
                 <div className="mt-4 border-t border-ink-900/5 pt-4 [margin-top:auto]">
-                  <BookingActions info={act} name={`${act.name} — ${act.operator}`} />
+                  <BookingActions kind="activity" slug={act.slug} info={act} name={`${act.name} — ${act.operator}`} />
                 </div>
               </div>
             </div>

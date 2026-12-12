@@ -1,4 +1,3 @@
-import ProviderBooking, { HOTEL_TYPES } from '@/components/listings/ProviderBooking'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MapPin, Search as SearchIcon, X } from 'lucide-react'
@@ -56,7 +55,6 @@ export default function HotelsPage() {
         subtitle="Heritage luxury in Kathmandu, lakeside boutiques in Pokhara, and lodges and wildlife camps across the hills and Terai. Find an official booking page or contact the property directly."
       />
       <div className="container-px py-8">
-        <ProviderBooking types={HOTEL_TYPES} />
         <div className="mb-5 flex max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
           <SearchIcon size={18} className="shrink-0 text-ink-400" />
           <input
@@ -147,9 +145,11 @@ export default function HotelsPage() {
                 <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-ink-500 sm:line-clamp-none">{h.description}</p>
                 <div className="mt-4 border-t border-ink-900/5 pt-4 [margin-top:auto]">
                   <BookingActions
+                    kind="hotel"
+                    slug={h.slug}
                     info={h}
                     name={h.name}
-                    label={h.bookingAction ?? (h.bookingKind === 'book' ? 'Open booking page' : 'Contact property')}
+                    label={h.bookingAction === 'Request a stay' ? 'Request on provider website' : h.bookingAction}
                   />
                 </div>
               </div>
@@ -159,7 +159,7 @@ export default function HotelsPage() {
         )}
 
         <p className="mt-6 text-xs text-ink-400">
-          Details are provider-published and were checked on 7 December 2026. The property confirms prices, availability, and reservations.
+          Details are provider-published and were checked on 7 December 2026. Providers confirm prices, availability, and reservations.
           Any payment is arranged with the property.
         </p>
 

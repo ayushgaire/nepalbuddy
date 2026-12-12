@@ -1,3 +1,4 @@
+import { formatEventSession } from '@/context/BookingListings'
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 
@@ -10,7 +11,11 @@ interface BookingRequest {
   guests: number
   details: string
   status: 'pending' | 'confirmed' | 'declined' | 'cancelled'
-  confirmation_details: string | null
+  listing_title: string
+  event_start: string | null
+  reservation_reference: string | null
+  agreed_price: string | null
+  cancellation_terms: string | null
 }
 
 const labels = {
@@ -37,7 +42,7 @@ export default function BookingRequests({ userId, inbox = false }: { userId: str
       try {
         if (!client) throw new Error('No backend')
         const query = client.from('booking_requests').select(
-          'id, provider_name, guest_email, start_date, end_date, guests, details, status, confirmation_details',
+          'id, provider_name, guest_email, start_date, end_date, guests, details, status, listing_title, event_start, reservation_reference, agreed_price, cancellation_terms',
         )
         if (inbox) {
           const { data, error } = await client.from('providers').select('id').eq('owner_id', userId)
@@ -63,13 +68,16 @@ export default function BookingRequests({ userId, inbox = false }: { userId: str
     return () => { active = false }
   }, [userId, inbox, revision])
 
-  async function decide(id: string, status: BookingRequest['status'], details?: string) {
+  async function decide(id: string, status: Exclude<BookingRequest['status'], 'pending'>, values?: FormData) {
     if (!supabase || busy) return
     setBusy(true)
     setError('')
     try {
       const { error } = await supabase.rpc('decide_provider_booking', {
-        p_id: id, p_status: status, p_confirmation_details: details ?? null,
+        p_id: id, p_status: status,
+        p_reference: values?.get('reference') ?? null,
+        p_price: values?.get('price') ?? null,
+        p_terms: values?.get('terms') ?? null,
       })
       if (error) throw error
       setConfirming(null)
@@ -94,12 +102,19 @@ export default function BookingRequests({ userId, inbox = false }: { userId: str
         <ul className="mt-3 divide-y divide-ink-900/10">
           {rows.map((row) => (
             <li key={row.id} className="space-y-2 py-3 text-sm">
-              <p className="font-semibold">{row.provider_name} · {labels[row.status]}</p>
-              <p>{row.start_date}{row.end_date && ` to ${row.end_date}`} · {row.guests} guests</p>
+              <p className="font-semibold">{row.listing_title} · {labels[row.status]}</p>
+              <p>{row.provider_name}</p>
+              <p>{row.event_start ? formatEventSession(row.event_start) : row.start_date}{row.end_date && ` to ${row.end_date}`} · {row.guests} guests</p>
               <p className="break-words">{row.details}</p>
               <p className="break-all text-xs text-ink-600">Reference {row.id}</p>
               {inbox && <a className="break-all underline" href={`mailto:${encodeURIComponent(row.guest_email)}`}>{row.guest_email}</a>}
-              {row.confirmation_details && <p className="whitespace-pre-wrap break-words">{row.confirmation_details}</p>}
+              {row.status === 'confirmed' && (
+                <dl className="space-y-1 break-words">
+                  <div><dt className="font-semibold">Provider reservation reference</dt><dd>{row.reservation_reference}</dd></div>
+                  <div><dt className="font-semibold">Agreed price</dt><dd>{row.agreed_price}</dd></div>
+                  <div><dt className="font-semibold">Cancellation terms</dt><dd className="whitespace-pre-wrap">{row.cancellation_terms}</dd></div>
+                </dl>
+              )}
               {row.status === 'pending' && (
                 inbox ? (
                   <div className="space-y-2">
@@ -110,10 +125,16 @@ export default function BookingRequests({ userId, inbox = false }: { userId: str
                     {confirming === row.id && (
                       <form className="space-y-2" onSubmit={(event) => {
                         event.preventDefault()
-                        void decide(row.id, 'confirmed', String(new FormData(event.currentTarget).get('confirmation')))
+                        void decide(row.id, 'confirmed', new FormData(event.currentTarget))
                       }}>
-                        <label className="block">Reservation reference, agreed price and cancellation terms
-                          <textarea name="confirmation" required maxLength={500} className="block w-full rounded-lg border border-ink-900/20 p-2" />
+                        <label className="block">Reservation reference
+                          <input name="reference" required maxLength={120} className="block w-full rounded-lg border border-ink-900/20 p-2" />
+                        </label>
+                        <label className="block">Agreed price and currency
+                          <input name="price" required maxLength={120} className="block w-full rounded-lg border border-ink-900/20 p-2" />
+                        </label>
+                        <label className="block">Cancellation terms
+                          <textarea name="terms" required maxLength={500} className="block w-full rounded-lg border border-ink-900/20 p-2" />
                         </label>
                         <label className="flex items-start gap-2">
                           <input type="checkbox" required />
