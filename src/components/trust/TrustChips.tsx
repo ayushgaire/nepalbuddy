@@ -1,6 +1,6 @@
 import { BadgeCheck, CircleHelp, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { formatVerified, VERIFIED_EXPLAINER, NO_VERIFIED_ANSWER } from '@/lib/trust'
+import { formatVerifiedRelative, VERIFIED_EXPLAINER, NO_VERIFIED_ANSWER } from '@/lib/trust'
 
 /* ─────────────────────────────────────────────────────────────────────────
    The trust primitives. One small family that makes the product's honesty
@@ -21,7 +21,7 @@ export function Verified({
   label?: string
   className?: string
 }) {
-  const when = formatVerified(date)
+  const when = formatVerifiedRelative(date)
   return (
     <span
       className={cn(
