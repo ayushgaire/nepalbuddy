@@ -579,6 +579,4 @@ export const ASK_EXAMPLES: string[] = [
   'A calm week near Pokhara under $40/day',
   "What's good to trek right now?",
   'Sacred sites in Kathmandu Valley',
-  'Wildlife and jungle in the Terai',
-  'Hidden lakes off the beaten path',
 ]
