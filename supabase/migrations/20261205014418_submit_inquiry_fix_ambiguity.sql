@@ -1,8 +1,3 @@
--- Anonymous-friendly inquiry submission. SECURITY DEFINER so a guest can insert
--- and receive their reference number back (guests have no SELECT policy on
--- inquiries). Enforces consent + basic server-side validation + a light
--- same-email rate limit. #variable_conflict use_column resolves the RETURNING
--- names against the table columns.
 create or replace function public.submit_inquiry(
   p_name          text,
   p_email         text,
@@ -52,7 +47,4 @@ begin
           p_travel_date, p_party_size, nullif(btrim(coalesce(p_message, '')), ''), true)
   returning inquiries.reference, inquiries.id, inquiries.created_at;
 end;
-$$;
-
-revoke all on function public.submit_inquiry(text,text,boolean,text,text,text,uuid,text,date,integer,text) from public, anon, authenticated;
-grant execute on function public.submit_inquiry(text,text,boolean,text,text,text,uuid,text,date,integer,text) to anon, authenticated;
+$$;;

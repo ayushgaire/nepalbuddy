@@ -86,6 +86,8 @@ create trigger providers_set_updated_at before update on public.providers
   for each row execute function public.set_updated_at();
 
 -- anyone may read only verified providers; admins manage everything
+create policy "providers_public_verified" on public.providers
+  for select to anon, authenticated using (status = 'verified' or public.is_admin());
 create policy "providers_admin_write" on public.providers
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
@@ -137,3 +139,4 @@ create policy "inquiries_select_own_or_admin" on public.inquiries
   for select to authenticated using (auth.uid() = user_id or public.is_admin());
 create policy "inquiries_admin_update" on public.inquiries
   for update to authenticated using (public.is_admin()) with check (public.is_admin());
+;
