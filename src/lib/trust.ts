@@ -17,6 +17,29 @@ export function formatVerified(iso: string = CATALOG_VERIFIED_ISO): string {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
+/**
+ * Honest relative age of the catalogue check, e.g. "today", "yesterday",
+ * "4 days ago". Falls back to the absolute date once it is over two weeks old.
+ * Day granularity on purpose: catalogue facts are human-checked on a date, so a
+ * finer "seconds ago" would imply a freshness that never happened. Live readings
+ * that really are fetched each visit (e.g. weather) carry their own stamp.
+ */
+export function formatVerifiedRelative(
+  iso: string = CATALOG_VERIFIED_ISO,
+  now: Date = new Date(),
+): string {
+  const d = new Date(iso + 'T00:00:00')
+  if (Number.isNaN(d.getTime())) return iso
+  const dayMs = 86_400_000
+  const checked = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
+  const days = Math.round((today - checked) / dayMs)
+  if (days <= 0) return 'today'
+  if (days === 1) return 'yesterday'
+  if (days <= 14) return `${days} days ago`
+  return formatVerified(iso)
+}
+
 /** One honest sentence for the Verified chip's tooltip / aria description. */
 export const VERIFIED_EXPLAINER =
   'Drawn from NepalBuddy’s own catalogue, last checked ' +
