@@ -5,6 +5,7 @@ import { goodRightNow } from '@/lib/search'
 import AskCard from '@/components/ask/AskCard'
 import DiscoveryRail from '@/components/discovery/DiscoveryRail'
 import { Verified } from '@/components/trust/TrustChips'
+import LiveNepalNow from '@/components/home/LiveNepalNow'
 
 /* ── "Nepal right now" — the slim trust strip beneath the hero (strategy §7 hybrid) ──
    Leads with the honest live state: how many catalogue places are in their best
@@ -53,6 +54,8 @@ export default function NepalRightNow() {
             ))}
           </div>
         </div>
+
+        <LiveNepalNow />
 
         <DiscoveryRail
           className="mt-6"
