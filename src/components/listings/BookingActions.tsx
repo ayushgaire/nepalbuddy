@@ -12,7 +12,15 @@ const chip =
  * stay, activity and agency listing. For bookingKind 'request' it shows a short note
  * ("Booking request" / "Confirm with the provider") under the button.
  */
-export default function BookingActions({ info, name }: { info: BookingInfo; name: string }) {
+export default function BookingActions({
+  info,
+  name,
+  label = 'Direct Book',
+}: {
+  info: BookingInfo
+  name: string
+  label?: string
+}) {
   const note = info.bookingKind === 'request' ? info.bookingNote ?? 'Confirm with the provider' : null
   const hasContacts = Boolean(info.phones?.length || info.whatsapp || info.email || info.officialUrl)
 
@@ -22,10 +30,10 @@ export default function BookingActions({ info, name }: { info: BookingInfo; name
         href={info.bookingUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Direct Book — ${name}`}
-        className="btn-primary flex w-full items-center justify-center gap-1.5 whitespace-nowrap py-2.5 text-[13px] sm:text-sm"
+        aria-label={`${label} — ${name}`}
+        className="btn-primary flex w-full items-center justify-center gap-1.5 px-2 py-2.5 text-center text-[13px] sm:text-sm"
       >
-        Direct Book <ExternalLink size={14} />
+        <span>{label}</span> <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
       </a>
       {note && <p className="mt-1.5 text-center text-[11px] font-semibold text-ink-400">{note}</p>}
 

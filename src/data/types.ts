@@ -100,6 +100,7 @@ export type StayCategory =
   | 'Lodges & camps'
 
 export interface Hotel extends BookingInfo {
+  bookingAction?: 'Request a stay' | 'View property site'
   slug: string
   name: string
   location: string
