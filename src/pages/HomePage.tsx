@@ -5,15 +5,16 @@ import {
   Gauge, Heart, SlidersHorizontal, X, ChevronDown, ChevronLeft, ChevronRight,
   MapPin, ExternalLink,
 } from 'lucide-react'
-import { destinations, getDestination } from '@/data/destinations'
+import { destinations } from '@/data/destinations'
 import { activities } from '@/data/activities'
-import type { Activity, Destination, Category } from '@/data/types'
+import type { Activity, Destination } from '@/data/types'
 import AskNepalHero from '@/components/home/AskNepalHero'
 import NepalRightNow from '@/components/home/NepalRightNow'
+import NepalHappeningNow from '@/components/home/NepalHappeningNow'
 import DiscoveryRail from '@/components/discovery/DiscoveryRail'
 import SmartImage from '@/components/SmartImage'
 import BookingActions from '@/components/listings/BookingActions'
-import { photo, categoryGradient, localImage } from '@/lib/images'
+import { photo, categoryGradient } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { useWishlist } from '@/context/WishlistContext'
 import Seo from '@/components/Seo'
@@ -27,7 +28,7 @@ import {
 const ALL_TREKS = destinations.filter((d) => d.category === 'Treks')
 
 /* The home page, thinned to a clear spine (brief §E):
-   ask → right-now → find your trek → beyond the peaks → experiences → plan.
+   ask → right-now → find your trek → what's happening → experiences → plan.
    One primary action up top, real hierarchy, fewer repeated card rows. */
 export default function HomePage() {
   return (
@@ -36,7 +37,7 @@ export default function HomePage() {
       <AskNepalHero />
       <NepalRightNow />
       <FindYourTrek />
-      <BeyondThePeaks />
+      <NepalHappeningNow />
       <Experiences />
       <PlanYourTrip />
     </div>
@@ -321,57 +322,6 @@ function TrekCard({ dest }: { dest: Destination }) {
           </span>
         )}
       </div>
-    </article>
-  )
-}
-
-/* ───────────── Beyond the peaks — one rail replacing the old wildlife + lakes rows ─────────────
-   The non-mountain Nepal in a single compact rail: jungle parks and still-water lakes. */
-const BEYOND_SLUGS = [
-  'chitwan-national-park', 'phewa-lake', 'bardia-national-park', 'begnas-lake',
-  'rara-lake', 'koshi-tappu',
-]
-
-function BeyondThePeaks() {
-  const places = BEYOND_SLUGS.map(getDestination).filter((d): d is Destination => Boolean(d))
-  return (
-    <section className="pb-14 sm:pb-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <DiscoveryRail
-          kicker="The other side of Nepal"
-          title="Beyond the peaks"
-          to="/explore"
-          cta="Browse everything"
-          ariaLabel="Jungle parks and lakes"
-        >
-          {places.map((d) => (
-            <li key={d.slug} className="w-[72%] shrink-0 snap-start sm:w-[300px]">
-              <PlaceCard dest={d} />
-            </li>
-          ))}
-        </DiscoveryRail>
-      </div>
-    </section>
-  )
-}
-
-function PlaceCard({ dest }: { dest: Destination }) {
-  const src = localImage(dest.slug)
-  const gradientCat: Category = dest.category
-  return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-token-xl border border-line bg-surface transition hover:-translate-y-1 hover:shadow-lift">
-      <Link to={`/destinations/${dest.slug}`} aria-label={`${dest.name} — view guide`} className="absolute inset-0 z-10" />
-      <div className="relative aspect-[16/10] overflow-hidden" style={{ backgroundImage: categoryGradient(gradientCat) }}>
-        {src && (
-          <img src={src} alt={dest.name} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105" />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-4">
-          <h3 className="text-[17px] font-bold leading-tight text-white drop-shadow">{dest.shortName ?? dest.name}</h3>
-          <p className="mt-0.5 text-[12.5px] font-medium text-white/80">{dest.region}</p>
-        </div>
-      </div>
-      <p className="flex-1 p-4 text-[13.5px] leading-relaxed text-muted">{dest.tagline}</p>
     </article>
   )
 }
