@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Mountain } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
+import PasswordField from './PasswordField'
 
 export default function ResetPasswordPage() {
   const { updatePassword, enabled } = useAuth()
@@ -27,40 +28,38 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <AuthShell title="Choose a new password" subtitle="Enter a new password for your account.">
+    <AuthShell title="Choose a new password" subtitle="Open this page from the reset link in your email.">
       {!enabled && (
         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-          Password reset runs once Supabase is connected.
+          Password reset is unavailable right now. Please try again later.
         </div>
       )}
       <form onSubmit={submit} className="space-y-3">
-        <input
-          type="password"
+        <PasswordField
+          label="New password"
+          hint="At least 6 characters"
+          name="password"
+          autoComplete="new-password"
           required
           minLength={6}
-          placeholder="New password (min 6 chars)"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="nb-auth"
         />
-        <input
-          type="password"
+        <PasswordField
+          label="Password confirmation"
+          name="confirm"
+          autoComplete="new-password"
           required
           minLength={6}
-          placeholder="Confirm new password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
-          className="nb-auth"
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button type="submit" disabled={busy} className="btn-primary w-full py-3">
+        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+        <button type="submit" disabled={busy || !enabled} className="btn-primary w-full py-3">
           {busy ? 'Saving…' : 'Update password'}
         </button>
       </form>
-      <p className="mt-4 text-center text-xs text-ink-400">
-        Open this page from the reset link in your email so your account is recognised.
-      </p>
-      <Link to="/auth/login" className="mt-3 block text-center text-sm text-ink-400 hover:text-ink-600">
+      <Link to="/auth/login" className="mt-4 block py-1 text-center text-sm font-semibold text-brand-600 hover:text-brand-700">
         Back to sign in
       </Link>
       <span className="pointer-events-none absolute left-6 top-6 flex items-center gap-1.5 text-sm font-extrabold">

@@ -25,11 +25,11 @@ export default function ForgotPasswordPage() {
     <AuthShell title="Reset your password" subtitle="We'll email you a secure link to set a new one.">
       {!enabled && (
         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-          Password reset runs once Supabase is connected (add keys to <code>.env.local</code>).
+          Password reset is unavailable right now. Please try again later.
         </div>
       )}
       {done ? (
-        <div className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-700">
+        <div role="status" className="break-words rounded-xl bg-emerald-50 p-4 text-sm text-emerald-700">
           If an account exists for <strong>{email}</strong>, a reset link is on its way. Open it on this device
           to choose a new password.
           <Link to="/auth/login" className="mt-3 block font-semibold underline">
@@ -39,16 +39,24 @@ export default function ForgotPasswordPage() {
       ) : (
         <>
           <form onSubmit={submit} className="space-y-3">
-            <input
-              type="email"
-              required
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="nb-auth"
-            />
-            {error && <p className="text-sm text-red-600">{error}</p>}
-            <button type="submit" disabled={busy} className="btn-primary w-full py-3">
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-ink-600">Email</span>
+              <input
+                type="email"
+                required
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="nb-auth"
+                name="email"
+                autoComplete="email"
+                autoCapitalize="off"
+                spellCheck={false}
+                inputMode="email"
+              />
+            </label>
+            {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+            <button type="submit" disabled={busy || !enabled} className="btn-primary w-full py-3">
               {busy ? 'Sending…' : 'Send reset link'}
             </button>
           </form>

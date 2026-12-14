@@ -19,7 +19,7 @@ export default function DestinationCard({ dest }: { dest: Destination }) {
   return (
     <Link
       to={`/destinations/${dest.slug}`}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <SmartImage
@@ -43,7 +43,7 @@ export default function DestinationCard({ dest }: { dest: Destination }) {
         </h3>
         <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ink-500">{dest.summary}</p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-ink-500">
+        <div className="mb-3 mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-ink-500">
           {dest.durationDays && (
             <span className="inline-flex items-center gap-1">
               <Clock size={13} /> {dest.durationDays}
@@ -56,7 +56,7 @@ export default function DestinationCard({ dest }: { dest: Destination }) {
           )}
         </div>
 
-        <div className="mt-3 flex items-center justify-between border-t border-ink-900/5 pt-3">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-ink-900/5 pt-3">
           {dest.difficulty ? (
             <span className={`text-[12px] font-semibold ${difficultyColor[dest.difficulty] ?? 'text-ink-500'}`}>
               {dest.difficulty}

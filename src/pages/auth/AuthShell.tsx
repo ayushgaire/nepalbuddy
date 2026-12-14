@@ -27,13 +27,13 @@ export default function AuthShell({
       </div>
 
       {/* Form side */}
-      <div className="relative flex items-center justify-center bg-[#faf8f5] px-6 py-16">
-        <div className="w-full max-w-sm">
+      <div className="relative flex min-w-0 items-center justify-center bg-[#faf8f5] px-6 py-16">
+        <div className="w-full min-w-0 max-w-sm break-words">
           <h1 className="font-display text-2xl font-bold text-ink-900">{title}</h1>
           <p className="mt-1.5 text-sm text-ink-500">{subtitle}</p>
           <div className="mt-6">{children}</div>
         </div>
-        <style>{`.nb-auth{width:100%;border-radius:0.75rem;border:1px solid rgba(27,28,32,0.12);background:#fff;padding:0.7rem 0.9rem;font-size:0.9rem;outline:none}.nb-auth:focus{border-color:#ff7e37;box-shadow:0 0 0 3px rgba(200,90,46,0.15)}`}</style>
+        <style>{`.nb-auth{width:100%;border-radius:0.75rem;border:1px solid rgba(27,28,32,0.12);background:#fff;padding:0.7rem 0.9rem;font-size:1rem;outline:none}.nb-auth:focus{border-color:#ff7e37;box-shadow:0 0 0 3px rgba(200,90,46,0.15)}`}</style>
       </div>
     </div>
   )

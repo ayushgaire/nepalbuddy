@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { FileText, Phone, Activity, CloudSun, AlertTriangle, Mountain } from 'lucide-react'
 import { permits } from '@/data/permits'
 import { PageHeader } from './HotelsPage'
@@ -27,8 +29,15 @@ const AMS = [
 ]
 
 export default function PermitsPage() {
+  const { hash, key } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const id = hash === '#safety' ? 'altitude' : hash.slice(1)
+    document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [hash, key])
+
   return (
-    <div className="pt-16">
+    <div className="pt-16 [&_section]:scroll-mt-16">
       <Seo
         title="Permits & traveller info"
         description="Trekking permits and costs, safety contacts and the best seasons for travelling in Nepal."
