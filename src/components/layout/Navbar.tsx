@@ -41,27 +41,29 @@ export default function Navbar() {
         scrolled ? 'shadow-md' : 'shadow-sm',
       )}
     >
-      <nav className="container-px flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="NepalBuddy — home">
-          <LogoMark size={38} />
-          <span className="flex items-end text-[19px] font-extrabold tracking-tight">
+      <nav className="container-px flex h-16 items-center justify-between gap-4 max-[374px]:gap-1 max-[374px]:px-3">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5 max-[374px]:gap-1.5" aria-label="NepalBuddy — home">
+          <LogoMark size={38} className="max-[374px]:max-h-7" />
+          <span className="flex items-end text-[19px] font-extrabold tracking-tight max-[374px]:text-base">
             <span className={onDark ? 'text-white' : 'text-ink-900'}>Nepal</span>
             <span className="text-brand-500">Buddy</span>
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 min-[1200px]:flex">
           {NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
                 cn(
-                  'rounded-full px-3.5 py-2 text-sm font-semibold transition',
+                  'whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition',
                   onDark
                     ? 'text-white/85 hover:bg-white/10 hover:text-white'
-                    : 'text-ink-600 hover:bg-ink-900/5 hover:text-ink-900',
-                  isActive && (onDark ? 'text-white' : 'text-brand-600'),
+                    : isActive
+                      ? 'bg-brand-50 text-brand-700'
+                      : 'text-ink-600 hover:bg-ink-900/5 hover:text-ink-900',
+                  isActive && onDark && 'text-white',
                 )
               }
             >
@@ -97,7 +99,7 @@ export default function Navbar() {
             )}
           </Link>
 
-          <div className="ml-1 hidden items-center gap-2 sm:flex">
+          <div className="ml-1 hidden items-center gap-2 md:flex">
             {user && isBusiness && (
               <Link
                 to="/business"
@@ -136,9 +138,11 @@ export default function Navbar() {
 
           <button
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
+            type="button"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
             className={cn(
-              'grid h-9 w-9 place-items-center rounded-full transition lg:hidden',
+              'grid h-9 w-9 place-items-center rounded-full transition min-[1200px]:hidden',
               onDark ? 'text-white hover:bg-white/10' : 'text-ink-700 hover:bg-ink-900/5',
             )}
           >
@@ -148,16 +152,21 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className={cn('lg:hidden', 'border-t border-ink-900/10 bg-white')}>
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-900/10 bg-white min-[1200px]:hidden">
           <div className="container-px flex flex-col py-3">
             {NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
-                className={cn(
-                  'rounded-lg px-2 py-2.5 text-sm font-semibold',
-                  'text-ink-700 hover:bg-ink-900/5',
-                )}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) =>
+                  cn(
+                    'rounded-lg px-3 py-3 text-sm font-semibold transition',
+                    isActive
+                      ? 'bg-brand-50 text-brand-700'
+                      : 'text-ink-700 hover:bg-ink-900/5',
+                  )
+                }
               >
                 {item.label}
               </NavLink>

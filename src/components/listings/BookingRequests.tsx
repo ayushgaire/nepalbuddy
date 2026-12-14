@@ -1,6 +1,7 @@
 import { formatEventSession } from '@/context/BookingListings'
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import ConfirmAction from './ConfirmAction'
 
 interface BookingRequest {
   id: string
@@ -120,7 +121,15 @@ export default function BookingRequests({ userId, inbox = false }: { userId: str
                   <div className="space-y-2">
                     <div className="flex flex-wrap gap-2">
                       <button type="button" disabled={busy} className="btn-primary" onClick={() => setConfirming(row.id)}>Prepare confirmation</button>
-                      <button type="button" disabled={busy} className="btn-ghost" onClick={() => void decide(row.id, 'declined')}>Decline</button>
+                      <ConfirmAction
+                        question={`Decline the request for “${row.listing_title}” from ${row.guest_email}?`}
+                        confirmLabel="Decline request"
+                        onConfirm={() => decide(row.id, 'declined')}
+                        disabled={busy}
+                        className="btn-ghost"
+                      >
+                        Decline
+                      </ConfirmAction>
                     </div>
                     {confirming === row.id && (
                       <form className="space-y-2" onSubmit={(event) => {
@@ -145,7 +154,15 @@ export default function BookingRequests({ userId, inbox = false }: { userId: str
                     )}
                   </div>
                 ) : (
-                  <button type="button" disabled={busy} className="btn-ghost" onClick={() => void decide(row.id, 'cancelled')}>Cancel request</button>
+                  <ConfirmAction
+                    question={`Cancel your request for “${row.listing_title}” with ${row.provider_name}?`}
+                    confirmLabel="Cancel request"
+                    onConfirm={() => decide(row.id, 'cancelled')}
+                    disabled={busy}
+                    className="btn-ghost"
+                  >
+                    Cancel request
+                  </ConfirmAction>
                 )
               )}
             </li>

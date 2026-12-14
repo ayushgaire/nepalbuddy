@@ -74,10 +74,22 @@ function FindYourTrek() {
   }
 
   const count = (
-    <p className="text-[14px] font-semibold text-muted">
-      <span className="text-ink">{matches.length}</span>{' '}
-      {matches.length === 1 ? 'trek' : 'treks'} match
-    </p>
+    <div className="flex flex-wrap items-center gap-3">
+      <p aria-live="polite" className="text-[14px] font-semibold text-muted">
+        Showing {Math.min(matches.length, 8)} of{' '}
+        <span className="text-ink">{matches.length}</span>{' '}
+        {matches.length === 1 ? 'trek' : 'treks'}
+      </p>
+      {activeCount > 0 && (
+        <button
+          type="button"
+          onClick={resetAll}
+          className="hidden text-[13px] font-semibold text-brand-600 hover:underline sm:inline-flex"
+        >
+          Clear all
+        </button>
+      )}
+    </div>
   )
 
   return (
@@ -280,7 +292,7 @@ function TrekCard({ dest }: { dest: Destination }) {
   const saved = isSaved(dest.slug)
   const cost = money(dest)
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-token-xl border border-line bg-surface transition hover:-translate-y-1 hover:shadow-lift">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-token-xl border border-line bg-surface transition hover:-translate-y-1 hover:shadow-lift">
       <Link to={`/destinations/${dest.slug}`} aria-label={`${dest.name} — view trek`} className="absolute inset-0 z-10" />
       <div className="relative aspect-[4/3] overflow-hidden">
         <img

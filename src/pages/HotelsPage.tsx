@@ -52,37 +52,38 @@ export default function HotelsPage() {
       <PageHeader
         eyebrow="Where to stay"
         title="Stays across Nepal"
-        subtitle="Heritage luxury in Kathmandu, lakeside boutiques in Pokhara, and lodges and wildlife camps across the hills and Terai. Find an official booking page or contact the property directly."
+        subtitle="Find heritage hotels, lakeside stays and mountain lodges. Book or enquire directly with the property."
       />
       <div className="container-px py-8">
-        <div className="mb-5 flex max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
+        <div className="mb-4 flex h-12 max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-white pl-4 pr-1 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
           <SearchIcon size={18} className="shrink-0 text-ink-400" />
           <input
             value={query}
             onChange={(e) => writeQuery(e.target.value)}
-            placeholder="Search stays — name, city, “lodge”, “Pokhara”…"
+            placeholder="Search by name, city or type"
             aria-label="Search stays"
-            className="min-w-0 flex-1 bg-transparent text-[15px] focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => writeQuery('')}
               aria-label="Clear search"
-              className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-ink-400 hover:bg-ink-900/5 hover:text-ink-900"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink-500 hover:bg-ink-900/5 hover:text-ink-900"
             >
               <X size={15} />
             </button>
           )}
         </div>
 
-        <div className="mb-6 flex flex-wrap gap-2">
+        <div role="group" aria-label="Stay category" className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
               key={c}
+              aria-pressed={category === c}
               onClick={() => setCategory(c)}
               className={cn(
-                'rounded-full border px-4 py-2 text-sm font-semibold transition',
+                'rounded-full border px-3 py-2 text-[13px] font-semibold transition sm:px-4 sm:text-sm',
                 category === c
                   ? 'border-brand-500 bg-brand-500 text-white'
                   : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25',
@@ -93,8 +94,11 @@ export default function HotelsPage() {
           ))}
         </div>
 
+        <p role="status" className="my-4 text-sm font-medium text-ink-600">
+          {list.length} {list.length === 1 ? 'stay' : 'stays'}
+        </p>
         {list.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-ink-900/15 p-10 text-center">
+          <div className="break-words rounded-2xl border border-dashed border-ink-900/15 p-6 text-center sm:p-10">
             <p className="text-[15px] font-semibold text-ink-900">
               {query.trim() ? <>No stays matched “{query.trim()}”.</> : 'No stays in this category.'}
             </p>
@@ -109,7 +113,10 @@ export default function HotelsPage() {
               )}
               {category !== 'All' && (
                 <button
-                  onClick={() => setCategory('All')}
+                  onClick={() => {
+                    setCategory('All')
+                    writeQuery('')
+                  }}
                   className="rounded-full bg-ink-900 px-4 py-2 text-[13px] font-bold text-white hover:bg-brand-600"
                 >
                   Show all stays
@@ -118,47 +125,47 @@ export default function HotelsPage() {
             </div>
           </div>
         ) : (
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        <div className="grid gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {list.map((h) => (
             <div
               key={h.slug}
               id={h.slug}
-              className="group flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
+              className="group row-span-3 grid scroll-mt-24 grid-rows-subgrid gap-0 overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
             >
-              <div className="relative aspect-[16/10]">
+              <div className="relative aspect-[2/1] overflow-hidden min-[480px]:aspect-[16/10]">
                 <SmartImage
                   src={h.image}
                   alt={h.name}
                   gradient={categoryGradient('Heritage & Cities')}
                   className="h-full w-full"
-                  imgClassName="transition-transform duration-700 group-hover:scale-105"
+                  imgClassName="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur">
                   {h.category}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col p-3 sm:p-5">
-                <h3 className="text-[15px] font-bold leading-tight text-ink-900 sm:text-base">{h.name}</h3>
-                <p className="mt-1 flex items-center gap-1 text-[13px] text-ink-400 sm:text-sm">
+              <div className="p-4 sm:p-5">
+                <h2 className="font-bold leading-tight text-ink-900">{h.name}</h2>
+                <p className="mt-1 flex items-center gap-1 text-sm text-ink-500">
                   <MapPin size={13} className="shrink-0" /> {h.location}
                 </p>
-                <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-ink-500 sm:line-clamp-none">{h.description}</p>
-                <div className="mt-4 border-t border-ink-900/5 pt-4 [margin-top:auto]">
-                  <BookingActions
-                    kind="hotel"
-                    slug={h.slug}
-                    info={h}
-                    name={h.name}
-                    label={h.bookingAction === 'Request a stay' ? 'Request on provider website' : h.bookingAction}
-                  />
-                </div>
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-600 sm:line-clamp-none">{h.description}</p>
+              </div>
+              <div className="mx-4 border-t border-ink-900/10 py-4 sm:mx-5">
+                <BookingActions
+                  kind="hotel"
+                  slug={h.slug}
+                  info={h}
+                  name={h.name}
+                  label={h.bookingAction === 'Request a stay' ? 'Request on provider website' : h.bookingAction}
+                />
               </div>
             </div>
           ))}
         </div>
         )}
 
-        <p className="mt-6 text-xs text-ink-400">
+        <p className="mt-6 text-xs leading-relaxed text-ink-500">
           Details are provider-published and were checked on 7 December 2026. Providers confirm prices, availability, and reservations.
           Any payment is arranged with the property.
         </p>

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Mountain, Compass, Building2, Eye, EyeOff, Check } from 'lucide-react'
+import { Mountain, Compass, Building2, Check } from 'lucide-react'
 import { useAuth, type AccountType } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
+import PasswordField from './PasswordField'
 
 const ACCOUNT_TYPES: {
   value: AccountType
@@ -10,8 +11,8 @@ const ACCOUNT_TYPES: {
   blurb: string
   icon: typeof Compass
 }[] = [
-  { value: 'traveler', label: 'Traveller', blurb: 'Plan trips, save places, request bookings.', icon: Compass },
-  { value: 'business', label: 'Business', blurb: 'Agency or stay — list and reach travellers.', icon: Building2 },
+  { value: 'traveler', label: 'Traveller', blurb: 'Plan trips, save places and request bookings.', icon: Compass },
+  { value: 'business', label: 'Business', blurb: 'List your agency, hotel or activity.', icon: Building2 },
 ]
 
 export default function RegisterPage() {
@@ -20,7 +21,6 @@ export default function RegisterPage() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [showPw, setShowPw] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -56,12 +56,12 @@ export default function RegisterPage() {
   return (
     <AuthShell
       title="Create your account"
-      subtitle="Save trips and plans as a traveller, or list your agency or stay as a business."
+      subtitle="Choose how you’ll use NepalBuddy."
     >
       {!enabled && (
         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-          Sign-up runs once Supabase is connected (add keys to <code>.env.local</code>). You can use the whole
-          site as a guest meanwhile.
+          Registration is unavailable right now. You can still{' '}
+          <Link to="/" className="font-semibold underline">browse as a guest</Link> and save places on this device.
         </div>
       )}
 
@@ -85,75 +85,70 @@ export default function RegisterPage() {
             {ACCOUNT_TYPES.map(({ value, label, blurb, icon: Icon }) => {
               const active = accountType === value
               return (
-                <button
+                <label
                   key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setAccountType(value)}
                   className={
-                    'rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 ' +
+                    'relative cursor-pointer rounded-xl border p-3 transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-600 ' +
                     (active
                       ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500'
                       : 'border-ink-200 bg-white hover:border-ink-300')
                   }
                 >
-                  <Icon size={18} className={active ? 'text-brand-600' : 'text-ink-400'} />
+                  <input
+                    type="radio"
+                    name="accountType"
+                    value={value}
+                    checked={active}
+                    onChange={() => setAccountType(value)}
+                    className="sr-only"
+                  />
+                  <Icon size={18} aria-hidden="true" className={active ? 'text-brand-600' : 'text-ink-400'} />
+                  {active && <Check size={16} aria-hidden="true" className="absolute right-3 top-3 text-brand-600" />}
                   <span className="mt-1.5 block text-sm font-semibold text-ink-900">{label}</span>
-                  <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-500">{blurb}</span>
-                </button>
+                  <span className="mt-0.5 block text-xs leading-snug text-ink-500">{blurb}</span>
+                </label>
               )
             })}
           </div>
 
           <form onSubmit={submit} className="space-y-3">
-            <input
-              required
-              placeholder={nameLabel}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="nb-auth"
-              aria-label={nameLabel}
-              name="name"
-              autoComplete={accountType === 'business' ? 'organization' : 'name'}
-            />
-            <input
-              type="email"
-              required
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="nb-auth"
-              aria-label="Email"
-              name="email"
-              autoComplete="email"
-              autoCapitalize="off"
-              spellCheck={false}
-              inputMode="email"
-            />
-            <div className="relative">
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-ink-600">{nameLabel}</span>
               <input
-                type={showPw ? 'text' : 'password'}
                 required
-                minLength={6}
-                placeholder="At least 6 characters"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="nb-auth pr-11"
-                aria-label="Password"
-                name="password"
-                autoComplete="new-password"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="nb-auth"
+                name="name"
+                autoComplete={accountType === 'business' ? 'organization' : 'name'}
               />
-              <button
-                type="button"
-                onClick={() => setShowPw((s) => !s)}
-                aria-label={showPw ? 'Hide password' : 'Show password'}
-                aria-pressed={showPw}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 grid h-7 w-7 place-items-center rounded-md text-ink-400 hover:text-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
-              >
-                {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-ink-600">Email</span>
+              <input
+                type="email"
+                required
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="nb-auth"
+                name="email"
+                autoComplete="email"
+                autoCapitalize="off"
+                spellCheck={false}
+                inputMode="email"
+              />
+            </label>
+            <PasswordField
+              label="Password"
+              hint="At least 6 characters"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              name="password"
+              autoComplete="new-password"
+            />
             {error && (
               <p className="text-sm text-red-600" role="alert">
                 {error}

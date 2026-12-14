@@ -103,7 +103,7 @@ function HeroStage({
 
   const stageHeight = slim
     ? 'h-[30vh] min-h-[200px]'
-    : 'h-[66vh] min-h-[440px] lg:max-h-[760px]'
+    : 'h-[44svh] min-h-[280px] sm:h-[66vh] sm:min-h-[440px] lg:max-h-[760px]'
 
   return (
     <div
@@ -195,13 +195,13 @@ export default function AskNepalHero() {
               >
                 Tell us the trip — we’ll answer from real places
               </h1>
-              <p className="mx-auto mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted">
+              <p className="mx-auto mt-3 flex flex-col items-center justify-center gap-2 text-[13px] font-medium text-muted sm:flex-row">
                 <Verified /> Verified places only — no invented answers.
               </p>
             </div>
           )}
 
-          <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" />
+          <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" placeholder="Ask about Nepal" />
 
           {!result && (
             <div className="mt-4 flex flex-col items-center gap-3">

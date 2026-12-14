@@ -1,4 +1,5 @@
 import BookingRequests from '@/components/listings/BookingRequests'
+import ConfirmAction from '@/components/listings/ConfirmAction'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import {
@@ -24,16 +25,16 @@ export default function BusinessPage() {
   if (!isBusiness && !isAdmin) return <BusinessOnly />
 
   return (
-    <div className="container-px mx-auto max-w-5xl py-12">
+    <div className="container-px mx-auto max-w-5xl break-words pb-8 pt-24 sm:pb-12 sm:pt-28">
       <div className="flex items-center gap-2">
-        <Building2 size={22} className="text-brand-600" />
-        <h1 className="font-display text-2xl font-bold text-ink-900">Business dashboard</h1>
+        <Building2 size={22} className="shrink-0 text-brand-600" />
+        <h1 className="font-display text-2xl font-bold text-ink-900 sm:text-3xl">Business dashboard</h1>
       </div>
       <p className="mt-1 text-sm text-ink-500">
         List your agency, hotel or activity and manage the booking requests travellers send you.
       </p>
 
-      <div className="mt-6 flex flex-wrap gap-2 border-b border-ink-900/10">
+      <div role="group" aria-label="Dashboard sections" className="mt-6 grid grid-cols-3 border-b border-ink-900/10 sm:flex sm:gap-2">
         <TabBtn active={tab === 'listings'} onClick={() => setTab('listings')} icon={Store} label="My listings" />
         <TabBtn active={tab === 'inquiries'} onClick={() => setTab('inquiries')} icon={Inbox} label="Inquiries" />
         <TabBtn active={tab === 'bookings'} onClick={() => setTab('bookings')} icon={CheckCircle2} label="Bookings" />
@@ -52,7 +53,7 @@ function BusinessOnly() {
         The dashboard is for agencies, hotels and activity operators. Create a business account to list
         your service and receive booking requests.
       </p>
-      <div className="mt-6 flex justify-center gap-3">
+      <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
         <Link to="/auth/register" className="btn-primary text-sm">Create a business account</Link>
         <Link to="/account" className="btn-ghost text-sm">Back to account</Link>
       </div>
@@ -111,7 +112,7 @@ function ListingsPanel() {
   return (
     <div className="space-y-4">
       {error && <Err msg={error} onRetry={load} />}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-ink-500">
           New and edited listings are reviewed by NepalBuddy before they appear publicly.
         </p>
@@ -136,37 +137,44 @@ function ListingsPanel() {
       )}
 
       {rows.length === 0 && !editing ? (
-        <div className="rounded-xl border border-dashed border-ink-900/15 bg-white p-10 text-center">
+        <div className="rounded-xl border border-dashed border-ink-900/15 bg-white p-6 text-center sm:p-10">
           <Store size={26} className="mx-auto text-ink-300" />
           <p className="mt-3 text-sm font-semibold text-ink-700">No listings yet</p>
-          <p className="mt-1 text-sm text-ink-400">Add your agency, hotel or activity to start receiving requests.</p>
+          <p className="mt-1 text-sm text-ink-500">Add your business name and type to submit your first listing for review.</p>
         </div>
       ) : (
         <div className="space-y-2">
           {rows.map((p) => (
             <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink-900/10 bg-white p-4">
-              <div className="min-w-0">
-                <p className="font-semibold text-ink-900">
-                  {p.name} <span className="text-xs font-normal text-ink-400">· {p.type}</span>
-                </p>
-                <p className="text-xs text-ink-500">
-                  {[p.phone, p.email, p.license_authority].filter(Boolean).join(' · ') || 'no contact yet'}
+              <div className="min-w-0 grow basis-60">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="min-w-0 font-semibold text-ink-900">{p.name}</h2>
+                  <OwnerStatus status={p.status} />
+                </div>
+                <p className="mt-1 text-sm text-ink-500">
+                  {[p.type, p.phone, p.email, p.license_authority].filter(Boolean).join(' · ')}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                <OwnerStatus status={p.status} />
+              <div className="flex flex-wrap items-center gap-2">
                 {p.status === 'verified' && p.type !== 'transport' && p.booking_requests_enabled !== undefined && (
-                  <button type="button" className="btn-ghost text-xs" onClick={() => void toggleBookings(p)}>
+                  <button type="button" className="btn-outline px-3 text-sm" onClick={() => void toggleBookings(p)}>
                     {p.booking_requests_enabled ? 'Pause new bookings' : 'Accept booking requests'}
                   </button>
                 )}
-                <button onClick={() => setEditing({ id: p.id, draft: toListingDraft(p) })} className="btn-ghost text-xs">
+                <button onClick={() => setEditing({ id: p.id, draft: toListingDraft(p) })} aria-label={`Edit ${p.name}`} className="btn-ghost px-3 text-sm">
                   Edit
                 </button>
                 {p.status !== 'verified' && (
-                  <button onClick={() => remove(p.id)} title="Delete" className="grid h-8 w-8 place-items-center rounded-full text-red-500 hover:bg-red-50">
+                  <ConfirmAction
+                    question={`Permanently delete the listing for “${p.name}”?`}
+                    confirmLabel="Delete listing"
+                    onConfirm={() => remove(p.id)}
+                    aria-label={`Delete ${p.name}`}
+                    title="Delete"
+                    className="grid h-11 w-11 place-items-center rounded-full text-red-600 hover:bg-red-50"
+                  >
                     <Trash2 size={15} />
-                  </button>
+                  </ConfirmAction>
                 )}
               </div>
             </div>
@@ -189,10 +197,11 @@ function ListingForm({
   const set = (k: keyof ListingDraft, v: string) => onChange({ ...value, [k]: v })
   return (
     <div className="rounded-xl border border-brand-200 bg-brand-50/30 p-4">
-      <p className="mb-3 text-sm font-semibold text-ink-800">{isNew ? 'New listing' : 'Edit listing'}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <h2 className="font-semibold text-ink-900">{isNew ? 'New listing' : 'Edit listing'}</h2>
+      <p className="mt-1 text-sm text-ink-600">Enter a business name and choose a type. Other fields are optional.</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <L label="Business name">
-          <input className={input} value={value.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g. Himalayan Trails Pvt. Ltd." />
+          <input className={input} required value={value.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g. Himalayan Trails Pvt. Ltd." />
         </L>
         <L label="Type">
           <select className={input} value={value.type} onChange={(e) => set('type', e.target.value as ProviderType)}>
@@ -209,13 +218,13 @@ function ListingForm({
         <L label="Licence no."><input className={input} value={value.license_no} onChange={(e) => set('license_no', e.target.value)} placeholder="e.g. tourism board reg." /></L>
         <L label="Licence authority"><input className={input} value={value.license_authority} onChange={(e) => set('license_authority', e.target.value)} placeholder="e.g. Nepal Tourism Board" /></L>
       </div>
-      <div className="mt-3 flex items-center gap-2">
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <button onClick={onSave} disabled={!value.name.trim()} className="btn-primary text-sm disabled:opacity-50">
           {isNew ? 'Submit for review' : 'Save changes'}
         </button>
         <button onClick={onCancel} className="btn-ghost text-sm">Cancel</button>
       </div>
-      <p className="mt-2 text-xs text-ink-400">
+      <p className="mt-2 text-xs text-ink-500">
         A licence reference helps us verify your business faster. Listings go live once verified.
       </p>
     </div>
@@ -256,26 +265,26 @@ function InquiriesPanel() {
   if (error) return <Err msg={error} onRetry={load} />
   if (rows.length === 0)
     return (
-      <div className="rounded-xl border border-dashed border-ink-900/15 bg-white p-10 text-center">
+      <div className="rounded-xl border border-dashed border-ink-900/15 bg-white p-6 text-center sm:p-10">
         <Inbox size={26} className="mx-auto text-ink-300" />
         <p className="mt-3 text-sm font-semibold text-ink-700">No inquiries yet</p>
-        <p className="mt-1 text-sm text-ink-400">Requests to your verified listings will show up here.</p>
+        <p className="mt-1 text-sm text-ink-500">Requests to your verified listings will show up here.</p>
       </div>
     )
 
   return (
     <div className="space-y-3">
       <div className="flex justify-end">
-        <button onClick={load} className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-500 hover:text-ink-800">
+        <button onClick={load} className="btn-ghost gap-1.5 px-3 text-sm">
           <RefreshCw size={13} /> Refresh
         </button>
       </div>
       {rows.map((q) => (
         <div key={q.id} className="rounded-xl border border-ink-900/10 bg-white p-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="min-w-0">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+            <div className="min-w-0 flex-1">
               <p className="font-semibold text-ink-900">{q.subject_label ?? 'Booking request'}</p>
-              <p className="text-xs text-ink-400">
+              <p className="mt-1 text-xs text-ink-500">
                 <code>{q.reference}</code> · {new Date(q.created_at).toLocaleString()}
               </p>
               <p className="mt-2 text-sm text-ink-700">
@@ -286,13 +295,13 @@ function InquiriesPanel() {
                 {q.party_size ? `${q.party_size} travellers` : 'party size n/a'}
                 {q.travel_date ? ` · ${q.travel_date}` : ''}
               </p>
-              {q.message && <p className="mt-2 rounded-lg bg-[#faf8f5] p-2 text-sm text-ink-600">{q.message}</p>}
+              {q.message && <p className="mt-2 whitespace-pre-wrap rounded-lg bg-[#faf8f5] p-3 text-sm text-ink-600">{q.message}</p>}
             </div>
             <select
               value={q.status}
               onChange={(e) => change(q.id, e.target.value)}
-              className={`${input} w-auto`}
-              aria-label="Inquiry status"
+              className={`${input} capitalize sm:w-auto`}
+              aria-label={`Inquiry status for ${q.reference}`}
             >
               {INQUIRY_STATUSES.map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -310,7 +319,8 @@ function TabBtn({ active, onClick, icon: Icon, label }: { active: boolean; onCli
   return (
     <button
       onClick={onClick}
-      className={`-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold transition ${
+      aria-pressed={active}
+      className={`-mb-px inline-flex flex-col items-center justify-center gap-1.5 border-b-2 py-2 text-sm font-semibold transition sm:flex-row sm:px-3 ${
         active ? 'border-brand-500 text-brand-700' : 'border-transparent text-ink-500 hover:text-ink-800'
       }`}
     >
@@ -338,7 +348,7 @@ function L({ label, children }: { label: string; children: React.ReactNode }) {
 
 function Err({ msg, onRetry }: { msg: string; onRetry: () => void }) {
   return (
-    <div className="flex items-center justify-between rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
       <span>{msg}</span>
       <button onClick={onRetry} className="inline-flex items-center gap-1 font-semibold">
         <RefreshCw size={13} /> Retry

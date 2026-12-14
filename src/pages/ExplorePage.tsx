@@ -96,8 +96,8 @@ export default function ExplorePage() {
     next.delete('region')
     next.delete('diff')
     next.delete('gem')
+    next.delete('cat')
     setParams(next, { replace: true })
-    setCategory(null)
     setDifficulty(null)
   }
   // The sidebar difficulty and a carried "diff" both constrain difficulty, so a
@@ -204,6 +204,7 @@ export default function ExplorePage() {
                 onClick={() => setView('grid')}
                 className={cn('grid h-9 w-9 place-items-center rounded-full', view === 'grid' ? 'bg-ink-900 text-white' : 'text-ink-500')}
                 aria-label="Grid view"
+                aria-pressed={view === 'grid'}
               >
                 <LayoutGrid size={16} />
               </button>
@@ -211,6 +212,7 @@ export default function ExplorePage() {
                 onClick={() => setView('list')}
                 className={cn('grid h-9 w-9 place-items-center rounded-full', view === 'list' ? 'bg-ink-900 text-white' : 'text-ink-500')}
                 aria-label="List view"
+                aria-pressed={view === 'list'}
               >
                 <List size={16} />
               </button>
@@ -218,6 +220,7 @@ export default function ExplorePage() {
                 onClick={() => setView('map')}
                 className={cn('grid h-9 w-9 place-items-center rounded-full', view === 'map' ? 'bg-ink-900 text-white' : 'text-ink-500')}
                 aria-label="Map view"
+                aria-pressed={view === 'map'}
               >
                 <MapIcon size={16} />
               </button>
@@ -463,7 +466,9 @@ function FilterGroup({ title, children }: { title: string; children: React.React
 function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
+      type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
         'rounded-full border px-3 py-1.5 text-xs font-semibold transition',
         active
