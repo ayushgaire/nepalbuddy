@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Sun, Sparkle, Navigation, Radio } from 'lucide-react'
 import { goodRightNow } from '@/lib/search'
@@ -21,6 +21,12 @@ const ENTRIES = [
 
 export default function NepalRightNow() {
   const now = useMemo(() => goodRightNow(), [])
+
+  useEffect(() => {
+    if (window.location.hash === '#in-season') {
+      document.getElementById('in-season')?.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [])
 
   return (
     <section className="border-y border-line bg-surface py-10 sm:py-12">
@@ -59,12 +65,12 @@ export default function NepalRightNow() {
 
         <DiscoveryRail
           className="mt-6"
-          title=""
+          title={<span id="in-season" className="scroll-mt-28">In season now</span>}
           ariaLabel="Places in season this month"
         >
           {now.items.map((it) => (
-            <li key={it.slug} className="w-[62%] shrink-0 snap-start sm:w-[220px]">
-              <AskCard item={it} compact />
+            <li key={it.slug} className="w-[68%] shrink-0 sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] xl:w-[calc((100%-4rem)/5)]">
+              <AskCard item={it} compact seasonal />
             </li>
           ))}
         </DiscoveryRail>
