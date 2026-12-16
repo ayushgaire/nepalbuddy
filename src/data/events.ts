@@ -1,176 +1,159 @@
-/* ───────────── What's happening in Nepal — honest, dated event data ─────────────
-
-   NepalBuddy never invents happenings. This file holds two honest kinds of data:
-
-   1. FESTIVALS — recurring cultural festivals whose dates are published widely.
-      Most follow Nepal's lunar calendar and shift a little every year, so each
-      carries `lunar` and the section tells the reader to confirm against the
-      official notice. Dates below are the widely-agreed 2026–27 dates; where
-      sources disagreed badly (Dashain, Tihar, the exact Lhosar days) they are
-      left out rather than guessed.
-
-   2. CURATED — real one-off events (concerts, expos) found by research. These
-      go stale, so each carries its own source link and the whole set is stamped
-      with EVENTS_CHECKED_ISO. The UI shows "checked on <date> — confirm with the
-      source", never a live/invented freshness.
-
-   Sources (checked 11 Dec 2026):
-   - Festival dates: amazingkathmandu.com/nepal-festival-calendar,
-     theeverestholiday.com, swotahtravel.com — cross-checked; lunar dates still
-     subject to the Ministry of Home Affairs / Nepal Gazette notice.
-   - Expos: allevents.in/kathmandu/Exhibitions
-   - Concerts: events.khalti.com, bandsintown.com/c/kathmandu-nepal
-*/
-
-/** The day the curated events below were last checked by a human. */
-export const EVENTS_CHECKED_ISO = '2026-12-11'
-
-/** Where the festival dates were cross-checked. */
-export const FESTIVAL_SOURCE = {
-  label: 'Nepal festival calendar',
-  url: 'https://www.amazingkathmandu.com/nepal-festival-calendar/',
-} as const
-
-export interface Festival {
+// ISO dates and concert start times are local to Nepal.
+interface EventInfo {
   name: string
-  /** Widely-published date for this cycle, ISO yyyy-mm-dd. */
+  subtitle: string
   date: string
-  /** Where it centres, for the reader. */
   where: string
   blurb: string
-  /** True when the date follows the lunar calendar and shifts year to year. */
-  lunar: boolean
+  image: string
+  imageNote?: string
 }
 
-/* Upcoming recurring festivals, earliest first. Only dates that sources agree
-   on are listed; the section filters to those still ahead of today. */
-export const FESTIVALS: Festival[] = [
-  {
-    name: 'Tamu Lhosar',
-    date: '2026-12-30',
-    where: 'Nationwide · Gurung communities',
-    blurb: 'Gurung New Year — feasting, circle dances and community gatherings.',
-    lunar: false,
-  },
-  {
-    name: 'Prithvi Jayanti (National Unity Day)',
-    date: '2027-01-11',
-    where: 'Nationwide',
-    blurb: 'Marks the birth of Prithvi Narayan Shah, who unified Nepal.',
-    lunar: false,
-  },
-  {
-    name: 'Maghe Sankranti',
-    date: '2027-01-15',
-    where: 'Nationwide · Devghat, Patan',
-    blurb: 'Midwinter turning point — til laddu, ghee, yam and holy-river dips.',
-    lunar: false,
-  },
-  {
-    name: 'Sonam Lhosar',
-    date: '2027-02-07',
-    where: 'Nationwide · Tamang communities',
-    blurb: 'Tamang New Year — processions, drums and traditional dress.',
-    lunar: true,
-  },
-  {
-    name: 'Maha Shivaratri',
-    date: '2027-03-06',
-    where: 'Pashupatinath, Kathmandu',
-    blurb: "Sadhus and pilgrims fill Pashupatinath for Shiva's great night.",
-    lunar: true,
-  },
-  {
-    name: 'Holi (Fagu Purnima)',
-    date: '2027-03-21',
-    where: 'Kathmandu & the hills',
-    blurb: 'Colours, water and music fill the streets; the Terai marks it a day later.',
-    lunar: true,
-  },
-  {
-    name: 'Nepali New Year 2084 & Bisket Jatra',
-    date: '2027-04-14',
-    where: 'Nationwide · Bhaktapur',
-    blurb: "Bikram Sambat new year, with Bhaktapur's chariot-pulling Bisket Jatra.",
-    lunar: false,
-  },
-  {
-    name: 'Buddha Jayanti',
-    date: '2027-05-20',
-    where: 'Lumbini & Swayambhu',
-    blurb: "Buddha's birth, enlightenment and passing honoured at the great stupas.",
-    lunar: true,
-  },
-]
+export interface Festival extends EventInfo {
+  spotlight?: boolean
+  /** A traditional gathering place, not a confirmed venue for this year. */
+  gatheringPlace?: string
+  tentative?: boolean
+}
 
-export type EventKind = 'Concert' | 'Expo' | 'Theatre'
-
-export interface CuratedEvent {
-  name: string
-  kind: EventKind
-  /** Start date, ISO yyyy-mm-dd — used for sorting and "upcoming" filtering. */
-  date: string
-  /** Human date as published (handles ranges), e.g. "17–19 Jan 2027". */
-  dateLabel: string
-  where: string
-  blurb: string
-  /** The listing we actually checked — shown as a link so readers can confirm. */
+export interface CuratedEvent extends EventInfo {
+  venue: string
+  startTime: string
   sourceUrl: string
   sourceLabel: string
 }
 
-/* Real, researched one-off events. Each links to where it was found so the
-   reader can confirm the date and buy tickets. These rot — keep EVENTS_CHECKED_ISO
-   honest and re-check before relying on them. */
+export type Happening = Festival | CuratedEvent
+
+// Hamro Patro covers 2083 BS. For the next Nepali year use the published
+// festival calendar and mark projected dates explicitly.
+export function eventSource(event: Happening) {
+  if ('sourceUrl' in event) return { label: event.sourceLabel, url: event.sourceUrl }
+  return event.date < '2027-04-14'
+    ? { label: 'Hamro Patro', url: 'https://www.hamropatro.com/en/nepali-public-holidays/2083' }
+    : { label: 'Amazing Kathmandu', url: 'https://www.amazingkathmandu.com/nepal-festival-calendar/' }
+}
+
+export function eventLocation(event: Happening) {
+  return 'venue' in event ? `${event.venue}, ${event.where}` : event.gatheringPlace ?? event.where
+}
+
+export const FESTIVALS: Festival[] = [
+  {
+    name: 'Yomari Punhi',
+    subtitle: 'Newar harvest festival',
+    date: '2026-12-24',
+    where: 'Kathmandu Valley',
+    blurb: 'Newar families celebrate the rice harvest with yomari. Look for the pointed, steamed dumplings filled with sweet chaku or creamy khuwa.',
+    image: '/images/event-yomari.jpg',
+  },
+  {
+    name: 'Tamu Lhosar',
+    spotlight: true,
+    subtitle: 'Gurung New Year',
+    date: '2026-12-30',
+    where: 'Across Nepal',
+    gatheringPlace: 'Tundikhel, Kathmandu',
+    blurb: 'Gurung families welcome the new year with music, dancing and feasts. In Kathmandu, thousands traditionally gather on the open grounds at Tundikhel.',
+    image: '/images/event-tamu.jpg',
+  },
+  {
+    name: 'Prithvi Jayanti',
+    subtitle: 'National Unity Day',
+    date: '2027-01-11',
+    where: 'Across Nepal',
+    gatheringPlace: 'Singha Durbar, Kathmandu',
+    blurb: 'Nepal marks the birth of Prithvi Narayan Shah. In Kathmandu, people lay garlands at his statue outside the main gate of Singha Durbar.',
+    image: '/images/event-prithvi.jpg',
+  },
+  {
+    name: 'Maghe Sankranti',
+    subtitle: 'Midwinter festival',
+    date: '2027-01-15',
+    where: 'Across Nepal',
+    gatheringPlace: 'Devghat',
+    blurb: 'Pilgrims bathe at the river junction in Devghat. Across Nepal, families share sesame sweets, ghee and yams.',
+    image: '/images/event-maghe.jpg',
+  },
+  {
+    name: 'Sonam Lhosar',
+    subtitle: 'Tamang New Year',
+    date: '2027-02-07',
+    where: 'Across Nepal',
+    gatheringPlace: 'Tundikhel, Kathmandu',
+    blurb: 'Tamang communities celebrate the new year with processions and music. Listen for the beat of the damphu, a round hand drum.',
+    image: '/images/event-sonam.jpg',
+  },
+  {
+    name: 'Maha Shivaratri',
+    subtitle: 'The night of Shiva',
+    date: '2027-03-06',
+    where: 'Kathmandu',
+    gatheringPlace: 'Pashupatinath Temple, Kathmandu',
+    blurb: 'Sadhus and pilgrims gather at Pashupatinath for a night of worship. At dusk, lamps light the banks of the Bagmati during the aarati ceremony.',
+    image: '/images/pashupatinath-temple.jpg',
+  },
+  {
+    name: 'Holi',
+    subtitle: 'Fagu Purnima',
+    date: '2027-03-21',
+    where: 'Kathmandu & the hills',
+    gatheringPlace: 'Basantapur, Kathmandu',
+    blurb: 'Clouds of coloured powder fill the streets around Basantapur. The Terai celebrates a day later.',
+    image: '/images/event-holi.jpg',
+  },
+  {
+    name: 'Nepali New Year',
+    subtitle: 'Bisket Jatra',
+    date: '2027-04-14',
+    where: 'Across Nepal',
+    gatheringPlace: 'Taumadhi Square, Bhaktapur',
+    blurb: 'Nepal welcomes the year 2084. In Bhaktapur, crowds pull chariots through the streets during Bisket Jatra. Check the local schedule for procession days.',
+    image: '/images/bhaktapur-durbar-square.jpg',
+  },
+  {
+    name: 'Buddha Jayanti',
+    subtitle: 'Buddha Purnima',
+    date: '2027-05-20',
+    tentative: true,
+    where: 'Lumbini & Swayambhu',
+    gatheringPlace: 'Maya Devi Temple, Lumbini',
+    blurb: 'Pilgrims gather for prayer at the birthplace of the Buddha to honour his birth, enlightenment and passing.',
+    image: '/images/lumbini.jpg',
+  },
+]
+
+// Update only after checking the individual listings below.
+export const EVENTS_CHECKED_ISO = '2026-12-15'
+
+const concertPhoto = {
+  image: '/images/event-music.jpg',
+  imageNote: 'Illustrative photo',
+}
+
 export const CURATED_EVENTS: CuratedEvent[] = [
   {
-    name: 'Bipul Chettri — Pravah Nepal Tour',
-    kind: 'Concert',
+    name: 'Bipul Chettri',
+    subtitle: 'Pravah Nepal Tour',
     date: '2026-12-24',
-    dateLabel: '24 Dec 2026',
-    where: 'Jeevan Kunj, Maharajgunj, Kathmandu',
-    blurb: 'Himalayan folk-rounded songwriting, live.',
-    sourceUrl: 'https://events.khalti.com/',
+    startTime: '17:00',
+    venue: 'Jeevan Kunj, Maharajgunj',
+    where: 'Kathmandu',
+    blurb: 'Bipul Chettri and the Travelling Band bring their Himalayan folk songs to Kathmandu on the Pravah tour.',
+    ...concertPhoto,
+    sourceUrl: 'https://events.khalti.com/events/ET267ARRR95A',
     sourceLabel: 'Khalti Events',
   },
   {
-    name: 'Himalayan Green Energy Expo',
-    kind: 'Expo',
-    date: '2027-01-17',
-    dateLabel: '17–19 Jan 2027',
-    where: 'Bhrikutimandap, Kathmandu',
-    blurb: 'Energy, tourism and investment showcase — its fifth edition.',
-    sourceUrl: 'https://allevents.in/kathmandu/Exhibitions',
-    sourceLabel: 'AllEvents',
-  },
-  {
-    name: 'Nepal Wood International Expo',
-    kind: 'Expo',
-    date: '2027-01-27',
-    dateLabel: '27 Jan 2027',
-    where: 'Bhrikutimandap, Kathmandu',
-    blurb: 'Wood, furniture and interior-design trade show.',
-    sourceUrl: 'https://allevents.in/kathmandu/Exhibitions',
-    sourceLabel: 'AllEvents',
-  },
-  {
-    name: 'Muna Rokka — Live',
-    kind: 'Concert',
+    name: 'Muna Rokka',
+    subtitle: 'Ekal Sanjh',
     date: '2027-02-06',
-    dateLabel: '6 Feb 2027',
-    where: 'Ujjwal Durbar Banquet, Kathmandu',
-    blurb: 'An evening with one of Nepal’s popular contemporary voices.',
-    sourceUrl: 'https://www.bandsintown.com/c/kathmandu-nepal',
+    startTime: '18:00',
+    venue: 'Ujjwal Durbar Banquet',
+    where: 'Lalitpur',
+    blurb: 'Join Muna Rokka for an evening of live music with Kunti Moktan.',
+    ...concertPhoto,
+    sourceUrl: 'https://www.bandsintown.com/e/109229609-muna-rokka-at-ujjwal-durbar-banquet-pvt.-ltd.?came_from=281',
     sourceLabel: 'Bandsintown',
-  },
-  {
-    name: 'Nepal Buildcon International Expo',
-    kind: 'Expo',
-    date: '2027-02-24',
-    dateLabel: '24 Feb 2027',
-    where: 'Bhrikutimandap, Kathmandu',
-    blurb: 'Construction, building materials and interiors.',
-    sourceUrl: 'https://allevents.in/kathmandu/Exhibitions',
-    sourceLabel: 'AllEvents',
   },
 ]

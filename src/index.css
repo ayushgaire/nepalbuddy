@@ -226,10 +226,16 @@
     color: transparent;
   }
 
-  /* Soft horizontal edge fade for marquees / scroll rails */
-  .edge-fade-x {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  /* Keep trackpad swipes local, including browsers that check overscroll
+     at the viewport when the pointer is over the first or last card. */
+  @media (hover: hover) {
+    html:has(.discovery-rail:hover) {
+      overscroll-behavior-x: none;
+    }
+    .discovery-rail:active,
+    .discovery-rail:active * {
+      cursor: grabbing;
+    }
   }
 
   /* Hairline uppercase label used across the cinematic sections */
