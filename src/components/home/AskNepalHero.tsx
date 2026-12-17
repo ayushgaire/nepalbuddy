@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, ChevronLeft, ChevronRight } from 'lucide-react'
+import { MapPin, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react'
 import { askNepal, ASK_EXAMPLES, type AskResult, type AskFollowup } from '@/lib/search'
 import AskBar, { AskExamples } from '@/components/ask/AskBar'
 import AskResultBoard from '@/components/ask/AskResultBoard'
@@ -224,9 +224,10 @@ export default function AskNepalHero() {
               <AskExamples examples={ASK_EXAMPLES} onPick={run} tone="dark" />
               <Link
                 to="/explore"
-                className="text-[13px] font-semibold text-muted underline-offset-4 hover:text-brand-600 hover:underline"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted underline-offset-4 hover:text-brand-600 hover:underline"
               >
-                or browse all of Nepal →
+                or browse all of Nepal
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
           )}

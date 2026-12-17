@@ -134,7 +134,11 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
               />
             </g>
           ))}
-          <text x={L} y={H - 2} className="fill-ink-300" fontSize="9.5">Day →</text>
+          <text x={L} y={H - 2} className="fill-ink-300" fontSize="9.5">Day</text>
+          <g className="stroke-ink-300" fill="none" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+            <line x1={L + 26} y1={H - 5} x2={L + 38} y2={H - 5} />
+            <path d={`M${L + 34} ${H - 8} L${L + 38} ${H - 5} L${L + 34} ${H - 2}`} />
+          </g>
         </svg>
 
         {/* tooltip */}
