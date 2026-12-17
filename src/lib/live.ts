@@ -73,6 +73,34 @@ export function weatherLabel(code: number): { label: string } {
   return { label: 'Unknown' }
 }
 
+// ─────────────────────────── Air quality (Open-Meteo) ───────────────────────────
+export interface AirQuality {
+  usAqi: number | null
+  pm25: number | null
+}
+
+/** Live US-AQI + PM2.5 for a point (Kathmandu by default). Free, no key. */
+export async function fetchAirQuality(lat = 27.7172, lng = 85.324): Promise<AirQuality> {
+  const url =
+    `https://air-quality-api.open-meteo.com/v1/air-quality` +
+    `?latitude=${lat}&longitude=${lng}&current=us_aqi,pm2_5&timezone=Asia%2FKathmandu`
+  const res = await fetch(url)
+  if (!res.ok) throw new Error('air-quality')
+  const j = await res.json()
+  const cur = j.current ?? {}
+  return { usAqi: cur.us_aqi ?? null, pm25: cur.pm2_5 ?? null }
+}
+
+/** US-AQI band → label + a semantic colour (the EPA scale). */
+export function aqiBand(aqi: number): { label: string; color: string } {
+  if (aqi <= 50) return { label: 'Good', color: '#2e9e5b' }
+  if (aqi <= 100) return { label: 'Moderate', color: '#c9a227' }
+  if (aqi <= 150) return { label: 'Unhealthy for sensitive', color: '#d97a2b' }
+  if (aqi <= 200) return { label: 'Unhealthy', color: '#c8482e' }
+  if (aqi <= 300) return { label: 'Very unhealthy', color: '#8e4ea8' }
+  return { label: 'Hazardous', color: '#8a2436' }
+}
+
 // ─────────────────────────── Currency (Nepal Rastra Bank) ───────────────────────────
 export interface Rate {
   iso3: string

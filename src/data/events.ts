@@ -40,6 +40,9 @@ export interface Festival {
   blurb: string
   /** True when the date follows the lunar calendar and shifts year to year. */
   lunar: boolean
+  /** A real catalogue place photo that represents where the festival centres —
+      an honest, attractive image, never generic stock. */
+  imageSlug: string
 }
 
 /* Upcoming recurring festivals, earliest first. Only dates that sources agree
@@ -51,6 +54,7 @@ export const FESTIVALS: Festival[] = [
     where: 'Nationwide · Gurung communities',
     blurb: 'Gurung New Year — feasting, circle dances and community gatherings.',
     lunar: false,
+    imageSlug: 'pokhara',
   },
   {
     name: 'Prithvi Jayanti (National Unity Day)',
@@ -58,6 +62,7 @@ export const FESTIVALS: Festival[] = [
     where: 'Nationwide',
     blurb: 'Marks the birth of Prithvi Narayan Shah, who unified Nepal.',
     lunar: false,
+    imageSlug: 'kathmandu-durbar-square',
   },
   {
     name: 'Maghe Sankranti',
@@ -65,6 +70,7 @@ export const FESTIVALS: Festival[] = [
     where: 'Nationwide · Devghat, Patan',
     blurb: 'Midwinter turning point — til laddu, ghee, yam and holy-river dips.',
     lunar: false,
+    imageSlug: 'panauti',
   },
   {
     name: 'Sonam Lhosar',
@@ -72,6 +78,7 @@ export const FESTIVALS: Festival[] = [
     where: 'Nationwide · Tamang communities',
     blurb: 'Tamang New Year — processions, drums and traditional dress.',
     lunar: true,
+    imageSlug: 'boudhanath-stupa',
   },
   {
     name: 'Maha Shivaratri',
@@ -79,6 +86,7 @@ export const FESTIVALS: Festival[] = [
     where: 'Pashupatinath, Kathmandu',
     blurb: "Sadhus and pilgrims fill Pashupatinath for Shiva's great night.",
     lunar: true,
+    imageSlug: 'pashupatinath-temple',
   },
   {
     name: 'Holi (Fagu Purnima)',
@@ -86,6 +94,7 @@ export const FESTIVALS: Festival[] = [
     where: 'Kathmandu & the hills',
     blurb: 'Colours, water and music fill the streets; the Terai marks it a day later.',
     lunar: true,
+    imageSlug: 'kathmandu-durbar-square',
   },
   {
     name: 'Nepali New Year 2084 & Bisket Jatra',
@@ -93,6 +102,7 @@ export const FESTIVALS: Festival[] = [
     where: 'Nationwide · Bhaktapur',
     blurb: "Bikram Sambat new year, with Bhaktapur's chariot-pulling Bisket Jatra.",
     lunar: false,
+    imageSlug: 'bhaktapur-durbar-square',
   },
   {
     name: 'Buddha Jayanti',
@@ -100,6 +110,7 @@ export const FESTIVALS: Festival[] = [
     where: 'Lumbini & Swayambhu',
     blurb: "Buddha's birth, enlightenment and passing honoured at the great stupas.",
     lunar: true,
+    imageSlug: 'lumbini',
   },
 ]
 

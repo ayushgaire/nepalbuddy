@@ -16,7 +16,16 @@ const SEASON: Record<SeasonFit, { label: string; cls: string } | null> = {
   unknown: null,
 }
 
-export default function AskCard({ item, compact = false }: { item: AskResultItem; compact?: boolean }) {
+export default function AskCard({
+  item,
+  compact = false,
+  showVerified = true,
+}: {
+  item: AskResultItem
+  compact?: boolean
+  /** Per-card freshness stamp. Off in rails where the section states it once. */
+  showVerified?: boolean
+}) {
   const season = SEASON[item.seasonFit]
   const cost = item.costPerDay
   // Authentic local photo where we have one; otherwise a themed category gradient
@@ -61,12 +70,14 @@ export default function AskCard({ item, compact = false }: { item: AskResultItem
             <span className="inline-flex items-center gap-1"><Mountain size={12} className="text-brand-500" /> {item.difficulty}</span>
           )}
         </div>
-        <div className="mt-auto flex flex-wrap items-center gap-1.5">
-          {cost ? (
-            <Estimate>${cost.min}{cost.max && cost.max !== cost.min ? `–${cost.max}` : '+'}/day</Estimate>
-          ) : null}
-          <Verified />
-        </div>
+        {(cost || showVerified) && (
+          <div className="mt-auto flex flex-wrap items-center gap-1.5">
+            {cost ? (
+              <Estimate>${cost.min}{cost.max && cost.max !== cost.min ? `–${cost.max}` : '+'}/day</Estimate>
+            ) : null}
+            {showVerified && <Verified />}
+          </div>
+        )}
       </div>
     </article>
   )

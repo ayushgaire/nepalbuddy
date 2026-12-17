@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react'
+import { MapPin, ChevronLeft, ChevronRight, ArrowRight, BadgeCheck } from 'lucide-react'
 import { askNepal, ASK_EXAMPLES, type AskResult, type AskFollowup } from '@/lib/search'
 import AskBar, { AskExamples } from '@/components/ask/AskBar'
 import AskResultBoard from '@/components/ask/AskResultBoard'
@@ -11,15 +11,14 @@ import type { Destination } from '@/data/types'
 import HeroPlaceMap from '@/components/home/HeroPlaceMap'
 
 /* ── "Ask Nepal" — the home hero ──
-   A clean, full-bleed slideshow of real, verified places (every image is a local
-   photo of a catalogue place with real coordinates). The photo carries the hero,
-   uncluttered: one small location chip names the place, and tapping it opens the
-   map at that spot with the nearby verified places. The Ask box sits just below
-   the photo so the image reads clearly first.
+   A full-bleed scene of real, verified places (every image is a local photo of a
+   catalogue place with real coordinates). The scene headline sits on the photo;
+   the Ask box floats below as a raised glass panel bridging the image and the
+   page, so the one primary action reads as the focal point. A small chip names
+   the place and opens the map at that spot. everest-base-camp stays first so
+   index.html's LCP preload still applies. */
 
-   everest-base-camp stays first so index.html's LCP preload still applies. */
-
-const ROTATE_MS = 14000
+const ROTATE_MS = 10000
 
 function usePrefersReducedMotion(): boolean {
   const [reduce, setReduce] = useState(false)
@@ -54,10 +53,12 @@ function HeroStage({
   places,
   slim,
   onOpen,
+  children,
 }: {
   places: Destination[]
   slim: boolean
   onOpen: (p: Destination) => void
+  children?: React.ReactNode
 }) {
   const reduce = usePrefersReducedMotion()
   const [i, setI] = useState(0)
@@ -101,7 +102,7 @@ function HeroStage({
 
   const stageHeight = slim
     ? 'h-[30vh] min-h-[200px]'
-    : 'h-[66vh] min-h-[440px] lg:max-h-[760px]'
+    : 'h-[72vh] min-h-[500px] lg:max-h-[820px]'
 
   return (
     <div
@@ -125,53 +126,57 @@ function HeroStage({
         decoding="async"
         className="nb-hero-fade absolute inset-0 h-full w-full object-cover"
       />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-ink/25" />
+      {/* Scrim — strong top + bottom so the scene headline and chips stay legible
+          across every photo in the rotation. */}
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/15 to-ink/75" />
 
-      {/* Location chip — names the place and opens the map on tap. */}
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
-        <button
-          type="button"
-          onClick={() => onOpen(current)}
-          className="group/chip inline-flex max-w-[78%] items-center gap-2.5 rounded-full bg-ink/55 py-2 pl-3 pr-4 text-left ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          aria-label={`${current.shortName ?? current.name}, ${current.region} — see location and nearby places on the map`}
-        >
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500 text-white">
-            <MapPin size={15} />
+      {/* Place chip — top-left, out of the way of the headline and the ask panel. */}
+      <button
+        type="button"
+        onClick={() => onOpen(current)}
+        className="group/chip absolute left-4 top-4 inline-flex max-w-[82%] items-center gap-2.5 rounded-full bg-ink/45 py-2 pl-2.5 pr-4 text-left ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-5 sm:top-5"
+        aria-label={`${current.shortName ?? current.name}, ${current.region} — see location and nearby places on the map`}
+      >
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500 text-white">
+          <MapPin size={15} />
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate text-[13.5px] font-bold leading-tight text-white">
+            {current.shortName ?? current.name}
           </span>
-          <span className="min-w-0">
-            <span className="block truncate text-[14px] font-bold leading-tight text-white sm:text-[15px]">
-              {current.shortName ?? current.name}
-            </span>
-            <span className="block truncate text-[11.5px] leading-tight text-white/70">
-              {current.region} · See location &amp; nearby
-            </span>
+          <span className="block truncate text-[11px] leading-tight text-white/70">
+            {current.region} · See on map
           </span>
-        </button>
+        </span>
+      </button>
 
-        {places.length > 1 && !slim && (
-          <div className="flex shrink-0 items-center gap-2">
-            <span className="hidden rounded-full bg-ink/50 px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-white/80 ring-1 ring-inset ring-white/15 backdrop-blur sm:inline">
-              {i + 1} / {places.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => go(i - 1)}
-              aria-label="Previous place"
-              className="grid h-9 w-9 place-items-center rounded-full bg-ink/55 text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/70 active:scale-95"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(i + 1)}
-              aria-label="Next place"
-              className="grid h-9 w-9 place-items-center rounded-full bg-ink/55 text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/70 active:scale-95"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        )}
-      </div>
+      {/* Slide controls — desktop only; mobile auto-rotates. */}
+      {places.length > 1 && !slim && (
+        <div className="absolute right-5 top-5 hidden items-center gap-2 sm:flex">
+          <span className="rounded-full bg-ink/45 px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-white/80 ring-1 ring-inset ring-white/15 backdrop-blur">
+            {i + 1} / {places.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => go(i - 1)}
+            aria-label="Previous place"
+            className="grid h-9 w-9 place-items-center rounded-full bg-ink/45 text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/65 active:scale-95"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(i + 1)}
+            aria-label="Next place"
+            className="grid h-9 w-9 place-items-center rounded-full bg-ink/45 text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/65 active:scale-95"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      )}
+
+      {/* Scene headline — upper-centre, on the calm part of the scrim. */}
+      {children}
     </div>
   )
 }
@@ -198,25 +203,25 @@ export default function AskNepalHero() {
 
   return (
     <section aria-label="Ask Nepal">
-      <HeroStage places={places} slim={!!result} onOpen={setOpenPlace} />
+      <HeroStage places={places} slim={!!result} onOpen={setOpenPlace}>
+        {!result && (
+          <div className="absolute inset-x-0 top-[16%] flex flex-col items-center px-4 text-center sm:top-[20%]">
+            <h1
+              className="max-w-3xl text-balance text-[clamp(1.9rem,5vw,3.25rem)] font-bold leading-[1.04] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]"
+              style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+            >
+              Tell us the trip — we’ll answer from real places
+            </h1>
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink/40 px-3 py-1 text-[12.5px] font-semibold text-white/95 ring-1 ring-inset ring-white/15 backdrop-blur">
+              <BadgeCheck size={13} className="text-white" aria-hidden /> Verified places only — no invented answers
+            </p>
+          </div>
+        )}
+      </HeroStage>
 
-      {/* The Ask box lives just under the photo, so the image reads clearly first. */}
-      <div ref={askRef} className="bg-paper">
-        <div className="mx-auto w-full max-w-3xl px-4 py-7 sm:px-6 sm:py-9">
-          {!result && (
-            <div className="mb-4 text-center">
-              <h1
-                className="text-balance text-[clamp(1.7rem,4.2vw,2.5rem)] font-bold leading-[1.05] text-ink"
-                style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-              >
-                Tell us the trip — we’ll answer from real places
-              </h1>
-              <p className="mx-auto mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted">
-                <Verified /> Verified places only — no invented answers.
-              </p>
-            </div>
-          )}
-
+      {/* The Ask box floats as a raised panel bridging the photo and the page. */}
+      <div ref={askRef} className="relative z-10 mx-auto -mt-12 w-full max-w-3xl px-4 sm:-mt-16 sm:px-6">
+        <div className="rounded-token-xl border border-line bg-surface/95 p-4 shadow-lift backdrop-blur sm:p-5">
           <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" />
 
           {!result && (
@@ -236,7 +241,7 @@ export default function AskNepalHero() {
 
       {/* The answer board — grounded only in the real catalogue. */}
       {result && (
-        <div className="relative z-10 mx-auto max-w-5xl px-4 pb-4 sm:px-6">
+        <div className="relative z-10 mx-auto mt-4 max-w-5xl px-4 pb-4 sm:px-6">
           <div
             className="rounded-token-xl border border-line bg-surface p-4 shadow-lift sm:p-6"
             role="region"
@@ -250,6 +255,9 @@ export default function AskNepalHero() {
           </p>
         </div>
       )}
+
+      {/* breathing room below the floating panel before the next section */}
+      <div className="h-7 sm:h-9" />
 
       {openPlace && <HeroPlaceMap place={openPlace} onClose={() => setOpenPlace(null)} />}
     </section>

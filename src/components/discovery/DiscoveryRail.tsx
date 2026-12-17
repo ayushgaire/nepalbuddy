@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useAutoScroll } from '@/hooks/useAutoScroll'
 
 /* A compact horizontal "discovery rail" — the house pattern for browsing a set
    without an endless vertical stack (brief §D). One row that snap-scrolls on
@@ -16,6 +17,7 @@ export default function DiscoveryRail({
   ariaLabel,
   children,
   className,
+  autoScroll = false,
 }: {
   title: ReactNode
   kicker?: ReactNode
@@ -24,8 +26,11 @@ export default function DiscoveryRail({
   ariaLabel?: string
   children: ReactNode
   className?: string
+  /** Gently auto-advance the rail when idle (pauses on hover/touch/focus). */
+  autoScroll?: boolean
 }) {
   const railRef = useRef<HTMLUListElement>(null)
+  useAutoScroll(railRef, { enabled: autoScroll })
 
   const nudge = (dir: 1 | -1) => {
     const el = railRef.current

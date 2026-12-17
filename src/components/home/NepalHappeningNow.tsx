@@ -1,25 +1,51 @@
-import { useEffect, useMemo, useState } from 'react'
-import { CalendarDays, MapPin, ExternalLink, Music, Building2, Sparkles } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { MapPin, ExternalLink, Music, Building2, Sparkles, Ticket } from 'lucide-react'
 import { Verified } from '@/components/trust/TrustChips'
+import { localImage } from '@/lib/images'
+import { useAutoScroll } from '@/hooks/useAutoScroll'
 import {
   FESTIVALS, CURATED_EVENTS, EVENTS_CHECKED_ISO, FESTIVAL_SOURCE,
-  type Festival, type CuratedEvent, type EventKind,
+  type EventKind,
 } from '@/data/events'
 
 /* ── What's happening in Nepal now ──
-   Replaces the old "Beyond the peaks" rail with the non-mountain side of a visit:
-   the living cultural calendar and real events people can go to.
+   One living calendar, merged: recurring festivals (each with a real catalogue
+   place photo) and real, dated one-off events (concerts, expos). It auto-slides
+   left → right and pauses on hover/touch.
 
    Honesty (the site's whole point):
    - Festival dates are published but most follow the lunar calendar, so they
      shift a little each year — the footer says so and links a source. Countdowns
      are computed live from the clock, never invented.
    - Curated events rot, so each links to where it was found and the set is
-     stamped "checked on <date> — confirm with the source". Nothing is faked;
-     when research found no verifiable concert for a slot, none is shown. */
+     stamped "checked on <date> — confirm with the source". Nothing is faked. */
 
 const DAY_MS = 86_400_000
 const REFRESH_MS = 60_000
+
+type Kind = 'Festival' | EventKind
+
+interface Happening {
+  key: string
+  kind: Kind
+  name: string
+  date: string
+  days: number
+  dateLabel: string
+  where: string
+  blurb: string
+  imageSlug?: string
+  lunar?: boolean
+  sourceUrl?: string
+  sourceLabel?: string
+}
+
+const KIND_META: Record<Kind, { icon: typeof Music; color: string }> = {
+  Festival: { icon: Sparkles, color: '#c85a2e' },
+  Concert: { icon: Music, color: '#003893' },
+  Expo: { icon: Building2, color: '#2e9e5b' },
+  Theatre: { icon: Ticket, color: '#8e4ea8' },
+}
 
 /** Whole days from `now` to an ISO date, by calendar day (ignores time of day). */
 function daysUntil(iso: string, now: Date): number {
@@ -56,32 +82,42 @@ function useNow(): Date {
   return now
 }
 
-const KIND_ICON: Record<EventKind, typeof Music> = {
-  Concert: Music,
-  Expo: Building2,
-  Theatre: Sparkles,
-}
-
 export default function NepalHappeningNow() {
   const now = useNow()
+  const railRef = useRef<HTMLUListElement>(null)
 
-  const festivals = useMemo<Array<Festival & { days: number }>>(() => {
-    return FESTIVALS
-      .map((f) => ({ ...f, days: daysUntil(f.date, now) }))
-      .filter((f) => !Number.isNaN(f.days) && f.days >= 0)
+  const items = useMemo<Happening[]>(() => {
+    const festivals: Happening[] = FESTIVALS.map((f) => ({
+      key: `fest-${f.name}`,
+      kind: 'Festival',
+      name: f.name,
+      date: f.date,
+      days: daysUntil(f.date, now),
+      dateLabel: fmtDate(f.date) + (f.lunar ? ' · approx.' : ''),
+      where: f.where,
+      blurb: f.blurb,
+      imageSlug: f.imageSlug,
+      lunar: f.lunar,
+    }))
+    const events: Happening[] = CURATED_EVENTS.map((e) => ({
+      key: `ev-${e.name}`,
+      kind: e.kind,
+      name: e.name,
+      date: e.date,
+      days: daysUntil(e.date, now),
+      dateLabel: e.dateLabel,
+      where: e.where,
+      blurb: e.blurb,
+      sourceUrl: e.sourceUrl,
+      sourceLabel: e.sourceLabel,
+    }))
+    return [...festivals, ...events]
+      .filter((h) => !Number.isNaN(h.days) && h.days >= 0)
       .sort((a, b) => a.days - b.days)
-      .slice(0, 6)
+      .slice(0, 12)
   }, [now])
 
-  const events = useMemo<CuratedEvent[]>(() => {
-    return CURATED_EVENTS
-      .filter((e) => {
-        const d = daysUntil(e.date, now)
-        return !Number.isNaN(d) && d >= 0
-      })
-      .sort((a, b) => a.date.localeCompare(b.date))
-      .slice(0, 5)
-  }, [now])
+  useAutoScroll(railRef, { enabled: items.length > 2 })
 
   return (
     <section aria-labelledby="happening-heading" className="pb-14 sm:pb-16">
@@ -98,111 +134,27 @@ export default function NepalHappeningNow() {
             What’s happening in Nepal now
           </h2>
           <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
-            The living calendar — festivals counting down from today, and real events
-            you can actually turn up to.
+            One living calendar — festivals counting down from today, and real concerts
+            and expos you can actually turn up to.
           </p>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-5 lg:gap-6">
-          {/* Festival calendar — live countdowns */}
-          <div className="rounded-token-xl border border-line bg-surface p-5 sm:p-6 lg:col-span-2">
-            <div className="mb-4 flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-token-lg bg-brand-500/12 text-brand-600">
-                <CalendarDays size={17} />
-              </span>
-              <h3 className="text-[16px] font-bold text-ink">Festival calendar</h3>
-            </div>
-
-            {festivals.length === 0 ? (
-              <p className="text-[13.5px] leading-relaxed text-muted">
-                No upcoming festival dates confirmed yet — check back after the next
-                official calendar notice.
-              </p>
-            ) : (
-              <ul className="space-y-1">
-                {festivals.map((f, idx) => (
-                  <li
-                    key={f.name}
-                    className={
-                      'flex items-start justify-between gap-3 py-3' +
-                      (idx > 0 ? ' border-t border-line' : '')
-                    }
-                  >
-                    <div className="min-w-0">
-                      <p className="text-[14.5px] font-bold leading-tight text-ink">{f.name}</p>
-                      <p className="mt-0.5 text-[12.5px] leading-snug text-muted">{f.blurb}</p>
-                      <p className="mt-1 inline-flex items-center gap-1 text-[11.5px] text-faint">
-                        <MapPin size={11} /> {f.where}
-                      </p>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <span className="block rounded-full bg-brand-500/10 px-2.5 py-1 text-[11.5px] font-bold tabular-nums text-brand-700">
-                        {countdown(f.days)}
-                      </span>
-                      <span className="mt-1 block text-[11px] text-faint">
-                        {fmtDate(f.date)}
-                        {f.lunar ? ' · approx.' : ''}
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
+        {items.length === 0 ? (
+          <div className="rounded-token-xl border border-dashed border-[#d7d4cc] bg-surface p-6 text-[13.5px] leading-relaxed text-muted">
+            Nothing confirmed on the calendar right now. We only list things we can point
+            you to a source for — so this stays empty rather than inventing one.
           </div>
-
-          {/* Curated events — real, dated, sourced */}
-          <div className="lg:col-span-3">
-            <div className="mb-4 flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-token-lg bg-brand-500/12 text-brand-600">
-                <Music size={17} />
-              </span>
-              <h3 className="text-[16px] font-bold text-ink">Concerts &amp; events</h3>
-            </div>
-
-            {events.length === 0 ? (
-              <div className="rounded-token-xl border border-dashed border-[#d7d4cc] bg-surface p-6 text-[13.5px] leading-relaxed text-muted">
-                Nothing verified on the calendar right now. We only list events we can
-                point you to a source for — so this stays empty rather than inventing one.
-              </div>
-            ) : (
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {events.map((e) => {
-                  const Icon = KIND_ICON[e.kind]
-                  const days = daysUntil(e.date, now)
-                  return (
-                    <li
-                      key={e.name}
-                      className="flex flex-col rounded-token-xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:shadow-lift"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/5 px-2.5 py-1 text-[11px] font-bold text-ink">
-                          <Icon size={12} className="text-brand-600" /> {e.kind}
-                        </span>
-                        <span className="text-[11.5px] font-semibold tabular-nums text-brand-700">
-                          {countdown(days)}
-                        </span>
-                      </div>
-                      <h4 className="mt-2.5 text-[15px] font-bold leading-tight text-ink">{e.name}</h4>
-                      <p className="mt-1 flex-1 text-[12.5px] leading-relaxed text-muted">{e.blurb}</p>
-                      <p className="mt-2 text-[12px] font-semibold text-ink">{e.dateLabel}</p>
-                      <p className="mt-0.5 inline-flex items-center gap-1 text-[11.5px] text-faint">
-                        <MapPin size={11} /> {e.where}
-                      </p>
-                      <a
-                        href={e.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-1 self-start text-[12px] font-bold text-brand-600 underline-offset-2 hover:underline"
-                      >
-                        Confirm on {e.sourceLabel} <ExternalLink size={12} />
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            )}
-          </div>
-        </div>
+        ) : (
+          <ul
+            ref={railRef}
+            aria-label="Upcoming festivals and events in Nepal"
+            className="no-scrollbar edge-fade-x -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 pb-1 sm:mx-0 sm:px-0"
+          >
+            {items.map((h) => (
+              <HappeningCard key={h.key} h={h} />
+            ))}
+          </ul>
+        )}
 
         {/* Honesty footer — dated, sourced, never invented */}
         <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-relaxed text-faint">
@@ -225,5 +177,67 @@ export default function NepalHappeningNow() {
         </p>
       </div>
     </section>
+  )
+}
+
+function HappeningCard({ h }: { h: Happening }) {
+  const meta = KIND_META[h.kind]
+  const Icon = meta.icon
+  const photo = h.imageSlug ? localImage(h.imageSlug) : undefined
+
+  return (
+    <li
+      data-slide
+      className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-token-xl border border-line bg-surface transition hover:-translate-y-0.5 hover:shadow-lift sm:w-[300px]"
+    >
+      <div className="relative aspect-[16/10] overflow-hidden">
+        {photo ? (
+          <img
+            src={photo}
+            alt={h.name}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+          />
+        ) : (
+          <div
+            className="grid h-full w-full place-items-center"
+            style={{ background: `linear-gradient(135deg, ${meta.color}22, ${meta.color}0a)` }}
+            aria-hidden
+          >
+            <Icon size={40} strokeWidth={1.5} style={{ color: meta.color }} />
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
+        <span
+          className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-white"
+          style={{ backgroundColor: meta.color }}
+        >
+          <Icon size={12} /> {h.kind}
+        </span>
+        <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11.5px] font-bold tabular-nums text-ink">
+          {countdown(h.days)}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="text-[15.5px] font-bold leading-tight text-ink">{h.name}</h3>
+        <p className="mt-1 flex-1 text-[12.5px] leading-relaxed text-muted">{h.blurb}</p>
+        <p className="mt-2.5 text-[12px] font-semibold text-ink">{h.dateLabel}</p>
+        <p className="mt-0.5 inline-flex items-center gap-1 text-[11.5px] text-faint">
+          <MapPin size={11} /> {h.where}
+        </p>
+        {h.sourceUrl && (
+          <a
+            href={h.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1 self-start text-[12px] font-bold text-brand-600 underline-offset-2 hover:underline"
+          >
+            Confirm on {h.sourceLabel} <ExternalLink size={12} />
+          </a>
+        )}
+      </div>
+    </li>
   )
 }
