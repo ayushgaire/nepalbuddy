@@ -63,8 +63,8 @@ export default function DiscoveryRail({
     <section className={className}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          {kicker && <p className="mb-1 text-[13px] font-semibold text-brand-600">{kicker}</p>}
-          <h2 className="text-balance font-display text-[22px] font-bold leading-tight text-ink sm:text-[26px]">
+          {kicker && <p className="eyebrow-luxe mb-1.5">{kicker}</p>}
+          <h2 className="text-balance h-luxe text-[26px] leading-tight text-ink sm:text-[32px]">
             {title}
           </h2>
         </div>

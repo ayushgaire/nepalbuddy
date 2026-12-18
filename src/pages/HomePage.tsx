@@ -55,13 +55,10 @@ function FindYourTrip() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-1.5 inline-flex items-center gap-2 text-[13px] font-semibold text-brand-600">
+            <p className="eyebrow-luxe mb-2">
               <Compass size={15} /> Plan a trip
             </p>
-            <h2
-              className="text-[26px] font-bold leading-tight text-ink sm:text-[32px]"
-              style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-            >
+            <h2 className="h-luxe text-[32px] leading-tight text-ink sm:text-[42px]">
               Find your trip
             </h2>
           </div>
@@ -377,6 +374,7 @@ function Experiences() {
   return (
     <section id="experiences" className="scroll-mt-28 pb-14 pt-14 sm:pb-16 sm:pt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="brass-rule mb-10" aria-hidden />
         <DiscoveryRail
           kicker="Get the blood going"
           title="Experiences you can book"

@@ -35,6 +35,10 @@ export default function Navbar() {
   // Clean, solid white header everywhere — dark text on light, orange CTA.
   const onDark = false
 
+  // Guests get "Build my trip" as the primary CTA, which already points at /plan,
+  // so drop the duplicate "Plan" nav link for them.
+  const navItems = user ? NAV : NAV.filter((item) => item.to !== '/plan')
+
   return (
     <header
       className={cn(
@@ -52,7 +56,7 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden items-center gap-1 min-[1200px]:flex">
-          {NAV.map((item) => (
+          {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -132,8 +136,8 @@ export default function Navbar() {
                 Sign in
               </Link>
             )}
-            <Link to={user ? '/trips' : '/auth/register'} className="btn-primary text-sm">
-              {user ? 'My trips' : 'Get started'}
+            <Link to={user ? '/trips' : '/plan'} className="btn-primary text-sm">
+              {user ? 'My trips' : 'Build my trip'}
             </Link>
           </div>
 
@@ -155,7 +159,7 @@ export default function Navbar() {
       {open && (
         <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-900/10 bg-white min-[1200px]:hidden">
           <div className="container-px flex flex-col py-3">
-            {NAV.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -192,8 +196,8 @@ export default function Navbar() {
                   Sign in
                 </Link>
               )}
-              <Link to={user ? '/trips' : '/auth/register'} className="btn-primary flex-1 text-sm">
-                {user ? 'My trips' : 'Get started'}
+              <Link to={user ? '/trips' : '/plan'} className="btn-primary flex-1 text-sm">
+                {user ? 'My trips' : 'Build my trip'}
               </Link>
             </div>
           </div>

@@ -125,6 +125,52 @@
     @apply text-xs font-bold uppercase tracking-[0.22em] text-brand-500;
   }
 
+  /* ── Premium Nepali touch ─────────────────────────────────────────
+     A luxe serif heading, a brass temple-bell eyebrow, a Dhaka-weave
+     band and a lotus hairline. Accents only — surfaces stay neutral. */
+  .h-luxe {
+    font-family: 'Cormorant Garamond', 'Clash Display', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.04;
+  }
+
+  .eyebrow-luxe {
+    @apply inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.24em];
+    color: #b08a4f;
+  }
+
+  /* Dhaka-topi weave — a slim woven band, used once as a section seam. */
+  .dhaka-band {
+    height: 8px;
+    background-color: #7a1f1f;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M10 0L14 4L10 8L6 4Z' fill='%23b08a4f' fill-opacity='0.6'/%3E%3Cpath d='M0 4L2 2L4 4L2 6Z' fill='%23f1e6cc' fill-opacity='0.35'/%3E%3Cpath d='M16 4L18 2L20 4L18 6Z' fill='%23f1e6cc' fill-opacity='0.35'/%3E%3C/svg%3E");
+    background-size: 20px 8px;
+  }
+
+  /* Lotus hairline — a brass rule with a small diamond at its centre. */
+  .brass-rule {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(176, 138, 79, 0.45) 22%,
+      rgba(176, 138, 79, 0.45) 78%,
+      transparent
+    );
+  }
+  .brass-rule::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: #b08a4f;
+  }
+
   .card {
     @apply rounded-2xl border border-ink-900/[0.06] bg-white shadow-card;
   }

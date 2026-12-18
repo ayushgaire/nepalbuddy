@@ -36,11 +36,17 @@ import Seo from '@/components/Seo'
 const TABS = ['Overview', 'Route & elevation', 'Agencies', 'Weather & map', 'Permits & costs', 'Good to know'] as const
 type Tab = (typeof TABS)[number]
 
+// Not every place is a multi-day trek, so only show the route and trekking-agency
+// tabs where they actually apply (or where real route data exists).
+const ROUTE_CATEGORIES = new Set(['Treks', 'Day Hikes'])
+const AGENCY_CATEGORIES = new Set(['Treks'])
+
 export default function DestinationDetailPage() {
   const { slug } = useParams()
   const dest = slug ? getDestination(slug) : undefined
   const [tab, setTab] = useState<Tab>('Overview')
   const [booking, setBooking] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   const related = useMemo(() => {
     if (!dest) return []
@@ -60,6 +66,33 @@ export default function DestinationDetailPage() {
   }
 
   const price = formatPriceRange(dest.costPerDayMin, dest.costPerDayMax)
+
+  const visibleTabs = TABS.filter((t) => {
+    if (t === 'Route & elevation') return ROUTE_CATEGORIES.has(dest.category) || (dest.route?.length ?? 0) > 0
+    if (t === 'Agencies') return AGENCY_CATEGORIES.has(dest.category)
+    return true
+  })
+  const activeTab: Tab = visibleTabs.includes(tab) ? tab : 'Overview'
+
+  // Native share where available, clipboard with a short "copied" toast otherwise.
+  const share = async () => {
+    const url = window.location.href
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: dest.name, url })
+        return
+      } catch {
+        return // user dismissed the sheet
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // clipboard unavailable — nothing more we can do silently
+    }
+  }
 
   const SITE = 'https://nepalbuddy.com'
   const destPath = `/destinations/${dest.slug}`
@@ -97,16 +130,17 @@ export default function DestinationDetailPage() {
         jsonLd={structuredData}
       />
       {/* Hero */}
-      <section className="relative h-[62vh] min-h-[440px] w-full overflow-hidden bg-ink-950">
+      <section className="relative flex min-h-[70vh] w-full overflow-hidden bg-ink-950">
         <SmartImage
           src={dest.image}
           alt={dest.name}
           gradient={categoryGradient(dest.category)}
           className="absolute inset-0 h-full w-full"
+          imgClassName="motion-safe:animate-ken-burns"
           eager
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/40" />
-        <div className="container-px relative flex h-full flex-col justify-end pb-10">
+        <div className="container-px relative flex w-full flex-col justify-end pb-10 pt-24">
           <div className="flex items-center justify-between">
             <Link
               to="/explore"
@@ -114,15 +148,23 @@ export default function DestinationDetailPage() {
             >
               <ArrowLeft size={16} /> Explore
             </Link>
-            <div className="flex gap-2">
+            <div className="relative flex gap-2">
               <WishlistButton slug={dest.slug} className="h-10 w-10" />
               <button
-                onClick={() => navigator.share?.({ title: dest.name, url: window.location.href }).catch(() => {})}
+                onClick={share}
                 aria-label="Share"
                 className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink-700 shadow-sm backdrop-blur hover:bg-white"
               >
                 <Share2 size={17} />
               </button>
+              {copied && (
+                <span
+                  role="status"
+                  className="absolute right-0 top-12 whitespace-nowrap rounded-full bg-ink-950/90 px-3 py-1.5 text-xs font-semibold text-white shadow-lift"
+                >
+                  Link copied
+                </span>
+              )}
             </div>
           </div>
 
@@ -142,7 +184,7 @@ export default function DestinationDetailPage() {
                 </span>
               )}
             </div>
-            <h1 className="font-display mt-4 text-4xl font-bold leading-tight text-white sm:text-5xl">{dest.name}</h1>
+            <h1 className="h-luxe mt-4 text-5xl leading-[1.03] text-white sm:text-6xl">{dest.name}</h1>
             <p className="mt-2 flex items-center gap-1.5 text-white/80">
               <MapPin size={16} /> {dest.region}
             </p>
@@ -181,12 +223,12 @@ export default function DestinationDetailPage() {
       {/* Tabs + content */}
       <div className="sticky top-16 z-30 border-b border-ink-900/[0.07] bg-[#faf8f5]/90 backdrop-blur">
         <div className="container-px flex gap-1 overflow-x-auto no-scrollbar">
-          {TABS.map((t) => (
+          {visibleTabs.map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
               className={`shrink-0 border-b-2 px-4 py-4 text-sm font-semibold transition ${
-                tab === t
+                activeTab === t
                   ? 'border-brand-500 text-brand-600'
                   : 'border-transparent text-ink-500 hover:text-ink-800'
               }`}
@@ -199,23 +241,25 @@ export default function DestinationDetailPage() {
 
       <div className="container-px grid gap-10 py-10 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0">
-          {tab === 'Overview' && <OverviewTab dest={dest} />}
-          {tab === 'Route & elevation' && <RouteTab dest={dest} />}
-          {tab === 'Agencies' && <AgenciesTab />}
-          {tab === 'Weather & map' && <WeatherTab dest={dest} />}
-          {tab === 'Permits & costs' && <PermitsTab dest={dest} />}
-          {tab === 'Good to know' && <GoodToKnowTab dest={dest} />}
+          {activeTab === 'Overview' && <OverviewTab dest={dest} />}
+          {activeTab === 'Route & elevation' && <RouteTab dest={dest} />}
+          {activeTab === 'Agencies' && <AgenciesTab />}
+          {activeTab === 'Weather & map' && <WeatherTab dest={dest} />}
+          {activeTab === 'Permits & costs' && <PermitsTab dest={dest} />}
+          {activeTab === 'Good to know' && <GoodToKnowTab dest={dest} />}
         </div>
 
         {/* Booking sidebar */}
         <aside className="lg:sticky lg:top-32 lg:self-start">
           <div className="card p-6">
-            <p className="text-2xl font-extrabold text-ink-900">{price ?? 'Enquire'}</p>
-            <p className="text-sm text-ink-500">estimated per person, per day</p>
+            <p className="text-2xl font-extrabold text-ink-900">{price ?? 'Price on request'}</p>
+            <p className="text-sm text-ink-500">
+              {price ? 'estimated per person, per day' : 'Ask a local operator for a quote'}
+            </p>
             <button onClick={() => setBooking(true)} className="btn-primary mt-5 w-full py-3">
               Request booking
             </button>
-            <Link to="/plan" className="btn-outline mt-3 w-full py-3">
+            <Link to={`/plan?add=${dest.slug}`} className="btn-outline mt-3 w-full py-3">
               Add to my trip plan
             </Link>
             <div className="mt-5 flex items-center gap-2 border-t border-ink-900/5 pt-5 text-xs text-ink-500">

@@ -33,6 +33,20 @@ export default {
           500: '#003893',
           600: '#002d76',
         },
+        /* Premium Nepali touch — temple-bell brass + deep temple red, used as
+           accents (eyebrows, hairlines, the dhaka weave band), never surfaces. */
+        brass: {
+          50: '#faf5ea',
+          100: '#f1e6cc',
+          300: '#d8bc82',
+          500: '#b08a4f',
+          700: '#856534',
+        },
+        temple: {
+          DEFAULT: '#7a1f1f',
+          500: '#7a1f1f',
+          700: '#5c1414',
+        },
         ink: {
           DEFAULT: '#16213b', // brand navy-ink: primary text (brief §D). Scale below is the neutral ramp.
           50: '#f6f6f7',
@@ -51,6 +65,8 @@ export default {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         display: ['"Clash Display"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        luxe: ['"Cormorant Garamond"', '"Clash Display"', 'Georgia', 'serif'],
+        deva: ['"Noto Serif Devanagari"', '"Plus Jakarta Sans"', 'serif'],
       },
       maxWidth: {
         container: '1200px',
