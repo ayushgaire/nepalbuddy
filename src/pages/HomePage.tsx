@@ -315,6 +315,8 @@ function TrekCard({ dest }: { dest: Destination }) {
         <img
           src={photo(dest.slug, 800, 600)}
           alt={dest.name}
+          width={800}
+          height={600}
           loading="lazy"
           className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
         />

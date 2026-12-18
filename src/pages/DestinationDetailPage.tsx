@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Link, useParams, useNavigate } from 'react-router-dom'
+import { useMemo, useState, type KeyboardEvent } from 'react'
+import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
   Share2,
@@ -41,10 +41,22 @@ type Tab = (typeof TABS)[number]
 const ROUTE_CATEGORIES = new Set(['Treks', 'Day Hikes'])
 const AGENCY_CATEGORIES = new Set(['Treks'])
 
+// URL slug per tab so the active tab is shareable and deep-linkable via ?tab=.
+const TAB_SLUGS: Record<Tab, string> = {
+  Overview: 'overview',
+  'Route & elevation': 'route',
+  Agencies: 'agencies',
+  'Weather & map': 'weather',
+  'Permits & costs': 'permits',
+  'Good to know': 'good-to-know',
+}
+const tabElementId = (t: Tab) => `tab-${TAB_SLUGS[t]}`
+const TAB_PANEL_ID = 'destination-tabpanel'
+
 export default function DestinationDetailPage() {
   const { slug } = useParams()
   const dest = slug ? getDestination(slug) : undefined
-  const [tab, setTab] = useState<Tab>('Overview')
+  const [searchParams, setSearchParams] = useSearchParams()
   const [booking, setBooking] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -72,7 +84,31 @@ export default function DestinationDetailPage() {
     if (t === 'Agencies') return AGENCY_CATEGORIES.has(dest.category)
     return true
   })
-  const activeTab: Tab = visibleTabs.includes(tab) ? tab : 'Overview'
+  const tabParam = searchParams.get('tab')
+  const requestedTab = (Object.keys(TAB_SLUGS) as Tab[]).find((t) => TAB_SLUGS[t] === tabParam)
+  const activeTab: Tab = requestedTab && visibleTabs.includes(requestedTab) ? requestedTab : 'Overview'
+
+  const selectTab = (t: Tab) => {
+    const next = new URLSearchParams(searchParams)
+    if (t === 'Overview') next.delete('tab')
+    else next.set('tab', TAB_SLUGS[t])
+    setSearchParams(next, { replace: true })
+  }
+
+  // Arrow/Home/End move between tabs (WAI-ARIA tabs pattern with roving tabindex).
+  const onTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = visibleTabs.length - 1
+    let next = index
+    if (e.key === 'ArrowRight') next = index === last ? 0 : index + 1
+    else if (e.key === 'ArrowLeft') next = index === 0 ? last : index - 1
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = last
+    else return
+    e.preventDefault()
+    const target = visibleTabs[next]
+    selectTab(target)
+    document.getElementById(tabElementId(target))?.focus()
+  }
 
   // Native share where available, clipboard with a short "copied" toast otherwise.
   const share = async () => {
@@ -222,11 +258,22 @@ export default function DestinationDetailPage() {
 
       {/* Tabs + content */}
       <div className="sticky top-16 z-30 border-b border-ink-900/[0.07] bg-[#faf8f5]/90 backdrop-blur">
-        <div className="container-px flex gap-1 overflow-x-auto no-scrollbar">
-          {visibleTabs.map((t) => (
+        <div
+          role="tablist"
+          aria-label={`${dest.name} details`}
+          className="container-px flex gap-1 overflow-x-auto no-scrollbar"
+        >
+          {visibleTabs.map((t, i) => (
             <button
               key={t}
-              onClick={() => setTab(t)}
+              id={tabElementId(t)}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === t}
+              aria-controls={TAB_PANEL_ID}
+              tabIndex={activeTab === t ? 0 : -1}
+              onClick={() => selectTab(t)}
+              onKeyDown={(e) => onTabKeyDown(e, i)}
               className={`shrink-0 border-b-2 px-4 py-4 text-sm font-semibold transition ${
                 activeTab === t
                   ? 'border-brand-500 text-brand-600'
@@ -240,7 +287,7 @@ export default function DestinationDetailPage() {
       </div>
 
       <div className="container-px grid gap-10 py-10 lg:grid-cols-[1fr_340px]">
-        <div className="min-w-0">
+        <div id={TAB_PANEL_ID} role="tabpanel" aria-labelledby={tabElementId(activeTab)} className="min-w-0">
           {activeTab === 'Overview' && <OverviewTab dest={dest} />}
           {activeTab === 'Route & elevation' && <RouteTab dest={dest} />}
           {activeTab === 'Agencies' && <AgenciesTab />}
