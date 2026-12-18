@@ -38,7 +38,7 @@ export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }
   const isArrival = mode === 'arrival'
   const title = isArrival ? 'First day in Nepal' : 'What things cost'
   const description = isArrival
-    ? 'A short arrival checklist for Tribhuvan International Airport in Kathmandu.'
+    ? 'What to sort when you land at Tribhuvan airport in Kathmandu: visa, SIM, cash, taxi and staying safe, each with a source.'
     : 'Published fares and entry fees in Nepalese rupees. Check the source for current prices, discounts and availability.'
 
   return (

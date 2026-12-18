@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, Map, FileText, PlaneLanding, Wallet, Compass, Clock, TrendingUp,
-  Gauge, Heart, SlidersHorizontal, X, ChevronDown, ChevronLeft, ChevronRight, MapPin,
+  ArrowRight, Compass, SlidersHorizontal, Clock, TrendingUp, Gauge, Heart,
+  X, ChevronDown, ChevronLeft, ChevronRight, MapPin,
 } from 'lucide-react'
 import { destinations } from '@/data/destinations'
 import { activities } from '@/data/activities'
@@ -11,6 +11,7 @@ import AskNepalHero from '@/components/home/AskNepalHero'
 import NepalRightNow from '@/components/home/NepalRightNow'
 import NepalHappeningNow from '@/components/home/NepalHappeningNow'
 import StarterTrips from '@/components/home/StarterTrips'
+import JustLanded from '@/components/home/JustLanded'
 import DiscoveryRail from '@/components/discovery/DiscoveryRail'
 import SmartImage from '@/components/SmartImage'
 import BookingActions from '@/components/listings/BookingActions'
@@ -27,56 +28,85 @@ import {
 
 const ALL_TREKS = destinations.filter((d) => d.category === 'Treks')
 
-/* The home page spine, keeping every feature and the richer old layout:
-   ask → right now → start a trip → find your trek → what's happening →
-   experiences → plan. One clear order, real hierarchy, no filler. */
+/* Home spine, consolidated: ask → right now → find your trip (ready-made +
+   build your own in one place) → just landed → what's happening → experiences.
+   Every feature kept, fewer sections, less text. */
 export default function HomePage() {
   return (
     <div className="bg-paper text-ink">
       <Seo path="/" />
       <AskNepalHero />
       <NepalRightNow />
-      <StarterTripsSection />
-      <FindYourTrek />
+      <FindYourTrip />
+      <JustLanded />
       <div className="bg-surface pt-8 sm:pt-10">
         <NepalHappeningNow />
       </div>
       <Experiences />
-      <PlanYourTrip />
     </div>
   )
 }
 
-/* ───────────── Start with a trip — guest trip starting points (kept from the trip redesign) ───────────── */
-function StarterTripsSection() {
+/* ───────────── Find your trip — ready-made routes + the live trek filter, merged ───────────── */
+function FindYourTrip() {
+  const [tab, setTab] = useState<'ready' | 'build'>('ready')
   return (
-    <section id="starter-trips" aria-labelledby="starter-title" className="container-px scroll-mt-24 pb-10 pt-12 sm:pb-14 sm:pt-16">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <section id="find-a-trip" className="scroll-mt-24 pb-12 pt-12 sm:pb-16 sm:pt-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-1.5 inline-flex items-center gap-2 text-[13px] font-semibold text-brand-600">
-              <Compass size={15} /> Start with a trip
+              <Compass size={15} /> Plan a trip
             </p>
             <h2
-              id="starter-title"
               className="text-[26px] font-bold leading-tight text-ink sm:text-[32px]"
               style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
             >
-              Pick a ready-made route
+              Find your trip
             </h2>
           </div>
-          <Link to="/explore?cat=Treks" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
-            Find a trek <ArrowRight size={16} />
-          </Link>
+          <div role="tablist" aria-label="How to find a trip" className="inline-flex rounded-full border border-line bg-surface p-1">
+            <TabButton on={tab === 'ready'} onClick={() => setTab('ready')}>Ready-made routes</TabButton>
+            <TabButton on={tab === 'build'} onClick={() => setTab('build')}>Build your own</TabButton>
+          </div>
         </div>
-        <StarterTrips />
+
+        {tab === 'ready' ? (
+          <>
+            <StarterTrips />
+            <div className="mt-5">
+              <Link to="/explore?cat=Treks" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
+                Browse all treks <ArrowRight size={16} />
+              </Link>
+            </div>
+          </>
+        ) : (
+          <TrekFinder />
+        )}
       </div>
     </section>
   )
 }
 
-/* ───────────── Find your trek — live filter (the working 24-trek filter) ───────────── */
-function FindYourTrek() {
+function TabButton({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={on}
+      onClick={onClick}
+      className={cn(
+        'rounded-full px-4 py-2 text-[13px] font-bold transition',
+        on ? 'bg-ink text-white' : 'text-muted hover:text-ink',
+      )}
+    >
+      {children}
+    </button>
+  )
+}
+
+/* The live 24-trek filter (filters + results), without its own heading. */
+function TrekFinder() {
   const [dur, setDur] = useState<DurKey>('any')
   const [diff, setDiff] = useState<DiffKey>('any')
   const [region, setRegion] = useState<RegionKey>('any')
@@ -112,11 +142,7 @@ function FindYourTrek() {
         {matches.length === 1 ? 'trek' : 'treks'}
       </p>
       {activeCount > 0 && (
-        <button
-          type="button"
-          onClick={resetAll}
-          className="hidden text-[13px] font-semibold text-brand-600 hover:underline sm:inline-flex"
-        >
+        <button type="button" onClick={resetAll} className="hidden text-[13px] font-semibold text-brand-600 hover:underline sm:inline-flex">
           Clear all
         </button>
       )}
@@ -124,141 +150,109 @@ function FindYourTrek() {
   )
 
   return (
-    <section className="pt-14 pb-6 sm:pt-16 sm:pb-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <p className="mb-1.5 inline-flex items-center gap-2 text-[13px] font-semibold text-brand-600">
-            <SlidersHorizontal size={14} /> Find your trek
-          </p>
-          <h2
-            className="max-w-xl text-[26px] font-bold leading-tight text-ink sm:text-[32px]"
-            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-          >
-            Match a route to your trip
-          </h2>
-          <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
-            Pick how long you have, how hard you want it and where. We show the routes that fit,
-            with the real numbers.
-          </p>
-        </div>
+    <div>
+      {/* Filters — desktop */}
+      <div className="hidden space-y-4 rounded-token-xl border border-line bg-surface p-5 sm:p-6 lg:block">
+        <ChipRow label="Duration" options={DUR_OPTIONS} value={dur} onChange={setDur} />
+        <ChipRow label="Difficulty" options={DIFF_OPTIONS} value={diff} onChange={setDiff} />
+        <ChipRow label="Region" options={REGION_OPTIONS} value={region} onChange={setRegion} />
+      </div>
 
-        {/* Filters — desktop: expanded card */}
-        <div className="hidden space-y-4 rounded-token-xl border border-line bg-surface p-5 sm:p-6 lg:block">
+      {/* Filters — phone/iPad */}
+      <div className="lg:hidden">
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((o) => !o)}
+          aria-expanded={filtersOpen}
+          aria-controls="trek-filter-panel"
+          className="flex w-full items-center justify-between rounded-token-lg border border-line bg-surface px-4 py-3 text-[14px] font-bold text-ink sm:hidden"
+        >
+          <span className="inline-flex items-center gap-2">
+            <SlidersHorizontal size={16} /> Filters{activeCount > 0 ? ` · ${activeCount}` : ''}
+          </span>
+          <ChevronDown size={18} className={cn('transition-transform', filtersOpen && 'rotate-180')} />
+        </button>
+
+        <div
+          id="trek-filter-panel"
+          className={cn(
+            'space-y-3 rounded-token-lg border border-line bg-surface p-4 sm:space-y-4 sm:p-5',
+            filtersOpen ? 'mt-2' : 'hidden sm:block',
+          )}
+        >
           <ChipRow label="Duration" options={DUR_OPTIONS} value={dur} onChange={setDur} />
           <ChipRow label="Difficulty" options={DIFF_OPTIONS} value={diff} onChange={setDiff} />
           <ChipRow label="Region" options={REGION_OPTIONS} value={region} onChange={setRegion} />
         </div>
 
-        {/* Filters — phone: one "Filters" button; iPad: compact, always shown */}
-        <div className="lg:hidden">
-          <button
-            type="button"
-            onClick={() => setFiltersOpen((o) => !o)}
-            aria-expanded={filtersOpen}
-            aria-controls="trek-filter-panel"
-            className="flex w-full items-center justify-between rounded-token-lg border border-line bg-surface px-4 py-3 text-[14px] font-bold text-ink sm:hidden"
-          >
-            <span className="inline-flex items-center gap-2">
-              <SlidersHorizontal size={16} /> Filters{activeCount > 0 ? ` · ${activeCount}` : ''}
-            </span>
-            <ChevronDown size={18} className={cn('transition-transform', filtersOpen && 'rotate-180')} />
-          </button>
-
-          <div
-            id="trek-filter-panel"
-            className={cn(
-              'space-y-3 rounded-token-lg border border-line bg-surface p-4 sm:space-y-4 sm:p-5',
-              filtersOpen ? 'mt-2' : 'hidden sm:block',
-            )}
-          >
-            <ChipRow label="Duration" options={DUR_OPTIONS} value={dur} onChange={setDur} />
-            <ChipRow label="Difficulty" options={DIFF_OPTIONS} value={diff} onChange={setDiff} />
-            <ChipRow label="Region" options={REGION_OPTIONS} value={region} onChange={setRegion} />
-          </div>
-
-          {activeCount > 0 && (
-            <div className="mt-3 flex flex-wrap items-center gap-2 sm:hidden">
-              {dur !== 'any' && <AppliedChip label={durLabel(dur)} onRemove={() => setDur('any')} />}
-              {diff !== 'any' && <AppliedChip label={diffLabel(diff)} onRemove={() => setDiff('any')} />}
-              {region !== 'any' && <AppliedChip label={regionLabel(region)} onRemove={() => setRegion('any')} />}
-              <button
-                type="button"
-                onClick={resetAll}
-                className="text-[12px] font-bold text-brand-600 underline-offset-2 hover:underline"
-              >
-                Clear all
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Results header — desktop */}
-        <div className="mt-6 hidden items-center justify-between lg:flex">
-          {count}
-          <Link to={exploreHref} className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
-            Open in Explore <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        {/* Results header — phone + iPad */}
-        <div className="mt-5 flex items-center justify-between gap-3 lg:hidden">
-          {count}
-          {matches.length > 0 && (
-            <Link
-              to={exploreHref}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-bold text-white transition hover:bg-brand-600"
-            >
-              View all {matches.length} {matches.length === 1 ? 'trek' : 'treks'} <ArrowRight size={15} />
-            </Link>
-          )}
-        </div>
-
-        {matches.length === 0 ? (
-          <div className="mt-4 rounded-token-xl border border-dashed border-[#d7d4cc] bg-surface p-10 text-center">
-            <p className="text-[15px] font-semibold text-ink">No treks match that combination.</p>
-            <button
-              type="button"
-              onClick={resetAll}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-brand-600"
-            >
-              Reset filters
+        {activeCount > 0 && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 sm:hidden">
+            {dur !== 'any' && <AppliedChip label={durLabel(dur)} onRemove={() => setDur('any')} />}
+            {diff !== 'any' && <AppliedChip label={diffLabel(diff)} onRemove={() => setDiff('any')} />}
+            {region !== 'any' && <AppliedChip label={regionLabel(region)} onRemove={() => setRegion('any')} />}
+            <button type="button" onClick={resetAll} className="text-[12px] font-bold text-brand-600 underline-offset-2 hover:underline">
+              Clear all
             </button>
-          </div>
-        ) : (
-          <div className="relative mt-4">
-            <div className="mb-3 flex justify-end gap-2 sm:hidden">
-              <button
-                type="button"
-                onClick={() => scrollByCard(-1)}
-                aria-label="Previous trek"
-                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-brand-500/40 active:scale-95"
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollByCard(1)}
-                aria-label="Next trek"
-                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-brand-500/40 active:scale-95"
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-
-            <ul
-              ref={scrollerRef}
-              className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible md:grid-cols-3 lg:grid-cols-4"
-            >
-              {matches.slice(0, 8).map((d) => (
-                <li key={d.slug} className="w-[82%] shrink-0 snap-start sm:w-auto">
-                  <TrekCard dest={d} />
-                </li>
-              ))}
-            </ul>
           </div>
         )}
       </div>
-    </section>
+
+      {/* Results header — desktop */}
+      <div className="mt-6 hidden items-center justify-between lg:flex">
+        {count}
+        <Link to={exploreHref} className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
+          Open in Explore <ArrowRight size={16} />
+        </Link>
+      </div>
+
+      {/* Results header — phone/iPad */}
+      <div className="mt-5 flex items-center justify-between gap-3 lg:hidden">
+        {count}
+        {matches.length > 0 && (
+          <Link
+            to={exploreHref}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-bold text-white transition hover:bg-brand-600"
+          >
+            View all {matches.length} {matches.length === 1 ? 'trek' : 'treks'} <ArrowRight size={15} />
+          </Link>
+        )}
+      </div>
+
+      {matches.length === 0 ? (
+        <div className="mt-4 rounded-token-xl border border-dashed border-[#d7d4cc] bg-surface p-10 text-center">
+          <p className="text-[15px] font-semibold text-ink">No treks match that combination.</p>
+          <button
+            type="button"
+            onClick={resetAll}
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-brand-600"
+          >
+            Reset filters
+          </button>
+        </div>
+      ) : (
+        <div className="relative mt-4">
+          <div className="mb-3 flex justify-end gap-2 sm:hidden">
+            <button type="button" onClick={() => scrollByCard(-1)} aria-label="Previous trek" className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-brand-500/40 active:scale-95">
+              <ChevronLeft size={18} />
+            </button>
+            <button type="button" onClick={() => scrollByCard(1)} aria-label="Next trek" className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-brand-500/40 active:scale-95">
+              <ChevronRight size={18} />
+            </button>
+          </div>
+
+          <ul
+            ref={scrollerRef}
+            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible md:grid-cols-3 lg:grid-cols-4"
+          >
+            {matches.slice(0, 8).map((d) => (
+              <li key={d.slug} className="w-[82%] shrink-0 snap-start sm:w-auto">
+                <TrekCard dest={d} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -266,12 +260,7 @@ function AppliedChip({ label, onRemove }: { label: string; onRemove: () => void 
   return (
     <span className="inline-flex items-center gap-1 rounded-full border border-brand-500/30 bg-brand-500/10 py-1 pl-3 pr-1 text-[12px] font-bold text-brand-700">
       {label}
-      <button
-        type="button"
-        onClick={onRemove}
-        aria-label={`Remove ${label} filter`}
-        className="grid h-5 w-5 place-items-center rounded-full text-brand-600 hover:bg-brand-500/20"
-      >
+      <button type="button" onClick={onRemove} aria-label={`Remove ${label} filter`} className="grid h-5 w-5 place-items-center rounded-full text-brand-600 hover:bg-brand-500/20">
         <X size={12} />
       </button>
     </span>
@@ -419,53 +408,6 @@ function Experiences() {
           Operator details are provider-published and were checked on 7 December 2026. You book and pay
           each operator directly. NepalBuddy takes no payment.
         </p>
-      </div>
-    </section>
-  )
-}
-
-/* ───────────── Plan your trip — the tools, surfacing the arrival and price guides ───────────── */
-function PlanYourTrip() {
-  const RED = '#c85a2e'
-  const BLUE = '#003893'
-  const tools = [
-    { icon: Map, color: RED, title: 'Explore the map', body: 'Every place pinned. Filter by type, region and season, and see what is nearby.', to: '/explore', cta: 'Open the map' },
-    { icon: PlaneLanding, color: BLUE, title: 'Your first day', body: 'Landing to first night: visa, SIM, rupees and a fair taxi fare, all sourced.', to: '/arrival', cta: 'Arrival guide' },
-    { icon: Wallet, color: RED, title: 'What things cost', body: 'Honest ranges and official entry fees, so you know a fair price before you pay.', to: '/prices', cta: 'See prices' },
-    { icon: FileText, color: BLUE, title: 'Permits & safety', body: 'Park tickets, restricted-area permits, altitude guidance and emergency numbers.', to: '/permits', cta: 'Check permits' },
-  ]
-  return (
-    <section className="pb-16 pt-6 sm:pb-20 sm:pt-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-7">
-          <p className="mb-1.5 text-[13px] font-semibold text-brand-600">Before you go</p>
-          <h2
-            className="max-w-xl text-[26px] font-bold leading-tight text-ink sm:text-[32px]"
-            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-          >
-            Plan your trip
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {tools.map((t) => (
-            <Link
-              key={t.title}
-              to={t.to}
-              className="group flex flex-col rounded-token-xl border border-line bg-surface p-4 transition hover:-translate-y-1 hover:shadow-lg sm:p-6"
-            >
-              <span className="grid h-12 w-12 place-items-center rounded-token-lg" style={{ background: `${t.color}15`, color: t.color }}>
-                <t.icon size={23} />
-              </span>
-              <h3 className="mt-5 text-[17px] font-bold">{t.title}</h3>
-              <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-muted">{t.body}</p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-brand-500">
-                {t.cta}
-                <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          ))}
-        </div>
       </div>
     </section>
   )
