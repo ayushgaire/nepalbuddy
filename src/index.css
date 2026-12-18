@@ -129,10 +129,11 @@
      A luxe serif heading, a brass temple-bell eyebrow, a Dhaka-weave
      band and a lotus hairline. Accents only — surfaces stay neutral. */
   .h-luxe {
-    font-family: 'Cormorant Garamond', 'Clash Display', Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    line-height: 1.04;
+    font-family: 'Fraunces', Georgia, Cambria, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
   }
 
   .eyebrow-luxe {
