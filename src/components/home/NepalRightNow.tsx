@@ -4,7 +4,6 @@ import { Sun, Sparkle, Navigation, Radio } from 'lucide-react'
 import { goodRightNow } from '@/lib/search'
 import AskCard from '@/components/ask/AskCard'
 import DiscoveryRail from '@/components/discovery/DiscoveryRail'
-import { CATALOG_VERIFIED_ISO, formatVerified } from '@/lib/trust'
 import LiveNepalNow from '@/components/home/LiveNepalNow'
 
 /* ── "Nepal right now" — the slim trust strip beneath the hero (strategy §7 hybrid) ──
@@ -42,8 +41,11 @@ export default function NepalRightNow() {
             >
               Nepal in {now.month}
             </h2>
-            <p className="mt-2 inline-flex items-center gap-2 text-[13.5px] text-muted">
-              Seasonal picks from our catalogue · reviewed <time dateTime={CATALOG_VERIFIED_ISO}>{formatVerified()}</time>
+            <p className="mt-2 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[12px] font-semibold text-emerald-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Updated live
+              </span>
+              what is in season this month
             </p>
           </div>
 
