@@ -3,10 +3,7 @@ import { Link } from 'react-router-dom'
 import Seo from '@/components/Seo'
 import { ARRIVAL_CHECKED_ISO, ARRIVAL_STAGES } from '@/data/arrival'
 
-const checked = '2026-12-17'
-const landHimalayan = 'https://landhimalayan.com/kathmandu-to-pokhara-tourist-bus/'
-const heritage = 'https://ntb.gov.np/en/plan-your-trip/before-you-come/heritage-site-entry-fees'
-const parks = 'https://ntb.gov.np/en/plan-your-trip/before-you-come/park-entry-fees'
+import { admissionPrices, landHimalayan, PRICE_CHECKED_ISO } from '@/data/travelPrices'
 
 const prices = [
   {
@@ -15,18 +12,12 @@ const prices = [
     rates: [{ label: 'Land Himalayan · 2×2 sofa', amount: 1300 }, { label: 'Land Himalayan · 2×1 luxury sofa', amount: 1600 }],
     sources: [{ name: 'Land Himalayan', url: landHimalayan }],
   },
-  {
-    title: 'Boudhanath Stupa admission',
-    kind: 'Official fee · per person',
-    rates: [{ label: 'Foreign visitors', amount: 400 }, { label: 'SAARC visitors', amount: 100 }, { label: 'Nepali visitors', amount: 0 }],
-    sources: [{ name: 'Nepal Tourism Board heritage fees', url: heritage }],
-  },
-  {
-    title: 'Chitwan National Park admission',
+  ...admissionPrices.map((entry) => ({
+    title: `${entry.name} admission`,
     kind: 'Official fee · per person, per entry',
-    rates: [{ label: 'Foreign visitors', amount: 2000 }, { label: 'SAARC visitors', amount: 1000 }, { label: 'Nepali visitors', amount: 150 }],
-    sources: [{ name: 'Nepal Tourism Board park fees', url: parks }],
-  },
+    rates: entry.rates,
+    sources: [{ name: 'Nepal Tourism Board', url: entry.source }],
+  })),
   {
     title: 'Tourist SIM and eSIM',
     kind: 'Operator-published · per plan · fair use applies',
@@ -56,7 +47,7 @@ export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }
       <header className="mb-7 max-w-2xl border-b border-line pb-5">
         <h1 className="font-display text-4xl font-bold sm:text-5xl">{title}</h1>
         <p className="mt-3 text-sm text-muted">{description}</p>
-        <Reviewed date={isArrival ? ARRIVAL_CHECKED_ISO : checked} />
+        <Reviewed date={isArrival ? ARRIVAL_CHECKED_ISO : PRICE_CHECKED_ISO} />
       </header>
       {isArrival ? (
         <ol className="grid gap-4 md:grid-cols-2">
