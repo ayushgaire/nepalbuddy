@@ -1,276 +1,245 @@
-import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { X, Plus, Calendar, Users, Wallet, Clock, MapPin, Sparkles, Map, Loader2 } from 'lucide-react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { ArrowDown, ArrowUp, List, Map as MapIcon, Plus, X } from 'lucide-react'
+import BookingModal from '@/components/BookingModal'
+import Seo from '@/components/Seo'
+import StarterTrips from '@/components/home/StarterTrips'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
-import { getDestination } from '@/data/destinations'
-import { categoryGradient } from '@/lib/images'
-import SmartImage from '@/components/SmartImage'
-import EmptyState from '@/components/EmptyState'
-import BookingModal from '@/components/BookingModal'
-import { createTrip, addTripItem } from '@/lib/trips'
+import { destinations, getDestination } from '@/data/destinations'
+import type { Destination } from '@/data/types'
+import { getStarterTrip } from '@/data/starterTrips'
+import { addStop, appendStop, loadDraft, MAX_PLAN_DAYS, readPlanKey, saveDraft, SEASONS, type PlanDraft } from '@/lib/plannerDraft'
+import { addTripItem, createTrip, deleteTrip, updateTrip } from '@/lib/trips'
 
-const durationNum = (s?: string) => (s ? parseInt(s.replace(/[^\d]/g, ''), 10) || 0 : 0)
-
-const SEASON_MONTHS: Record<string, string> = {
-  Spring: 'Mar–May', Autumn: 'Oct–Nov', Winter: 'Dec–Feb', Monsoon: 'Jun–Sep',
-}
-const MONTH_SEASON: Record<string, string> = {
-  jan: 'Winter', feb: 'Winter', mar: 'Spring', apr: 'Spring', may: 'Spring', jun: 'Monsoon',
-  jul: 'Monsoon', aug: 'Monsoon', sep: 'Autumn', oct: 'Autumn', nov: 'Autumn', dec: 'Winter',
-}
-const WHENS = ['flexible', 'Spring', 'Autumn', 'Winter', 'Monsoon'] as const
+const NepalMap = lazy(() => import('@/components/map/NepalMap'))
+const stopOptions = [...destinations].sort((a, b) => a.name.localeCompare(b.name))
 
 export default function PlanPage() {
-  const { saved, toggle } = useWishlist()
+  const [params] = useSearchParams()
+  const starter = getStarterTrip(params.get('starter'))
+  const planKey = starter?.id ?? (params.get('starter') === 'custom' ? 'custom' : readPlanKey())
+  return <PlanEditor key={planKey} planKey={planKey} addSlug={params.get('add')} />
+}
+
+function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | null }) {
+  const { saved } = useWishlist()
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [people, setPeople] = useState(2)
-  const [when, setWhen] = useState<string>('flexible')
+  const [params, setParams] = useSearchParams()
+  const starter = getStarterTrip(planKey)
+  const [draft, setDraft] = useState(() => loadDraft(planKey, saved))
+  const [storageAvailable, setStorageAvailable] = useState(true)
+  const [selected, setSelected] = useState<string | null>(null)
+  const [showMobileMap, setShowMobileMap] = useState(false)
   const [quoting, setQuoting] = useState(false)
-  const [savingTrip, setSavingTrip] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
 
-  const items = saved.map(getDestination).filter(Boolean)
+  useEffect(() => { setStorageAvailable(saveDraft(planKey, draft)) }, [planKey, draft])
+
+  useEffect(() => {
+    if (!addSlug) return
+    if (getDestination(addSlug)) {
+      setDraft((current) => appendStop(current, addSlug))
+      setSelected(addSlug)
+    }
+    const next = new URLSearchParams(params)
+    next.delete('add')
+    next.set('starter', planKey)
+    setParams(next, { replace: true })
+  }, [addSlug, params, planKey, setParams])
+
+  const items = useMemo(() => draft.days.flat().map(getDestination).filter((item): item is Destination => !!item), [draft.days])
+  const pins = useMemo(() => items.filter((item) => item.lat != null && item.lng != null), [items])
+  const suggested = useMemo(() => {
+    const monthsBySeason = {
+      Spring: /mar|apr|may/gi, Autumn: /oct|nov/gi, Winter: /dec|jan|feb/gi, Monsoon: /jun|jul|aug|sep/gi,
+    }
+    const scores = Object.entries(monthsBySeason).map(([name, pattern]) => ({
+      name,
+      score: items.reduce((sum, item) => sum + ((item.bestSeason ?? '').match(pattern)?.length ?? 0), 0),
+    })).sort((a, b) => b.score - a.score)
+    return scores[0].score ? scores[0].name : null
+  }, [items])
+  const tripName = starter?.title ?? 'My Nepal trip'
+  const quoteLabel = items.length
+    ? `${tripName} · ${items.slice(0, 3).map((item) => item.shortName ?? item.name).join(', ')} · ${draft.season} · ${draft.people} travelers`
+    : tripName
+  const chosen = selected && getDestination(selected)
+  const missingPrices = items.filter((item) => item.costPerDayMin == null).length
+  const available = stopOptions.filter((item) => !items.includes(item))
+
+  function moveStop(slug: string, from: number, to: number) {
+    setDraft((current) => ({
+      ...current,
+      days: current.days.map((stops, index) => {
+        if (index === from) return stops.filter((stop) => stop !== slug)
+        if (index === to) return [...stops, slug]
+        return stops
+      }),
+    }))
+    if (selected === slug && to === -1) setSelected(null)
+  }
 
   async function saveAsTrip() {
-    if (!user || items.length === 0) return
-    setSavingTrip(true)
+    if (!user || !items.length || saving) return
+    setSaving(true)
+    setSaveError(null)
+    let tripId: string | undefined
     try {
-      const trip = await createTrip(user.id, tripLabel)
-      await Promise.all(
-        items.map((d, i) =>
-          addTripItem(trip.id, { kind: 'destination', slug: d!.slug, day_index: null, position: i }),
-        ),
-      )
-      navigate(`/trips/${trip.id}`)
+      const trip = await createTrip(user.id, tripName)
+      tripId = trip.id
+      if (trip.party_size !== draft.people) await updateTrip(tripId, { party_size: draft.people })
+      for (const [day, stops] of draft.days.entries()) {
+        for (const [position, slug] of stops.entries()) {
+          await addTripItem(tripId, { kind: 'destination', slug, day_index: day, position })
+        }
+      }
+      navigate(`/trips/${tripId}`)
     } catch {
-      setSavingTrip(false)
+      if (tripId) {
+        try { await deleteTrip(tripId) } catch {
+          setSaving(false)
+          setSaveError('Sync stopped midway. A partial trip may appear in My trips. This draft is still here.')
+          return
+        }
+      }
+      setSaveError('Couldn’t sync your trip. Your local draft is still available.')
+      setSaving(false)
     }
   }
 
-  const tripLabel =
-    items.length === 0
-      ? 'Custom Nepal trip'
-      : `Custom trip — ${items.slice(0, 3).map((d) => d!.name).join(', ')}${
-          items.length > 3 ? ` +${items.length - 3} more` : ''
-        }`
-
-  // Suggest the season from the user's saved picks, rather than forcing a date.
-  const suggested = useMemo(() => {
-    const counts: Record<string, number> = {}
-    for (const d of items) {
-      const ms = (d?.bestSeason ?? '').toLowerCase().match(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/g) ?? []
-      for (const m of ms) {
-        const s = MONTH_SEASON[m]
-        if (s) counts[s] = (counts[s] ?? 0) + 1
-      }
-    }
-    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]
-    return top ? top[0] : 'Autumn'
-  }, [items])
-
-  const totals = useMemo(() => {
-    let minDays = 0
-    let maxDays = 0
-    let minBudget = 0
-    let maxBudget = 0
-    for (const d of items) {
-      if (!d) continue
-      const nums = (d.durationDays ?? '').match(/\d+/g)?.map(Number) ?? []
-      const lo = nums[0] ?? durationNum(d.durationDays) ?? 1
-      const hi = nums[1] ?? lo
-      minDays += lo
-      maxDays += hi
-      minBudget += (d.costPerDayMin ?? 0) * lo
-      maxBudget += (d.costPerDayMax ?? d.costPerDayMin ?? 0) * hi
-    }
-    return { minDays, maxDays, minBudget, maxBudget }
-  }, [items])
-
   return (
-    <div className="pt-16">
-      <div className="border-b border-ink-900/[0.07] bg-white">
-        <div className="container-px py-10">
-          <p className="eyebrow mb-2 inline-flex items-center gap-2">
-            <Sparkles size={14} /> Trip planner
-          </p>
-          <h1 className="font-display text-3xl font-bold text-ink-900 sm:text-4xl">Build your Nepal trip</h1>
-          <p className="mt-2 max-w-2xl text-ink-500">
-            Add destinations to your shortlist and we'll tally the days and a rough budget. When you're ready,
-            request quotes from vetted local agencies.
-          </p>
-        </div>
+    <div className="container-px pb-12 pt-24 sm:pt-28">
+      <Seo title={starter?.title ?? 'Build your Nepal trip'} />
+      <header className="border-b border-line pb-5 sm:pb-7">
+        <p className="text-sm font-semibold text-brand-700">Trip planner</p>
+        <h1 className="mt-1 max-w-4xl font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">{starter?.title ?? 'Build your Nepal trip'}</h1>
+        <p className="mt-2 text-sm text-muted">
+          {draft.days.length} {draft.days.length === 1 ? 'day' : 'days'} · {items.length} {items.length === 1 ? 'stop' : 'stops'}
+        </p>
+        {!storageAvailable && <p role="status" className="mt-2 text-sm text-muted">Browser storage is unavailable. This draft may be lost on refresh.</p>}
+      </header>
+
+      {!items.length && !starter && (
+        <section aria-labelledby="plan-starters" className="my-7">
+          <h2 id="plan-starters" className="mb-4 font-display text-2xl font-bold">Try a starter trip</h2>
+          <StarterTrips />
+        </section>
+      )}
+
+      <div className="mt-6 flex gap-2 lg:hidden print:hidden" aria-label="Planner view">
+        <button type="button" className={showMobileMap ? 'btn-outline' : 'btn-primary'} onClick={() => setShowMobileMap(false)} aria-pressed={!showMobileMap}><List size={16} /> Days</button>
+        <button type="button" className={showMobileMap ? 'btn-primary' : 'btn-outline'} onClick={() => setShowMobileMap(true)} aria-pressed={showMobileMap}><MapIcon size={16} /> Map</button>
       </div>
 
-      <div className="container-px grid gap-8 py-10 lg:grid-cols-[1fr_320px]">
-        {/* Itinerary */}
-        <div>
-          {items.length === 0 ? (
-            <EmptyState
-              icon={Plus}
-              title="Your plan is empty"
-              description="Add destinations from Explore (or the heart icon) and they'll show up here as your itinerary."
-              ctaTo="/explore"
-              ctaLabel="Browse destinations"
-            />
-          ) : (
-            <div className="space-y-3">
-              {items.map((d, i) => (
-                <div key={d!.slug} className="flex gap-4 rounded-2xl border border-ink-900/[0.06] bg-white p-3 shadow-card">
-                  <span className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500 text-xs font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <SmartImage src={d!.image} alt={d!.name} gradient={categoryGradient(d!.category)} className="h-20 w-28 shrink-0 rounded-xl" />
-                  <div className="min-w-0 flex-1 py-0.5">
-                    <Link to={`/destinations/${d!.slug}`} className="font-bold text-ink-900 hover:text-brand-600">
-                      {d!.name}
-                    </Link>
-                    <p className="mt-0.5 flex items-center gap-1 text-xs text-ink-400">
-                      <MapPin size={11} /> {d!.region}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-3 text-xs text-ink-500">
-                      {d!.durationDays && (
-                        <span className="inline-flex items-center gap-1">
-                          <Clock size={12} /> {d!.durationDays}
-                        </span>
-                      )}
-                      {(d!.costPerDayMin || d!.costPerDayMax) && (
-                        <span className="inline-flex items-center gap-1">
-                          <Wallet size={12} /> ${d!.costPerDayMin}–${d!.costPerDayMax}/day
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => toggle(d!.slug)}
-                    aria-label="Remove"
-                    className="grid h-8 w-8 shrink-0 place-items-center self-start rounded-full text-ink-400 hover:bg-ink-900/5 hover:text-red-500"
-                  >
-                    <X size={16} />
-                  </button>
+      <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]">
+        <div className={showMobileMap ? 'hidden lg:block print:block' : ''}>
+          <ol className="space-y-3">
+            {draft.days.map((stops, day) => (
+              <li key={day} className="rounded-token-xl border border-line bg-surface p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="font-display text-lg font-bold">Day {day + 1}</h2>
+                  {day === draft.days.length - 1 && day > 0 && !stops.length && day >= (starter?.days.length ?? 1) && (
+                    <button type="button" className="text-sm font-bold text-muted hover:text-brand-700 print:hidden" onClick={() => setDraft((current) => ({ ...current, days: current.days.slice(0, -1) }))}>Remove empty day</button>
+                  )}
                 </div>
-              ))}
-              <Link
-                to="/explore"
-                className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink-900/15 py-4 text-sm font-semibold text-ink-500 hover:border-brand-400 hover:text-brand-600"
-              >
-                <Plus size={16} /> Add another destination
-              </Link>
-            </div>
+                {starter?.days[day]?.transfer && <p className="mt-2 rounded-lg bg-paper p-3 text-sm text-muted">{starter.days[day].transfer}</p>}
+                <ul className="mt-2 space-y-2">
+                  {stops.map((slug) => {
+                    const item = getDestination(slug)
+                    if (!item) return null
+                    return (
+                      <li key={slug} className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 ${selected === slug ? 'border-brand-500 bg-brand-50' : 'border-line'}`}>
+                        <div className="min-w-0 flex-1">
+                          <button type="button" aria-pressed={selected === slug} onClick={() => setSelected(slug)} className="min-h-9 text-left text-sm font-bold hover:underline">{item.shortName ?? item.name}</button>
+                          <Link className="block text-xs text-muted hover:underline" to={`/destinations/${slug}`}>{item.region} · View guide</Link>
+                        </div>
+                        <div className="flex print:hidden">
+                          <button type="button" className="grid h-10 w-9 place-items-center rounded hover:bg-paper disabled:opacity-30" disabled={day === 0} onClick={() => moveStop(slug, day, day - 1)} aria-label={`Move ${item.name} to previous day`}><ArrowUp size={16} /></button>
+                          <button type="button" className="grid h-10 w-9 place-items-center rounded hover:bg-paper disabled:opacity-30" disabled={day === draft.days.length - 1} onClick={() => moveStop(slug, day, day + 1)} aria-label={`Move ${item.name} to next day`}><ArrowDown size={16} /></button>
+                          <button type="button" className="grid h-10 w-9 place-items-center rounded hover:bg-paper" onClick={() => moveStop(slug, day, -1)} aria-label={`Remove ${item.name}`}><X size={16} /></button>
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ul>
+                <select
+                  aria-label={`Add a stop to day ${day + 1}`}
+                  className="mt-3 min-h-11 w-full rounded-lg border border-line bg-paper px-3 text-sm print:hidden"
+                  value=""
+                  onChange={(event) => {
+                    const slug = event.currentTarget.value
+                    if (!slug) return
+                    setDraft((current) => addStop(current, slug, day))
+                    setSelected(slug)
+                  }}
+                >
+                  <option value="">Add a stop</option>
+                  {available.map((item) => <option key={item.slug} value={item.slug}>{item.shortName ?? item.name}</option>)}
+                </select>
+              </li>
+            ))}
+          </ol>
+          {saved.some((slug) => getDestination(slug) && !draft.days.some((day) => day.includes(slug))) && (
+            <button type="button" className="btn-outline mr-2 mt-3 print:hidden" onClick={() => setDraft((current) => saved.reduce(appendStop, current))}>Add saved places</button>
           )}
+          <button type="button" disabled={draft.days.length >= MAX_PLAN_DAYS} onClick={() => setDraft((current) => ({ ...current, days: [...current.days, []] }))} className="btn-outline mt-3 disabled:opacity-50 print:hidden"><Plus size={16} /> Add day</button>
+          {items.some((item) => item.category === 'Treks') && <p className="mt-4 text-sm text-muted">Trek stops represent whole routes. Check the <Link className="font-semibold underline" to="/permits#safety">acclimatization and permit guide</Link> before assigning trekking days.</p>}
         </div>
 
-        {/* Summary */}
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-6">
-            <h2 className="font-display text-lg font-bold text-ink-900">Trip summary</h2>
-            <div className="mt-4 space-y-3">
-              <div>
-                <span className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-ink-600">
-                  <Calendar size={13} /> When to go
-                </span>
-                <div className="rounded-xl border border-ink-900/10 bg-[#faf8f5] px-3 py-2.5 text-sm text-ink-600">
-                  {items.length ? 'Your picks are clearest in ' : 'Nepal is clearest in '}
-                  <span className="font-bold text-brand-600">{suggested}</span>
-                  <span className="text-ink-400"> · {SEASON_MONTHS[suggested]}</span>
-                </div>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {WHENS.map((w) => (
-                    <button
-                      key={w}
-                      type="button"
-                      onClick={() => setWhen(w)}
-                      className={`rounded-full border px-3 py-1.5 text-[12px] font-semibold transition ${
-                        when === w
-                          ? 'border-transparent bg-brand-500 text-white'
-                          : 'border-ink-900/10 bg-white text-ink-700 hover:border-brand-300'
-                      }`}
-                    >
-                      {w === 'flexible' ? "I'm flexible" : w}
-                    </button>
-                  ))}
-                </div>
-                <p className="mt-2 text-[11px] text-ink-400">
-                  No fixed date needed — pick a season, or stay flexible and we'll plan around the weather.
-                </p>
-              </div>
-              <label className="block">
-                <span className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink-600">
-                  <Users size={13} /> Travellers
-                </span>
-                <input
-                  type="number"
-                  min={1}
-                  value={people}
-                  onChange={(e) => setPeople(Math.max(1, Number(e.target.value)))}
-                  className="w-full rounded-xl border border-ink-900/10 bg-[#faf8f5] px-3 py-2.5 text-sm focus:border-brand-400 focus:outline-none"
-                />
+        <aside className="space-y-4 lg:sticky lg:top-24 print:static">
+          <div className={`overflow-hidden rounded-token-xl border border-line bg-surface print:hidden ${showMobileMap ? '' : 'hidden lg:block'}`}>
+            {pins.length ? (
+              <Suspense fallback={<p className="p-4 text-sm text-muted">Loading map…</p>}>
+                <NepalMap places={pins} selectedSlug={selected} onSelect={setSelected} showTooltip colorByCategory={false} fullscreen={false} className="h-[21rem] lg:h-[26rem]" />
+              </Suspense>
+            ) : <p className="p-5 text-sm text-muted">Add a stop with a location to see it on the map.</p>}
+            {chosen && <div className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
+              <span className="font-bold">Day {draft.days.findIndex((day) => day.includes(chosen.slug)) + 1} · {chosen.shortName ?? chosen.name}</span>
+              <Link className="font-semibold underline" to={`/destinations/${chosen.slug}`}>View guide</Link>
+            </div>}
+          </div>
+          <div className="rounded-token-xl border border-line bg-surface p-4 sm:p-5">
+            <h2 className="font-display text-xl font-bold">Budget &amp; quotes</h2>
+            <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+              <label className="min-w-0 font-semibold">Travelers
+                <input type="number" min={1} max={99} value={draft.people} onChange={(event) => {
+                  const people = Math.max(1, Math.min(99, Math.trunc(Number(event.currentTarget.value)) || 1))
+                  setDraft((current) => ({ ...current, people }))
+                }} className="mt-1 block w-full rounded-lg border border-line bg-paper p-2" />
+              </label>
+              <label className="min-w-0 font-semibold">Season
+                <select value={draft.season} onChange={(event) => {
+                  const season = event.currentTarget.value as PlanDraft['season']
+                  setDraft((current) => ({ ...current, season }))
+                }} className="mt-1 block w-full rounded-lg border border-line bg-paper p-2">
+                  {SEASONS.map((season) => <option key={season}>{season}</option>)}
+                </select>
               </label>
             </div>
-
-            <dl className="mt-5 space-y-2.5 border-t border-ink-900/5 pt-5 text-sm">
-              <Row label="Season" value={when === 'flexible' ? `Flexible · ${suggested}` : when} />
-              <Row label="Destinations" value={`${items.length}`} />
-              <Row
-                label="Estimated days"
-                value={items.length ? `${totals.minDays}–${totals.maxDays}` : '—'}
-              />
-              <Row
-                label="Est. budget / person"
-                value={totals.maxBudget ? `$${totals.minBudget}–$${totals.maxBudget}` : '—'}
-              />
-              <Row
-                label={`Total (${people} ppl)`}
-                value={totals.maxBudget ? `$${totals.minBudget * people}–$${totals.maxBudget * people}` : '—'}
-                strong
-              />
-            </dl>
-
-            {user && (
-              <button
-                disabled={items.length === 0 || savingTrip}
-                onClick={saveAsTrip}
-                className="btn-outline mt-5 w-full py-3 disabled:opacity-50"
-              >
-                {savingTrip ? <Loader2 size={16} className="animate-spin" /> : <Map size={16} />}
-                Save as a trip
-              </button>
+            {draft.season === 'Flexible' && suggested && <p className="mt-2 text-xs text-muted">Suggested from catalog seasons: {suggested}</p>}
+            {items.length > 0 && (
+              <ul className="mt-4 space-y-1 text-sm">
+                {items.filter((item) => item.costPerDayMin != null).map((item) => (
+                  <li key={item.slug} className="flex justify-between gap-3"><span>{item.shortName ?? item.name}</span><span className="shrink-0 font-semibold">US${item.costPerDayMin}{item.costPerDayMax != null && item.costPerDayMax !== item.costPerDayMin ? `–${item.costPerDayMax}` : '+'}/day</span></li>
+                ))}
+                {missingPrices > 0 && <li className="text-muted">{missingPrices} {missingPrices === 1 ? 'stop needs' : 'stops need'} a price check.</li>}
+              </ul>
             )}
-            <button
-              disabled={items.length === 0}
-              onClick={() => setQuoting(true)}
-              className={`btn-primary w-full py-3 disabled:opacity-50 ${user ? 'mt-3' : 'mt-5'}`}
-            >
-              Request quotes
-            </button>
-            <p className="mt-3 text-center text-xs text-ink-400">
-              Land-cost estimate (permits, lodging, food, guide) — the same across seasons. A verified
-              operator prices your chosen season when they reply. Excludes international flights & gear.
-            </p>
+            <p className="mt-3 text-xs text-muted">Catalog estimates are per person. Transport, rooms and admission can be priced separately. Ask for a quote for the full trip.</p>
+            <Link to="/prices" className="mt-2 inline-block text-sm font-bold underline underline-offset-2">What things cost</Link>
+            <div className="mt-4 flex flex-wrap gap-2 print:hidden">
+              <button type="button" className="btn-primary disabled:opacity-50" disabled={!items.length} onClick={() => setQuoting(true)}>Request quotes</button>
+              {user && <button type="button" className="btn-outline disabled:opacity-50" disabled={!items.length || saving} onClick={saveAsTrip}>{saving ? 'Saving…' : 'Save as a trip'}</button>}
+              <button type="button" className="btn-outline disabled:opacity-50" disabled={!items.length} onClick={() => window.print()}>Print itinerary</button>
+            </div>
+            {saveError && <p role="alert" className="mt-2 text-sm text-muted">{saveError}</p>}
           </div>
         </aside>
       </div>
-
-      {quoting && (
-        <BookingModal
-          subject={{
-            kind: 'tour',
-            label: items.length
-              ? `${tripLabel} · ${when === 'flexible' ? `Flexible (${suggested} suggested)` : when}`
-              : tripLabel,
-          }}
-          onClose={() => setQuoting(false)}
-        />
-      )}
-    </div>
-  )
-}
-
-function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
-  return (
-    <div className="flex items-center justify-between">
-      <dt className="text-ink-500">{label}</dt>
-      <dd className={strong ? 'font-display text-lg font-bold text-brand-600' : 'font-semibold text-ink-800'}>{value}</dd>
+      {quoting && <BookingModal subject={{ kind: 'tour', label: quoteLabel }} onClose={() => setQuoting(false)} />}
     </div>
   )
 }

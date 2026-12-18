@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Mail, ArrowRight, Mountain } from 'lucide-react'
+import { Mail, Mountain } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { localImage } from '@/lib/images'
 
@@ -27,23 +27,14 @@ const COLS = [
   {
     title: 'Traveller info',
     links: [
+      { label: 'First day in Nepal', to: '/arrival' },
+      { label: 'What things cost', to: '/prices' },
       { label: 'Permits & costs', to: '/permits' },
       { label: 'Safety center', to: '/permits#safety' },
       { label: 'Best seasons', to: '/permits#seasons' },
       { label: 'Emergency contacts', to: '/permits#emergency' },
     ],
   },
-]
-
-/* Real, freely-licensed local photos — a quick taste of Nepal's living culture
-   and its mountains. Each links into the matching part of Explore. */
-const GLIMPSE = [
-  { slug: 'swayambhunath', label: 'Swayambhunath', sub: 'The eyes of Kathmandu', to: '/explore?cat=Religious%20Sites' },
-  { slug: 'pashupatinath-temple', label: 'Pashupatinath', sub: 'Sacred Shiva temple', to: '/explore?cat=Religious%20Sites' },
-  { slug: 'bhaktapur-durbar-square', label: 'Bhaktapur', sub: 'Newari heritage city', to: '/explore?cat=Heritage%20%26%20Cities' },
-  { slug: 'lumbini', label: 'Lumbini', sub: "Buddha's birthplace", to: '/explore?cat=Religious%20Sites' },
-  { slug: 'everest', label: 'Everest', sub: 'Roof of the world', to: '/explore?cat=Treks' },
-  { slug: 'phewa-lake', label: 'Pokhara', sub: 'Lakeside & Annapurnas', to: '/explore?cat=Lakes' },
 ]
 
 export default function Footer() {
@@ -56,59 +47,13 @@ export default function Footer() {
           <img
             src={backdrop}
             alt=""
+            loading="lazy"
             className="h-full w-full object-cover object-center opacity-[0.28]"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-ink-950/70 via-ink-950/50 to-ink-950/70" />
         {/* warm terracotta wash top-left so it ties into the brand */}
         <div className="absolute -left-20 -top-16 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
-      </div>
-
-      {/* ── "A glimpse of Nepal" — real photo strip ── */}
-      <div className="relative z-10 border-b border-white/10">
-        <div className="container-px py-7 sm:py-10">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-brand-500" />
-              <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-white">
-                A glimpse of Nepal
-              </h3>
-            </div>
-            <Link
-              to="/explore"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 transition hover:text-brand-200"
-            >
-              See all 106 places <ArrowRight size={15} />
-            </Link>
-          </div>
-
-          <div className="-mx-1 grid auto-cols-[minmax(9rem,44%)] grid-flow-col snap-x gap-3 overflow-x-auto p-1 sm:grid-flow-row sm:grid-cols-3 lg:grid-cols-6">
-            {GLIMPSE.map((g) => {
-              const src = localImage(g.slug)
-              return (
-                <Link
-                  key={g.slug}
-                  to={g.to}
-                  className="group relative aspect-[4/5] snap-start overflow-hidden rounded-2xl ring-1 ring-white/10 transition hover:ring-brand-400/60"
-                >
-                  {src && (
-                    <img
-                      src={src}
-                      alt=""
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3">
-                    <p className="text-[13px] font-bold leading-tight text-white">{g.label}</p>
-                    <p className="mt-0.5 text-xs leading-tight text-white/90">{g.sub}</p>
-                  </div>
-                </Link>
-              )
-            })}
-          </div>
-        </div>
       </div>
 
       {/* ── links ── */}
@@ -118,7 +63,7 @@ export default function Footer() {
           <div className="relative">
             <img
               src="/images/mascot.png"
-              alt="Your NepalBuddy trek companion"
+              alt=""
               loading="lazy"
               className="relative z-10 h-44 w-full object-contain object-bottom opacity-95 lg:h-60"
             />

@@ -4,7 +4,7 @@ import { Sun, Sparkle, Navigation, Radio } from 'lucide-react'
 import { goodRightNow } from '@/lib/search'
 import AskCard from '@/components/ask/AskCard'
 import DiscoveryRail from '@/components/discovery/DiscoveryRail'
-import { Verified } from '@/components/trust/TrustChips'
+import { CATALOG_VERIFIED_ISO, formatVerified } from '@/lib/trust'
 import LiveNepalNow from '@/components/home/LiveNepalNow'
 
 /* ── "Nepal right now" — the slim trust strip beneath the hero (strategy §7 hybrid) ──
@@ -40,10 +40,10 @@ export default function NepalRightNow() {
               className="text-balance text-[22px] font-bold leading-tight text-ink sm:text-[28px]"
               style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
             >
-              {now.count} places are at their best this {now.month}
+              Nepal in {now.month}
             </h2>
             <p className="mt-2 inline-flex items-center gap-2 text-[13.5px] text-muted">
-              <Verified /> from each place’s best-season window in our catalogue
+              Seasonal picks from our catalogue · reviewed <time dateTime={CATALOG_VERIFIED_ISO}>{formatVerified()}</time>
             </p>
           </div>
 
@@ -68,7 +68,7 @@ export default function NepalRightNow() {
           title={<span id="in-season" className="scroll-mt-28">In season now</span>}
           ariaLabel="Places in season this month"
         >
-          {now.items.map((it) => (
+          {now.items.slice(0, 4).map((it) => (
             <li key={it.slug} className="w-[68%] shrink-0 sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] xl:w-[calc((100%-4rem)/5)]">
               <AskCard item={it} compact seasonal />
             </li>

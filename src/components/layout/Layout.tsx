@@ -14,12 +14,12 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      <div className="print:hidden"><Navbar /></div>
       <main className="flex-1">
         <Outlet />
       </main>
-      <Footer />
-      <MobileCTA />
+      <div className="print:hidden"><Footer /></div>
+      {pathname === '/' && <MobileCTA />}
     </div>
   )
 }

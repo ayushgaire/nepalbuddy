@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Mountain } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface SmartImageProps {
@@ -11,34 +12,34 @@ interface SmartImageProps {
   eager?: boolean
 }
 
-/**
- * An image that always has a pleasant backdrop: a themed gradient renders
- * immediately (and stays if the network photo fails), while the photo fades in
- * on top once loaded. Keeps the UI looking intentional offline.
- */
-export default function SmartImage({ src, alt, gradient, className, imgClassName, eager }: SmartImageProps) {
-  const [loaded, setLoaded] = useState(false)
+export default function SmartImage(props: SmartImageProps) {
+  return <PlaceImage key={props.src} {...props} />
+}
+
+function PlaceImage({ src, alt, gradient, className, imgClassName, eager }: SmartImageProps) {
   const [failed, setFailed] = useState(false)
+  const showImage = src && !failed
 
   return (
     <div
       className={cn('relative overflow-hidden bg-ink-200', className)}
       style={gradient ? { backgroundImage: gradient } : undefined}
     >
-      {!failed && (
+      {showImage ? (
         <img
           src={src}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager ? 'high' : undefined}
           decoding="async"
-          onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className={cn(
-            'h-full w-full object-cover transition-opacity duration-700',
-            loaded ? 'opacity-100' : 'opacity-0',
-            imgClassName,
-          )}
+          className={cn('h-full w-full object-cover', imgClassName)}
         />
+      ) : (
+        <span className="flex h-full flex-col items-center justify-center gap-1 bg-ink/75 px-2 text-center text-xs font-semibold text-white">
+          <Mountain size={19} aria-hidden />
+          {alt && <span className="line-clamp-2">{alt}</span>}
+        </span>
       )}
     </div>
   )

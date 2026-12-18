@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { Clock, MapPin, Mountain } from 'lucide-react'
+import { Clock, MapPin, Mountain, Plus } from 'lucide-react'
 import type { AskResultItem, SeasonFit } from '@/lib/search'
-import { Verified, Estimate } from '@/components/trust/TrustChips'
+import { Estimate } from '@/components/trust/TrustChips'
 import { localImage, categoryGradient } from '@/lib/images'
+import SmartImage from '@/components/SmartImage'
 import { cn } from '@/lib/utils'
 
 /* A single result on the Ask Nepal board. A real catalogue place, with its
@@ -44,15 +45,7 @@ export default function AskCard({ item, compact = false, seasonal = false }: {
         className={cn('relative overflow-hidden', compact ? 'aspect-[16/10]' : 'aspect-[4/3]')}
         style={{ backgroundImage: categoryGradient(item.category) }}
       >
-        {local && (
-          <img
-            src={local}
-            alt={item.name}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-          />
-        )}
+        <SmartImage src={local ?? ''} alt={item.name} gradient={categoryGradient(item.category)} className="h-full" />
         {!seasonal && <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />}
         {!seasonal && season && (
           <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[10.5px] font-bold">
@@ -75,7 +68,11 @@ export default function AskCard({ item, compact = false, seasonal = false }: {
         </div>
         <div className="mt-auto flex flex-wrap items-center gap-1.5">
           {!seasonal && estimate}
-          <Verified />
+          {!seasonal && (
+            <Link to={`/plan?add=${encodeURIComponent(item.slug)}`} className="relative z-20 ml-auto inline-flex min-h-9 items-center gap-1 text-xs font-bold text-brand-700 hover:underline" aria-label={`Add ${item.name} to plan`}>
+              <Plus size={14} /> Add to plan
+            </Link>
+          )}
         </div>
       </div>
     </article>
