@@ -17,6 +17,8 @@ const staticPaths = [
   '/hotels',
   '/activities',
   '/permits',
+  '/arrival',
+  '/prices',
   '/conditions',
   '/privacy',
   '/plan',

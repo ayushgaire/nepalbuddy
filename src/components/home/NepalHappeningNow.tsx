@@ -82,7 +82,6 @@ export default function NepalHappeningNow() {
   }, [])
 
   const upcoming = calendar.filter(event => event.date >= today)
-  if (!upcoming.length) return null
   const picks = upcoming.slice(0, 3)
   // Lead with the editorial pick unless something is on today or tomorrow.
   const feature = picks.findIndex(event => 'spotlight' in event && event.spotlight)
@@ -100,7 +99,7 @@ export default function NepalHappeningNow() {
           Happening in Nepal
         </h2>
       </div>
-      <ul
+      {picks.length > 0 && <ul
         ref={rail}
         aria-label="Upcoming events"
         onScroll={({ currentTarget }) => {
@@ -117,7 +116,7 @@ export default function NepalHappeningNow() {
         {picks.map(event => (
           <EventCard key={event.name} event={event} today={today} onOpen={() => setView(event)} />
         ))}
-      </ul>
+      </ul>}
       <div className="flex items-center justify-between md:col-start-2 md:row-start-1">
         {picks.length > 1 && (
           <div className="flex md:hidden">
@@ -144,7 +143,7 @@ export default function NepalHappeningNow() {
           View full calendar <ArrowRight size={16} />
         </button>
       </div>
-      {view && <EventCalendarDialog events={upcoming} today={today} initialEvent={view === 'all' ? null : view} onClose={() => setView(null)} />}
+      {view && <EventCalendarDialog events={calendar} today={today} initialEvent={view === 'all' ? null : view} onClose={() => setView(null)} />}
     </section>
   )
 }

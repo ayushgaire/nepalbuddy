@@ -13,15 +13,9 @@ export function localImage(slug: string): string | undefined {
   return LOCAL_IMAGE_SLUGS.has(slug) ? `/images/${slug}.jpg` : undefined
 }
 
-/**
- * Photo URL for a destination. Prefers a real local photo; otherwise falls back
- * to a seeded Picsum placeholder (stable per slug). Rendered on top of a themed
- * gradient so the UI still looks intentional while loading / offline.
- */
-export function photo(seed: string, w = 1200, h = 800) {
-  const local = localImage(seed)
-  if (local) return local
-  return `https://picsum.photos/seed/${encodeURIComponent('nb-' + seed)}/${w}/${h}`
+/** Returns an empty source when a place still needs its own photograph. */
+export function photo(slug: string) {
+  return localImage(slug) ?? ''
 }
 
 const CATEGORY_GRADIENTS: Record<Category, string> = {

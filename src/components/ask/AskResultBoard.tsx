@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Wallet, CornerDownRight } from 'lucide-react'
 import type { AskResult, AskFollowup } from '@/lib/search'
 import AskCard from '@/components/ask/AskCard'
-import { Verified, Estimate, NoVerifiedAnswer } from '@/components/trust/TrustChips'
+import { Estimate, NoVerifiedAnswer } from '@/components/trust/TrustChips'
 
 /* The Ask Nepal result board — the "interactive travel experience" the answer
    renders into, not a chat paragraph (brief §C). Visual place cards, an estimated
@@ -71,7 +71,7 @@ export default function AskResultBoard({
 
           {/* the visual board */}
           <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
-            {items.map((it) => (
+            {items.slice(0, 3).map((it) => (
               <li key={it.slug}>
                 <AskCard item={it} compact />
               </li>
@@ -84,7 +84,7 @@ export default function AskResultBoard({
               Open all {totalMatches} in Explore <ArrowRight size={15} />
             </Link>
             <span className="inline-flex items-center gap-1.5 text-[12px] text-faint">
-              <Verified /> sourced from NepalBuddy’s catalogue
+              From the NepalBuddy catalogue
             </span>
           </div>
 

@@ -13,7 +13,7 @@ import Seo from '@/components/Seo'
 import {
   inDuration, inRegion, inDifficulty,
   asDurKey, asDiffKey, asRegionKey,
-  durLabel, diffLabel, regionLabel,
+  durLabel, diffLabel, regionLabel, DUR_OPTIONS, REGION_OPTIONS,
 } from '@/lib/trekFilters'
 
 const CATEGORIES: Category[] = [
@@ -48,7 +48,13 @@ export default function ExplorePage() {
     setParams(next, { replace: true })
   }
   const [sort, setSort] = useState<'featured' | 'name' | 'duration' | 'altitude'>('featured')
-  const [view, setView] = useState<'grid' | 'list' | 'map'>('grid')
+  const view = params.get('view') === 'map' ? 'map' : params.get('view') === 'list' ? 'list' : 'grid'
+  function setView(nextView: 'grid' | 'list' | 'map') {
+    const next = new URLSearchParams(params)
+    if (nextView === 'grid') next.delete('view')
+    else next.set('view', nextView)
+    setParams(next, { replace: true })
+  }
   const [difficulty, setDifficulty] = useState<Difficulty | null>(null)
   const [hiddenCats, setHiddenCats] = useState<Set<Category>>(new Set())
 
@@ -85,11 +91,13 @@ export default function ExplorePage() {
     return null
   }, [params])
 
-  const clearParam = (key: string) => {
+  const writeFilter = (key: string, value?: string) => {
     const next = new URLSearchParams(params)
-    next.delete(key)
+    if (value && value !== 'any') next.set(key, value)
+    else next.delete(key)
     setParams(next, { replace: true })
   }
+  const clearParam = (key: string) => writeFilter(key)
   const clearAll = () => {
     const next = new URLSearchParams(params)
     next.delete('dur')
@@ -254,6 +262,21 @@ export default function ExplorePage() {
               </FilterChip>
             ))}
           </FilterGroup>
+
+          {category === 'Treks' && (
+            <>
+              <FilterGroup title="Trek duration">
+                {DUR_OPTIONS.map(({ key, label }) => (
+                  <FilterChip key={key} active={(carriedDur ?? 'any') === key} onClick={() => writeFilter('dur', key)}>{label}</FilterChip>
+                ))}
+              </FilterGroup>
+              <FilterGroup title="Trek region">
+                {REGION_OPTIONS.map(({ key, label }) => (
+                  <FilterChip key={key} active={(carriedRegion ?? 'any') === key} onClick={() => writeFilter('region', key)}>{label}</FilterChip>
+                ))}
+              </FilterGroup>
+            </>
+          )}
 
           <FilterGroup title="Difficulty">
             {DIFFICULTIES.map((dlev) => (

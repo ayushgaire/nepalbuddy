@@ -1,166 +1,20 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin } from 'lucide-react'
+import { ArrowRight, Map, MapPin } from 'lucide-react'
 import { askNepal, ASK_EXAMPLES, type AskResult, type AskFollowup } from '@/lib/search'
 import AskBar, { AskExamples } from '@/components/ask/AskBar'
 import AskResultBoard from '@/components/ask/AskResultBoard'
-import { Verified } from '@/components/trust/TrustChips'
-import { destinations } from '@/data/destinations'
+import { getDestination } from '@/data/destinations'
 import { localImage } from '@/lib/images'
 import type { Destination } from '@/data/types'
+import SmartImage from '@/components/SmartImage'
 import HeroPlaceMap from '@/components/home/HeroPlaceMap'
 
-/* ── "Ask Nepal" — the home hero ──
-   A clean, full-bleed slideshow of real, verified places (every image is a local
-   photo of a catalogue place with real coordinates). The photo carries the hero,
-   uncluttered: one small location chip names the place, and tapping it opens the
-   map at that spot with the nearby verified places. The Ask box sits just below
-   the photo so the image reads clearly first.
-
-   everest-base-camp stays first so index.html's LCP preload still applies. */
-
-// Auto-advance only — no visible controls or counter, so the slideshow just
-// drifts through places without ever announcing how many there are.
-const ROTATE_MS = 7000
-
-function usePrefersReducedMotion(): boolean {
-  const [reduce, setReduce] = useState(false)
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReduce(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
-  }, [])
-  return reduce
-}
-
-/** Verified places that have a real local photo and real coordinates. */
-function useHeroPlaces(): Destination[] {
-  return useMemo(() => {
-    const withPhoto = destinations.filter(
-      (d) => localImage(d.slug) && d.lat != null && d.lng != null,
-    )
-    const first = withPhoto.filter((d) => d.slug === 'everest-base-camp')
-    const rest = withPhoto.filter((d) => d.slug !== 'everest-base-camp')
-    // Fisher–Yates: a fresh order each visit, flagship photo still first.
-    for (let i = rest.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[rest[i], rest[j]] = [rest[j], rest[i]]
-    }
-    return [...first, ...rest]
-  }, [])
-}
-
-function HeroStage({
-  places,
-  slim,
-  onOpen,
-}: {
-  places: Destination[]
-  slim: boolean
-  onOpen: (p: Destination) => void
-}) {
-  const reduce = usePrefersReducedMotion()
-  const [i, setI] = useState(0)
-  const [prevI, setPrevI] = useState<number | null>(null)
-  const [paused, setPaused] = useState(false)
-
-  const go = (next: number) => {
-    setI((cur) => {
-      setPrevI(cur)
-      return (next + places.length) % places.length
-    })
-  }
-
-  // Auto-advance, unless paused (hover/focus) or the viewer prefers less motion.
-  useEffect(() => {
-    if (paused || reduce || places.length < 2) return
-    const t = setInterval(() => go(i + 1), ROTATE_MS)
-    return () => clearInterval(t)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paused, reduce, places.length, i])
-
-  // Drop the outgoing layer once its crossfade is done.
-  useEffect(() => {
-    if (prevI == null) return
-    const t = setTimeout(() => setPrevI(null), 950)
-    return () => clearTimeout(t)
-  }, [prevI, i])
-
-  // Preload the next photo so the fade never shows a gap.
-  useEffect(() => {
-    const n = places[(i + 1) % places.length]
-    const src = n && localImage(n.slug)
-    if (src) {
-      const im = new Image()
-      im.src = src
-    }
-  }, [i, places])
-
-  const current = places[i]
-  const previous = prevI != null ? places[prevI] : null
-
-  const stageHeight = slim
-    ? 'h-[30vh] min-h-[200px]'
-    : 'h-[44svh] min-h-[280px] sm:h-[66vh] sm:min-h-[440px] lg:max-h-[760px]'
-
-  return (
-    <div
-      className={'relative w-full overflow-hidden bg-ink transition-[height] duration-500 ' + stageHeight}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {previous && localImage(previous.slug) && (
-        <img
-          key={previous.slug + '-out'}
-          src={localImage(previous.slug)}
-          alt=""
-          aria-hidden
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      )}
-      <img
-        key={current.slug}
-        src={localImage(current.slug)}
-        alt={`${current.name}, ${current.region}, Nepal`}
-        decoding="async"
-        className="nb-hero-fade absolute inset-0 h-full w-full object-cover"
-      />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-ink/25" />
-
-      {/* Location chip — names the place and opens the map on tap. Sits above
-          the rising Ask sheet, which overlaps the photo's lower edge. */}
-      <div className="absolute inset-x-0 bottom-0 flex items-end p-4 pb-9 sm:p-5 sm:pb-11">
-        <button
-          type="button"
-          onClick={() => onOpen(current)}
-          className="group/chip inline-flex max-w-[82%] items-center gap-2.5 rounded-full bg-ink/55 py-2 pl-3 pr-4 text-left ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-ink/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          aria-label={`${current.shortName ?? current.name}, ${current.region} — see location and nearby places on the map`}
-        >
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500 text-white">
-            <MapPin size={15} />
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate text-[14px] font-bold leading-tight text-white sm:text-[15px]">
-              {current.shortName ?? current.name}
-            </span>
-            <span className="block truncate text-[11.5px] leading-tight text-white/70">
-              {current.region} · See location &amp; nearby
-            </span>
-          </span>
-        </button>
-      </div>
-    </div>
-  )
-}
-
 export default function AskNepalHero() {
-  const places = useHeroPlaces()
+  const place = getDestination('everest-base-camp')!
   const [query, setQuery] = useState('')
   const [result, setResult] = useState<AskResult | null>(null)
   const [openPlace, setOpenPlace] = useState<Destination | null>(null)
-  const askRef = useRef<HTMLDivElement>(null)
 
   const run = (q: string) => {
     setQuery(q)
@@ -177,44 +31,32 @@ export default function AskNepalHero() {
 
   return (
     <section aria-label="Ask Nepal">
-      <HeroStage places={places} slim={!!result} onOpen={setOpenPlace} />
-
-      {/* The Ask section rises over the photo's lower edge as a rounded sheet, so
-          the image flows straight into the question box rather than reading as a
-          separate block below a gap. */}
-      <div
-        ref={askRef}
-        className="relative z-10 -mt-6 rounded-t-[1.75rem] bg-paper sm:-mt-8 sm:rounded-t-[2.25rem]"
-      >
-        <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-8 sm:px-6 sm:pt-8 sm:pb-10">
-          {!result && (
-            <div className="mb-4 text-center">
-              <h1
-                className="text-balance text-[clamp(1.7rem,4.2vw,2.5rem)] font-bold leading-[1.05] text-ink"
-                style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-              >
-                Tell us the trip — we’ll answer from real places
-              </h1>
-              <p className="mx-auto mt-3 flex flex-col items-center justify-center gap-2 text-[13px] font-medium text-muted sm:flex-row">
-                <Verified /> Verified places only — no invented answers.
-              </p>
-            </div>
-          )}
-
-          <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" placeholder="Ask about Nepal" />
-
-          {!result && (
-            <div className="mt-4 flex flex-col items-center gap-3">
-              <AskExamples examples={ASK_EXAMPLES} onPick={run} tone="dark" />
-              <Link
-                to="/explore"
-                className="text-[13px] font-semibold text-muted underline-offset-4 hover:text-brand-600 hover:underline"
-              >
-                or browse all of Nepal →
-              </Link>
-            </div>
-          )}
+      <div className="relative isolate flex min-h-[22rem] items-end overflow-hidden bg-ink sm:min-h-[30rem]">
+        <SmartImage
+          src={localImage(place.slug) ?? place.image}
+          alt="Everest and the snow-covered peaks of the Khumbu"
+          eager
+          className="absolute inset-0 -z-20 h-full"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/30 to-black/5" />
+        <div className="container-px w-full pb-8 pt-24 text-white sm:pb-12">
+          <h1 className="font-display text-4xl font-bold leading-none sm:text-6xl lg:text-7xl">Plan your Nepal trip.</h1>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link to="/plan" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-ink hover:bg-brand-100">
+              Build my trip <ArrowRight size={17} />
+            </Link>
+            <Link to="/explore?view=map" className="inline-flex min-h-12 items-center gap-2 text-sm font-bold underline-offset-4 hover:underline">
+              <Map size={17} /> Explore the map
+            </Link>
+          </div>
+          <button type="button" onClick={() => setOpenPlace(place)} className="mt-5 inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-white/95 hover:underline">
+            <MapPin size={14} /> Everest Base Camp · Khumbu
+          </button>
         </div>
+      </div>
+      <div className="container-px py-5 sm:py-7">
+        <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" placeholder="Ask Nepal about treks, cities or weekend trips" />
+        {!result && <div className="mt-3"><AskExamples examples={ASK_EXAMPLES.slice(0, 2)} onPick={run} tone="dark" /></div>}
       </div>
 
       {/* The answer board — grounded only in the real catalogue. */}
@@ -228,9 +70,7 @@ export default function AskNepalHero() {
           >
             <AskResultBoard result={result} onFollowup={onFollowup} onReset={reset} />
           </div>
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[12px] text-faint">
-            <Verified /> Catalogue facts are dated. Estimates aren’t live quotes — confirm before you book.
-          </p>
+
         </div>
       )}
 

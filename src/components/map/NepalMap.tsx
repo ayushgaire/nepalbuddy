@@ -212,6 +212,13 @@ export default function NepalMap({
   const [isFull, setIsFull] = useState(false)
 
   useEffect(() => {
+    if (!wrapRef.current) return
+    const observer = new ResizeObserver(() => mapRef.current?.invalidateSize())
+    observer.observe(wrapRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     const onChange = () => {
       setIsFull(!!document.fullscreenElement)
       setTimeout(() => mapRef.current?.invalidateSize(), 150)

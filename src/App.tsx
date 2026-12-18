@@ -4,7 +4,6 @@ import { Routes, Route } from 'react-router-dom'
 import { AuthProvider } from '@/context/AuthContext'
 import { WishlistProvider } from '@/context/WishlistContext'
 import Layout from '@/components/layout/Layout'
-import LoadingSplash from '@/components/LoadingSplash'
 
 // HomePage stays in the main bundle — it's the most common entry and the LCP
 // page, so we don't want a chunk round-trip before first paint. Everything else
@@ -18,6 +17,7 @@ const AgenciesPage = lazy(() => import('@/pages/AgenciesPage'))
 const HotelsPage = lazy(() => import('@/pages/HotelsPage'))
 const ActivitiesPage = lazy(() => import('@/pages/ActivitiesPage'))
 const PermitsPage = lazy(() => import('@/pages/PermitsPage'))
+const TravelGuidePage = lazy(() => import('@/pages/TravelGuidePage'))
 const SearchPage = lazy(() => import('@/pages/SearchPage'))
 const SavedPage = lazy(() => import('@/pages/SavedPage'))
 const PlanPage = lazy(() => import('@/pages/PlanPage'))
@@ -52,7 +52,6 @@ export default function App() {
     <AuthProvider>
       <WishlistProvider>
         <BookingListingsProvider>
-          <LoadingSplash />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route element={<Layout />}>
@@ -64,6 +63,8 @@ export default function App() {
                 <Route path="/activities" element={<ActivitiesPage />} />
                 <Route path="/book/:kind/:slug" element={<ProviderBookingPage />} />
                 <Route path="/permits" element={<PermitsPage />} />
+                <Route path="/arrival" element={<TravelGuidePage mode="arrival" />} />
+                <Route path="/prices" element={<TravelGuidePage mode="prices" />} />
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/saved" element={<SavedPage />} />
                 <Route path="/plan" element={<PlanPage />} />

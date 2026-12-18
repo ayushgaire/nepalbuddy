@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Heart, MapPin } from 'lucide-react'
 import { getDestination } from '@/data/destinations'
 import type { Destination } from '@/data/types'
+import SmartImage from '@/components/SmartImage'
 import { photo } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
 import { cn } from '@/lib/utils'
@@ -89,13 +90,12 @@ export default function HeroCarousel() {
         {/* crossfading destination backgrounds — first paints eagerly, the rest lazily.
             Crop sits a touch higher on small screens so the subject stays in view. */}
         {ITEMS.map((dest, i) => (
-          <img
+          <SmartImage
             key={dest.slug}
-            src={photo(dest.slug, 2200, 1300)}
+            src={photo(dest.slug)}
             alt=""
-            aria-hidden
-            loading={i === START ? 'eager' : 'lazy'}
-            decoding="async"
+            eager={i === START}
+            imgClassName="object-[center_38%] lg:object-center"
             className={cn(
               'absolute inset-0 h-full w-full object-cover object-[center_38%] transition-opacity duration-700 ease-out lg:object-center',
               i === active ? 'opacity-100' : 'opacity-0',
@@ -231,12 +231,11 @@ const FilmCard = ({
           : 'h-[20rem] min-w-0 flex-[1] opacity-80 transition hover:opacity-100 lg:h-[21rem]',
       )}
     >
-      <img
-        src={photo(dest.slug, 720, 960)}
+      <SmartImage
+        src={photo(dest.slug)}
         alt={dest.name}
         className="h-full w-full object-cover"
-        loading={active ? 'eager' : 'lazy'}
-        decoding="async"
+        eager={active}
       />
       {active && (
         <>
@@ -286,12 +285,10 @@ const GridCard = ({
         active ? 'ring-2 ring-brand-500' : 'opacity-90',
       )}
     >
-      <img
-        src={photo(dest.slug, 320, 400)}
+      <SmartImage
+        src={photo(dest.slug)}
         alt={dest.name}
-        loading="lazy"
-        decoding="async"
-        className="h-full w-full object-cover"
+        className="h-full w-full"
       />
       {active && (
         <>
