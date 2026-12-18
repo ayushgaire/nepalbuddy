@@ -51,7 +51,7 @@ export default function ConceptMap() {
             <div className="mb-5 max-w-lg">
               <h1
                 className="text-balance text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.04] text-ink"
-                style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+                style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}
               >
                 Every corner of Nepal, on one map
               </h1>
@@ -128,7 +128,7 @@ export default function ConceptMap() {
                 <p className="inline-flex items-center gap-1 text-[12px] font-semibold text-muted">
                   <MapPin size={12} /> {selected.d.region}
                 </p>
-                <h3 className="mt-1 text-[19px] font-bold text-ink" style={{ fontFamily: 'Clash Display, sans-serif' }}>
+                <h3 className="mt-1 text-[19px] font-bold text-ink" style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}>
                   {selected.d.shortName ?? selected.d.name}
                 </h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{selected.d.tagline}</p>

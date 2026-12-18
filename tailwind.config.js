@@ -64,7 +64,7 @@ export default {
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        display: ['"Clash Display"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Fraunces"', 'Georgia', 'Cambria', 'serif'],
         luxe: ['"Fraunces"', 'Georgia', 'Cambria', 'serif'],
         deva: ['"Noto Serif Devanagari"', '"Plus Jakarta Sans"', 'serif'],
       },

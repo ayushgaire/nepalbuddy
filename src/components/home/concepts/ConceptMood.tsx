@@ -39,7 +39,7 @@ export default function ConceptMood() {
         <div className="mb-8 max-w-xl">
           <h1
             className="text-balance text-[clamp(2.1rem,4.5vw,3.25rem)] font-semibold leading-[1.04] text-ink"
-            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+            style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}
           >
             How do you want Nepal to feel?
           </h1>
@@ -63,7 +63,7 @@ export default function ConceptMood() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <h2 className="text-[22px] font-bold leading-none text-white" style={{ fontFamily: 'Clash Display, sans-serif' }}>
+                  <h2 className="text-[22px] font-bold leading-none text-white" style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}>
                     {m.title}
                   </h2>
                   <p className="mt-1 text-[13px] text-white/80">{m.copy}</p>
