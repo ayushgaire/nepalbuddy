@@ -13,9 +13,34 @@ export function localImage(slug: string): string | undefined {
   return LOCAL_IMAGE_SLUGS.has(slug) ? `/images/${slug}.jpg` : undefined
 }
 
-/** Returns an empty source when a place still needs its own photograph. */
-export function photo(slug: string) {
-  return localImage(slug) ?? ''
+/** Turn a slug into a readable place name, e.g. "begnas-lake" -> "Begnas Lake". */
+function slugToName(slug: string): string {
+  return slug
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .trim()
+}
+
+/**
+ * An on-brand placeholder tile for a place we have no photo of yet: the flag
+ * colours with the place name on top. Returned as an inline SVG so it works in a
+ * plain <img>. We never show a blank frame or an unrelated stock image — a
+ * traveller should only ever see a real photo of a place or a clearly-labelled
+ * card of that place.
+ */
+export function placeholderImage(seed: string, w = 1200, h = 800): string {
+  const name = slugToName(seed)
+  const fontSize = Math.round(Math.min(w, h) / 11)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c85a2e"/><stop offset="1" stop-color="#003893"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><text x="50%" y="50%" fill="#ffffff" fill-opacity="0.96" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="${fontSize}" font-weight="700" text-anchor="middle" dominant-baseline="middle">${name.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text></svg>`
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
+
+/**
+ * Photo URL for a destination. Prefers a real local photo; otherwise returns an
+ * on-brand named placeholder tile (never a blank frame or a random stock image).
+ */
+export function photo(slug: string, w = 1200, h = 800): string {
+  return localImage(slug) ?? placeholderImage(slug, w, h)
 }
 
 const CATEGORY_GRADIENTS: Record<Category, string> = {

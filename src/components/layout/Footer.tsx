@@ -84,7 +84,7 @@ export default function Footer() {
             />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-200">
-            Your Nepal trip, guided from landing to leaving. Route intel, permits, budgets and safety —
+            Your Nepal trip, guided from landing to leaving. Route intel, permits, budgets and safety,
             all in one place.
           </p>
           <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-ink-300">

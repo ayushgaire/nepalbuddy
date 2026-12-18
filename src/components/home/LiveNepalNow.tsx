@@ -62,7 +62,7 @@ export default function LiveNepalNow() {
 
       {error && !data ? (
         <p className="px-4 py-3 text-[13px] text-muted">
-          Couldn’t reach the weather service just now — we won’t show a made-up reading.{' '}
+          Couldn’t reach the weather service just now, so we won’t show a made-up reading.{' '}
           <a
             href="https://open-meteo.com/"
             target="_blank"
