@@ -32,13 +32,10 @@ export default function NepalRightNow() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <p className="mb-1.5 inline-flex items-center gap-2 text-[13px] font-semibold text-brand-600">
+            <p className="eyebrow-luxe mb-2">
               <Sun size={15} /> Nepal right now
             </p>
-            <h2
-              className="text-balance text-[22px] font-bold leading-tight text-ink sm:text-[28px]"
-              style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-            >
+            <h2 className="text-balance h-luxe text-[30px] leading-tight text-ink sm:text-[40px]">
               Nepal in {now.month}
             </h2>
             <p className="mt-2 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-muted">

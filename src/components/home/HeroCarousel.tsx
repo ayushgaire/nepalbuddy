@@ -129,7 +129,7 @@ export default function HeroCarousel() {
               </p>
               <h1
                 className="text-balance text-4xl font-extrabold uppercase leading-[0.92] tracking-tight text-white drop-shadow-xl sm:text-6xl xl:text-7xl"
-                style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+                style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}
               >
                 {cur.shortName ?? cur.name}
               </h1>

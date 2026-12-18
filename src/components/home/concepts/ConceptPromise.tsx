@@ -28,7 +28,7 @@ export default function ConceptPromise() {
         <div className="max-w-2xl">
           <h1
             className="text-balance text-[clamp(2.6rem,6vw,4.75rem)] font-semibold leading-[0.98] text-white"
-            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+            style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}
           >
             Everything for your Nepal trip, from landing to leaving
           </h1>

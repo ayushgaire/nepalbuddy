@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { PlaneLanding, Clock, Map, Wallet, FileText, ArrowRight } from 'lucide-react'
+import { PlaneLanding, Clock, Map, Wallet, FileText, Users, ArrowRight } from 'lucide-react'
 import {
   ARRIVAL_CHECKED_ISO, ARRIVAL_ESSENTIALS, LANDING_WINDOWS,
 } from '@/data/arrival'
@@ -9,6 +9,7 @@ const QUICK_LINKS = [
   { icon: PlaneLanding, label: 'Full arrival guide', to: '/arrival' },
   { icon: Wallet, label: 'What things cost', to: '/prices' },
   { icon: FileText, label: 'Permits & safety', to: '/permits' },
+  { icon: Users, label: 'Local agencies', to: '/agencies' },
   { icon: Map, label: 'Explore the map', to: '/explore' },
 ]
 
@@ -26,13 +27,10 @@ export default function JustLanded() {
     <section className="border-y border-line bg-surface py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-7 max-w-xl">
-          <p className="mb-1.5 inline-flex items-center gap-2 text-[13px] font-semibold text-brand-600">
+          <p className="eyebrow-luxe mb-2">
             <PlaneLanding size={15} /> Just landed
           </p>
-          <h2
-            className="text-[26px] font-bold leading-tight text-ink sm:text-[32px]"
-            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
-          >
+          <h2 className="h-luxe text-[32px] leading-tight text-ink sm:text-[42px]">
             Your first hours in Nepal
           </h2>
           <p className="mt-2 text-[15px] leading-relaxed text-muted">

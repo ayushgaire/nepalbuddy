@@ -32,7 +32,7 @@ export default function ConditionsPage() {
           </p>
           <h1
             className="text-3xl font-extrabold sm:text-5xl"
-            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+            style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}
           >
             Nepal right now
           </h1>
@@ -118,7 +118,7 @@ function LocalTime() {
     <Card icon={Clock} title="Local time in Nepal">
       <p
         className="text-5xl font-extrabold tabular-nums"
-        style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif', color: INK }}
+        style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif', color: INK }}
       >
         {t.time}
       </p>

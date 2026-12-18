@@ -92,10 +92,10 @@ export default function NepalHappeningNow() {
   return (
     <section aria-labelledby="happening-heading" className="mx-auto grid max-w-7xl gap-y-4 px-4 pb-14 sm:px-6 sm:pb-16 md:grid-cols-[1fr_auto] md:items-end lg:px-8">
       <div>
-        <p className="mb-1.5 flex items-center gap-2 text-[13px] font-semibold text-brand-600">
+        <p className="eyebrow-luxe mb-2">
           <CalendarDays size={15} /> {upcoming.some(event => 'venue' in event) ? 'Festivals & live music' : 'Festival calendar'}
         </p>
-        <h2 id="happening-heading" className="font-display text-[26px] font-bold leading-tight text-ink sm:text-[32px]">
+        <h2 id="happening-heading" className="h-luxe text-[32px] leading-tight text-ink sm:text-[40px]">
           Happening in Nepal
         </h2>
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Compass } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 /**
  * Persistent primary call-to-action, mobile only.
@@ -22,18 +22,12 @@ export default function MobileCTA() {
         show ? 'translate-y-0' : 'translate-y-full'
       }`}
     >
-      <div className="mx-3 mb-3 flex items-center gap-2 rounded-2xl border border-white/10 bg-ink-950/95 p-2 shadow-lift backdrop-blur">
-        <Link
-          to="/explore"
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/90"
-        >
-          <Compass size={16} /> Explore
-        </Link>
+      <div className="mx-3 mb-3 rounded-2xl border border-white/10 bg-ink-950/95 p-2 shadow-lift backdrop-blur">
         <Link
           to="/plan"
-          className="btn-primary flex-1 px-3 py-2.5 text-sm"
+          className="btn-primary w-full px-3 py-3 text-sm"
         >
-          Plan my trip <ArrowRight size={16} />
+          Build my trip <ArrowRight size={16} />
         </Link>
       </div>
     </div>

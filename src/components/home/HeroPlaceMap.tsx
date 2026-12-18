@@ -76,7 +76,7 @@ export default function HeroPlaceMap({ place, onClose }: HeroPlaceMapProps) {
               </p>
               <h2
                 className="mt-0.5 truncate text-[20px] font-bold leading-tight text-ink"
-                style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+                style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}
               >
                 {active.shortName ?? active.name}
               </h2>

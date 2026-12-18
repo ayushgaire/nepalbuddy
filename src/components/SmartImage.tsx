@@ -19,10 +19,14 @@ export default function SmartImage(props: SmartImageProps) {
 function PlaceImage({ src, alt, gradient, className, imgClassName, eager }: SmartImageProps) {
   const [failed, setFailed] = useState(false)
   const showImage = src && !failed
+  // Only impose `relative` when the caller hasn't set its own positioning.
+  // Forcing `relative` here (clsx does not merge) overrode an `absolute`
+  // hero/background and pushed the image off to one side.
+  const positioned = /(^|\s)(absolute|fixed|sticky)(\s|$)/.test(className ?? '')
 
   return (
     <div
-      className={cn('relative overflow-hidden bg-ink-200', className)}
+      className={cn(!positioned && 'relative', 'overflow-hidden bg-ink-200', className)}
       style={gradient ? { backgroundImage: gradient } : undefined}
     >
       {showImage ? (

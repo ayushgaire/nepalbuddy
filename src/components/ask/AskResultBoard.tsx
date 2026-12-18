@@ -28,7 +28,7 @@ export default function AskResultBoard({
           <p className="text-[13px] font-semibold text-muted">
             {result.query ? 'Reading your ask as' : 'Showing'}
           </p>
-          <p className="text-[18px] font-bold leading-tight text-ink" style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}>
+          <p className="text-[18px] font-bold leading-tight text-ink" style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}>
             {interpreted}
           </p>
         </div>

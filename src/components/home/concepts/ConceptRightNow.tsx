@@ -31,7 +31,7 @@ export default function ConceptRightNow() {
           </p>
           <h1
             className="mt-5 text-balance text-[clamp(2.2rem,5vw,3.5rem)] font-semibold leading-[1.02]"
-            style={{ fontFamily: 'Clash Display, Plus Jakarta Sans, sans-serif' }}
+            style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}
           >
             Nepal, right now
           </h1>
@@ -77,7 +77,7 @@ export default function ConceptRightNow() {
 function Stat({ n, label }: { n: number; label: string }) {
   return (
     <div className="rounded-token-lg border border-white/12 bg-white/5 p-4">
-      <dt className="text-[34px] font-bold leading-none text-brand-400" style={{ fontFamily: 'Clash Display, sans-serif' }}>
+      <dt className="text-[34px] font-bold leading-none text-brand-400" style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}>
         {n}
       </dt>
       <dd className="mt-1.5 text-[12.5px] leading-snug text-white/70">{label}</dd>
