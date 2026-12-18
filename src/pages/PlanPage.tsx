@@ -8,6 +8,7 @@ import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
 import { destinations, getDestination } from '@/data/destinations'
 import type { Destination } from '@/data/types'
+import { admissionPrices, travelerCategories, type TravelerCategory } from '@/data/travelPrices'
 import { getStarterTrip } from '@/data/starterTrips'
 import { addStop, appendStop, loadDraft, MAX_PLAN_DAYS, readPlanKey, saveDraft, SEASONS, type PlanDraft } from '@/lib/plannerDraft'
 import { addTripItem, createTrip, deleteTrip, updateTrip } from '@/lib/trips'
@@ -32,6 +33,7 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
   const [storageAvailable, setStorageAvailable] = useState(true)
   const [selected, setSelected] = useState<string | null>(null)
   const [showMobileMap, setShowMobileMap] = useState(false)
+  const [travelerCategory, setTravelerCategory] = useState<TravelerCategory | ''>('')
   const [quoting, setQuoting] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
@@ -67,7 +69,9 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
     ? `${tripName} · ${items.slice(0, 3).map((item) => item.shortName ?? item.name).join(', ')} · ${draft.season} · ${draft.people} travelers`
     : tripName
   const chosen = selected && getDestination(selected)
-  const missingPrices = items.filter((item) => item.costPerDayMin == null).length
+  const missingPrices = items.filter((item) => item.costPerDayMin == null && !admissionPrices.some((price) => price.slug === item.slug)).length
+  const admission = admissionPrices.filter((price) => items.some((item) => item.slug === price.slug))
+  const admissionTotal = travelerCategory ? admission.reduce((total, line) => total + line[travelerCategory], 0) * draft.people : null
   const available = stopOptions.filter((item) => !items.includes(item))
 
   function moveStop(slug: string, from: number, to: number) {
@@ -220,6 +224,31 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
               </label>
             </div>
             {draft.season === 'Flexible' && suggested && <p className="mt-2 text-xs text-muted">Suggested from catalog seasons: {suggested}</p>}
+            {admission.length > 0 && (
+              <div className="mt-4 rounded-lg border border-line bg-paper p-3">
+                <label className="block text-sm font-semibold">Adult admission category
+                  <select value={travelerCategory} onChange={(event) => setTravelerCategory(event.currentTarget.value as TravelerCategory | '')} className="mt-1 block w-full rounded-lg border border-line bg-surface p-2 text-sm">
+                    <option value="">Select a category</option>
+                    {travelerCategories.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                  </select>
+                </label>
+                {travelerCategory && (
+                  <dl className="mt-3 space-y-1 text-sm">
+                    {admission.map((line) => (
+                      <div className="flex justify-between gap-2" key={line.slug}>
+                        <dt><a className="underline underline-offset-2" href={line.source} target="_blank" rel="noreferrer">{line.name}</a></dt>
+                        <dd className="shrink-0">NPR {line[travelerCategory].toLocaleString('en-US')} each</dd>
+                      </div>
+                    ))}
+                    <div className="flex justify-between gap-2 border-t border-line pt-2 font-bold">
+                      <dt>Known entry fees for {draft.people}</dt>
+                      <dd className="shrink-0">NPR {admissionTotal?.toLocaleString('en-US')}</dd>
+                    </div>
+                  </dl>
+                )}
+                <p className="mt-2 text-xs text-muted">One entry per listed stop. Select the category for your party. Mixed groups and children may pay different rates.</p>
+              </div>
+            )}
             {items.length > 0 && (
               <ul className="mt-4 space-y-1 text-sm">
                 {items.filter((item) => item.costPerDayMin != null).map((item) => (
