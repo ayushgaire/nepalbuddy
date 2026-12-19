@@ -126,6 +126,35 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
         {!storageAvailable && <p role="status" className="mt-2 text-sm text-muted">Browser storage is unavailable. This draft may be lost on refresh.</p>}
       </header>
 
+      {starter && (starter.summary || starter.bestSeason || starter.costNote || starter.arrangeYourself?.length) && (
+        <section aria-label="About this route" className="mt-5 rounded-token-xl border border-line bg-paper p-4 sm:p-5">
+          {starter.summary && <p className="text-sm text-ink">{starter.summary}</p>}
+          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+            {starter.bestSeason && (
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Best season</dt>
+                <dd className="mt-0.5 text-sm text-ink">{starter.bestSeason}</dd>
+              </div>
+            )}
+            {starter.costNote && (
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Indicative cost</dt>
+                <dd className="mt-0.5 text-sm text-ink">{starter.costNote}</dd>
+              </div>
+            )}
+          </dl>
+          {starter.arrangeYourself?.length ? (
+            <div className="mt-3">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">You arrange this yourself</dt>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-ink">
+                {starter.arrangeYourself.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          ) : null}
+          <p className="mt-3 text-xs text-muted">A self-guided plan — edit the days below. Costs are indicative estimates, not quotes; confirm transport, permits and stays before you book.</p>
+        </section>
+      )}
+
       {!items.length && !starter && (
         <section aria-labelledby="plan-starters" className="my-7">
           <h2 id="plan-starters" className="mb-4 font-display text-2xl font-bold">Try a starter trip</h2>
@@ -144,11 +173,14 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
             {draft.days.map((stops, day) => (
               <li key={day} className="rounded-token-xl border border-line bg-surface p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="font-display text-lg font-bold">Day {day + 1}</h2>
+                  <h2 className="font-display text-lg font-bold">
+                    Day {day + 1}{starter?.days[day]?.title ? <span className="font-sans text-base font-semibold text-muted"> · {starter.days[day].title}</span> : null}
+                  </h2>
                   {day === draft.days.length - 1 && day > 0 && !stops.length && day >= (starter?.days.length ?? 1) && (
                     <button type="button" className="text-sm font-bold text-muted hover:text-brand-700 print:hidden" onClick={() => setDraft((current) => ({ ...current, days: current.days.slice(0, -1) }))}>Remove empty day</button>
                   )}
                 </div>
+                {starter?.days[day]?.base && <p className="mt-1 text-xs font-semibold text-muted">Base tonight: {starter.days[day].base}</p>}
                 {starter?.days[day]?.transfer && <p className="mt-2 rounded-lg bg-paper p-3 text-sm text-muted">{starter.days[day].transfer}</p>}
                 <ul className="mt-2 space-y-2">
                   {stops.map((slug) => {
