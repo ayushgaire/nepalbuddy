@@ -107,7 +107,12 @@ async function fetchDirect(region: TodayRegion, signal?: AbortSignal): Promise<T
   }
 }
 
-/** Fetch today's forecast for a region: cached /api/today first, direct fallback. */
+/** Fetch today's forecast for a region from the shared, CDN-cached /api/today.
+ *  In dev (where no serverless function is served) we fall back to calling
+ *  Open-Meteo directly so the UI is testable; in production we do NOT, so an
+ *  /api/today failure surfaces to the caller (kept as stale, or "unavailable")
+ *  instead of every client hitting the upstream provider and bypassing the
+ *  shared cache. */
 export async function fetchToday(regionKey: string, signal?: AbortSignal): Promise<TodayForecast> {
   const region = regionByKey(regionKey)
   try {
@@ -120,7 +125,8 @@ export async function fetchToday(regionKey: string, signal?: AbortSignal): Promi
     throw new Error('api')
   } catch (err) {
     if ((err as Error)?.name === 'AbortError') throw err
-    return fetchDirect(region, signal)
+    if (import.meta.env.DEV) return fetchDirect(region, signal) // dev only: no /api route locally
+    throw err
   }
 }
 
