@@ -8,7 +8,7 @@ import { destinations } from '@/data/destinations'
 import { activities } from '@/data/activities'
 import type { Activity, Destination } from '@/data/types'
 import AskNepalHero from '@/components/home/AskNepalHero'
-import NepalRightNow from '@/components/home/NepalRightNow'
+import WhatToDoToday from '@/components/home/today/WhatToDoToday'
 import NepalHappeningNow from '@/components/home/NepalHappeningNow'
 import StarterTrips from '@/components/home/StarterTrips'
 import JustLanded from '@/components/home/JustLanded'
@@ -36,7 +36,7 @@ export default function HomePage() {
     <div className="bg-paper text-ink">
       <Seo path="/" />
       <AskNepalHero />
-      <NepalRightNow />
+      <WhatToDoToday />
       <FindYourTrip />
       <JustLanded />
       <div className="bg-surface pt-8 sm:pt-10">

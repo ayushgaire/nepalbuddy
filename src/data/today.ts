@@ -1,0 +1,202 @@
+// Sourced activity metadata for the homepage "What to do today" section.
+//
+// Nothing here is live. Each activity is a real place already in the catalogue
+// (its slug drives the /destinations/:slug plan link and the map pin via COORDS),
+// tagged with the months it is a sensible day pick and whether it is an outdoor
+// or a sheltered/indoor option. The seasonal engine (lib/today.ts) re-evaluates
+// eligibility against Nepal-local time on every refresh, so no season word is
+// hardcoded in the UI. `reviewed` is the last date a human checked the entry;
+// `source` is where the seasonal/access info comes from.
+
+export type ActivityKind = 'outdoor' | 'indoor'
+
+export interface TodayActivity {
+  /** Catalogue slug — must exist in COORDS / destinations. */
+  slug: string
+  /** Activity-led title, e.g. "Patan Durbar Square & Museum". */
+  title: string
+  /** One honest sentence on why it fits this region and season. */
+  why: string
+  /** Outdoor, or an indoor/sheltered alternative for poor weather. */
+  kind: ActivityKind
+  /** Eligible months (1–12). Arrays may wrap the year, e.g. [10,11,12,1,2]. */
+  months: number[]
+  source: { label: string; url: string }
+  /** ISO date the entry was last reviewed. */
+  reviewed: string
+}
+
+export interface TodayRegion {
+  key: string
+  name: string
+  /** Map centre for the preview [lat, lng]. */
+  center: [number, number]
+  /** Substrings matched against hotel `location` to decide if stays exist nearby. */
+  stayMatch: string[]
+  activities: TodayActivity[]
+}
+
+const ALL_YEAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+// Clear mountain-view / dry season that crosses the New Year.
+const CLEAR_SEASON = [10, 11, 12, 1, 2, 3, 4]
+
+const NTB = { label: 'Nepal Tourism Board', url: 'https://ntb.gov.np/' }
+
+export const TODAY_REGIONS: TodayRegion[] = [
+  {
+    key: 'kathmandu-valley',
+    name: 'Kathmandu Valley',
+    center: [27.7172, 85.324],
+    stayMatch: ['Kathmandu', 'Patan', 'Lalitpur', 'Bhaktapur', 'Thamel', 'Boudha', 'Durbar'],
+    activities: [
+      {
+        slug: 'bhaktapur-durbar-square',
+        title: 'Wander Bhaktapur Durbar Square',
+        why: 'A car-free medieval city of temples and pottery lanes — an easy Valley day on foot, clearest on dry winter mornings.',
+        kind: 'outdoor',
+        months: ALL_YEAR,
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'patan-durbar-square',
+        title: 'Patan Durbar Square & Museum',
+        why: 'The Patan Museum inside the royal palace is a sheltered pick when it is wet or cold outside.',
+        kind: 'indoor',
+        months: ALL_YEAR,
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'boudhanath-stupa',
+        title: 'Afternoon kora at Boudhanath',
+        why: "Circle Nepal's largest stupa with pilgrims at dusk, with rooftop cafés ringing the square.",
+        kind: 'outdoor',
+        months: ALL_YEAR,
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'swayambhunath',
+        title: 'Climb to Swayambhunath',
+        why: 'A hilltop stupa with a wide view back over the Valley — a short, rewarding morning outing.',
+        kind: 'outdoor',
+        months: ALL_YEAR,
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'nagarkot',
+        title: 'Nagarkot Himalayan sunrise',
+        why: 'From autumn to spring the skies off the Valley rim are clear enough for a Himalayan sunrise worth the early start.',
+        kind: 'outdoor',
+        months: CLEAR_SEASON,
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'namobuddha',
+        title: 'Namobuddha monastery walk',
+        why: 'A calm hilltop monastery east of the Valley, good for a quiet half-day in fair weather.',
+        kind: 'outdoor',
+        months: ALL_YEAR,
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+    ],
+  },
+  {
+    key: 'pokhara-lakes',
+    name: 'Pokhara & the lakes',
+    center: [28.2096, 83.9856],
+    stayMatch: ['Pokhara', 'Lakeside', 'Phewa'],
+    activities: [
+      {
+        slug: 'phewa-lake',
+        title: 'Row out on Phewa Lake',
+        why: 'A calm paddle to the Tal Barahi temple with the Annapurnas behind the water on a clear day.',
+        kind: 'outdoor',
+        months: [9, 10, 11, 12, 1, 2, 3, 4, 5],
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'sarangkot',
+        title: 'Sarangkot sunrise viewpoint',
+        why: 'Clear autumn-to-spring mornings light up Machhapuchhre and the Annapurna range from the ridge above Pokhara.',
+        kind: 'outdoor',
+        months: CLEAR_SEASON,
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'gupteshwor-cave',
+        title: "Gupteshwor Cave & Devi's Fall",
+        why: 'A limestone cave beside the falls — a dry, sheltered stop when the weather turns.',
+        kind: 'indoor',
+        months: ALL_YEAR,
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'mahendra-cave',
+        title: 'Mahendra Cave',
+        why: 'An easy limestone cave on the edge of town, a good indoor hour on a rainy afternoon.',
+        kind: 'indoor',
+        months: ALL_YEAR,
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'paragliding-pokhara',
+        title: 'Tandem paragliding over Phewa',
+        why: 'Pokhara is one of the world’s great flying sites in the dry season — best booked for a clear, calm morning.',
+        kind: 'outdoor',
+        months: [9, 10, 11, 12, 1, 2, 3, 4],
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'begnas-lake',
+        title: 'Quiet day at Begnas Lake',
+        why: "Pokhara's quieter lake, good for a boat, a lakeside lunch and a slow afternoon.",
+        kind: 'outdoor',
+        months: [9, 10, 11, 12, 1, 2, 3, 4, 5],
+        source: NTB,
+        reviewed: '2026-12-01',
+      },
+    ],
+  },
+  {
+    key: 'chitwan-terai',
+    name: 'Chitwan & the Terai',
+    center: [27.5291, 84.3542],
+    stayMatch: ['Chitwan', 'Sauraha', 'Rapti', 'Meghauli', 'Terai'],
+    activities: [
+      {
+        slug: 'chitwan-national-park',
+        title: 'Chitwan jeep safari & canoe',
+        why: 'Lowland jungle for rhino, deer and birdlife — driest and best from October through March.',
+        kind: 'outdoor',
+        months: ALL_YEAR,
+        source: { label: 'Chitwan National Park', url: 'https://www.dnpwc.gov.np/' },
+        reviewed: '2026-12-01',
+      },
+      {
+        slug: 'parsa-national-park',
+        title: 'Parsa National Park safari',
+        why: "Chitwan's quieter eastern neighbour — a calmer safari in the dry winter months.",
+        kind: 'outdoor',
+        months: ALL_YEAR,
+        source: { label: 'Parsa National Park', url: 'https://www.dnpwc.gov.np/' },
+        reviewed: '2026-12-01',
+      },
+    ],
+  },
+]
+
+export const DEFAULT_REGION_KEY = 'kathmandu-valley'
+
+export function regionByKey(key: string): TodayRegion {
+  return TODAY_REGIONS.find((r) => r.key === key) ?? TODAY_REGIONS[0]
+}
