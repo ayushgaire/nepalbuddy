@@ -12,8 +12,8 @@ export default {
         paper: '#f6f4ef', // warm page background
         surface: '#ffffff', // cards / panels
         line: '#e4e6ec', // hairline borders
-        muted: '#55607a', // secondary text
-        faint: '#9aa3b8', // tertiary text / icons
+        muted: '#2b2f36', // secondary / body text — near-black (Max Contrast)
+        faint: '#565b63', // tertiary text / icons — darkened for readability
         verified: '#1f7a4d', // trust accent (used sparingly, reserved)
         brand: {
           50: '#fbf3ee',
@@ -48,13 +48,13 @@ export default {
           700: '#5c1414',
         },
         ink: {
-          DEFAULT: '#16213b', // brand navy-ink: primary text (brief §D). Scale below is the neutral ramp.
+          DEFAULT: '#16181c', // near-black primary text (Max Contrast). Scale below is the neutral ramp.
           50: '#f6f6f7',
           100: '#e2e3e6',
           200: '#c5c7cd',
-          300: '#a0a3ac',
-          400: '#7c808b',
-          500: '#62656f',
+          300: '#5a5f67', // darkened: used as caption/meta text (Max Contrast)
+          400: '#44484f', // darkened: used as secondary/meta text
+          500: '#2d3138', // darkened: main body/secondary text — near-black
           600: '#4e5059',
           700: '#404148',
           800: '#2a2b30', // card dark

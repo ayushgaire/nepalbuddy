@@ -180,10 +180,12 @@ export default function ExplorePage() {
         description="Browse 106 destinations across Nepal — treks, day hikes, temples, lakes, safaris and heritage cities."
       />
       {/* Header */}
-      <div className="border-b border-ink-900/[0.07] bg-white">
-        <div className="container-px py-10">
-          <h1 className="font-display text-3xl font-bold text-ink-900 sm:text-4xl">Explore Nepal</h1>
-          <p className="mt-2 text-ink-500">
+      <div className="relative overflow-hidden border-b border-line bg-white">
+        <div className="nb-contour pointer-events-none absolute inset-0" aria-hidden />
+        <div className="container-px relative py-12 sm:py-14">
+          <p className="eyebrow-luxe mb-3">Destinations</p>
+          <h1 className="h-luxe text-[32px] leading-tight text-ink-900 sm:text-[42px]">Explore Nepal</h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted">
             {destinations.length}+ destinations with route intel, permits and honest advice.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">

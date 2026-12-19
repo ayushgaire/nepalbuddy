@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Compass, SlidersHorizontal, Clock, TrendingUp, Gauge, Heart,
-  X, ChevronDown, ChevronLeft, ChevronRight, MapPin,
+  X, ChevronDown, ChevronLeft, ChevronRight, MapPin, Mail,
 } from 'lucide-react'
 import { destinations } from '@/data/destinations'
 import { activities } from '@/data/activities'
@@ -43,7 +43,59 @@ export default function HomePage() {
         <NepalHappeningNow />
       </div>
       <Experiences />
+      <ListYourBusiness />
     </div>
+  )
+}
+
+/* ───────────── List your business — a slim operator invitation above the footer.
+   Presentation + mailto only. No approval claims, no stock imagery. ───────────── */
+const LISTING_MAILTO =
+  'mailto:team@codyza.com' +
+  '?subject=NepalBuddy%20business%20listing%20enquiry' +
+  '&body=' +
+  encodeURIComponent(
+    'Business name:\n' +
+      'Business type (hotel, lodge, homestay, trek agency, experience):\n' +
+      'Town or district:\n' +
+      'Website, map, or booking link:\n' +
+      'Contact name (optional):\n',
+  )
+
+function ListYourBusiness() {
+  return (
+    <section aria-labelledby="list-business-heading" className="pb-16 pt-4 sm:pb-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-token-xl border border-gold-500/40 bg-surface px-6 py-8 shadow-card sm:px-10 sm:py-10">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <div className="max-w-2xl">
+              <p className="eyebrow-luxe mb-3">
+                <Compass size={15} /> For operators
+              </p>
+              <h2 id="list-business-heading" className="h-luxe text-[26px] leading-tight text-ink-900 sm:text-[32px]">
+                List your business on NepalBuddy
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">
+                Run a hotel, lodge, homestay, trek agency, or local experience in Nepal? Email us your
+                business name, location, and a link where we can learn more. Our team reviews
+                submissions before they go live.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
+              <a href={LISTING_MAILTO} className="btn-primary">
+                <Mail size={17} /> Email our listings team
+              </a>
+              <a
+                href="mailto:team@codyza.com"
+                className="select-all text-[13px] font-semibold text-brand-600 hover:text-brand-700"
+              >
+                team@codyza.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -51,8 +103,9 @@ export default function HomePage() {
 function FindYourTrip() {
   const [tab, setTab] = useState<'ready' | 'build'>('ready')
   return (
-    <section id="find-a-trip" className="scroll-mt-24 pb-12 pt-12 sm:pb-16 sm:pt-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="find-a-trip" className="relative scroll-mt-24 overflow-hidden pb-12 pt-12 sm:pb-16 sm:pt-16">
+      <div className="nb-contour pointer-events-none absolute inset-0" aria-hidden />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow-luxe mb-2">
