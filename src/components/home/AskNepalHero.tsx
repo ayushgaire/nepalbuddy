@@ -31,7 +31,7 @@ export default function AskNepalHero() {
 
   return (
     <section aria-label="Ask Nepal">
-      <div className="relative isolate flex min-h-[36rem] items-end overflow-hidden bg-ink sm:min-h-[44rem] lg:min-h-[92svh]">
+      <div className="relative isolate flex min-h-[32rem] items-end overflow-hidden bg-ink sm:min-h-[40rem] lg:min-h-[78svh]">
         <SmartImage
           src={localImage(place.slug) ?? place.image}
           alt="Dawn over Everest and the snow-covered peaks of the Khumbu"
