@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ExternalLink, CloudOff } from 'lucide-react'
 import WeatherIcon from '@/components/WeatherIcon'
-import { weatherLabel } from '@/lib/live'
 import type { ForecastView, TodayForecast } from '@/lib/today'
 
 function ageLabel(since: number): string {
@@ -22,6 +21,15 @@ function useTicker(ms: number): void {
   }, [ms])
 }
 
+/** A slim brass hairline used to separate groups within the strip. */
+function Sep() {
+  return <span aria-hidden className="hidden h-5 w-px bg-[#b08a4f]/35 sm:block" />
+}
+
+/** The live forecast as a single compact strip: freshness on the left, up to
+ *  three daytime slots in the middle, and the hourly-forecast and official
+ *  advisory links on the right. Stale, unavailable and next-day states are all
+ *  preserved; links wrap on narrow screens. */
 export default function ForecastTimeline({
   view,
   forecast,
@@ -38,61 +46,79 @@ export default function ForecastTimeline({
     : 'updating…'
 
   return (
-    <div className="mt-5 overflow-hidden rounded-token-xl border border-line bg-paper">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-4 py-2.5">
-        <span className="inline-flex items-center gap-2 text-[12px] font-bold text-brand-700">
-          <span className="relative flex h-2 w-2" aria-hidden>
-            {!stale && (
-              <span className="absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-70 motion-safe:animate-ping" />
-            )}
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
-          </span>
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 py-1 text-ink">
+      {/* Freshness */}
+      <span className="inline-flex items-center gap-2">
+        <span className="relative flex h-2 w-2" aria-hidden>
+          {!stale && (
+            <span className="absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-70 motion-safe:animate-ping" />
+          )}
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
+        </span>
+        <span className="text-[13px] font-bold text-brand-700">
           {view.nextDay ? "Tomorrow's outlook" : "Today's forecast"}
         </span>
         <span className="text-[12px] tabular-nums text-faint">{stamp}</span>
-        <Link
-          to="/conditions"
-          className="ml-auto inline-flex items-center gap-1 text-[11.5px] font-semibold text-brand-600 transition hover:text-brand-700"
-        >
-          Hourly forecast <ExternalLink size={11} aria-hidden />
-        </Link>
-      </div>
+      </span>
 
+      <Sep />
+
+      {/* Slots, or the unavailable notice */}
       {!view.available ? (
-        <p className="flex items-center gap-2 px-4 py-3 text-[13px] text-muted">
+        <span className="inline-flex items-center gap-2 text-[13px] text-muted">
           <CloudOff size={15} className="shrink-0 text-faint" aria-hidden />
-          Forecast unavailable right now — the picks below still apply.{' '}
+          Forecast unavailable right now
           {forecast && (
-            <a
-              href={forecast.source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-brand-600 hover:underline"
-            >
-              Check {forecast.source.label}
-            </a>
-          )}
-        </p>
-      ) : (
-        <ul className="flex gap-2 overflow-x-auto px-4 py-3">
-          {view.slots.map((s) => {
-            const w = weatherLabel(s.code)
-            return (
-              <li
-                key={s.time}
-                className="flex min-w-[112px] shrink-0 flex-col items-center gap-1 rounded-token-lg bg-surface px-3 py-2 text-center"
+            <>
+              {' — '}
+              <a
+                href={forecast.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-brand-600 hover:underline"
               >
-                <span className="text-[12px] font-semibold tabular-nums text-muted">{s.label}</span>
-                <WeatherIcon code={s.code} size={26} strokeWidth={1.75} className="text-muted" />
-                <span className="text-[17px] font-extrabold tabular-nums text-ink">
-                  {s.tempC != null ? `${Math.round(s.tempC)}°` : '—'}
-                </span>
-                <span className="text-[11px] text-faint">{w.label}</span>
-              </li>
-            )
-          })}
+                check {forecast.source.label}
+              </a>
+            </>
+          )}
+        </span>
+      ) : (
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {view.slots.map((s) => (
+            <li key={s.time} className="inline-flex items-center gap-2">
+              <WeatherIcon code={s.code} size={20} strokeWidth={1.75} className="text-muted" />
+              <span className="text-[13px] font-medium tabular-nums text-muted">{s.label}</span>
+              <span className="text-[14px] font-bold tabular-nums text-ink">
+                {s.tempC != null ? `${Math.round(s.tempC)}°C` : '—'}
+              </span>
+            </li>
+          ))}
         </ul>
       )}
+
+      {/* Links */}
+      <span className="ml-auto inline-flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Link
+          to="/conditions"
+          className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-brand-600 transition hover:text-brand-700"
+        >
+          Hourly forecast <ExternalLink size={12} aria-hidden />
+        </Link>
+        {forecast?.advisory && (
+          <>
+            <Sep />
+            <a
+              href={forecast.advisory.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-brand-600 transition hover:text-brand-700"
+              title={`${forecast.advisory.label} (official source)`}
+            >
+              Official advisories <ExternalLink size={12} aria-hidden />
+            </a>
+          </>
+        )}
+      </span>
     </div>
   )
 }

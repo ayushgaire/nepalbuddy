@@ -27,16 +27,22 @@ export function categoryColor(cat: Category): string {
 
 const NEPAL_CENTER: [number, number] = [28.1, 84.0]
 
-function pin(color: string, size: number, active = false) {
+function pin(color: string, size: number, active = false, label?: string) {
   const ring = active
     ? `box-shadow:0 0 0 4px rgba(255,255,255,.9), 0 0 0 7px ${hexA(color, 0.35)}, 0 8px 18px rgba(0,0,0,.4);`
     : `box-shadow:0 2px 6px rgba(0,0,0,.35);`
+  // Numbered label sits upright inside the rotated teardrop (counter-rotate +45°).
+  const inner = label
+    ? `<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+        transform:rotate(45deg);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;
+        font-weight:700;font-size:${Math.round(size * 0.42)}px;line-height:1;">${label}</span>`
+    : ''
   return L.divIcon({
     className: 'nb-pin',
     html: `<span style="
-      display:block;width:${size}px;height:${size}px;border-radius:50% 50% 50% 0;
+      position:relative;display:block;width:${size}px;height:${size}px;border-radius:50% 50% 50% 0;
       transform:rotate(-45deg);background:${color};border:2px solid #fff;${ring}
-    "></span>`,
+    ">${inner}</span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size],
   })
@@ -163,14 +169,34 @@ function NepalLayers({ fitOnLoad }: { fitOnLoad: boolean }) {
   return null
 }
 
-/** Fly to the selected place; invalidate size on mount for flex/grid parents. */
-function Controller({ selected, count }: { selected?: Destination | null; count: number }) {
+/** Fly to the selected place; or, when fitToPlaces is set, frame all the places
+ *  at once (used by the compact homepage preview). Invalidate size on mount for
+ *  flex/grid parents. */
+function Controller({
+  selected,
+  places,
+  count,
+  fitToPlaces,
+}: {
+  selected?: Destination | null
+  places: Destination[]
+  count: number
+  fitToPlaces: boolean
+}) {
   const map = useMap()
   useEffect(() => {
+    if (fitToPlaces) {
+      const pts = places
+        .filter((p) => p.lat != null && p.lng != null)
+        .map((p) => [p.lat as number, p.lng as number] as [number, number])
+      if (pts.length === 1) map.setView(pts[0], 12)
+      else if (pts.length > 1) map.fitBounds(pts, { padding: [48, 48], maxZoom: 13 })
+      return
+    }
     if (selected?.lat != null && selected.lng != null) {
       map.flyTo([selected.lat, selected.lng], 10, { duration: 0.9 })
     }
-  }, [selected, map])
+  }, [selected, places, fitToPlaces, map])
   useEffect(() => {
     const t = setTimeout(() => map.invalidateSize(), 120)
     return () => clearTimeout(t)
@@ -196,6 +222,8 @@ export default function NepalMap({
   scrollZoom = false,
   showTooltip = false,
   fullscreen = true,
+  numbered = false,
+  fitToPlaces = false,
 }: {
   places: Destination[]
   selectedSlug: string | null
@@ -205,6 +233,10 @@ export default function NepalMap({
   scrollZoom?: boolean
   showTooltip?: boolean
   fullscreen?: boolean
+  /** Render pins with their 1-based position number (opt-in). */
+  numbered?: boolean
+  /** Frame all places at once instead of flying to the selected one (opt-in). */
+  fitToPlaces?: boolean
 }) {
   const selected = places.find((p) => p.slug === selectedSlug) ?? null
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -234,14 +266,16 @@ export default function NepalMap({
 
   const markers = useMemo(
     () =>
-      places.map((p) => {
+      places.map((p, i) => {
         const active = p.slug === selectedSlug
         const color = colorByCategory ? categoryColor(p.category) : active ? '#C85A2E' : BLUE
+        const base = numbered ? 30 : 24
+        const label = numbered ? String(i + 1) : undefined
         return (
           <Marker
             key={p.slug}
             position={[p.lat!, p.lng!]}
-            icon={pin(color, active ? 34 : 24, active)}
+            icon={pin(color, active ? base + 10 : base, active, label)}
             zIndexOffset={active ? 1000 : 0}
             eventHandlers={{ click: () => onSelect(p.slug) }}
           >
@@ -253,7 +287,7 @@ export default function NepalMap({
           </Marker>
         )
       }),
-    [places, selectedSlug, onSelect, colorByCategory, showTooltip],
+    [places, selectedSlug, onSelect, colorByCategory, showTooltip, numbered],
   )
 
   return (
@@ -272,9 +306,9 @@ export default function NepalMap({
           maxZoom={16}
         />
         <ZoomControl position="bottomright" />
-        <NepalLayers fitOnLoad={!selectedSlug} />
+        <NepalLayers fitOnLoad={!selectedSlug && !fitToPlaces} />
         {markers}
-        <Controller selected={selected} count={places.length} />
+        <Controller selected={selected} places={places} count={places.length} fitToPlaces={fitToPlaces} />
         <GrabMap onMap={(m) => (mapRef.current = m)} />
       </MapContainer>
 
