@@ -132,14 +132,14 @@
   .h-luxe {
     font-family: 'Fraunces', Georgia, Cambria, serif;
     font-optical-sizing: auto;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1.05;
   }
 
   .eyebrow-luxe {
     @apply inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.24em];
-    color: #b08a4f;
+    color: #bd4f28;
   }
 
   /* Dhaka-topi weave — a slim woven band, used once as a section seam. */
