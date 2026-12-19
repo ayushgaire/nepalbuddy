@@ -172,27 +172,37 @@ export default function HotelsPage() {
 
         <SectionCallout
           title="List your property on NepalBuddy"
-          buttonLabel="Email us about your property"
-          href="mailto:team@codyza.com?subject=List%20my%20property%20on%20NepalBuddy"
+          buttonLabel="Email our listings team"
+          href={PROPERTY_MAILTO}
         >
-          Run a hotel, resort, lodge, or homestay in Nepal? Email{' '}
-          <a href="mailto:team@codyza.com" className="font-semibold text-brand-600 hover:underline">
-            team@codyza.com
-          </a>{' '}
-          if you'd like your property featured. Include your property name, location, and official booking link.
+          Run a hotel, lodge, resort, or homestay in Nepal? Email us your property name, location, and
+          a link where guests can learn more. Our team reviews submissions before they go live.
         </SectionCallout>
       </div>
     </div>
   )
 }
 
+const PROPERTY_MAILTO =
+  'mailto:team@codyza.com' +
+  '?subject=NepalBuddy%20property%20listing%20enquiry' +
+  '&body=' +
+  encodeURIComponent(
+    'Property name:\n' +
+      'Property type (hotel, lodge, resort, homestay):\n' +
+      'Town or district:\n' +
+      'Website, map, or booking link:\n' +
+      'Contact name (optional):\n',
+  )
+
 export function PageHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
   return (
-    <div className="border-b border-ink-900/[0.07] bg-white">
-      <div className="container-px py-10">
-        <p className="eyebrow mb-2">{eyebrow}</p>
-        <h1 className="font-display text-3xl font-bold text-ink-900 sm:text-4xl">{title}</h1>
-        <p className="mt-2 max-w-2xl text-ink-500">{subtitle}</p>
+    <div className="relative overflow-hidden border-b border-line bg-white">
+      <div className="nb-contour pointer-events-none absolute inset-0" aria-hidden />
+      <div className="container-px relative py-12 sm:py-14">
+        <p className="eyebrow-luxe mb-3">{eyebrow}</p>
+        <h1 className="h-luxe text-[32px] leading-tight text-ink-900 sm:text-[42px]">{title}</h1>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{subtitle}</p>
       </div>
     </div>
   )
