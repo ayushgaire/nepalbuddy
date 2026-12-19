@@ -123,4 +123,11 @@ export const COORDS: Record<string, [number, number]> = {
   // ── Sudurpashchim: Far-west plateau & terai ──
   khaptad: [29.371, 81.164],
   tikapur: [28.527, 81.123],
+  // ── "What to do today" catalogue additions (verified points) ──
+  'international-mountain-museum': [28.1901, 83.9829],
+  'world-peace-pagoda': [28.2012, 83.9449],
+  'bindhyabasini-temple': [28.2378, 83.9842],
+  'bishazari-tal': [27.6181, 84.4364],
+  'tharu-cultural-museum': [27.5776, 84.4915],
+  devghat: [27.8, 84.41],
 }

@@ -13,6 +13,12 @@ author details live.
 | `panauti.jpg` | Paddy fields and hills at Panauti | Shadow Ayush | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Paddy_fields_and_hills_at_Panauti.jpg |
 | `koshi-tappu.jpg` | Jungle in Koshi Tappu Wildlife Reserve, Nepal | Amrita Rauniyar | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Jungle-Jungle_in_Koshi_Tappu_Wildlife_Reserve,_Nepal.jpg |
 | `act-manakamana-cable-car.jpg` | Manakamana Cable Car | Krish Dulal | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Manakamana_Cable_Car_01.jpg |
+| `chandragiri-hills.jpg` | Chandragiri Cable Car | Chandragiri Cable Car | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Chandragiricablecar.jpg |
+| `international-mountain-museum.jpg` | International Mountain Museum | Nabin845 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Amazing_picture_of_Int_mountain_Museum.jpg |
+| `world-peace-pagoda.jpg` | Pokhara Shanti Stupa | PageantUpdatess | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pokhara-Shanti-Stupa.jpg |
+| `bindhyabasini-temple.jpg` | Bindabasini temple, Pokhara | Dhurba Gurung | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bindabasini_temple_pokhara.JPG |
+| `bishazari-tal.jpg` | Beeshazari Lake of Chitwan, Nepal | Sabina Bajracharya | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Beeshazari_Lake_of_Chitwan,_Nepal.jpg |
+| `devghat.jpg` | Devghat Baati | Rajivkilanashrestha | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Devghat_Baati.jpg |
 
 ## Festival and concert photos
 
