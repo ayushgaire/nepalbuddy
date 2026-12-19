@@ -19,12 +19,30 @@ const REGION_COORDS: Record<string, { lat: number; lng: number }> = {
   'chitwan-terai': { lat: 27.5291, lng: 84.3542 },
 }
 
+const DEFAULT_REGION = 'kathmandu-valley'
+
+// Accept both the canonical keys the app sends and short aliases, so a manual or
+// third-party call never gets a mislabelled response (Kathmandu data tagged as
+// another region). Anything unrecognised resolves to the default.
+const REGION_ALIASES: Record<string, string> = {
+  kathmandu: 'kathmandu-valley',
+  'kathmandu-valley': 'kathmandu-valley',
+  pokhara: 'pokhara-lakes',
+  'pokhara-lakes': 'pokhara-lakes',
+  chitwan: 'chitwan-terai',
+  'chitwan-terai': 'chitwan-terai',
+}
+
+function resolveRegion(raw: unknown): string {
+  const input = String(Array.isArray(raw) ? raw[0] : (raw ?? '')).toLowerCase().trim()
+  return REGION_ALIASES[input] ?? DEFAULT_REGION
+}
+
 const SOURCE = { label: 'Open-Meteo', url: 'https://open-meteo.com/' }
 
 export default async function handler(req: any, res: any): Promise<void> {
-  const raw = req?.query?.region
-  const regionKey = String(Array.isArray(raw) ? raw[0] : (raw ?? 'kathmandu-valley')).toLowerCase()
-  const region = REGION_COORDS[regionKey] ?? REGION_COORDS['kathmandu-valley']
+  const regionKey = resolveRegion(req?.query?.region)
+  const region = REGION_COORDS[regionKey]
 
   const url =
     `https://api.open-meteo.com/v1/forecast?latitude=${region.lat}&longitude=${region.lng}` +
