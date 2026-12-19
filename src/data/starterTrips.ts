@@ -452,6 +452,143 @@ export const starterTrips: StarterTrip[] = [
       },
     ],
   },
+  {
+    id: 'rara-lake-trek',
+    title: 'Rara Lake, Nepal’s largest',
+    region: 'Mugu (Karnali)',
+    photo: 'rara-lake',
+    summary: 'A remote-feeling trip to the deep-blue Rara Lake high in Karnali, reached by a mountain flight and a short walk through forest and meadow.',
+    bestSeason: 'Mar–May and Sep–Nov for clear skies and open trails. Avoid the Jun–Aug monsoon (muddy trails, flight disruption) and deep winter snow.',
+    costNote: 'Indicative only: budget roughly US$60–110 per day on the ground including a guide, basic lodge/camp, meals and local transport, excluding the Kathmandu–Nepalgunj–Talcha flights. Build in buffer days and confirm current rates.',
+    arrangeYourself: [
+      'Kathmandu–Nepalgunj and Nepalgunj–Talcha flights (weather-dependent — keep buffer days)',
+      'Trekking guide and basic lodge or camping at the lake',
+      'Rara National Park entry permit',
+    ],
+    days: [
+      {
+        stops: [],
+        title: 'Fly to Nepalgunj',
+        base: 'Nepalgunj',
+        transfer: 'Fly Kathmandu → Nepalgunj (~1 hr, several daily) and overnight — Nepalgunj is the staging point for the far-west mountain flights the next morning.',
+      },
+      {
+        stops: ['rara-lake'],
+        title: 'Fly to Talcha, walk to Rara',
+        base: 'Rara lakeside (Murma)',
+        transfer: 'Early mountain flight Nepalgunj → Talcha (~45–50 min; often delayed or cancelled in cloud), then a 2–3 hr walk through forest and meadow to the lake. Jumla is an alternative entry with a 2–3 day trek-in for those with more time.',
+      },
+      {
+        stops: [],
+        title: 'A day at the lake',
+        base: 'Rara lakeside (Murma)',
+        transfer: 'Circuit walk around Rara, Nepal’s largest lake, and up to the Murma Top viewpoint for the full sweep of water and snow peaks.',
+      },
+      {
+        stops: [],
+        title: 'Walk out & fly to Nepalgunj',
+        base: 'Nepalgunj',
+        transfer: 'Walk back to Talcha for the flight to Nepalgunj. Keep this day flexible — a weather hold here is common, which is why the buffer matters.',
+      },
+      {
+        stops: [],
+        title: 'Fly to Kathmandu',
+        transfer: 'Fly Nepalgunj → Kathmandu. Reconfirm the flight the day before.',
+      },
+    ],
+  },
+  {
+    id: 'khaptad-plateau',
+    title: 'Khaptad plateau',
+    region: 'Khaptad (Sudurpashchim)',
+    photo: 'khaptad',
+    summary: 'The rolling meadows and forest of the far-west’s sacred plateau — a quiet trek to the Khaptad Baba ashram and open grasslands, well off the usual trail.',
+    bestSeason: 'Mar–May (meadows in bloom) and Oct–Nov. Skip the Jun–Sep monsoon and Dec–Feb, when the plateau can be under snow.',
+    costNote: 'Indicative only: budget roughly US$50–90 per day on the ground including a guide/porter, camping or basic lodge, meals and the jeep legs, excluding the Kathmandu–Dhangadhi flights. Confirm current rates.',
+    arrangeYourself: [
+      'Kathmandu–Dhangadhi flights',
+      'Jeep: Dhangadhi → Silgadhi (Doti) → Jhigrana gate',
+      'Trekking guide/porter and camping or basic lodge on the plateau',
+      'Khaptad National Park entry permit',
+    ],
+    days: [
+      {
+        stops: [],
+        title: 'Fly to Dhangadhi',
+        base: 'Dhangadhi',
+        transfer: 'Fly Kathmandu → Dhangadhi (~1 hr) and overnight in the Terai town before the long drive up into the hills.',
+      },
+      {
+        stops: [],
+        title: 'Drive to Silgadhi',
+        base: 'Silgadhi / Jhigrana',
+        transfer: 'Jeep Dhangadhi → Silgadhi (Doti), ~7–8 hr on mountain road, then on toward the Jhigrana trailhead (~1 hr). Overnight near the gate.',
+      },
+      {
+        stops: ['khaptad'],
+        title: 'Trek up to the plateau',
+        base: 'Khaptad HQ (basic lodge/camp)',
+        transfer: 'Trek from the Jhigrana/Darugaun gate up to the Khaptad plateau and park headquarters (~5 hr; longer on some routes). Confirm the route and time with the park office.',
+      },
+      {
+        stops: [],
+        title: 'Explore the patans',
+        base: 'Khaptad HQ (basic lodge/camp)',
+        transfer: 'A day on the plateau — the open patans (meadows), the Khaptad Baba ashram, Tribeni and Sahasralinga.',
+      },
+      {
+        stops: [],
+        title: 'Trek down & drive back',
+        base: 'Silgadhi or Dhangadhi',
+        transfer: 'Trek back to the trailhead and drive toward Silgadhi/Dhangadhi. Allow a generous buffer on the road.',
+      },
+      {
+        stops: [],
+        title: 'Fly to Kathmandu',
+        transfer: 'Fly Dhangadhi → Kathmandu. Reconfirm the flight the day before.',
+      },
+    ],
+  },
+  {
+    id: 'shuklaphanta-far-west',
+    title: 'Shuklaphanta & the far-west Terai',
+    region: 'Kanchanpur (Sudurpashchim)',
+    photo: 'shuklaphanta',
+    summary: 'Nepal’s far-western grassland park — vast open phantas famous for swamp-deer herds and rich birdlife — paired with the riverside gardens of Tikapur.',
+    bestSeason: 'Roughly mid-Feb–Jun and Sep–Dec. Avoid the monsoon. Access note: flood damage to safari tracks was reported in 2024–25 — confirm the park is open with the park office / DNPWC before you plan.',
+    costNote: 'Indicative only: budget roughly US$40–90 per day on the ground including a guide and park activities, meals and local transport, excluding flights and park fees. Confirm current rates and park status.',
+    arrangeYourself: [
+      'Kathmandu–Dhangadhi flights (schedule varies — confirm current frequency)',
+      'Vehicle from Dhangadhi to the park and back, via Tikapur',
+      'Lodge near the park and a licensed safari guide',
+      'National park entry permit',
+    ],
+    days: [
+      {
+        stops: ['shuklaphanta'],
+        title: 'Fly west to the park',
+        base: 'Mahendranagar / near the park',
+        transfer: 'Fly Kathmandu → Dhangadhi (~1 hr 10; confirm the current schedule), then drive to Shuklaphanta near Mahendranagar (~1–3 hr). Afternoon orientation at the park edge.',
+      },
+      {
+        stops: [],
+        title: 'Safari day',
+        base: 'Mahendranagar / near the park',
+        transfer: 'Jeep safari or jungle walk across the great phanta grassland — the park’s famous swamp-deer herds and birdlife — with a licensed guide arranged through your lodge.',
+      },
+      {
+        stops: ['tikapur'],
+        title: 'Tikapur & back to Dhangadhi',
+        base: 'Dhangadhi',
+        transfer: 'Drive back east, stopping at the riverside Tikapur Park (Kailali) gardens, then overnight in Dhangadhi.',
+      },
+      {
+        stops: [],
+        title: 'Fly to Kathmandu',
+        transfer: 'Fly Dhangadhi → Kathmandu. Reconfirm the flight the day before.',
+      },
+    ],
+  },
 ]
 
 export function getStarterTrip(id: string | null) {
