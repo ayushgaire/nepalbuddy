@@ -320,7 +320,9 @@ export default function DestinationDetailPage() {
       {/* Related */}
       {related.length > 0 && (
         <section className="container-px py-10">
-          <h2 className="font-display mb-6 text-2xl font-bold text-ink-900">You might also like</h2>
+          <div className="brass-rule mb-8" aria-hidden />
+          <p className="eyebrow-luxe mb-2">More to explore</p>
+          <h2 className="h-luxe mb-6 text-[26px] leading-tight text-ink-900 sm:text-[30px]">You might also like</h2>
           <Reveal className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {related.map((d) => (
               <DestinationCard key={d.slug} dest={d} />
@@ -363,7 +365,7 @@ function OverviewTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
   if (!dest) return null
   return (
     <div className="animate-fade-up">
-      <h2 className="font-display text-xl font-bold text-ink-900">About {dest.name}</h2>
+      <h2 className="h-luxe text-[22px] text-ink-900">About {dest.name}</h2>
       <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{dest.about ?? dest.summary}</p>
       {dest.highlights && dest.highlights.length > 0 && (
         <>
@@ -395,7 +397,7 @@ function RouteTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
   if (!dest.route || dest.route.length === 0) {
     return (
       <div className="animate-fade-up">
-        <h2 className="font-display text-xl font-bold text-ink-900">Route & stops</h2>
+        <h2 className="h-luxe text-[22px] text-ink-900">Route & stops</h2>
         <Placeholder>
           A detailed day-by-day itinerary for {dest.name} hasn't been published yet. Typical duration is{' '}
           <strong>{dest.durationDays ?? 'varies'}</strong>, starting from{' '}
@@ -410,7 +412,7 @@ function RouteTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
         <ElevationProfile route={dest.route} name={dest.name} />
       )}
       <div>
-      <h2 className="font-display text-xl font-bold text-ink-900">Day-by-day route</h2>
+      <h2 className="h-luxe text-[22px] text-ink-900">Day-by-day route</h2>
       <ol className="mt-6 space-y-0">
         {dest.route.map((stop, i) => (
           <li key={i} className="relative flex gap-4 pb-6 last:pb-0">
@@ -440,7 +442,7 @@ function RouteTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
 function AgenciesTab() {
   return (
     <div className="animate-fade-up">
-      <h2 className="font-display text-xl font-bold text-ink-900">Book through a licensed operator</h2>
+      <h2 className="h-luxe text-[22px] text-ink-900">Book through a licensed operator</h2>
       <p className="mt-2 text-sm text-ink-500">
         Established, independently-run Nepal trekking companies. This isn't an endorsement — read real
         reviews on each firm's Google listing and confirm its current licence via TAAN before paying a
@@ -512,7 +514,7 @@ function WeatherTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
 
   return (
     <div className="animate-fade-up">
-      <h2 className="font-display text-xl font-bold text-ink-900">Weather, map & nearby</h2>
+      <h2 className="h-luxe text-[22px] text-ink-900">Weather, map & nearby</h2>
 
       {/* live weather + best season */}
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -625,7 +627,7 @@ function PermitsTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
   const price = formatPriceRange(dest.costPerDayMin, dest.costPerDayMax)
   return (
     <div className="animate-fade-up">
-      <h2 className="font-display text-xl font-bold text-ink-900">Permits & costs</h2>
+      <h2 className="h-luxe text-[22px] text-ink-900">Permits & costs</h2>
       <div className="mt-5 rounded-2xl border border-ink-900/[0.06] bg-white p-5">
         <p className="text-sm text-ink-500">Estimated daily budget</p>
         <p className="text-2xl font-extrabold text-ink-900">{price ?? 'Varies'}</p>
@@ -670,7 +672,7 @@ function GoodToKnowTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
   const tips = dest.goodToKnow && dest.goodToKnow.length > 0 ? dest.goodToKnow : generic
   return (
     <div className="animate-fade-up">
-      <h2 className="font-display text-xl font-bold text-ink-900">Good to know</h2>
+      <h2 className="h-luxe text-[22px] text-ink-900">Good to know</h2>
       <ul className="mt-5 space-y-3">
         {tips.map((t) => (
           <li key={t} className="flex items-start gap-3 rounded-xl border border-ink-900/[0.06] bg-white p-4 text-sm text-ink-700">
