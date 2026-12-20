@@ -60,20 +60,22 @@ export default function WhatToDoToday() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-          <div className="min-w-0">
-            <div className="flex items-center gap-3">
-              <span className="eyebrow-luxe">Nepal right now</span>
-              <span aria-hidden className="h-px w-16 bg-[#b08a4f]/45 sm:w-24" />
-            </div>
-            <h2 className="mt-2 text-balance h-luxe text-[30px] leading-[1.05] text-ink-900 sm:text-[42px]">
-              What to do today
-            </h2>
-            <p lang="ne" className="mt-1 h-luxe text-[16px] text-muted sm:text-[18px]">
-              आज कहाँ जाने?
-            </p>
+        <div className="min-w-0">
+          <div className="flex items-center gap-3">
+            <span className="eyebrow-luxe">Nepal right now</span>
+            <span aria-hidden className="h-px w-16 bg-[#b08a4f]/45 sm:w-24" />
           </div>
+          <h2 className="mt-2 text-balance h-luxe text-[30px] leading-[1.05] text-ink-900 sm:text-[42px]">
+            What to do today
+          </h2>
+          <p lang="ne" className="mt-1 h-luxe text-[16px] text-muted sm:text-[18px]">
+            आज कहाँ जाने?
+          </p>
+        </div>
 
+        {/* Compact local-briefing strip: region selector + the live forecast in one row */}
+        <div className="brass-rule my-5" />
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4">
           <div
             role="group"
             aria-label="Choose a region"
@@ -97,26 +99,25 @@ export default function WhatToDoToday() {
               )
             })}
           </div>
+          <span aria-hidden className="hidden h-6 w-px shrink-0 bg-[#b08a4f]/35 md:block" />
+          <div className="min-w-0 flex-1">
+            <ForecastTimeline view={view} forecast={forecast} stale={stale} />
+          </div>
         </div>
-
-        {/* Brass hairline + forecast strip */}
-        <div className="brass-rule my-5" />
-        <ForecastTimeline view={view} forecast={forecast} stale={stale} />
         <div className="brass-rule mt-5" />
 
         {/* Recommendations (≈60%) + map (≈40%) */}
         {picks.length > 0 ? (
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
-            <div className="lg:col-span-3">
+            <div className="divide-y divide-line lg:col-span-3">
               {picks.map((a, i) => (
-                <div key={a.slug}>
-                  {i > 0 && <div className="brass-rule my-2" />}
-                  <TodayCard
-                    activity={a}
-                    selected={a.slug === activeSlug}
-                    onActivate={() => setActiveSlug(a.slug)}
-                  />
-                </div>
+                <TodayCard
+                  key={a.slug}
+                  activity={a}
+                  index={i + 1}
+                  selected={a.slug === activeSlug}
+                  onActivate={() => setActiveSlug(a.slug)}
+                />
               ))}
             </div>
             <div className="lg:col-span-2">

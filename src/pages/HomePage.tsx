@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Compass, MapPin, Mail } from 'lucide-react'
 import { activities } from '@/data/activities'
 import type { Activity } from '@/data/types'
-import { getDestination } from '@/data/destinations'
-import { getStarterTrip, starterTrips } from '@/data/starterTrips'
+import { getStarterTrip } from '@/data/starterTrips'
 import AskNepalHero from '@/components/home/AskNepalHero'
 import WhatToDoToday from '@/components/home/today/WhatToDoToday'
 import NepalHappeningNow from '@/components/home/NepalHappeningNow'
@@ -85,40 +84,18 @@ function ListYourBusiness() {
   )
 }
 
-/* ───────────── Find your trip — Design 4: one featured ready-made route beside a
-   compact list of more routes, with clear paths to the custom planner and to trek
-   discovery. Reads the starter catalogue directly so stop order matches the planner.
+/* ───────────── Find your trip — an editorial gallery of three equally-weighted
+   portrait route cards (a tea-country hill trip, an art-town break and a wildlife
+   escape), with the full catalogue one click away via "Browse all routes" and the
+   custom planner as the primary action. Reads the starter catalogue directly.
    (StarterTrips stays a separate component for its PlanPage use.) ───────────── */
-const FEATURED_STARTER = 'kathmandu-weekend'
-/* A deliberately varied shortlist for the homepage — a classic trek, a remote one,
-   culture, wildlife and a no-trek break — with a link to the full catalogue below.
-   The complete set of ready-made routes lives on the planner (/plan). */
-const MORE_STARTERS = [
-  'everest-base-camp-trek',
-  'annapurna-circuit-trek',
-  'ghorepani-poon-hill-trek',
-  'kathmandu-valley-temples-crafts',
-  'pokhara-city-lakeside-sights',
-  'koshi-tappu-eastern-hills',
-]
-
-/** Ordered, human-readable stop names for a starter trip's day sequence. */
-function stopNames(days: { stops: string[] }[]): string[] {
-  return days
-    .flatMap((d) => d.stops)
-    .map((slug) => {
-      const dest = getDestination(slug)
-      return dest?.shortName ?? dest?.name ?? slug
-    })
-}
+const FEATURED_ROUTES = ['ilam-tea', 'janakpur-mithila', 'bardia-wildlife']
 
 function FindYourTrip() {
-  const featured = getStarterTrip(FEATURED_STARTER)
-  const more = MORE_STARTERS.map((id) => getStarterTrip(id)).filter(
+  const routes = FEATURED_ROUTES.map((id) => getStarterTrip(id)).filter(
     (t): t is NonNullable<typeof t> => Boolean(t),
   )
-  if (!featured) return null
-  const stops = stopNames(featured.days)
+  if (!routes.length) return null
 
   return (
     <section id="find-a-trip" className="relative scroll-mt-24 overflow-hidden pb-12 pt-12 sm:pb-16 sm:pt-16">
@@ -131,80 +108,49 @@ function FindYourTrip() {
           <h2 className="h-luxe text-[32px] leading-tight text-ink sm:text-[42px]">Find your trip</h2>
         </header>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
-          {/* Featured route (≈60%) */}
-          <article className="overflow-hidden rounded-token-xl border border-line bg-surface shadow-card lg:col-span-3">
-            <img
-              src={photo(featured.photo)}
-              alt={`${featured.title} — ${featured.region}`}
-              width={1200}
-              height={400}
-              loading="lazy"
-              className="h-40 w-full object-cover object-center sm:h-[200px]"
-            />
-            <div className="p-5 sm:p-6">
-              <p className="text-[12px] font-bold uppercase tracking-wide text-faint">
-                {featured.days.length} days · {featured.region}
-              </p>
-              <h3 className="mt-1.5 h-luxe text-[22px] leading-tight text-ink-900 sm:text-[26px]">
-                {featured.title}
-              </h3>
-              <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-muted">
-                {stops.map((s, i) => (
-                  <li key={`${s}-${i}`} className="inline-flex items-center gap-2">
-                    {i > 0 && <ArrowRight size={13} className="shrink-0 text-faint" aria-hidden />}
-                    <span>{s}</span>
-                  </li>
-                ))}
-              </ol>
-              <Link to={`/plan?starter=${featured.id}`} className="btn-primary mt-5">
-                Customize this trip <ArrowRight size={17} />
+        {/* Editorial gallery — three equal portrait cards. A manually scrollable
+            row on narrow screens (next card peeks); an even grid from lg up. */}
+        <ul className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
+          {routes.map((trip) => (
+            <li key={trip.id} className="w-[74%] shrink-0 snap-start sm:w-[47%] lg:w-auto lg:shrink">
+              <Link
+                to={`/plan?starter=${trip.id}`}
+                className="group block rounded-token-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+              >
+                <div className="overflow-hidden rounded-token-xl bg-surface shadow-card">
+                  <img
+                    src={photo(trip.photo)}
+                    alt={`${trip.title} — ${trip.region}`}
+                    width={600}
+                    height={800}
+                    loading="lazy"
+                    className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <h3 className="mt-3 h-luxe text-[20px] leading-tight text-ink-900 transition group-hover:text-brand-700 sm:text-[22px]">
+                  {trip.title}
+                </h3>
+                <p className="mt-0.5 text-[13px] font-semibold text-muted">
+                  {trip.days.length} days · {trip.region}
+                </p>
               </Link>
-            </div>
-          </article>
+            </li>
+          ))}
+        </ul>
 
-          {/* More ready-made routes (≈40%) */}
-          <div className="lg:col-span-2">
-            <h3 className="text-[13px] font-bold uppercase tracking-wide text-faint">More ready-made routes</h3>
-            <ul className="mt-3 space-y-3">
-              {more.map((trip) => (
-                <li key={trip.id}>
-                  <Link
-                    to={`/plan?starter=${trip.id}`}
-                    className="group flex items-center gap-3 rounded-token-lg border border-line bg-surface p-2.5 transition hover:border-brand-500/40 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                  >
-                    <img
-                      src={photo(trip.photo)}
-                      alt=""
-                      width={120}
-                      height={120}
-                      loading="lazy"
-                      className="h-16 w-20 shrink-0 rounded-token-lg object-cover"
-                    />
-                    <div className="min-w-0">
-                      <p className="truncate font-display text-[15px] font-bold leading-tight text-ink">{trip.title}</p>
-                      <p className="mt-0.5 text-[12.5px] font-semibold text-muted">
-                        {trip.days.length} days · {trip.region}
-                      </p>
-                    </div>
-                    <ArrowRight size={16} className="ml-auto shrink-0 text-faint transition group-hover:text-brand-600" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5">
-              <Link to="/plan" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
-                See all {starterTrips.length} routes <ArrowRight size={16} />
-              </Link>
-              <Link to="/plan?starter=custom" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
-                Build my own trip <ArrowRight size={16} />
-              </Link>
-              <Link to="/explore?cat=Treks" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
-                Browse treks <ArrowRight size={16} />
-              </Link>
-            </div>
+        {/* Actions — kept outside the scrolling row */}
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link to="/plan" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
+              Browse all routes <ArrowRight size={16} />
+            </Link>
+            <Link to="/explore?cat=Treks" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-muted hover:text-brand-600">
+              Browse treks <ArrowRight size={16} />
+            </Link>
           </div>
+          <Link to="/plan?starter=custom" className="btn-primary">
+            Build my trip <ArrowRight size={17} />
+          </Link>
         </div>
       </div>
     </section>
