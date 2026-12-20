@@ -4,7 +4,7 @@ import { ArrowRight, Compass, MapPin, Mail } from 'lucide-react'
 import { activities } from '@/data/activities'
 import type { Activity } from '@/data/types'
 import { getDestination } from '@/data/destinations'
-import { getStarterTrip } from '@/data/starterTrips'
+import { getStarterTrip, starterTrips } from '@/data/starterTrips'
 import AskNepalHero from '@/components/home/AskNepalHero'
 import WhatToDoToday from '@/components/home/today/WhatToDoToday'
 import NepalHappeningNow from '@/components/home/NepalHappeningNow'
@@ -90,7 +90,17 @@ function ListYourBusiness() {
    discovery. Reads the starter catalogue directly so stop order matches the planner.
    (StarterTrips stays a separate component for its PlanPage use.) ───────────── */
 const FEATURED_STARTER = 'kathmandu-weekend'
-const MORE_STARTERS = ['pokhara-slow', 'kathmandu-chitwan']
+/* A deliberately varied shortlist for the homepage — a classic trek, a remote one,
+   culture, wildlife and a no-trek break — with a link to the full catalogue below.
+   The complete set of ready-made routes lives on the planner (/plan). */
+const MORE_STARTERS = [
+  'everest-base-camp-trek',
+  'annapurna-circuit-trek',
+  'ghorepani-poon-hill-trek',
+  'kathmandu-valley-temples-crafts',
+  'pokhara-city-lakeside-sights',
+  'koshi-tappu-eastern-hills',
+]
 
 /** Ordered, human-readable stop names for a starter trip's day sequence. */
 function stopNames(days: { stops: string[] }[]): string[] {
@@ -184,6 +194,9 @@ function FindYourTrip() {
             </ul>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+              <Link to="/plan" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
+                See all {starterTrips.length} routes <ArrowRight size={16} />
+              </Link>
               <Link to="/plan?starter=custom" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-brand-600">
                 Build my own trip <ArrowRight size={16} />
               </Link>
