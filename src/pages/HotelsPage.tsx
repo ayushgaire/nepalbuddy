@@ -135,7 +135,7 @@ export default function HotelsPage() {
               <div className="relative aspect-[2/1] overflow-hidden min-[480px]:aspect-[16/10]">
                 <SmartImage
                   src={h.image}
-                  alt={h.name}
+                  alt={h.imageIsArea ? `${h.location} — area view` : h.name}
                   gradient={categoryGradient('Heritage & Cities')}
                   className="h-full w-full"
                   imgClassName="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
@@ -143,6 +143,11 @@ export default function HotelsPage() {
                 <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur">
                   {h.category}
                 </span>
+                {h.imageIsArea && (
+                  <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
+                    Area view
+                  </span>
+                )}
               </div>
               <div className="p-4 sm:p-5">
                 <h2 className="font-bold leading-tight text-ink-900">{h.name}</h2>

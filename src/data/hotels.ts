@@ -1,8 +1,44 @@
 import type { Hotel } from './types'
 import { photo } from '@/lib/images'
 
+/**
+ * Representative AREA photo for each stay, keyed by the destination slug whose
+ * licensed image best stands in for the property's surroundings. These are
+ * honest area views (a nearby landmark, lake or trail), never photos of the
+ * property itself — `imageIsArea` flags them so the UI can label them as such.
+ */
+const HOTEL_AREA_IMAGE: Record<string, string> = {
+  'the-dwarikas': 'pashupatinath-temple',
+  'dwarikas-sanctuary': 'namobuddha',
+  'shinta-mani-mustang': 'marpha',
+  'pavilions-himalayas-farm': 'phewa-lake',
+  'barahi-jungle-lodge': 'chitwan-national-park',
+  'inn-patan': 'patan-durbar-square',
+  'the-nanee': 'bhaktapur-durbar-square',
+  'red-house-bandipur': 'bandipur',
+  'hokke-hotel-lumbini': 'lumbini',
+  'kathmandu-guest-house': 'boudhanath-stupa',
+  'hotel-middle-path': 'phewa-lake',
+  'hotel-country-villa-nagarkot': 'nagarkot',
+  'mithila-yatri-niwas': 'janaki-mandir',
+  'soaltee-westend-itahari': 'koshi-tappu',
+  'hotel-devotee-dhangadhi': 'tikapur',
+  'mountain-lodges-of-nepal': 'everest',
+  'tiger-mountain-pokhara-lodge': 'sarangkot',
+  'burhan-wilderness-camps': 'bardia-national-park',
+  'shuklaphanta-jungle-cottage': 'shuklaphanta',
+  'rara-eco-resort': 'rara-lake',
+  'thumkerani-agro-tourism': 'kanyam',
+}
+
 function h(hotel: Omit<Hotel, 'image'> & { image?: string }): Hotel {
-  return { ...hotel, image: hotel.image ?? photo('hotel-' + hotel.slug) }
+  if (hotel.image) return { ...hotel, image: hotel.image }
+  const area = HOTEL_AREA_IMAGE[hotel.slug]
+  return {
+    ...hotel,
+    image: photo(area ?? 'hotel-' + hotel.slug),
+    imageIsArea: Boolean(area),
+  }
 }
 
 /**
