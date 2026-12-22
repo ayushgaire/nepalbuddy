@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ImgHTMLAttributes } from 'react'
 import { Mountain } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -34,7 +34,10 @@ function PlaceImage({ src, alt, gradient, className, imgClassName, eager }: Smar
           src={src}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
-          fetchPriority={eager ? 'high' : undefined}
+          // React 18 doesn't recognise the camelCase `fetchPriority` prop (it's
+          // React 19+), so it warns and drops it. Emit the plain lowercase
+          // `fetchpriority` attribute, which React 18 passes through to the DOM.
+          {...(eager ? ({ fetchpriority: 'high' } as ImgHTMLAttributes<HTMLImageElement>) : {})}
           decoding="async"
           onError={() => setFailed(true)}
           className={cn('h-full w-full object-cover', imgClassName)}
