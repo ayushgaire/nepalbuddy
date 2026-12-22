@@ -21,6 +21,7 @@ const TravelGuidePage = lazy(() => import('@/pages/TravelGuidePage'))
 const SearchPage = lazy(() => import('@/pages/SearchPage'))
 const SavedPage = lazy(() => import('@/pages/SavedPage'))
 const PlanPage = lazy(() => import('@/pages/PlanPage'))
+const ReadinessPage = lazy(() => import('@/pages/ReadinessPage'))
 const TripsPage = lazy(() => import('@/pages/TripsPage'))
 const TripBuilderPage = lazy(() => import('@/pages/TripBuilderPage'))
 const SharedTripPage = lazy(() => import('@/pages/SharedTripPage'))
@@ -68,6 +69,7 @@ export default function App() {
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/saved" element={<SavedPage />} />
                 <Route path="/plan" element={<PlanPage />} />
+                <Route path="/readiness" element={<ReadinessPage />} />
                 <Route path="/trips" element={<TripsPage />} />
                 <Route path="/trips/:id" element={<TripBuilderPage />} />
                 <Route path="/trip/:token" element={<SharedTripPage />} />

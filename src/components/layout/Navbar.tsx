@@ -9,6 +9,7 @@ import { useAuth } from '@/context/AuthContext'
 const NAV = [
   { to: '/explore', label: 'Explore' },
   { to: '/plan', label: 'Plan' },
+  { to: '/readiness', label: 'Readiness' },
   { to: '/conditions', label: 'Nepal Now' },
   { to: '/activities', label: 'Activities' },
   { to: '/agencies', label: 'Trek Agencies' },

@@ -309,6 +309,9 @@ export default function DestinationDetailPage() {
             <Link to={`/plan?add=${dest.slug}`} className="btn-outline mt-3 w-full py-3">
               Add to my trip plan
             </Link>
+            <Link to={`/readiness?dest=${dest.slug}`} className="btn-outline mt-3 w-full py-3">
+              Check trip readiness
+            </Link>
             <div className="mt-5 flex items-center gap-2 border-t border-ink-900/5 pt-5 text-xs text-ink-500">
               <ShieldCheck size={15} className="text-emerald-600" />
               No payment now — book directly with a licensed local operator.

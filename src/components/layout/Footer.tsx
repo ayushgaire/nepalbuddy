@@ -18,6 +18,7 @@ const COLS = [
     title: 'Plan',
     links: [
       { label: 'Trip planner', to: '/plan' },
+      { label: 'Trip readiness', to: '/readiness' },
       { label: 'Trek agencies', to: '/agencies' },
       { label: 'Hotels', to: '/hotels' },
       { label: 'Activities', to: '/activities' },
