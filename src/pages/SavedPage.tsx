@@ -1,4 +1,5 @@
-import { Heart, Trash2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Heart, Route, Trash2 } from 'lucide-react'
 import { useWishlist } from '@/context/WishlistContext'
 import { getDestination } from '@/data/destinations'
 import DestinationCard from '@/components/DestinationCard'
@@ -19,9 +20,15 @@ export default function SavedPage() {
             <p className="mt-2 text-ink-500">{items.length} saved — tap the heart on any destination to add it.</p>
           </div>
           {items.length > 0 && (
-            <button onClick={clear} className="btn-outline text-sm">
-              <Trash2 size={15} /> Clear all
-            </button>
+            <div className="flex flex-wrap gap-2">
+              {/* Saved places feed the planner: "My trip" offers to add them. */}
+              <Link to="/plan" className="btn-primary text-sm">
+                <Route size={15} /> Plan a trip with these
+              </Link>
+              <button onClick={clear} className="btn-outline text-sm">
+                <Trash2 size={15} /> Clear all
+              </button>
+            </div>
           )}
         </div>
       </div>

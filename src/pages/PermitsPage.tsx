@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FileText, Phone, Activity, CloudSun, AlertTriangle, Mountain } from 'lucide-react'
 import { permits } from '@/data/permits'
 import { PageHeader } from './HotelsPage'
@@ -29,22 +29,28 @@ const AMS = [
 
 export default function PermitsPage() {
   const { hash, key } = useLocation()
+  const navigate = useNavigate()
   useEffect(() => {
     if (!hash) return
+    // Seasons have their own page; old links to #seasons go straight there.
+    if (hash === '#seasons') {
+      navigate('/when-to-go', { replace: true })
+      return
+    }
     const id = hash === '#safety' ? 'altitude' : hash.slice(1)
     document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
-  }, [hash, key])
+  }, [hash, key, navigate])
 
   return (
     <div className="pt-16 [&_section]:scroll-mt-16">
       <Seo
-        title="Permits & traveller info"
-        description="Trekking permits and costs, safety contacts and the best seasons for travelling in Nepal."
+        title="Permits & safety"
+        description="Trekking permits and fees, altitude sickness signs and emergency numbers for Nepal."
       />
       <PageHeader
         eyebrow="Traveller info"
-        title="Permits, costs & safety"
-        subtitle="Everything you need before you fly: permits and fees, the best seasons, altitude guidance and every emergency number."
+        title="Permits & safety"
+        subtitle="Trekking permits and their fees, altitude sickness signs and every emergency number."
       />
 
       {/* Permits table */}
@@ -77,17 +83,6 @@ export default function PermitsPage() {
             </div>
           ))}
         </Reveal>
-      </section>
-
-      {/* Seasons live on /when-to-go now; keep the anchor for old links. */}
-      <section className="container-px py-6" id="seasons">
-        <Link to="/when-to-go" className="flex items-center justify-between gap-3 rounded-2xl border border-ink-900/[0.06] bg-white p-5 transition hover:border-brand-300">
-          <span>
-            <span className="block font-display text-xl font-bold text-ink-900">Best seasons</span>
-            <span className="block text-sm text-ink-500">Pick a month to see what&apos;s good</span>
-          </span>
-          <span className="text-sm font-bold text-brand-600">When to go</span>
-        </Link>
       </section>
 
       {/* Altitude */}

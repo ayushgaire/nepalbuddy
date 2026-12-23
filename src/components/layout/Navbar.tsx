@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 import { LogoMark } from '@/components/Logo'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
+import { PLAN, THINGS_TO_DO, type SiteGroup } from '@/lib/siteMap'
 
 // Primary nav follows the trip in five items, like Visit Iceland, New Zealand
 // and MySwitzerland: choose a journey, browse places, stay, find things to do,
@@ -12,7 +13,7 @@ import { useAuth } from '@/context/AuthContext'
 // small panel; single entries are links. The right-hand button is the one
 // way into your own trip.
 type NavLeaf = { to: string; label: string; ne?: string }
-type NavItem = NavLeaf | { label: string; items: NavLeaf[] }
+type NavItem = NavLeaf | { label: string; items: NavLeaf[]; groups?: SiteGroup[] }
 
 const cat = (c: string) => `/explore?cat=${encodeURIComponent(c)}`
 
@@ -31,28 +32,10 @@ const NAV: NavItem[] = [
     ],
   },
   { to: '/hotels', label: 'Stays' },
-  {
-    label: 'Things to do',
-    items: [
-      { to: '/activities', label: 'Experiences' },
-      { to: '/events', label: 'What’s on' },
-      { to: '/culture', label: 'Culture & customs' },
-      { to: '/agencies', label: 'Trek agencies' },
-    ],
-  },
-  {
-    label: 'Plan',
-    items: [
-      { to: '/getting-around', label: 'Flights & buses' },
-      { to: '/when-to-go', label: 'When to go' },
-      { to: '/arrival', label: 'Arriving in Nepal' },
-      { to: '/permits', label: 'Permits & visas' },
-      { to: '/prices', label: 'What things cost' },
-      { to: '/conditions', label: 'Nepal right now' },
-      { to: '/travel-smart', label: 'Avoid scams' },
-      { to: '/readiness', label: 'Trip readiness' },
-    ],
-  },
+  // Things to do and Plan come from the site map, which also draws the bar
+  // at the top of each of their pages. Plan is split by when you need it.
+  { label: THINGS_TO_DO.label, items: THINGS_TO_DO.groups.flatMap((g) => g.links) },
+  { label: PLAN.label, items: PLAN.groups.flatMap((g) => g.links), groups: PLAN.groups },
 ]
 
 const isLeaf = (i: NavItem): i is NavLeaf => 'to' in i
@@ -60,7 +43,7 @@ const isLeaf = (i: NavItem): i is NavLeaf => 'to' in i
 // On phones, single links come first, then the grouped lists.
 const MOBILE_NAV: NavItem[] = [...NAV.filter(isLeaf), ...NAV.filter((i) => !isLeaf(i))]
 
-function NavGroup({ label, items, onDark }: { label: string; items: NavLeaf[]; onDark: boolean }) {
+function NavGroup({ label, items, groups, onDark }: { label: string; items: NavLeaf[]; groups?: SiteGroup[]; onDark: boolean }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const location = useLocation()
@@ -97,16 +80,35 @@ function NavGroup({ label, items, onDark }: { label: string; items: NavLeaf[]; o
         {label} <ChevronDown size={14} className={cn('transition', open && 'rotate-180')} aria-hidden />
       </button>
       {open && (
-        <div id={id} className="absolute left-0 top-full z-50 pt-2">
-          <ul className="min-w-56 rounded-2xl border border-ink-900/10 bg-white p-2 shadow-lift">
-            {items.map((i) => (
-              <li key={i.to}>
-                <Link to={i.to} className={cn('block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-700 hover:bg-canvas hover:text-ink-900', focusRing)}>
-                  {i.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div id={id} className={cn('absolute top-full z-50 pt-2', groups ? 'right-0' : 'left-0')}>
+          {groups ? (
+            <div className="grid w-[28rem] grid-cols-2 gap-1 rounded-2xl border border-ink-900/10 bg-white p-2 shadow-lift">
+              {groups.map((g) => (
+                <div key={g.label}>
+                  <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{g.label}</p>
+                  <ul>
+                    {g.links.map((i) => (
+                      <li key={i.to}>
+                        <Link to={i.to} className={cn('block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-700 hover:bg-canvas hover:text-ink-900', focusRing)}>
+                          {i.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ul className="min-w-56 rounded-2xl border border-ink-900/10 bg-white p-2 shadow-lift">
+              {items.map((i) => (
+                <li key={i.to}>
+                  <Link to={i.to} className={cn('block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-700 hover:bg-canvas hover:text-ink-900', focusRing)}>
+                    {i.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </div>
@@ -173,7 +175,7 @@ export default function Navbar() {
                 {item.label}
               </NavLink>
             ) : (
-              <NavGroup key={item.label} label={item.label} items={item.items} onDark={onDark} />
+              <NavGroup key={item.label} label={item.label} items={item.items} groups={item.groups} onDark={onDark} />
             ),
           )}
         </div>
@@ -288,6 +290,25 @@ export default function Navbar() {
               ) : (
                 <div key={item.label} className="mt-2 border-t border-ink-900/10 pt-2">
                   <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{item.label}</p>
+                  {item.groups ? (
+                    <div className="grid grid-cols-2 gap-x-2">
+                      {item.groups.map((g) => (
+                        <div key={g.label}>
+                          <p className="px-3 pb-0.5 pt-1 text-[12px] font-semibold text-muted">{g.label}</p>
+                          {g.links.map((leaf) => (
+                            <Link
+                              key={leaf.to}
+                              to={leaf.to}
+                              onClick={() => setOpen(false)}
+                              className={cn('block rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-900/5', focusRing)}
+                            >
+                              {leaf.label}
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
                   <div className="grid grid-cols-2">
                     {item.items.map((leaf) => (
                       <Link
@@ -300,6 +321,7 @@ export default function Navbar() {
                       </Link>
                     ))}
                   </div>
+                  )}
                 </div>
               ),
             )}

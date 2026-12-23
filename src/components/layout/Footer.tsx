@@ -18,7 +18,7 @@ const COLS = [
   {
     title: 'Help',
     links: [
-      { label: 'Permits & visas', to: '/permits' },
+      { label: 'Permits & safety', to: '/permits' },
       { label: 'Emergency numbers', to: '/permits#emergency' },
       { label: 'About & contact', to: '/about' },
       { label: 'Privacy', to: '/privacy' },

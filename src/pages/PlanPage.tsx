@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowDown, ArrowRight, ArrowUp, List, Map as MapIcon, Plus, Route, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, FileCheck2, Heart, List, Map as MapIcon, Plus, Route, X } from 'lucide-react'
 import BookingModal from '@/components/BookingModal'
 import Seo from '@/components/Seo'
 import { useWishlist } from '@/context/WishlistContext'
@@ -127,6 +127,21 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
             <MapIcon size={15} aria-hidden /> See this journey on the map
           </Link>
         )}
+        {/* Everything that is yours sits behind this one door: the places you
+            hearted, your saved trips and the checklist for before you fly. */}
+        <div className="mt-3 flex flex-wrap gap-2 print:hidden">
+          <Link to="/saved" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
+            <Heart size={14} aria-hidden /> Saved places{saved.length > 0 && ` (${saved.length})`}
+          </Link>
+          {user && (
+            <Link to="/trips" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
+              <Route size={14} aria-hidden /> All my trips
+            </Link>
+          )}
+          <Link to="/readiness" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
+            <FileCheck2 size={14} aria-hidden /> Before you fly
+          </Link>
+        </div>
         {user && <SavedTripsStrip />}
         {!storageAvailable && <p role="status" className="mt-2 text-sm text-muted">Browser storage is unavailable. This draft may be lost on refresh.</p>}
       </header>
