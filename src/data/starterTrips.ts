@@ -36,6 +36,8 @@ export interface StarterTrip {
   /** Things the traveller must book / arrange on their own. */
   arrangeYourself?: string[]
   days: StarterDay[]
+  /** Set only when the stops alone would file the trip under the wrong theme. */
+  theme?: 'mountains' | 'wildlife' | 'heritage' | 'lakes'
 }
 
 export const starterTrips: StarterTrip[] = [
@@ -43,7 +45,7 @@ export const starterTrips: StarterTrip[] = [
     id: 'kathmandu-weekend',
     title: 'Kathmandu Valley weekend',
     region: 'Kathmandu Valley',
-    photo: 'bhaktapur-durbar-square',
+    photo: 'swayambhunath',
     days: [
       { stops: ['swayambhunath', 'kathmandu-durbar-square'] },
       { stops: ['bhaktapur-durbar-square'] },
@@ -2022,6 +2024,91 @@ export const starterTrips: StarterTrip[] = [
         title: 'Return & fly back',
         transfer: 'Descend to the plains and fly Biratnagar → Kathmandu.',
       },
+    ],
+  },
+  // ── Added 23 December 2026. Times come from our own place notes and route table. ──
+  {
+    id: 'first-trip-kathmandu-pokhara-chitwan',
+    title: 'First trip: Kathmandu, Pokhara and Chitwan',
+    region: 'Bagmati & Gandaki',
+    photo: 'pokhara',
+    summary: 'The classic first visit: Kathmandu temples, Pokhara lake and mountain views, then the Chitwan jungle.',
+    bestSeason: 'Oct–Mar for clear mountain views and jungle walks.',
+    arrangeYourself: [
+      'Flight or tourist bus Kathmandu to Pokhara',
+      'Bus or car Pokhara to Chitwan',
+      'Flight or bus back from Chitwan to Kathmandu',
+      'A licensed guide for walks in Chitwan National Park',
+    ],
+    days: [
+      { stops: ['boudhanath-stupa', 'pashupatinath-temple'], title: 'Kathmandu temples', base: 'Kathmandu' },
+      { stops: ['patan-durbar-square'], title: 'Patan', base: 'Kathmandu' },
+      { stops: ['phewa-lake'], title: 'To Pokhara', base: 'Pokhara', transfer: 'Fly Kathmandu to Pokhara (about 25 min), or take a tourist bus (about 6–7 hr).' },
+      { stops: ['sarangkot', 'world-peace-pagoda'], title: 'Sunrise and the peace pagoda', base: 'Pokhara' },
+      { stops: [], title: 'To Chitwan', base: 'Sauraha', transfer: 'Tourist bus or car from Pokhara to Sauraha (5+ hr).' },
+      { stops: ['chitwan-national-park'], title: 'In the park', base: 'Sauraha' },
+      { stops: ['tharu-cultural-museum'], title: 'Tharu culture', base: 'Sauraha' },
+      { stops: [], title: 'Back to Kathmandu', transfer: 'Fly from Bharatpur, about 16 km from Sauraha (20 min), or take a bus (5+ hr).' },
+    ],
+  },
+  {
+    id: 'chitwan-three-days',
+    theme: 'wildlife',
+    title: 'Chitwan in three days',
+    region: 'Chitwan (Bagmati)',
+    photo: 'bishazari-tal',
+    summary: 'A short jungle trip from Kathmandu: the park, Tharu culture, a bird lake and a sacred river meeting.',
+    bestSeason: 'Oct–Mar; birdwatching at Bishazari Tal is best in these months.',
+    arrangeYourself: [
+      'Flight to Bharatpur or a tourist bus seat to Sauraha',
+      'A licensed guide for walks in Chitwan National Park',
+    ],
+    days: [
+      { stops: ['tharu-cultural-museum'], title: 'Arrive in Sauraha', base: 'Sauraha', transfer: 'Fly Kathmandu to Bharatpur (20 min, then about 16 km to Sauraha), or take a tourist bus from Thamel (5+ hr).' },
+      { stops: ['chitwan-national-park'], title: 'In the park', base: 'Sauraha' },
+      { stops: ['bishazari-tal', 'devghat'], title: 'Bird lake and Devghat', transfer: 'Visit Bishazari Tal, then Devghat on the way out, and fly or bus back to Kathmandu.' },
+    ],
+  },
+  {
+    id: 'ghandruk-dhampus-from-pokhara',
+    title: 'Ghandruk and Dhampus from Pokhara',
+    region: 'Kaski (Gandaki)',
+    photo: 'ghandruk',
+    summary: 'Two short walks up from Pokhara: a Gurung stone village and a ridge camp facing the Annapurnas.',
+    bestSeason: 'Mar–May and Oct–Nov.',
+    arrangeYourself: ['Shared jeep or taxi to the trailheads', 'Teahouse or lodge nights in Ghandruk and Dhampus'],
+    days: [
+      { stops: ['ghandruk'], title: 'Up to Ghandruk', base: 'Ghandruk', transfer: 'Pokhara to Nayapul by road (about 1.5 hr), jeep road to Kimche, then a 1–2 hr walk up.' },
+      { stops: [], title: 'Back to Pokhara', base: 'Pokhara', transfer: 'Sunrise in Ghandruk, then walk and jeep back down the same way.' },
+      { stops: ['dhampus-australian-camp'], title: 'Dhampus ridge', base: 'Dhampus', transfer: 'Road to Phedi or Kande, then walk up to the ridge.' },
+      { stops: [], title: 'Return', transfer: 'Walk down to the road and back to Pokhara.' },
+    ],
+  },
+  {
+    id: 'sailung-sunrise',
+    title: 'Sailung sunrise',
+    region: 'Dolakha & Ramechhap (Bagmati)',
+    photo: 'sailung',
+    summary: 'A grassy hilltop east of Kathmandu with sunrise from Everest to Langtang.',
+    bestSeason: 'Oct–Dec and Mar–May.',
+    arrangeYourself: ['Road transport to Mude or Doramba', 'A camp or homestay near the top'],
+    days: [
+      { stops: [], title: 'Drive east', base: 'Mude or Doramba', transfer: 'Kathmandu to Mude (Dolakha) or Doramba (Ramechhap), about 5–6 hr by road.' },
+      { stops: ['sailung'], title: 'Up to Sailung', base: 'Sailung', transfer: 'Walk or jeep up through forest and grassland, a few hours.' },
+      { stops: [], title: 'Back to Kathmandu', transfer: 'Sunrise from the view tower, then the same road back.' },
+    ],
+  },
+  {
+    id: 'nuwakot-overnight',
+    title: 'Nuwakot fort overnight',
+    region: 'Nuwakot (Bagmati)',
+    photo: 'nuwakot-durbar',
+    summary: 'The seven-storey palace and fort above the Trishuli valley, a short drive from Kathmandu.',
+    bestSeason: 'Oct–May.',
+    arrangeYourself: ['Bus or car to Trishuli Bazaar or Bidur', 'A night near Nuwakot'],
+    days: [
+      { stops: ['nuwakot-durbar'], title: 'To Nuwakot', base: 'Nuwakot', transfer: 'Kathmandu to Trishuli Bazaar or Bidur (about 3 hr by road), then a short climb to the fort.' },
+      { stops: [], title: 'Palace and back', transfer: 'Saat Tale Durbar and the Bhairavi temple in the morning, then back to Kathmandu.' },
     ],
   },
 ]
