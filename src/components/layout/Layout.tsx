@@ -33,8 +33,8 @@ export default function Layout() {
       }
       jump(el)
       timers.push(window.setTimeout(() => jump(el), 450))
-      el.classList.add('nb-target')
-      timers.push(window.setTimeout(() => el.classList.remove('nb-target'), 2400))
+      el.classList.add('nb-hash-flash')
+      timers.push(window.setTimeout(() => el.classList.remove('nb-hash-flash'), 2000))
     }
     find()
     return () => timers.forEach((t) => window.clearTimeout(t))

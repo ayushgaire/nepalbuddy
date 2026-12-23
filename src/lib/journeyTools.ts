@@ -5,11 +5,17 @@ import type { Journey } from '@/lib/journeys'
  *  Nepal, "Getting help" (gov.uk/foreign-travel-advice/nepal/getting-help),
  *  checked 23 December 2026. Tourist Police staff speak English. */
 export const EMERGENCY_SOURCE = 'https://www.gov.uk/foreign-travel-advice/nepal/getting-help'
-export const EMERGENCY = [
+/* One list of emergency numbers for the whole site. Journey pages show the
+   first three; Permits & safety shows them all. */
+export const EMERGENCY_ALL = [
   { label: 'Tourist Police', number: '1144' },
   { label: 'Police', number: '100' },
   { label: 'Ambulance', number: '102' },
+  { label: 'Fire', number: '101' },
+  { label: 'Himalayan Rescue Association', number: '+977 1 4440292' },
+  { label: 'Nepal Tourism Board', number: '+977 1 4256909' },
 ]
+export const EMERGENCY = EMERGENCY_ALL.slice(0, 3)
 
 const DAY_MS = 86_400_000
 const compact = (iso: string) => iso.replace(/-/g, '')

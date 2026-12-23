@@ -1,11 +1,11 @@
 import { formatEventSession, useBookingListings } from '@/context/BookingListings'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Flower2, Landmark, MapPin, Mountain, PawPrint, Plane, Search as SearchIcon, Users, UtensilsCrossed, Waves, X, type LucideIcon } from 'lucide-react'
+import { Flower2, Landmark, Mountain, PawPrint, Plane, Search as SearchIcon, Users, UtensilsCrossed, Waves, X, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Activity } from '@/data/types'
 import { activities } from '@/data/activities'
-import { useHashHighlight } from '@/lib/useHashHighlight'
+import PlaceLine from '@/components/listings/PlaceLine'
 import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
 import BookingActions from '@/components/listings/BookingActions'
@@ -60,7 +60,6 @@ export default function ActivitiesPage() {
     ? KINDS.filter((k) => k.id === kind).map((k) => ({ k, items: list }))
     : KINDS.map((k) => ({ k, items: list.filter((a) => kindOf(a).id === k.id) })).filter((g) => g.items.length)
 
-  useHashHighlight([list.length])
 
   return (
     <div className="pt-16">
@@ -204,9 +203,7 @@ function ActivityRow({ act }: { act: Activity }) {
           <p className="mt-0.5 text-[13px] font-semibold text-ink-700">{act.operator}</p>
         </div>
       </div>
-      <p className="mt-2 flex items-center gap-1 text-[13px] text-ink-500">
-        <MapPin size={12} className="shrink-0" /> {act.location}
-      </p>
+      <PlaceLine location={act.location} />
       <p className="mb-3 mt-2 text-[14px] leading-snug text-ink-600">{act.description}</p>
       <div className="mt-auto border-t border-ink-900/10 pt-3">
         <BookingActions kind="activity" slug={act.slug} info={act} name={`${act.name}, ${act.operator}`} />

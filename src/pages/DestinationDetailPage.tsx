@@ -1,5 +1,5 @@
 import { useMemo, useState, type KeyboardEvent } from 'react'
-import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
   Share2,
@@ -18,7 +18,7 @@ import {
   ArrowUpRight,
   ChevronRight,
 } from 'lucide-react'
-import { destinations, getDestination, nearby } from '@/data/destinations'
+import { destinations, getDestination, nearby, RETIRED_PLACES } from '@/data/destinations'
 import { agencies, AGENCY_DIRECTORIES } from '@/data/agencies'
 import { categoryGradient, localImage } from '@/lib/images'
 import { formatPriceRange } from '@/lib/utils'
@@ -57,7 +57,15 @@ const TAB_SLUGS: Record<Tab, string> = {
 const tabElementId = (t: Tab) => `tab-${TAB_SLUGS[t]}`
 const TAB_PANEL_ID = 'destination-tabpanel'
 
+/* Old addresses of retired places open the activity that replaced them. */
 export default function DestinationDetailPage() {
+  const { slug } = useParams()
+  const moved = slug ? RETIRED_PLACES[slug] : undefined
+  if (moved) return <Navigate to={moved} replace />
+  return <DestinationDetail key={slug} />
+}
+
+function DestinationDetail() {
   const { slug } = useParams()
   const dest = slug ? getDestination(slug) : undefined
   const [searchParams, setSearchParams] = useSearchParams()

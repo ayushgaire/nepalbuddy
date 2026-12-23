@@ -1131,33 +1131,6 @@ export const destinations: Destination[] = [
 
   // ─────────────────────────── Adventure ───────────────────────────
   d({
-    slug: 'bungee-kushma',
-    name: 'Kushma Bungee & Swing',
-    category: 'Adventure',
-    region: 'Parbat / Kushma',
-    tagline: "The world's tallest bungee over a gorge.",
-    summary:
-      'A spectacular bungee and canyon swing from a suspension bridge high over the Kali Gandaki gorge at Kushma — among the tallest in the world.',
-    difficulty: 'Moderate',
-    durationDays: 'Half day',
-    bestSeason: 'Sep–May',
-    durationBucket: 'weekend',
-  }),
-  d({
-    slug: 'paragliding-pokhara',
-    name: 'Paragliding in Pokhara',
-    category: 'Adventure',
-    region: 'Pokhara / Kaski',
-    tagline: 'Tandem flights over Phewa Lake.',
-    summary:
-      'Tandem paragliding from Sarangkot over Phewa Lake with Annapurna and Machapuchare behind you — one of the world\'s great flying sites.',
-    difficulty: 'Easy',
-    durationDays: 'Half day',
-    bestSeason: 'Sep–May',
-    popular: true,
-    durationBucket: 'weekend',
-  }),
-  d({
     slug: 'trishuli-rafting',
     name: 'Trishuli River Rafting',
     category: 'Adventure',
@@ -1169,19 +1142,6 @@ export const destinations: Destination[] = [
     durationDays: '1–2 days',
     bestSeason: 'Sep–Jun',
     popular: true,
-    durationBucket: 'weekend',
-  }),
-  d({
-    slug: 'mountain-flight-everest',
-    name: 'Everest Mountain Flight',
-    category: 'Adventure',
-    region: 'Kathmandu',
-    tagline: 'An hour eye-to-eye with the Himalaya.',
-    summary:
-      'A one-hour scenic flight from Kathmandu along the Himalayan skyline to Everest and back — the whole range at eye level, no trekking required.',
-    difficulty: 'Easy',
-    durationDays: '1 hour',
-    bestSeason: 'Oct–Mar',
     durationBucket: 'weekend',
   }),
 
@@ -2570,6 +2530,14 @@ export const destinations: Destination[] = [
   d({ slug: 'balthali', name: 'Balthali', category: 'Day Hikes', region: 'Kavre', lat: 27.54, lng: 85.54, tagline: 'A hill village walk with homestays near Panauti.', summary: 'A hillside village in Kavre about 40 km from Kathmandu. You walk about 6 km from the end of the Panauti road, over suspension bridges across the Roshi Khola.', durationDays: '1–2 days', durationBucket: 'weekend', highlights: ['Suspension bridges over the Roshi Khola', 'Village homestays', 'Ladkeshwor Mahadev cave temple'], officialUrl: 'https://en.wikipedia.org/wiki/Balthali', officialLabel: 'Wikipedia' }),
   d({ slug: 'sundarijal', name: 'Sundarijal', category: 'Day Hikes', region: 'Kathmandu Valley', lat: 27.73, lng: 85.407, tagline: 'Riverside temples and a trail into Shivapuri forest.', summary: 'A village 15 km northeast of Kathmandu where the Bagmati begins. Its northern part is forest inside Shivapuri Nagarjun National Park, and the walk to Chisapani starts here.', durationDays: 'Day trip', durationBucket: 'weekend', highlights: ['Sundarimai temple where two rivers meet', 'Pine, oak and rhododendron forest', 'Start of the walk to Chisapani'], officialUrl: 'https://en.wikipedia.org/wiki/Sundarijal', officialLabel: 'Wikipedia' }),
 ]
+
+// Places that were really a single activity, already listed under Things to
+// do with the operator who runs it. Their old addresses open that activity.
+export const RETIRED_PLACES: Record<string, string> = {
+  'paragliding-pokhara': '/activities#sunrise-paragliding',
+  'bungee-kushma': '/activities#the-cliff-nepal',
+  'mountain-flight-everest': '/activities#buddha-air-everest-experience',
+}
 
 // ─────────────────────────── Lookups & selectors ───────────────────────────
 export function getDestination(slug: string) {

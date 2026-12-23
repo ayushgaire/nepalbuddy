@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import {
   Clock, Cloud, Coins, Activity, AlertTriangle, ExternalLink, RefreshCw, Wind, Droplets,
 } from 'lucide-react'
@@ -138,6 +139,13 @@ function LocalTime() {
 }
 
 /* ─────────────── weather ─────────────── */
+/* Each forecast links on to its place, so the page isn't a dead end. */
+const PLACE_OF: Record<string, string> = {
+  Pokhara: 'pokhara',
+  'Namche (Everest)': 'namche-bazaar',
+  Chitwan: 'chitwan-national-park',
+}
+
 function Weather() {
   const { data, loading, error } = useAsync(fetchWeather, 10 * 60_000)
   return (
@@ -160,7 +168,13 @@ function Weather() {
               <div key={c.name} className="flex items-center gap-3 rounded-2xl bg-paper p-3">
                 <WeatherIcon code={c.code} size={28} className="shrink-0 text-[#55607a]" strokeWidth={1.75} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14px] font-bold">{c.name}</p>
+                  {PLACE_OF[c.name] ? (
+                    <Link to={`/destinations/${PLACE_OF[c.name]}`} className="block truncate text-[14px] font-bold underline decoration-ink-300 underline-offset-2 hover:text-brand-700">
+                      {c.name}
+                    </Link>
+                  ) : (
+                    <p className="truncate text-[14px] font-bold">{c.name}</p>
+                  )}
                   <p className="text-[12px] text-[#55607a]">{w.label}</p>
                 </div>
                 <div className="text-right">

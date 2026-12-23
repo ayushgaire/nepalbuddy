@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { ShieldCheck, MapPin, ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -148,6 +149,14 @@ export default function AgenciesPage() {
           </div>
           <div className="mt-3"><ReportError context="Trek agencies" /></div>
         </div>
+
+        {/* The next step after choosing an agency: the route and its permits. */}
+        <p className="mt-8 text-sm text-ink-600">
+          Still choosing a route?{' '}
+          <Link to="/journeys?theme=mountains" className="font-semibold text-brand-600 underline">See the treks on the map</Link>
+          , then check the{' '}
+          <Link to="/permits" className="font-semibold text-brand-600 underline">permits each one needs</Link>.
+        </p>
 
         <SectionCallout
           title="List your trekking agency on NepalBuddy"
