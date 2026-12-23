@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MapPin, Search as SearchIcon, X } from 'lucide-react'
 import { hotels } from '@/data/hotels'
-import type { StayCategory } from '@/data/types'
+import type { Hotel, StayCategory } from '@/data/types'
 import { cn } from '@/lib/utils'
-import { categoryGradient } from '@/lib/images'
+import { categoryGradient, photo } from '@/lib/images'
 import { useHashHighlight } from '@/lib/useHashHighlight'
 import SmartImage from '@/components/SmartImage'
 import Seo from '@/components/Seo'
@@ -18,15 +18,16 @@ const CATEGORIES: ('All' | StayCategory)[] = [
   'Boutique & heritage',
   'Mid-range & regional',
   'Lodges & camps',
+  'Homestays',
 ]
 
 /* Where you sleep follows where you go: stays grouped by the area of the trip. */
 const AREAS = [
-  { id: 'kathmandu', label: 'Kathmandu Valley', match: /kathmandu|lalitpur|bhaktapur|nagarkot|dhulikhel|thamel/i },
-  { id: 'pokhara', label: 'Pokhara & Annapurna', match: /pokhara|bandipur|jomsom|mustang|manang/i },
-  { id: 'jungle', label: 'Jungle & Terai', match: /chitwan|bardiya|kanchanpur|kailali|sunsari/i },
-  { id: 'south', label: 'Lumbini & Janakpur', match: /lumbini|janakpur/i },
-  { id: 'hills', label: 'Far east & west hills', match: /ilam|mugu|rara/i },
+  { id: 'kathmandu', label: 'Kathmandu Valley', photo: 'kathmandu-durbar-square', match: /kathmandu|lalitpur|bhaktapur|nagarkot|dhulikhel|thamel/i },
+  { id: 'pokhara', label: 'Pokhara & Annapurna', photo: 'phewa-lake', match: /pokhara|bandipur|jomsom|mustang|manang|annapurna|kaski/i },
+  { id: 'jungle', label: 'Jungle & Terai', photo: 'chitwan-national-park', match: /chitwan|bardiya|kanchanpur|kailali|sunsari/i },
+  { id: 'south', label: 'Lumbini & Janakpur', photo: 'lumbini', match: /lumbini|janakpur/i },
+  { id: 'hills', label: 'Far east & west hills', photo: 'ilam', match: /ilam|mugu|rara/i },
 ] as const
 type AreaId = (typeof AREAS)[number]['id']
 const areaOf = (location: string): AreaId | undefined => AREAS.find((a) => a.match.test(location))?.id
@@ -72,7 +73,7 @@ export default function HotelsPage() {
       <PageHeader
         eyebrow="Where to stay"
         title="Stays across Nepal"
-        subtitle="Find heritage hotels, lakeside stays and mountain lodges. Book or enquire directly with the property."
+        subtitle="Pick an area and a type, then book or enquire direct with the property."
       />
       <div className="container-px py-8">
         <div className="mb-4 flex h-12 max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-white pl-4 pr-1 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
@@ -130,7 +131,10 @@ export default function HotelsPage() {
                   : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25',
               )}
             >
-              {c}
+              {c}{' '}
+              <span className="font-normal opacity-70">
+                {c === 'All' ? hotels.length : hotels.filter((h) => h.category === c).length}
+              </span>
             </button>
           ))}
         </div>
@@ -167,53 +171,35 @@ export default function HotelsPage() {
             </div>
           </div>
         ) : (
-        <div className="grid gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {list.map((h) => (
-            <div
-              key={h.slug}
-              id={h.slug}
-              className="group row-span-3 grid scroll-mt-24 grid-rows-subgrid gap-0 overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
-            >
-              <div className="relative aspect-[2/1] overflow-hidden min-[480px]:aspect-[16/10]">
-                <SmartImage
-                  src={h.image}
-                  alt={h.imageIsArea ? `${h.location} — area view` : h.name}
-                  gradient={categoryGradient('Heritage & Cities')}
-                  className="h-full w-full"
-                  imgClassName="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur">
-                  {h.category}
-                </span>
-                {h.imageIsArea && (
-                  <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
-                    Area view
-                  </span>
-                )}
-              </div>
-              <div className="p-4 sm:p-5">
-                <h2 className="font-bold leading-tight text-ink-900">{h.name}</h2>
-                <p className="mt-1 flex items-center gap-1 text-sm text-ink-500">
-                  <MapPin size={13} className="shrink-0" /> {h.location}
-                </p>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-600 sm:line-clamp-none">{h.description}</p>
-              </div>
-              <div className="mx-4 border-t border-ink-900/10 py-4 sm:mx-5">
-                <BookingActions
-                  kind="hotel"
-                  slug={h.slug}
-                  info={h}
-                  name={h.name}
-                  label={h.bookingAction === 'Request a stay' ? 'Request on provider website' : h.bookingAction}
-                />
-              </div>
-            </div>
-          ))}
+        <div className="space-y-8">
+          {AREAS.filter((a) => list.some((h) => areaOf(h.location) === a.id)).map((a) => {
+            const group = list.filter((h) => areaOf(h.location) === a.id)
+            return (
+              <section key={a.id} aria-labelledby={`area-${a.id}`}>
+                <div className="relative mb-3 h-24 overflow-hidden rounded-2xl sm:h-28">
+                  <SmartImage
+                    src={photo(a.photo)}
+                    alt=""
+                    gradient={categoryGradient('Heritage & Cities')}
+                    className="h-full w-full"
+                    imgClassName="absolute inset-0"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+                  <h2 id={`area-${a.id}`} className="absolute bottom-3 left-4 h-luxe text-[22px] text-white sm:text-[26px]">
+                    {a.label} <span className="font-sans text-[14px] font-semibold opacity-80">{group.length}</span>
+                  </h2>
+                </div>
+                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                  {group.map((h) => <StayRow key={h.slug} h={h} />)}
+                </div>
+              </section>
+            )
+          })}
         </div>
         )}
 
         <p className="mt-6 text-xs leading-relaxed text-ink-500">
-          Details are provider-published and were checked on 7 December 2026. Providers confirm prices, availability, and reservations.
+          Details are provider-published and were checked on each property's own site in December 2026. Providers confirm prices, availability, and reservations.
           Any payment is arranged with the property.
         </p>
         <div className="mt-2"><ReportError context="Hotels" /></div>
@@ -242,6 +228,33 @@ const PROPERTY_MAILTO =
       'Website, map, or booking link:\n' +
       'Contact name (optional):\n',
   )
+
+function StayRow({ h }: { h: Hotel }) {
+  return (
+    <article
+      id={h.slug}
+      className="flex scroll-mt-24 flex-col rounded-2xl border border-ink-900/[0.07] bg-white p-4 shadow-card transition hover:shadow-lift"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-bold leading-tight text-ink-900">{h.name}</h3>
+        <span className="shrink-0 rounded-full bg-brass-50 px-2 py-0.5 text-[11px] font-semibold text-brass-700">{h.category}</span>
+      </div>
+      <p className="mt-1 flex items-center gap-1 text-[13px] text-ink-500">
+        <MapPin size={12} className="shrink-0" /> {h.location}
+      </p>
+      <p className="mb-3 mt-2 text-[14px] leading-snug text-ink-600">{h.description}</p>
+      <div className="mt-auto border-t border-ink-900/10 pt-3">
+        <BookingActions
+          kind="hotel"
+          slug={h.slug}
+          info={h}
+          name={h.name}
+          label={h.bookingAction === 'Request a stay' ? 'Request on provider website' : h.bookingAction}
+        />
+      </div>
+    </article>
+  )
+}
 
 export function PageHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
   return (

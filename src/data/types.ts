@@ -98,6 +98,7 @@ export type StayCategory =
   | 'Boutique & heritage'
   | 'Mid-range & regional'
   | 'Lodges & camps'
+  | 'Homestays'
 
 export interface Hotel extends BookingInfo {
   bookingAction?: 'Request a stay' | 'View property site'

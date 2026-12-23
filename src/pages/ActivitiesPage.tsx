@@ -1,20 +1,30 @@
 import { formatEventSession, useBookingListings } from '@/context/BookingListings'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { MapPin, Search as SearchIcon, X } from 'lucide-react'
+import { Flower2, Landmark, MapPin, Mountain, PawPrint, Plane, Search as SearchIcon, Users, UtensilsCrossed, Waves, X, type LucideIcon } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import type { Activity } from '@/data/types'
 import { activities } from '@/data/activities'
-import { categoryGradient } from '@/lib/images'
 import { useHashHighlight } from '@/lib/useHashHighlight'
-import SmartImage from '@/components/SmartImage'
-import { destinations } from '@/data/destinations'
 import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
 import BookingActions from '@/components/listings/BookingActions'
 import SectionCallout from '@/components/listings/SectionCallout'
 import ReportError from '@/components/ReportError'
 
-/* A photo that belongs to a place page, not to the operator: say so. */
-const AREA_PHOTOS = new Set(destinations.map((d) => d.image))
+/* Kinds of thing to do. An activity's first tag is its home group; any tag
+   matches the filter, so a family rafting trip shows under Water and Family. */
+const KINDS: { id: string; label: string; icon: LucideIcon; tone: string }[] = [
+  { id: 'adventure', label: 'Adventure', icon: Mountain, tone: 'bg-brand-50 text-brand-600' },
+  { id: 'water', label: 'On the water', icon: Waves, tone: 'bg-sky-50 text-sky-700' },
+  { id: 'air', label: 'In the air', icon: Plane, tone: 'bg-indigo-50 text-indigo-700' },
+  { id: 'wildlife', label: 'Wildlife', icon: PawPrint, tone: 'bg-emerald-50 text-emerald-700' },
+  { id: 'culture', label: 'Culture', icon: Landmark, tone: 'bg-brass-50 text-brass-700' },
+  { id: 'food', label: 'Food', icon: UtensilsCrossed, tone: 'bg-orange-50 text-orange-700' },
+  { id: 'wellness', label: 'Wellness', icon: Flower2, tone: 'bg-rose-50 text-rose-700' },
+  { id: 'family', label: 'Family', icon: Users, tone: 'bg-teal-50 text-teal-700' },
+]
+const kindOf = (a: Activity) => KINDS.find((k) => k.id === a.tags?.[0]) ?? KINDS[0]
 
 export default function ActivitiesPage() {
   const { listings } = useBookingListings()
@@ -30,13 +40,25 @@ export default function ActivitiesPage() {
     setParams(next, { replace: true })
   }
 
+  const kind = params.get('kind')
+  const setKind = (k: string | null) => {
+    const next = new URLSearchParams(params)
+    if (k) next.set('kind', k)
+    else next.delete('kind')
+    setParams(next, { replace: true })
+  }
+
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return activities
-    return activities.filter((a) =>
-      `${a.name} ${a.operator} ${a.location} ${a.description}`.toLowerCase().includes(q),
-    )
-  }, [query])
+    return activities.filter((a) => {
+      if (kind && !a.tags?.includes(kind)) return false
+      if (q && !`${a.name} ${a.operator} ${a.location} ${a.description}`.toLowerCase().includes(q)) return false
+      return true
+    })
+  }, [query, kind])
+  const groups = kind
+    ? KINDS.filter((k) => k.id === kind).map((k) => ({ k, items: list }))
+    : KINDS.map((k) => ({ k, items: list.filter((a) => kindOf(a).id === k.id) })).filter((g) => g.items.length)
 
   useHashHighlight([list.length])
 
@@ -49,7 +71,7 @@ export default function ActivitiesPage() {
       <PageHeader
         eyebrow="Things to do in Nepal"
         title="Activities & experiences"
-        subtitle="Soar over Pokhara, raft the Trishuli, fly the Everest skyline or cook a Newar meal — each run by a named operator you book direct."
+        subtitle="Pick a kind, then book direct with the named operator."
       />
       <div className="container-px py-8">
         {events.length > 0 && (
@@ -88,62 +110,65 @@ export default function ActivitiesPage() {
           )}
         </div>
 
+        <div role="group" aria-label="Kind of activity" className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap">
+          <button
+            type="button"
+            aria-pressed={!kind}
+            onClick={() => setKind(null)}
+            className={cn('shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition sm:px-4 sm:text-sm', !kind ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25')}
+          >
+            All <span className="font-normal opacity-70">{activities.length}</span>
+          </button>
+          {KINDS.map((k) => (
+            <button
+              key={k.id}
+              type="button"
+              aria-pressed={kind === k.id}
+              onClick={() => setKind(kind === k.id ? null : k.id)}
+              className={cn('inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition sm:px-4 sm:text-sm', kind === k.id ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25')}
+            >
+              <k.icon size={14} aria-hidden /> {k.label}{' '}
+              <span className="font-normal opacity-70">{activities.filter((a) => a.tags?.includes(k.id)).length}</span>
+            </button>
+          ))}
+        </div>
+
         <p role="status" className="my-4 text-sm font-medium text-ink-600">
           {list.length} {list.length === 1 ? 'experience' : 'experiences'}
         </p>
         {list.length === 0 ? (
           <div className="break-words rounded-2xl border border-dashed border-ink-900/15 p-6 text-center sm:p-10">
-            <p className="text-[15px] font-semibold text-ink-900">No experiences matched “{query.trim()}”.</p>
+            <p className="text-[15px] font-semibold text-ink-900">
+              {query.trim() ? <>No experiences matched “{query.trim()}”.</> : 'Nothing of this kind yet.'}
+            </p>
             <button
-              onClick={() => writeQuery('')}
+              onClick={() => {
+                writeQuery('')
+                setKind(null)
+              }}
               className="mt-4 rounded-full bg-ink-900 px-4 py-2 text-[13px] font-bold text-white hover:bg-brand-600"
             >
-              Clear search
+              Show everything
             </button>
           </div>
         ) : (
-        <div className="grid gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {list.map((act) => (
-            <div
-              key={act.slug}
-              id={act.slug}
-              className="group row-span-3 grid scroll-mt-24 grid-rows-subgrid gap-0 overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
-            >
-              <div className="relative aspect-[2/1] overflow-hidden min-[480px]:aspect-[16/10]">
-                <SmartImage
-                  src={act.image}
-                  alt={AREA_PHOTOS.has(act.image) ? `${act.location}, area view` : act.name}
-                  gradient={categoryGradient('Adventure')}
-                  className="h-full w-full"
-                  imgClassName="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                {AREA_PHOTOS.has(act.image) && (
-                  <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
-                    Area view
-                  </span>
-                )}
-                <h2 className="absolute inset-x-4 bottom-3 font-bold leading-tight text-white sm:text-lg">
-                  {act.name}
-                </h2>
+        <div className="space-y-8">
+          {groups.map(({ k, items }) => (
+            <section key={k.id} aria-labelledby={`kind-${k.id}`}>
+              <h2 id={`kind-${k.id}`} className="mb-3 flex items-center gap-2.5 h-luxe text-[22px] text-ink-900 sm:text-[26px]">
+                <span className={cn('grid h-9 w-9 place-items-center rounded-full', k.tone)}><k.icon size={18} aria-hidden /></span>
+                {k.label} <span className="font-sans text-[14px] font-semibold text-faint">{items.length}</span>
+              </h2>
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                {items.map((act) => <ActivityRow key={act.slug} act={act} />)}
               </div>
-              <div className="p-4 sm:p-5">
-                <p className="text-sm font-bold text-ink-900">{act.operator}</p>
-                <p className="mt-1 flex items-center gap-1 text-sm text-ink-500">
-                  <MapPin size={12} className="shrink-0" /> {act.location}
-                </p>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-600 sm:line-clamp-none">{act.description}</p>
-              </div>
-              <div className="mx-4 border-t border-ink-900/10 py-4 sm:mx-5">
-                <BookingActions kind="activity" slug={act.slug} info={act} name={`${act.name} — ${act.operator}`} />
-              </div>
-            </div>
+            </section>
           ))}
         </div>
         )}
 
         <p className="mt-6 text-xs leading-relaxed text-ink-500">
-          Operator details are provider-published and were checked on 7 December 2026. Confirm prices, dates
+          Operator details are provider-published and were checked on each operator's own site in December 2026. Confirm prices, dates
           and safety arrangements directly with each operator — NepalBuddy takes no payment.
         </p>
         <div className="mt-2"><ReportError context="Activities" /></div>
@@ -162,5 +187,30 @@ export default function ActivitiesPage() {
         </SectionCallout>
       </div>
     </div>
+  )
+}
+
+function ActivityRow({ act }: { act: Activity }) {
+  const k = kindOf(act)
+  return (
+    <article
+      id={act.slug}
+      className="flex scroll-mt-24 flex-col rounded-2xl border border-ink-900/[0.07] bg-white p-4 shadow-card transition hover:shadow-lift"
+    >
+      <div className="flex items-start gap-3">
+        <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-full', k.tone)}><k.icon size={17} aria-hidden /></span>
+        <div className="min-w-0">
+          <h3 className="font-bold leading-tight text-ink-900">{act.name}</h3>
+          <p className="mt-0.5 text-[13px] font-semibold text-ink-700">{act.operator}</p>
+        </div>
+      </div>
+      <p className="mt-2 flex items-center gap-1 text-[13px] text-ink-500">
+        <MapPin size={12} className="shrink-0" /> {act.location}
+      </p>
+      <p className="mb-3 mt-2 text-[14px] leading-snug text-ink-600">{act.description}</p>
+      <div className="mt-auto border-t border-ink-900/10 pt-3">
+        <BookingActions kind="activity" slug={act.slug} info={act} name={`${act.name}, ${act.operator}`} />
+      </div>
+    </article>
   )
 }
