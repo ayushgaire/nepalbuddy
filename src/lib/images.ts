@@ -31,7 +31,7 @@ function slugToName(slug: string): string {
 export function placeholderImage(seed: string, w = 1200, h = 800): string {
   const name = slugToName(seed)
   const fontSize = Math.round(Math.min(w, h) / 11)
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c85a2e"/><stop offset="1" stop-color="#003893"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><text x="50%" y="50%" fill="#ffffff" fill-opacity="0.96" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="${fontSize}" font-weight="700" text-anchor="middle" dominant-baseline="middle">${name.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text></svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5572"/><stop offset="1" stop-color="#5c4033"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><text x="50%" y="50%" fill="#ffffff" fill-opacity="0.96" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="${fontSize}" font-weight="700" text-anchor="middle" dominant-baseline="middle">${name.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text></svg>`
   return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 
@@ -49,16 +49,16 @@ export function photo(slug: string, w = 1200, h = 800): string {
 }
 
 const CATEGORY_GRADIENTS: Record<Category, string> = {
-  Treks: 'linear-gradient(135deg,#1e3a5f 0%,#2d5a7b 45%,#8fb8d6 100%)',
-  'Day Hikes': 'linear-gradient(135deg,#2d4a2b 0%,#4a7c4e 50%,#a8d08a 100%)',
-  'Religious Sites': 'linear-gradient(135deg,#7a3b12 0%,#c2691f 50%,#f0b86e 100%)',
-  'Heritage & Cities': 'linear-gradient(135deg,#5a2d3a 0%,#9b4a5e 50%,#d99fae 100%)',
-  'Wildlife & Safari': 'linear-gradient(135deg,#2f3d1c 0%,#5c6b2f 50%,#9fae5a 100%)',
-  Lakes: 'linear-gradient(135deg,#123a4a 0%,#1f6b7a 50%,#7fc5cf 100%)',
-  Viewpoints: 'linear-gradient(135deg,#3a2d5a 0%,#5e4a9b 50%,#a99fd9 100%)',
-  Waterfalls: 'linear-gradient(135deg,#0f3a3a 0%,#1f6b6b 50%,#7fcfc5 100%)',
+  Treks: 'linear-gradient(135deg,#1f2d3d 0%,#3b5572 50%,#9fb4c8 100%)',
+  'Day Hikes': 'linear-gradient(135deg,#2f3a45 0%,#5f7d9c 50%,#b7c6d4 100%)',
+  'Religious Sites': 'linear-gradient(135deg,#3d2f26 0%,#7a5f4a 50%,#c9b6a0 100%)',
+  'Heritage & Cities': 'linear-gradient(135deg,#2e2622 0%,#5c4033 50%,#b3a08e 100%)',
+  'Wildlife & Safari': 'linear-gradient(135deg,#2f2a22 0%,#6b5d48 50%,#b9ab92 100%)',
+  Lakes: 'linear-gradient(135deg,#1d2c3b 0%,#4f6f8f 50%,#a9bfd2 100%)',
+  Viewpoints: 'linear-gradient(135deg,#22272e 0%,#4b5663 50%,#a5afba 100%)',
+  Waterfalls: 'linear-gradient(135deg,#24323f 0%,#5f7d9c 50%,#c3d0dc 100%)',
   Caves: 'linear-gradient(135deg,#2a2a33 0%,#45454f 50%,#8a8a96 100%)',
-  Adventure: 'linear-gradient(135deg,#5a1e1e 0%,#9b3838 50%,#d98f8f 100%)',
+  Adventure: 'linear-gradient(135deg,#3a3029 0%,#7a6a52 50%,#c8bba7 100%)',
 }
 
 export function categoryGradient(category: Category) {

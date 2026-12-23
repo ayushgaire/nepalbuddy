@@ -5,20 +5,20 @@ import 'leaflet/dist/leaflet.css'
 import { Maximize2, Minimize2 } from 'lucide-react'
 import type { Category, Destination } from '@/data/types'
 
-const BLUE = '#003893'
+const BLUE = '#5f7d9c'
 
-// A distinct, natural (non-neon) colour per service/category.
+// A distinct, calm colour per category: slate, stone and umber, no neon.
 export const CATEGORY_COLOR: Record<Category, string> = {
-  Treks: '#C85A2E',
-  'Day Hikes': '#2f9e44',
-  'Religious Sites': '#E8912D',
-  'Heritage & Cities': '#003893',
-  'Wildlife & Safari': '#1f7a53',
-  Lakes: '#1C86C4',
-  Viewpoints: '#8A5A2B',
-  Waterfalls: '#0CA3A3',
+  Treks: '#2b3f57',
+  'Day Hikes': '#6f8fae',
+  'Religious Sites': '#8a6d55',
+  'Heritage & Cities': '#5c4033',
+  'Wildlife & Safari': '#7a6a52',
+  Lakes: '#4a7396',
+  Viewpoints: '#2f3a45',
+  Waterfalls: '#8ea3b5',
   Caves: '#5B6472',
-  Adventure: '#7A4FA3',
+  Adventure: '#a8957d',
 }
 
 export function categoryColor(cat: Category): string {
@@ -268,7 +268,7 @@ export default function NepalMap({
     () =>
       places.map((p, i) => {
         const active = p.slug === selectedSlug
-        const color = colorByCategory ? categoryColor(p.category) : active ? '#C85A2E' : BLUE
+        const color = colorByCategory ? categoryColor(p.category) : active ? '#1f2d3d' : BLUE
         const base = numbered ? 30 : 24
         const label = numbered ? String(i + 1) : undefined
         return (

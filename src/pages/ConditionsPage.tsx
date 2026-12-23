@@ -11,7 +11,7 @@ import {
 import WeatherIcon from '@/components/WeatherIcon'
 import Seo from '@/components/Seo'
 
-const RED = '#C85A2E'
+const RED = '#8f564b'
 const INK = '#16213b'
 
 export default function ConditionsPage() {
@@ -302,7 +302,7 @@ function Conditions() {
                 <li key={i} className="flex items-center gap-3 rounded-xl bg-paper p-2.5">
                   <span
                     className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[13px] font-extrabold text-white"
-                    style={{ background: q.mag >= 5 ? RED : '#003893' }}
+                    style={{ background: q.mag >= 5 ? RED : '#2b3f57' }}
                   >
                     {q.mag?.toFixed(1)}
                   </span>

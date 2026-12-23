@@ -162,7 +162,7 @@ export default function BookingModal({ subject, onClose }: { subject: BookingSub
           </form>
         )}
       </div>
-      <style>{`.nb-input{width:100%;border-radius:0.75rem;border:1px solid rgba(27,28,32,0.12);background:#faf8f5;padding:0.6rem 0.8rem;font-size:0.875rem;outline:none}.nb-input:focus{border-color:#ff7e37;box-shadow:0 0 0 3px rgba(200,90,46,0.15)}`}</style>
+      <style>{`.nb-input{width:100%;border-radius:0.75rem;border:1px solid rgba(27,28,32,0.12);background:#faf8f5;padding:0.6rem 0.8rem;font-size:0.875rem;outline:none}.nb-input:focus{border-color:#4a6888;box-shadow:0 0 0 3px rgba(59,85,114,0.15)}`}</style>
     </div>
   )
 }

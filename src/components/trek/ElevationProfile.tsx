@@ -81,21 +81,21 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
           aria-label={`Altitude by day for ${name}: from ${minAlt} to ${maxAlt} metres.`}>
           <defs>
             <linearGradient id={`g-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#C85A2E" stopOpacity="0.28" />
-              <stop offset="1" stopColor="#C85A2E" stopOpacity="0.02" />
+              <stop offset="0" stopColor="#3b5572" stopOpacity="0.28" />
+              <stop offset="1" stopColor="#3b5572" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
           {/* danger zone shading above 3,000 m */}
           {hi > HIGH && (
             <rect x={L} y={y(hi)} width={iw} height={Math.max(0, y(Math.min(HIGH, hi)) - y(hi))}
-              fill="#d83a2c" opacity="0.045" />
+              fill="#8f564b" opacity="0.045" />
           )}
           {HIGH > lo && HIGH < hi && (
             <g>
-              <line x1={L} y1={y(HIGH)} x2={W - R} y2={y(HIGH)} stroke="#d83a2c" strokeWidth="1"
+              <line x1={L} y1={y(HIGH)} x2={W - R} y2={y(HIGH)} stroke="#8f564b" strokeWidth="1"
                 strokeDasharray="4 4" opacity="0.5" />
-              <text x={W - R} y={y(HIGH) - 4} textAnchor="end" className="fill-[#d83a2c]" fontSize="10" fontWeight="700">
+              <text x={W - R} y={y(HIGH) - 4} textAnchor="end" className="fill-[#8f564b]" fontSize="10" fontWeight="700">
                 3,000 m
               </text>
             </g>
@@ -112,15 +112,15 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
           ))}
 
           <path d={area} fill={`url(#g-${uid})`} />
-          <path d={line} fill="none" stroke="#C85A2E" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={line} fill="none" stroke="#3b5572" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
 
           {/* points */}
           {pts.map((p, i) => (
             <g key={i}>
-              {p.acclim && <circle cx={x(i)} cy={y(p.alt)} r="7" fill="#1f74b8" opacity="0.14" />}
+              {p.acclim && <circle cx={x(i)} cy={y(p.alt)} r="7" fill="#8f7c65" opacity="0.14" />}
               <circle
                 cx={x(i)} cy={y(p.alt)} r={hover === i ? 5.5 : 4}
-                fill={p.fast ? '#d83a2c' : p.acclim ? '#1f74b8' : '#C85A2E'}
+                fill={p.fast ? '#8f564b' : p.acclim ? '#8f7c65' : '#3b5572'}
                 stroke="#fff" strokeWidth="1.6"
               />
               <text x={x(i)} y={H - 16} textAnchor="middle" className="fill-ink-400" fontSize="9.5">
@@ -146,7 +146,7 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
             <p className="font-bold">{hp.day || `Day ${hp.i + 1}`} · {hp.alt.toLocaleString()} m</p>
             <p className="mt-0.5 text-white/75">{hp.name}</p>
             {hp.gain !== 0 && (
-              <p className={`mt-0.5 font-semibold ${hp.fast ? 'text-[#ff9a8d]' : 'text-white/60'}`}>
+              <p className={`mt-0.5 font-semibold ${hp.fast ? 'text-[#e0b8ae]' : 'text-white/60'}`}>
                 {hp.gain > 0 ? '+' : '−'}{Math.abs(hp.gain).toLocaleString()} m vs previous day
               </p>
             )}
@@ -156,15 +156,15 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
 
       {/* legend */}
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink-500">
-        <span className="inline-flex items-center gap-1.5"><Dot c="#C85A2E" /> Altitude reached</span>
-        <span className="inline-flex items-center gap-1.5"><Dot c="#1f74b8" /> Acclimatisation day</span>
-        <span className="inline-flex items-center gap-1.5"><Dot c="#d83a2c" /> Fast ascent (&gt;500 m above 3,000 m)</span>
+        <span className="inline-flex items-center gap-1.5"><Dot c="#3b5572" /> Altitude reached</span>
+        <span className="inline-flex items-center gap-1.5"><Dot c="#8f7c65" /> Acclimatisation day</span>
+        <span className="inline-flex items-center gap-1.5"><Dot c="#8f564b" /> Fast ascent (&gt;500 m above 3,000 m)</span>
       </div>
 
       {/* acclimatisation cautions */}
       {flags.length > 0 && (
-        <div className="mt-4 rounded-2xl border border-[#d83a2c]/25 bg-[#d83a2c]/[0.05] p-4">
-          <p className="flex items-center gap-2 text-sm font-bold text-[#b5291b]">
+        <div className="mt-4 rounded-2xl border border-[#8f564b]/25 bg-[#8f564b]/[0.05] p-4">
+          <p className="flex items-center gap-2 text-sm font-bold text-[#77463d]">
             <AlertTriangle size={16} /> Watch your ascent rate on {flags.length === 1 ? 'this day' : 'these days'}
           </p>
           <ul className="mt-2 space-y-1.5 text-[13px] text-ink-600">

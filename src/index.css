@@ -15,15 +15,15 @@
     --nb-muted: #55607a; /* secondary text */
     --nb-faint: #9aa3b8; /* tertiary text / icons */
     --nb-line: #e4e6ec; /* hairline borders */
-    --nb-orange: #c85a2e; /* actions + the Verified mark only */
-    --nb-blue: #003893; /* Nepal flag blue — structural accent */
+    --nb-orange: #3b5572; /* actions + the Verified mark only (slate blue since Dec 2026; name kept) */
+    --nb-blue: #2b3f57; /* deep slate navy — structural accent */
 
     /* Prayer-flag five-colour, as a brand seam (used once, not as decoration). */
-    --nb-flag-blue: #0057b7;
+    --nb-flag-blue: #5f7d9c;
     --nb-flag-white: #ffffff;
-    --nb-flag-red: #d7352b;
-    --nb-flag-green: #2f8f52;
-    --nb-flag-yellow: #e8b23a;
+    --nb-flag-red: #8f564b;
+    --nb-flag-green: #8a8f7a;
+    --nb-flag-yellow: #b9a27c;
   }
 
   html {
@@ -105,8 +105,8 @@
   }
 
   .btn-primary {
-    @apply btn bg-brand-500 px-5 py-2.5 text-white shadow-[0_8px_24px_-8px_rgba(200,90,46,0.6)]
-      hover:bg-brand-600;
+    @apply btn bg-brand-600 px-5 py-2.5 text-white shadow-[0_8px_24px_-8px_rgba(59,85,114,0.5)]
+      hover:bg-brand-700;
   }
 
   .btn-ghost {
@@ -139,13 +139,13 @@
 
   .eyebrow-luxe {
     @apply inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.24em];
-    color: #bd4f28;
+    color: #4a6888;
   }
 
   /* Dhaka-topi weave — a slim woven band, used once as a section seam. */
   .dhaka-band {
     height: 8px;
-    background-color: #7a1f1f;
+    background-color: #4b3b31;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M10 0L14 4L10 8L6 4Z' fill='%23b08a4f' fill-opacity='0.6'/%3E%3Cpath d='M0 4L2 2L4 4L2 6Z' fill='%23f1e6cc' fill-opacity='0.35'/%3E%3Cpath d='M16 4L18 2L20 4L18 6Z' fill='%23f1e6cc' fill-opacity='0.35'/%3E%3C/svg%3E");
     background-size: 20px 8px;
   }
@@ -217,7 +217,7 @@
     box-shadow: 0 0 0 3px theme('colors.brand.500');
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(200, 90, 46, 0);
+    box-shadow: 0 0 0 0 rgba(59, 85, 114, 0);
   }
 }
 .nb-hash-flash {
@@ -263,7 +263,7 @@
 
   /* Warm radial "ember" glow used behind headings / imagery on the dark canvas */
   .ember-glow {
-    background: radial-gradient(60% 60% at 50% 40%, rgba(200, 90, 46, 0.22), transparent 70%);
+    background: radial-gradient(60% 60% at 50% 40%, rgba(59, 85, 114, 0.22), transparent 70%);
   }
 
   /* Himalayan contour — faint topographic lines, the one geographic signature.
@@ -271,14 +271,14 @@
      sits behind content and never affects layout. Antique-brass ink at very low
      opacity reads as texture on the warm-stone canvas, not ornament. */
   .nb-contour {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Cg fill='none' stroke='%23b08a4f' stroke-width='1'%3E%3Cpath d='M0 34 Q55 8 110 34 T220 34'/%3E%3Cpath d='M0 70 Q55 44 110 70 T220 70'/%3E%3Cpath d='M0 106 Q55 80 110 106 T220 106'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Cg fill='none' stroke='%238f7c65' stroke-width='1'%3E%3Cpath d='M0 34 Q55 8 110 34 T220 34'/%3E%3Cpath d='M0 70 Q55 44 110 70 T220 70'/%3E%3Cpath d='M0 106 Q55 80 110 106 T220 106'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 220px 140px;
     opacity: 0.07;
   }
 
   /* Gradient-filled display text */
   .text-gradient-warm {
-    background: linear-gradient(100deg, #ffffff 0%, #fad9cb 50%, #c85a2e 100%);
+    background: linear-gradient(100deg, #ffffff 0%, #e1e8ef 50%, #98adc4 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

@@ -7,14 +7,14 @@ import type { JourneyStop } from '@/lib/journeys'
 /* The route of one journey: numbered stops joined in order. Stops of the
    active day are lifted; tapping a pin calls onPick so the day list can follow. */
 
-const TERRACOTTA = '#c85a2e'
+const TERRACOTTA = '#3b5572' // name kept; slate blue since Dec 2026
 const BRASS = '#b08a4f'
 const INK = '#16181c'
 
 function numberedPin(n: number, active: boolean) {
   const size = active ? 34 : 28
   const bg = active ? TERRACOTTA : INK
-  const ring = active ? `0 0 0 4px rgba(255,255,255,.95), 0 0 0 7px rgba(200,90,46,.35)` : '0 2px 6px rgba(0,0,0,.35)'
+  const ring = active ? `0 0 0 4px rgba(255,255,255,.95), 0 0 0 7px rgba(59,85,114,.35)` : '0 2px 6px rgba(0,0,0,.35)'
   return L.divIcon({
     className: 'nb-journey-pin',
     html: `<span style="display:grid;place-items:center;width:${size}px;height:${size}px;border-radius:999px;

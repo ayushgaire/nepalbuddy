@@ -1,3 +1,7 @@
+const SLATE = { 50: '#f1f4f6', 100: '#e0e7ec', 200: '#c4d0d9', 300: '#9fb1bf', 400: '#7189a0', 500: '#536d85', 600: '#43596e', 700: '#374859', 800: '#2e3c4a', 900: '#27323d', 950: '#1a2129' }
+const STONE = { 50: '#f7f4ef', 100: '#ede6db', 200: '#dccfbd', 300: '#c6b49b', 400: '#ad9779', 500: '#937c60', 600: '#7a654d', 700: '#63523f', 800: '#4f4234', 900: '#42382d', 950: '#2b241d' }
+const BRICK = { 50: '#f8f1ef', 100: '#efdfdb', 200: '#dfc0b8', 300: '#c79a8f', 400: '#ab7266', 500: '#8f564b', 600: '#77463d', 700: '#613a33', 800: '#4f312b', 900: '#432a25', 950: '#2b1a17' }
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -8,46 +12,63 @@ export default {
         /* ── Semantic design tokens (single source of truth) ──
            Named so components stop hard-coding brand hexes inline. These mirror
            the CSS custom properties in index.css (:root). Brief §D palette:
-           orange #C85A2E · ink #16213b · paper #f6f4ef · Nepal blue #003893 · line #e4e6ec */
+           slate blue #4a6888 · ink #16213b · paper #f6f4ef · slate navy #2b3f57 · line #e4e6ec */
         paper: '#f6f4ef', // warm page background
         canvas: '#faf8f5', // lighter warm canvas for inset/section panels
         surface: '#ffffff', // cards / panels
         line: '#e4e6ec', // hairline borders
         muted: '#2b2f36', // secondary / body text — near-black (Max Contrast)
         faint: '#565b63', // tertiary text / icons — darkened for readability
-        verified: '#1f7a4d', // trust accent (used sparingly, reserved)
+        verified: '#3b5572', // trust accent (used sparingly, reserved)
+        /* Calm Himalayan palette (Dec 2026): slate blue for actions, stone and
+           umber for warmth. No neon and no bright purple, yellow, green, red or
+           orange. The status colours below remap Tailwind's own names so every
+           existing green, amber or red class turns calm in one place. */
         brand: {
-          50: '#fbf3ee',
-          100: '#f6e1d5',
-          200: '#ebc2ac',
-          300: '#dc9b78',
-          400: '#cf7345',
-          500: '#c85a2e', // Refined terracotta (primary accent)
-          600: '#a8481f',
-          700: '#88391b',
-          800: '#6e2f18',
-          900: '#5a2814',
-          950: '#311407',
+          50: '#f2f5f8',
+          100: '#e1e8ef',
+          200: '#c3d0de',
+          300: '#98adc4',
+          400: '#6a87a6',
+          500: '#4a6888', // Himalayan slate blue (primary accent)
+          600: '#3b5572',
+          700: '#31465d',
+          800: '#29394b',
+          900: '#222f3d',
+          950: '#151d27',
         },
         flagblue: {
-          DEFAULT: '#003893',
-          500: '#003893',
-          600: '#002d76',
+          DEFAULT: '#2b3f57',
+          500: '#2b3f57',
+          600: '#22334a',
         },
-        /* Premium Nepali touch — temple-bell brass + deep temple red, used as
-           accents (eyebrows, hairlines, the dhaka weave band), never surfaces. */
+        /* Stone and umber accents (eyebrows, hairlines, the woven band). */
         brass: {
-          50: '#faf5ea',
-          100: '#f1e6cc',
-          300: '#d8bc82',
-          500: '#b08a4f',
-          700: '#856534',
+          50: '#f6f3ee',
+          100: '#ebe4d9',
+          300: '#c8b9a3',
+          500: '#8f7c65',
+          700: '#6a5a47',
         },
         temple: {
-          DEFAULT: '#7a1f1f',
-          500: '#7a1f1f',
-          700: '#5c1414',
+          DEFAULT: '#4b3b31',
+          500: '#4b3b31',
+          700: '#3a2d25',
         },
+        // "Good" states: a quiet slate, not green.
+        emerald: SLATE,
+        green: SLATE,
+        teal: SLATE,
+        sky: SLATE,
+        blue: SLATE,
+        indigo: SLATE,
+        // "Note" states: stone, not yellow or orange.
+        amber: STONE,
+        yellow: STONE,
+        orange: STONE,
+        // Warnings and emergencies: a deep, muted brick, still clearly a warning.
+        red: BRICK,
+        rose: BRICK,
         ink: {
           DEFAULT: '#16181c', // near-black primary text (Max Contrast). Scale below is the neutral ramp.
           50: '#f6f6f7',
