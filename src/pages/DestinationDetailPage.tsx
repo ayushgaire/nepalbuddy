@@ -16,6 +16,7 @@ import {
   Wind,
   Droplets,
   ArrowUpRight,
+  ChevronRight,
 } from 'lucide-react'
 import { destinations, getDestination, nearby } from '@/data/destinations'
 import { agencies, AGENCY_DIRECTORIES } from '@/data/agencies'
@@ -33,7 +34,7 @@ import ElevationProfile from '@/components/trek/ElevationProfile'
 import WeatherIcon from '@/components/WeatherIcon'
 import Seo from '@/components/Seo'
 import JourneyCard from '@/components/journeys/JourneyCard'
-import { journeys } from '@/lib/journeys'
+import { agenciesFor, journeys, listingsNear } from '@/lib/journeys'
 import ReportError from '@/components/ReportError'
 
 const TABS = ['Overview', 'Route & elevation', 'Agencies', 'Weather & map', 'Permits & costs', 'Good to know'] as const
@@ -293,7 +294,7 @@ export default function DestinationDetailPage() {
         <div id={TAB_PANEL_ID} role="tabpanel" aria-labelledby={tabElementId(activeTab)} className="min-w-0">
           {activeTab === 'Overview' && <OverviewTab dest={dest} />}
           {activeTab === 'Route & elevation' && <RouteTab dest={dest} />}
-          {activeTab === 'Agencies' && <AgenciesTab />}
+          {activeTab === 'Agencies' && <AgenciesTab dest={dest} />}
           {activeTab === 'Weather & map' && <WeatherTab dest={dest} />}
           {activeTab === 'Permits & costs' && <PermitsTab dest={dest} />}
           {activeTab === 'Good to know' && <GoodToKnowTab dest={dest} />}
@@ -328,6 +329,9 @@ export default function DestinationDetailPage() {
 
       {/* Journeys that stop here — the ready-made routes on a map */}
       <JourneysHere slug={dest.slug} />
+
+      {/* Stays and things to do in the same area */}
+      <NearHere dest={dest} />
 
       {/* Related */}
       {related.length > 0 && (
@@ -451,18 +455,22 @@ function RouteTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
   )
 }
 
-function AgenciesTab() {
+function AgenciesTab({ dest }: { dest: NonNullable<ReturnType<typeof getDestination>> }) {
+  const matched = agenciesFor(dest)
+  const list = matched.length ? matched : agencies
   return (
     <div className="animate-fade-up">
       <h2 className="h-luxe text-[22px] text-ink-900">Book through a licensed operator</h2>
       <p className="mt-2 text-sm text-ink-500">
-        Established, independently-run Nepal trekking companies. This isn't an endorsement — read real
-        reviews on each firm's Google listing and confirm its current licence via TAAN before paying a
-        deposit.
+        {matched.length
+          ? `Licensed operators that list ${dest.region.split(/[/(]/)[0].trim()} among their routes.`
+          : 'Licensed Nepal trekking operators.'}{' '}
+        This isn't an endorsement: read real reviews on each firm's Google listing and confirm its current
+        licence via TAAN before paying a deposit.
       </p>
 
       <div className="mt-6 space-y-3">
-        {agencies.map((a) => (
+        {list.map((a) => (
           <div
             key={a.name}
             className="flex items-center justify-between gap-3 rounded-2xl border border-ink-900/[0.06] bg-white p-4"
@@ -716,6 +724,64 @@ function JourneysHere({ slug }: { slug: string }) {
           </li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+/* Stays and things to do whose location names this place or its area.
+   Hidden when nothing matches. */
+function NearHere({ dest }: { dest: NonNullable<ReturnType<typeof getDestination>> }) {
+  const { stays, things } = listingsNear(dest)
+  if (!stays.length && !things.length) return null
+  const row =
+    'flex items-center justify-between gap-3 rounded-xl border border-ink-900/[0.07] bg-white px-4 py-3 transition hover:border-brand-400/60'
+  return (
+    <section className="container-px pb-4 pt-10" aria-labelledby="near-here-h">
+      <h2 id="near-here-h" className="h-luxe mb-5 text-[26px] leading-tight text-ink-900 sm:text-[30px]">
+        Stay and do nearby
+      </h2>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {stays.length > 0 && (
+          <div>
+            <p className="mb-2 flex items-center justify-between text-[12px] font-bold uppercase tracking-[0.14em] text-faint">
+              Stays <Link to="/hotels" className="normal-case tracking-normal text-brand-600 hover:underline">All stays</Link>
+            </p>
+            <ul className="space-y-2">
+              {stays.map((h) => (
+                <li key={h.slug}>
+                  <Link to={`/hotels#${h.slug}`} className={row}>
+                    <span className="min-w-0">
+                      <span className="block truncate font-semibold text-ink-900">{h.name}</span>
+                      <span className="block truncate text-[13px] text-ink-500">{h.category} · {h.location}</span>
+                    </span>
+                    <ChevronRight size={16} className="shrink-0 text-ink-400" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {things.length > 0 && (
+          <div>
+            <p className="mb-2 flex items-center justify-between text-[12px] font-bold uppercase tracking-[0.14em] text-faint">
+              Things to do <Link to="/activities" className="normal-case tracking-normal text-brand-600 hover:underline">All things to do</Link>
+            </p>
+            <ul className="space-y-2">
+              {things.map((a) => (
+                <li key={a.slug}>
+                  <Link to={`/activities#${a.slug}`} className={row}>
+                    <span className="min-w-0">
+                      <span className="block truncate font-semibold text-ink-900">{a.name}</span>
+                      <span className="block truncate text-[13px] text-ink-500">{a.operator} · {a.location}</span>
+                    </span>
+                    <ChevronRight size={16} className="shrink-0 text-ink-400" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </section>
   )
 }
