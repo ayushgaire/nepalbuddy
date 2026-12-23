@@ -27,7 +27,7 @@ export default function AuthShell({
       </div>
 
       {/* Form side */}
-      <div className="relative flex min-w-0 items-center justify-center bg-[#faf8f5] px-6 py-16">
+      <div className="relative flex min-w-0 items-center justify-center bg-canvas px-6 py-16">
         <div className="w-full min-w-0 max-w-sm break-words">
           <h1 className="font-display text-2xl font-bold text-ink-900">{title}</h1>
           <p className="mt-1.5 text-sm text-ink-500">{subtitle}</p>

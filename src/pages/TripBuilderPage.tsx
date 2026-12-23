@@ -231,7 +231,7 @@ function DayColumn({
   onRemove: (id: string) => void
 }) {
   return (
-    <div className={`rounded-2xl border p-4 ${muted ? 'border-dashed border-ink-900/15 bg-[#faf8f5]' : 'border-ink-900/[0.07] bg-white shadow-card'}`}>
+    <div className={`rounded-2xl border p-4 ${muted ? 'border-dashed border-ink-900/15 bg-canvas' : 'border-ink-900/[0.07] bg-white shadow-card'}`}>
       <h3 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-ink-500">
         {label}
         <span className="rounded-full bg-ink-900/5 px-2 py-0.5 text-[11px] font-semibold text-ink-500">{items.length}</span>
@@ -377,7 +377,7 @@ function AddPlaces({ existing, onAdd }: { existing: TripItem[]; onAdd: (ci: Cata
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={`Search ${kindLabel(tab).toLowerCase()}s…`}
-          className="w-full rounded-xl border border-ink-900/10 bg-[#faf8f5] py-2.5 pl-9 pr-3 text-sm focus:border-brand-400 focus:outline-none"
+          className="w-full rounded-xl border border-ink-900/10 bg-canvas py-2.5 pl-9 pr-3 text-sm focus:border-brand-400 focus:outline-none"
         />
       </div>
       <ul className="max-h-80 space-y-1.5 overflow-y-auto pr-1">
@@ -427,7 +427,7 @@ function TripMeta({
             type="date"
             value={trip.start_date ?? ''}
             onChange={(e) => onPatch({ start_date: e.target.value || null })}
-            className="w-full rounded-xl border border-ink-900/10 bg-[#faf8f5] px-3 py-2.5 text-sm focus:border-brand-400 focus:outline-none"
+            className="w-full rounded-xl border border-ink-900/10 bg-canvas px-3 py-2.5 text-sm focus:border-brand-400 focus:outline-none"
           />
         </label>
         <label className="block">
@@ -440,7 +440,7 @@ function TripMeta({
             max={50}
             value={trip.party_size}
             onChange={(e) => onPatch({ party_size: Math.min(50, Math.max(1, Number(e.target.value) || 1)) })}
-            className="w-full rounded-xl border border-ink-900/10 bg-[#faf8f5] px-3 py-2.5 text-sm focus:border-brand-400 focus:outline-none"
+            className="w-full rounded-xl border border-ink-900/10 bg-canvas px-3 py-2.5 text-sm focus:border-brand-400 focus:outline-none"
           />
         </label>
         <label className="block">
@@ -451,7 +451,7 @@ function TripMeta({
             onBlur={() => onPatch({ notes: notes.trim() || null })}
             rows={3}
             placeholder="Flights, who's coming, must-dos…"
-            className="w-full resize-none rounded-xl border border-ink-900/10 bg-[#faf8f5] px-3 py-2.5 text-sm focus:border-brand-400 focus:outline-none"
+            className="w-full resize-none rounded-xl border border-ink-900/10 bg-canvas px-3 py-2.5 text-sm focus:border-brand-400 focus:outline-none"
           />
         </label>
       </div>
@@ -531,7 +531,7 @@ function ShareCard({ trip, onChange }: { trip: Trip; onChange: (token: string | 
             <input
               readOnly
               value={link}
-              className="min-w-0 flex-1 rounded-lg border border-ink-900/10 bg-[#faf8f5] px-2.5 py-2 text-xs text-ink-600"
+              className="min-w-0 flex-1 rounded-lg border border-ink-900/10 bg-canvas px-2.5 py-2 text-xs text-ink-600"
             />
             <button onClick={copy} aria-label="Copy link" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-ink-900/10 text-ink-600 hover:border-brand-400 hover:text-brand-600">
               {copied ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}

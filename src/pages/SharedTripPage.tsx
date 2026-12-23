@@ -132,7 +132,7 @@ export default function SharedTripPage() {
 
 function ReadDay({ label, items, muted }: { label: string; items: SharedTrip['items']; muted?: boolean }) {
   return (
-    <div className={`rounded-2xl border p-4 ${muted ? 'border-dashed border-ink-900/15 bg-[#faf8f5]' : 'border-ink-900/[0.07] bg-white shadow-card'}`}>
+    <div className={`rounded-2xl border p-4 ${muted ? 'border-dashed border-ink-900/15 bg-canvas' : 'border-ink-900/[0.07] bg-white shadow-card'}`}>
       <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink-500">{label}</h3>
       <ul className="space-y-2">
         {items.map((it) => {

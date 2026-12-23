@@ -23,7 +23,7 @@ function useTicker(ms: number): void {
 
 /** A slim brass hairline used to separate groups within the strip. */
 function Sep() {
-  return <span aria-hidden className="hidden h-5 w-px bg-[#b08a4f]/35 sm:block" />
+  return <span aria-hidden className="hidden h-5 w-px bg-brass-500/35 sm:block" />
 }
 
 /** The live forecast as a single compact strip: freshness on the left, up to

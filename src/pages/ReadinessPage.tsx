@@ -134,7 +134,7 @@ function EmptyState() {
     .map(getDestination)
     .filter((d): d is Destination => Boolean(d))
   return (
-    <div className="mt-6 rounded-2xl border border-dashed border-ink-900/15 bg-[#f6f4ef] p-8 text-center">
+    <div className="mt-6 rounded-2xl border border-dashed border-ink-900/15 bg-paper p-8 text-center">
       <Compass size={28} className="mx-auto text-brand-500" />
       <p className="mt-3 text-sm font-medium text-ink-700">Pick a destination above to build your checklist.</p>
       {suggestions.length > 0 && (
@@ -155,8 +155,8 @@ function EmptyState() {
 }
 
 const GUIDE_STYLES: Record<GuideLevel, string> = {
-  'mandatory-agency': 'bg-[#C85A2E]/10 text-[#9a3f1c]',
-  mandatory: 'bg-[#C85A2E]/10 text-[#9a3f1c]',
+  'mandatory-agency': 'bg-brand-500/10 text-[#9a3f1c]',
+  mandatory: 'bg-brand-500/10 text-[#9a3f1c]',
   recommended: 'bg-amber-500/10 text-amber-700',
   optional: 'bg-emerald-500/10 text-emerald-700',
 }
@@ -164,7 +164,7 @@ const GUIDE_STYLES: Record<GuideLevel, string> = {
 const FIT_STYLES: Record<SeasonFit, { label: string; className: string } | null> = {
   ideal: { label: 'Ideal season', className: 'bg-emerald-500/10 text-emerald-700' },
   shoulder: { label: 'Shoulder season', className: 'bg-amber-500/10 text-amber-700' },
-  off: { label: 'Off season', className: 'bg-[#C85A2E]/10 text-[#9a3f1c]' },
+  off: { label: 'Off season', className: 'bg-brand-500/10 text-[#9a3f1c]' },
   'year-round': { label: 'Year-round', className: 'bg-emerald-500/10 text-emerald-700' },
   unknown: null,
 }
@@ -242,8 +242,8 @@ function Checklist({ dest, month }: { dest: Destination; month: number | null })
 
       {/* Guide callout for restricted / mandatory areas */}
       {(summary.guide.level === 'mandatory' || summary.guide.level === 'mandatory-agency') && (
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#C85A2E]/20 bg-[#C85A2E]/[0.06] p-4">
-          <TriangleAlert size={18} className="mt-0.5 shrink-0 text-[#C85A2E]" />
+        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-brand-500/20 bg-brand-500/[0.06] p-4">
+          <TriangleAlert size={18} className="mt-0.5 shrink-0 text-brand-500" />
           <p className="text-sm leading-relaxed text-ink-700">
             {summary.guide.detail}{' '}
             <Link to="/agencies" className="font-semibold text-brand-600 underline underline-offset-2">Find a registered agency →</Link>

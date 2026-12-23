@@ -194,7 +194,7 @@ export default function ExplorePage() {
               onChange={(e) => writeQuery(e.target.value)}
               placeholder="Search this list — name, region, “easy trek”, “sunrise”…"
               aria-label="Filter destinations"
-              className="h-11 min-w-0 flex-1 rounded-full border border-ink-900/10 bg-[#faf8f5] px-5 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="h-11 min-w-0 flex-1 rounded-full border border-ink-900/10 bg-canvas px-5 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
             <select
               value={nearPoint ? 'featured' : sort}

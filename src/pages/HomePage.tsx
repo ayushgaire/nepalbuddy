@@ -51,7 +51,7 @@ function ListYourBusiness() {
   return (
     <section aria-labelledby="list-business-heading" className="pb-16 pt-4 sm:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-token-xl border border-gold-500/40 bg-surface px-6 py-8 shadow-card sm:px-10 sm:py-10">
+        <div className="rounded-token-xl border border-brass-500/40 bg-surface px-6 py-8 shadow-card sm:px-10 sm:py-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <div className="max-w-2xl">
               <p className="eyebrow-luxe mb-3">

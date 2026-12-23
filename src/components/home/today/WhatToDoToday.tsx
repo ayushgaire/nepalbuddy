@@ -63,7 +63,7 @@ export default function WhatToDoToday() {
         <div className="min-w-0">
           <div className="flex items-center gap-3">
             <span className="eyebrow-luxe">Nepal right now</span>
-            <span aria-hidden className="h-px w-16 bg-[#b08a4f]/45 sm:w-24" />
+            <span aria-hidden className="h-px w-16 bg-brass-500/45 sm:w-24" />
           </div>
           <h2 className="mt-2 text-balance h-luxe text-[30px] leading-[1.05] text-ink-900 sm:text-[42px]">
             What to do today
@@ -99,7 +99,7 @@ export default function WhatToDoToday() {
               )
             })}
           </div>
-          <span aria-hidden className="hidden h-6 w-px shrink-0 bg-[#b08a4f]/35 md:block" />
+          <span aria-hidden className="hidden h-6 w-px shrink-0 bg-brass-500/35 md:block" />
           <div className="min-w-0 flex-1">
             <ForecastTimeline view={view} forecast={forecast} stale={stale} />
           </div>

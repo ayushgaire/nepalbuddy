@@ -31,7 +31,7 @@ export default function SearchPage() {
               e.preventDefault()
               setParams(q ? { q } : {}, { replace: true })
             }}
-            className="mt-5 flex items-center gap-2 rounded-full border border-ink-900/10 bg-[#faf8f5] p-2"
+            className="mt-5 flex items-center gap-2 rounded-full border border-ink-900/10 bg-canvas p-2"
           >
             <SearchIcon size={20} className="ml-3 text-ink-400" />
             <input

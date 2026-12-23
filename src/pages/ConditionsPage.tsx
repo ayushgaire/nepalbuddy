@@ -15,18 +15,18 @@ const INK = '#16213b'
 
 export default function ConditionsPage() {
   return (
-    <div className="min-h-screen bg-[#f6f4ef] pt-16 text-[#16213b]">
+    <div className="min-h-screen bg-paper pt-16 text-[#16213b]">
       <Seo
         title="Nepal now — weather, forex & alerts"
         description="Live weather, exchange rates, recent earthquakes and travel alerts for Nepal."
       />
       {/* header */}
-      <div className="border-b border-[#e4e6ec] bg-white">
+      <div className="border-b border-line bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#C85A2E]">
+          <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C85A2E] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C85A2E]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
             </span>
             Live · official sources
           </p>
@@ -70,9 +70,9 @@ function Card({
   children: ReactNode
 }) {
   return (
-    <section className={`flex flex-col rounded-3xl border border-[#e4e6ec] bg-white p-6 ${className}`}>
+    <section className={`flex flex-col rounded-3xl border border-line bg-white p-6 ${className}`}>
       <div className="mb-4 flex items-center gap-2">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#C85A2E]/10 text-[#C85A2E]">
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500/10 text-brand-500">
           <Icon size={18} />
         </span>
         <h2 className="text-[16px] font-bold">{title}</h2>
@@ -83,7 +83,7 @@ function Card({
           href={sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-[#9aa3b8] transition hover:text-[#C85A2E]"
+          className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-[#9aa3b8] transition hover:text-brand-500"
         >
           Source: {source} <ExternalLink size={11} />
         </a>
@@ -97,9 +97,9 @@ function Loading() {
 }
 function Failed({ label, href }: { label: string; href: string }) {
   return (
-    <div className="rounded-xl bg-[#f6f4ef] p-3 text-[13px] text-[#55607a]">
+    <div className="rounded-xl bg-paper p-3 text-[13px] text-[#55607a]">
       Couldn't reach {label} right now.{' '}
-      <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#C85A2E] underline">
+      <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-500 underline">
         Open the source
       </a>
       .
@@ -123,14 +123,14 @@ function LocalTime() {
         {t.time}
       </p>
       <p className="mt-1 text-[14px] text-[#55607a]">{t.date}</p>
-      <div className="mt-4 space-y-1.5 border-t border-[#e4e6ec] pt-4 text-[13px]">
+      <div className="mt-4 space-y-1.5 border-t border-line pt-4 text-[13px]">
         <p className="flex items-center justify-between">
           <span className="text-[#55607a]">Timezone</span>
           <span className="font-semibold">Nepal Time · UTC+5:45</span>
         </p>
         <p className="flex items-center justify-between">
           <span className="text-[#55607a]">Difference</span>
-          <span className="font-semibold text-[#C85A2E]">{offsetLabel(t.diffH)}</span>
+          <span className="font-semibold text-brand-500">{offsetLabel(t.diffH)}</span>
         </p>
       </div>
     </Card>
@@ -157,7 +157,7 @@ function Weather() {
           {data!.map((c) => {
             const w = weatherLabel(c.code)
             return (
-              <div key={c.name} className="flex items-center gap-3 rounded-2xl bg-[#f6f4ef] p-3">
+              <div key={c.name} className="flex items-center gap-3 rounded-2xl bg-paper p-3">
                 <WeatherIcon code={c.code} size={28} className="shrink-0 text-[#55607a]" strokeWidth={1.75} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[14px] font-bold">{c.name}</p>
@@ -248,7 +248,7 @@ function Conditions() {
         {/* alerts */}
         <div>
           <p className="mb-2 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#55607a]">
-            <AlertTriangle size={13} className="text-[#C85A2E]" /> Latest disaster alerts
+            <AlertTriangle size={13} className="text-brand-500" /> Latest disaster alerts
           </p>
           {alerts.loading && !alerts.data ? (
             <Loading />
@@ -259,8 +259,8 @@ function Conditions() {
           ) : (
             <ul className="space-y-2">
               {alerts.data!.map((a) => (
-                <li key={a.id} className="flex items-start gap-2 rounded-xl bg-[#f6f4ef] p-2.5">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C85A2E]" />
+                <li key={a.id} className="flex items-start gap-2 rounded-xl bg-paper p-2.5">
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
                   <span className="min-w-0">
                     <span className="block text-[13px] font-semibold leading-snug">{a.title}</span>
                     <span className="text-[11px] text-[#9aa3b8]">{fmtDate(a.startedOn)}</span>
@@ -274,7 +274,7 @@ function Conditions() {
         {/* quakes */}
         <div>
           <p className="mb-2 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#55607a]">
-            <Activity size={13} className="text-[#003893]" /> Recent earthquakes (30 days)
+            <Activity size={13} className="text-flagblue" /> Recent earthquakes (30 days)
           </p>
           {quakes.loading && !quakes.data ? (
             <Loading />
@@ -285,7 +285,7 @@ function Conditions() {
           ) : (
             <ul className="space-y-2">
               {quakes.data!.slice(0, 5).map((q, i) => (
-                <li key={i} className="flex items-center gap-3 rounded-xl bg-[#f6f4ef] p-2.5">
+                <li key={i} className="flex items-center gap-3 rounded-xl bg-paper p-2.5">
                   <span
                     className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[13px] font-extrabold text-white"
                     style={{ background: q.mag >= 5 ? RED : '#003893' }}
@@ -303,12 +303,12 @@ function Conditions() {
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#e4e6ec] pt-4 text-[12px]">
+      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-line pt-4 text-[12px]">
         <a
           href="https://www.nepaldisaster.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-semibold text-[#16213b] hover:text-[#C85A2E]"
+          className="inline-flex items-center gap-1 font-semibold text-[#16213b] hover:text-brand-500"
         >
           Nepal Disaster live feed <ExternalLink size={12} />
         </a>
@@ -316,7 +316,7 @@ function Conditions() {
           href="https://bipadportal.gov.np/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-semibold text-[#16213b] hover:text-[#C85A2E]"
+          className="inline-flex items-center gap-1 font-semibold text-[#16213b] hover:text-brand-500"
         >
           BIPAD Portal (NDRRMA) <ExternalLink size={12} />
         </a>

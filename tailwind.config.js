@@ -10,6 +10,7 @@ export default {
            the CSS custom properties in index.css (:root). Brief §D palette:
            orange #C85A2E · ink #16213b · paper #f6f4ef · Nepal blue #003893 · line #e4e6ec */
         paper: '#f6f4ef', // warm page background
+        canvas: '#faf8f5', // lighter warm canvas for inset/section panels
         surface: '#ffffff', // cards / panels
         line: '#e4e6ec', // hairline borders
         muted: '#2b2f36', // secondary / body text — near-black (Max Contrast)
