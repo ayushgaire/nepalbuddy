@@ -1,6 +1,6 @@
-import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Seo from '@/components/Seo'
+import { SourceNote, VerifiedBadge } from '@/components/SourceNote'
 import { ARRIVAL_CHECKED_ISO, ARRIVAL_STAGES } from '@/data/arrival'
 
 import { admissionPrices, landHimalayan, PRICE_CHECKED_ISO } from '@/data/travelPrices'
@@ -26,14 +26,6 @@ const prices = [
   },
 ]
 
-function Source({ url, children }: { url: string; children: string }) {
-  return <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-2">{children} <ArrowUpRight size={13} /></a>
-}
-
-function Reviewed({ date }: { date: string }) {
-  return <p className="mt-2 text-xs text-muted">Sources checked <time dateTime={date}>{new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))}</time>.</p>
-}
-
 export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }) {
   const isArrival = mode === 'arrival'
   const title = isArrival ? 'First day in Nepal' : 'What things cost'
@@ -47,7 +39,9 @@ export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }
       <header className="mb-7 max-w-2xl border-b border-line pb-5">
         <h1 className="font-display text-4xl font-bold sm:text-5xl">{title}</h1>
         <p className="mt-3 text-sm text-muted">{description}</p>
-        <Reviewed date={isArrival ? ARRIVAL_CHECKED_ISO : PRICE_CHECKED_ISO} />
+        <div className="mt-3">
+          <VerifiedBadge date={isArrival ? ARRIVAL_CHECKED_ISO : PRICE_CHECKED_ISO} label="Sources checked" />
+        </div>
       </header>
       {isArrival ? (
         <ol className="grid gap-4 md:grid-cols-2">
@@ -55,7 +49,7 @@ export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }
             <li key={stage.title} className="rounded-token-xl border border-line bg-surface p-5">
               <h2 className="font-display text-xl font-bold"><span className="mr-2 text-brand-600">{index + 1}.</span>{stage.title}</h2>
               <p className="my-3 text-sm text-muted">{stage.body}</p>
-              <Source url={stage.url}>{stage.source}</Source>
+              <SourceNote source={{ label: stage.source, url: stage.url }} />
             </li>
           ))}
         </ol>
@@ -73,7 +67,9 @@ export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }
                   </div>
                 ))}
               </dl>
-              {entry.sources.map((source) => <Source key={source.url} url={source.url}>{source.name}</Source>)}
+              {entry.sources.map((source) => (
+                <SourceNote key={source.url} source={{ label: source.name, url: source.url }} />
+              ))}
             </article>
           ))}
           <p className="text-sm text-muted md:col-span-2">For airport taxis, hotels and guide rates, check your dates and ask the provider for the total.</p>
