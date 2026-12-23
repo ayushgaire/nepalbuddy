@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { ShieldCheck, MapPin, ArrowUpRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { agencies, AGENCY_DIRECTORIES, AGENCY_VERIFY_LINKS } from '@/data/agencies'
 import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
@@ -9,12 +11,24 @@ import ReportError from '@/components/ReportError'
 const chip =
   'inline-flex items-center gap-1 rounded-full border border-ink-900/10 px-2.5 py-1 text-[11px] font-semibold text-ink-600 transition hover:border-brand-400 hover:text-brand-600'
 
+/* Route and specialty chips, most common first, from the agencies' own tags. */
+const TAG_COUNTS = Object.entries(
+  agencies.reduce<Record<string, number>>((acc, a) => {
+    for (const t of a.tags ?? []) acc[t] = (acc[t] ?? 0) + 1
+    return acc
+  }, {}),
+)
+  .filter(([, n]) => n >= 2)
+  .sort((a, b) => b[1] - a[1])
+
 export default function AgenciesPage() {
+  const [tag, setTag] = useState<string | null>(null)
+  const list = tag ? agencies.filter((a) => a.tags?.includes(tag)) : agencies
   return (
     <div className="pt-16">
       <Seo
         title="Trekking agencies in Nepal"
-        description="TAAN-listed trekking operators by route and specialty, each linked to its official booking page and record — nothing fabricated."
+        description="Licensed trekking operators by route and specialty, each linked to its official booking page and record."
       />
       <PageHeader
         eyebrow="Trekking agencies"
@@ -44,14 +58,31 @@ export default function AgenciesPage() {
         <div className="mt-8 flex items-start gap-2 text-sm text-ink-500">
           <ShieldCheck size={16} className="mt-0.5 shrink-0 text-ink-400" />
           <p>
-            The operators below are established, TAAN-listed companies, chosen for route coverage and
-            specialty. This isn't an endorsement — read real reviews on each firm's Google listing and confirm
-            current licensing via TAAN before paying any deposit. Details checked 7 December 2026.
+            Each operator below shows a Nepal tourism licence or TAAN membership, and they're chosen for route
+            coverage and specialty. This isn't an endorsement: read real reviews on each firm's Google listing and
+            confirm current licensing via TAAN before paying any deposit. Details checked in December 2026.
           </p>
         </div>
 
-        <div className="mt-5 grid gap-4 lg:grid-cols-2">
-          {agencies.map((a) => (
+        <div role="group" aria-label="Route or specialty" className="mt-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap">
+          {[['All', agencies.length] as [string, number], ...TAG_COUNTS].map(([t, n]) => {
+            const on = t === 'All' ? !tag : tag === t
+            return (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setTag(t === 'All' || tag === t ? null : t)}
+                className={cn('shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition sm:px-4 sm:text-sm', on ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25')}
+              >
+                {t} <span className="font-normal opacity-70">{n}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          {list.map((a) => (
             <div
               key={a.slug}
               className="flex flex-col rounded-2xl border border-ink-900/[0.06] bg-white p-5 shadow-card"
