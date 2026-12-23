@@ -6,10 +6,11 @@ import { LogoMark } from '@/components/Logo'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
 
-// Primary nav follows the trip, the way national tourism sites do: choose a
-// journey, browse places, get around, stay, find things to do, then the
-// practical planning. Groups open a small panel; single entries are links.
-// Trip planning has one entry point in the right-hand button.
+// Primary nav follows the trip in five items, like Visit Iceland, New Zealand
+// and MySwitzerland: choose a journey, browse places, stay, find things to do,
+// then the practical planning (flights and buses live there). Groups open a
+// small panel; single entries are links. The right-hand button is the one
+// way into your own trip.
 type NavLeaf = { to: string; label: string; ne?: string }
 type NavItem = NavLeaf | { label: string; items: NavLeaf[] }
 
@@ -29,7 +30,6 @@ const NAV: NavItem[] = [
       { to: cat('Lakes'), label: 'Lakes' },
     ],
   },
-  { to: '/getting-around', label: 'Flights & buses' },
   { to: '/hotels', label: 'Stays' },
   {
     label: 'Things to do',
@@ -43,6 +43,7 @@ const NAV: NavItem[] = [
   {
     label: 'Plan',
     items: [
+      { to: '/getting-around', label: 'Flights & buses' },
       { to: '/when-to-go', label: 'When to go' },
       { to: '/arrival', label: 'Arriving in Nepal' },
       { to: '/permits', label: 'Permits & visas' },
@@ -179,8 +180,8 @@ export default function Navbar() {
 
         <div className="flex items-center gap-1.5">
           <Link
-            to="/search"
-            aria-label="Search"
+            to="/?ask=1"
+            aria-label="Search or ask Nepal"
             className={cn(
               'grid h-9 w-9 place-items-center rounded-full transition',
               focusRing,
@@ -238,8 +239,8 @@ export default function Navbar() {
                 Sign in
               </Link>
             )}
-            <Link to={user ? '/trips' : '/plan'} className={cn('btn-primary text-sm', focusRing)}>
-              {user ? 'My trips' : 'Plan my trip'}
+            <Link to="/plan" className={cn('btn-primary text-sm', focusRing)}>
+              My trip
             </Link>
           </div>
 
@@ -322,8 +323,8 @@ export default function Navbar() {
                   Sign in
                 </Link>
               )}
-              <Link to={user ? '/trips' : '/plan'} onClick={() => setOpen(false)} className={cn('btn-primary flex-1 text-sm', focusRing)}>
-                {user ? 'My trips' : 'Plan my trip'}
+              <Link to="/plan" onClick={() => setOpen(false)} className={cn('btn-primary flex-1 text-sm', focusRing)}>
+                My trip
               </Link>
             </div>
           </div>

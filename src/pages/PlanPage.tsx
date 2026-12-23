@@ -10,7 +10,7 @@ import type { Destination } from '@/data/types'
 import { admissionPrices, travelerCategories, type TravelerCategory } from '@/data/travelPrices'
 import { getStarterTrip } from '@/data/starterTrips'
 import { addStop, appendStop, loadDraft, MAX_PLAN_DAYS, readPlanKey, saveDraft, SEASONS, type PlanDraft } from '@/lib/plannerDraft'
-import { addTripItem, createTrip, deleteTrip, updateTrip } from '@/lib/trips'
+import { addTripItem, createTrip, deleteTrip, listTrips, updateTrip, type Trip } from '@/lib/trips'
 
 const NepalMap = lazy(() => import('@/components/map/NepalMap'))
 const stopOptions = [...destinations].sort((a, b) => a.name.localeCompare(b.name))
@@ -127,6 +127,7 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
             <MapIcon size={15} aria-hidden /> See this journey on the map
           </Link>
         )}
+        {user && <SavedTripsStrip />}
         {!storageAvailable && <p role="status" className="mt-2 text-sm text-muted">Browser storage is unavailable. This draft may be lost on refresh.</p>}
       </header>
 
@@ -320,6 +321,29 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
         </aside>
       </div>
       {quoting && <BookingModal subject={{ kind: 'tour', label: quoteLabel }} onClose={() => setQuoting(false)} />}
+    </div>
+  )
+}
+
+/* "My trip" is one door for everyone: this planner. Signed-in travellers also
+   see the trips they saved, each one tap away. */
+function SavedTripsStrip() {
+  const [trips, setTrips] = useState<Trip[] | null>(null)
+  useEffect(() => {
+    let alive = true
+    listTrips().then((t) => alive && setTrips(t)).catch(() => alive && setTrips([]))
+    return () => { alive = false }
+  }, [])
+  if (!trips?.length) return null
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-2">
+      <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-faint">Saved</span>
+      {trips.slice(0, 4).map((t) => (
+        <Link key={t.id} to={`/trips/${t.id}`} className="inline-flex min-h-9 items-center rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
+          {t.title}
+        </Link>
+      ))}
+      {trips.length > 4 && <Link to="/trips" className="text-[13px] font-bold text-brand-600">All {trips.length}</Link>}
     </div>
   )
 }

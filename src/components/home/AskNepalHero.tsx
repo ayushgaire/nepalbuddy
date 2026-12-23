@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Map, MapPin, Route, Search } from 'lucide-react'
 import { askNepal, ASK_EXAMPLES, type AskResult, type AskFollowup } from '@/lib/search'
 import AskBar, { AskExamples } from '@/components/ask/AskBar'
@@ -11,6 +11,7 @@ import SmartImage from '@/components/SmartImage'
 import HeroPlaceMap from '@/components/home/HeroPlaceMap'
 import { HERO_POOL, HERO_ROTATE_MS } from '@/components/home/heroPool'
 import TripFinder from '@/components/home/TripFinder'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 
 /** A fresh random start on every visit, then a slow fade to the next photo. */
 function useHeroShot() {
@@ -52,7 +53,20 @@ export default function AskNepalHero() {
     setResult(null)
   }
   // One box, two ways in: tap through the finder, or type a question.
-  const [asking, setAsking] = useState(false)
+  // The header search opens it as /?ask=1, or /?ask=<question>.
+  const wide = useMediaQuery('(min-width: 1024px)')
+  const [params, setParams] = useSearchParams()
+  const askParam = params.get('ask')
+  const [asking, setAsking] = useState(askParam != null)
+  useEffect(() => {
+    if (askParam == null) return
+    setAsking(true)
+    if (askParam !== '1' && askParam.trim()) run(askParam)
+    const next = new URLSearchParams(params)
+    next.delete('ask')
+    setParams(next, { replace: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [askParam])
   const panel = asking ? (
     <div className="rounded-token-xl bg-surface p-4 text-ink shadow-lift sm:p-5">
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -63,7 +77,7 @@ export default function AskNepalHero() {
           <Route size={14} aria-hidden /> Use the finder
         </button>
       </div>
-      <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" placeholder="Treks, cities, weekend trips…" />
+      <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" autoFocus placeholder="Places, treks, weekend trips…" />
       {!result && <div className="mt-3"><AskExamples examples={ASK_EXAMPLES.slice(0, 3)} onPick={run} tone="dark" /></div>}
     </div>
   ) : (
@@ -126,14 +140,15 @@ export default function AskNepalHero() {
             </div>
           </div>
 
-          {/* Desktop: the finder sits in the photo. */}
-          <div className="hidden lg:block">{panel}</div>
+          {/* Desktop: the finder sits in the photo. It is rendered once, in one
+              place, so its picks and the Ask field never exist twice. */}
+          {wide && <div>{panel}</div>}
         </div>
       </div>
       <div className="dhaka-band" aria-hidden />
 
       {/* Phone and tablet: the finder overlaps the bottom of the photo. */}
-      <div className="container-px relative z-10 -mt-20 lg:hidden">{panel}</div>
+      {!wide && <div className="container-px relative z-10 -mt-20">{panel}</div>}
 
       {/* The answer board — grounded only in the real catalogue. */}
       {result && (

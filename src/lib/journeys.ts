@@ -44,7 +44,8 @@ export const LENGTH_LABEL: Record<LengthBucket, string> = {
 const THEME_BY_CATEGORY: Record<Category, JourneyTheme> = {
   Treks: 'mountains',
   'Day Hikes': 'mountains',
-  Viewpoints: 'mountains',
+  // Sunrise viewpoints (Nagarkot, Sarangkot, Kanyam) are easy escapes, not treks.
+  Viewpoints: 'lakes',
   'Wildlife & Safari': 'wildlife',
   'Heritage & Cities': 'heritage',
   'Religious Sites': 'heritage',
@@ -118,9 +119,10 @@ export const MODE_LABEL: Record<LegMode, string> = {
   cable: 'Cable car',
 }
 
-function themeOf(stops: JourneyStop[]): JourneyTheme {
+function themeOf(stops: JourneyStop[], title: string): JourneyTheme {
   // A route with a trek on it is a mountain journey, whatever towns it passes.
-  if (stops.some((s) => s.dest.category === 'Treks')) return 'mountains'
+  // Some treks only stop at villages in our data, so the title counts too.
+  if (stops.some((s) => s.dest.category === 'Treks') || /\b(trek|circuit)\b/i.test(title)) return 'mountains'
   const count: Record<JourneyTheme, number> = { mountains: 0, wildlife: 0, heritage: 0, lakes: 0 }
   for (const s of stops) count[THEME_BY_CATEGORY[s.dest.category] ?? 'heritage']++
   const order: JourneyTheme[] = ['wildlife', 'mountains', 'heritage', 'lakes']
@@ -156,7 +158,7 @@ function build(trip: StarterTrip): Journey {
     trip,
     stops,
     mapped,
-    theme: themeOf(stops),
+    theme: themeOf(stops, trip.title),
     length: lengthOf(trip.days.length),
     days: trip.days.length,
     spanKm: Math.round(span),
