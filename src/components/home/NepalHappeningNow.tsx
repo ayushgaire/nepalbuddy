@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, CalendarDays, MapPin } from 'lucide-react'
 import SmartImage from '@/components/SmartImage'
 import { CURATED_EVENTS, FESTIVALS, type Happening } from '@/data/events'
@@ -98,6 +99,12 @@ export default function NepalHappeningNow() {
         <h2 id="happening-heading" className="h-luxe text-[32px] leading-tight text-ink sm:text-[40px]">
           Happening in Nepal
         </h2>
+        <Link
+          to="/culture"
+          className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition hover:text-brand-700"
+        >
+          The customs behind the festivals <ArrowRight size={15} />
+        </Link>
       </div>
       {picks.length > 0 && <ul
         ref={rail}
