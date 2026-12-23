@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Route } from 'lucide-react'
 
 /**
  * Persistent primary call-to-action, mobile only.
@@ -24,10 +24,10 @@ export default function MobileCTA() {
     >
       <div className="mx-3 mb-3 rounded-2xl border border-white/10 bg-ink-950/95 p-2 shadow-lift backdrop-blur">
         <Link
-          to="/plan"
+          to="/journeys"
           className="btn-primary w-full px-3 py-3 text-sm"
         >
-          Build my trip <ArrowRight size={16} />
+          <Route size={16} /> Find your journey <ArrowRight size={16} />
         </Link>
       </div>
     </div>

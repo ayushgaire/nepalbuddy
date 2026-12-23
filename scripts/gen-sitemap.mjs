@@ -36,8 +36,16 @@ const destSrc = readFileSync(join(root, 'src/data/destinations.ts'), 'utf8')
 const slugs = [...destSrc.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
 const destPaths = slugs.map((s) => `/destinations/${s}`)
 
+// New sections (kept apart from the list above so other edits to it merge cleanly).
+const sectionPaths = ['/journeys', '/events', '/culture']
+
+// Journey pages — one per ready-made route.
+const tripSrc = readFileSync(join(root, 'src/data/starterTrips.ts'), 'utf8')
+const tripIds = [...tripSrc.matchAll(/^\s{4}id:\s*'([^']+)'/gm)].map((m) => m[1])
+const journeyPaths = tripIds.map((id) => `/journeys/${id}`)
+
 const today = new Date().toISOString().slice(0, 10)
-const urls = [...staticPaths, ...destPaths]
+const urls = [...new Set([...staticPaths, ...sectionPaths, ...journeyPaths, ...destPaths])]
 
 const body = urls
   .map(

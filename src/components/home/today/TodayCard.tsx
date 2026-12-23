@@ -65,7 +65,7 @@ export default function TodayCard({
           to={to}
           className="mt-1.5 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-brand-600 transition hover:gap-2.5 hover:text-brand-700"
         >
-          View plan <ArrowRight size={14} aria-hidden />
+          See the place <ArrowRight size={14} aria-hidden />
         </Link>
       </div>
     </article>

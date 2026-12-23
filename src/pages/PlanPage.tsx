@@ -1,9 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowDown, ArrowUp, List, Map as MapIcon, Plus, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, List, Map as MapIcon, Plus, Route, X } from 'lucide-react'
 import BookingModal from '@/components/BookingModal'
 import Seo from '@/components/Seo'
-import StarterTrips from '@/components/home/StarterTrips'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
 import { destinations, getDestination } from '@/data/destinations'
@@ -123,6 +122,11 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
         <p className="mt-2 text-sm text-muted">
           {draft.days.length} {draft.days.length === 1 ? 'day' : 'days'} · {items.length} {items.length === 1 ? 'stop' : 'stops'}
         </p>
+        {starter && (
+          <Link to={`/journeys/${starter.id}`} className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700">
+            <MapIcon size={15} aria-hidden /> See this journey on the map
+          </Link>
+        )}
         {!storageAvailable && <p role="status" className="mt-2 text-sm text-muted">Browser storage is unavailable. This draft may be lost on refresh.</p>}
       </header>
 
@@ -157,8 +161,20 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
 
       {!items.length && !starter && (
         <section aria-labelledby="plan-starters" className="my-7">
-          <h2 id="plan-starters" className="mb-4 font-display text-2xl font-bold">Try a starter trip</h2>
-          <StarterTrips />
+          {/* The ready-made routes live on /journeys (map + day by day), so the
+              planner points there instead of repeating all of them here. */}
+          <Link
+            to="/journeys"
+            className="flex items-center justify-between gap-4 rounded-token-xl border border-brass-500/40 bg-surface p-5 transition hover:shadow-card"
+          >
+            <span>
+              <span id="plan-starters" className="flex items-center gap-2 font-display text-xl font-bold text-ink">
+                <Route size={18} className="text-brand-600" aria-hidden /> Start from a ready-made journey
+              </span>
+              <span className="mt-1 block text-sm text-muted">Pick one on the map, then tap “Make it my trip” to edit it here.</span>
+            </span>
+            <ArrowRight size={20} className="shrink-0 text-brand-600" aria-hidden />
+          </Link>
         </section>
       )}
 
@@ -190,7 +206,10 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
                       <li key={slug} className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 ${selected === slug ? 'border-brand-500 bg-brand-50' : 'border-line'}`}>
                         <div className="min-w-0 flex-1">
                           <button type="button" aria-pressed={selected === slug} onClick={() => setSelected(slug)} className="min-h-9 text-left text-sm font-bold hover:underline">{item.shortName ?? item.name}</button>
-                          <Link className="block text-xs text-muted hover:underline" to={`/destinations/${slug}`}>{item.region} · View guide</Link>
+                          <p className="text-xs text-muted">
+                            {item.region} ·{' '}
+                            <Link className="hover:underline" to={`/destinations/${slug}`} aria-label={`${item.shortName ?? item.name} guide`}>View guide</Link>
+                          </p>
                         </div>
                         <div className="flex print:hidden">
                           <button type="button" className="grid h-10 w-9 place-items-center rounded hover:bg-paper disabled:opacity-30" disabled={day === 0} onClick={() => moveStop(slug, day, day - 1)} aria-label={`Move ${item.name} to previous day`}><ArrowUp size={16} /></button>
