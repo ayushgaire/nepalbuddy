@@ -1,6 +1,6 @@
 import { BookingListingsProvider } from '@/context/BookingListings'
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom'
 import { AuthProvider } from '@/context/AuthContext'
 import { WishlistProvider } from '@/context/WishlistContext'
 import Layout from '@/components/layout/Layout'
@@ -23,7 +23,6 @@ const HotelsPage = lazy(() => import('@/pages/HotelsPage'))
 const ActivitiesPage = lazy(() => import('@/pages/ActivitiesPage'))
 const PermitsPage = lazy(() => import('@/pages/PermitsPage'))
 const TravelGuidePage = lazy(() => import('@/pages/TravelGuidePage'))
-const SearchPage = lazy(() => import('@/pages/SearchPage'))
 const SavedPage = lazy(() => import('@/pages/SavedPage'))
 const PlanPage = lazy(() => import('@/pages/PlanPage'))
 const ReadinessPage = lazy(() => import('@/pages/ReadinessPage'))
@@ -46,10 +45,14 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const ConditionsPage = lazy(() => import('@/pages/ConditionsPage'))
 const CulturePage = lazy(() => import('@/pages/CulturePage'))
 const TravelSmartPage = lazy(() => import('@/pages/TravelSmartPage'))
-// Dev-only: the Phase 1 hero concept comparison lab. Excluded from production builds.
-const HeroLab = import.meta.env.DEV ? lazy(() => import('@/pages/dev/HeroLab')) : null
-
 const ProviderBookingPage = lazy(() => import('@/pages/ProviderBookingPage'))
+
+/* The old /search page is now Ask Nepal on the home page: one search box. */
+function SearchRedirect() {
+  const [params] = useSearchParams()
+  const q = params.get('q')?.trim()
+  return <Navigate to={`/?ask=${encodeURIComponent(q || '1')}`} replace />
+}
 
 function RouteFallback() {
   return (
@@ -82,7 +85,7 @@ export default function App() {
                 <Route path="/permits" element={<PermitsPage />} />
                 <Route path="/arrival" element={<TravelGuidePage mode="arrival" />} />
                 <Route path="/prices" element={<TravelGuidePage mode="prices" />} />
-                <Route path="/search" element={<SearchPage />} />
+                <Route path="/search" element={<SearchRedirect />} />
                 <Route path="/saved" element={<SavedPage />} />
                 <Route path="/plan" element={<PlanPage />} />
                 <Route path="/readiness" element={<ReadinessPage />} />
@@ -102,7 +105,6 @@ export default function App() {
                 <Route path="/data-sources" element={<DataSourcesPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
-              {HeroLab && <Route path="/dev/heroes" element={<HeroLab />} />}
               <Route path="/auth/login" element={<LoginPage />} />
               <Route path="/auth/register" element={<RegisterPage />} />
               <Route path="/auth/forgot" element={<ForgotPasswordPage />} />

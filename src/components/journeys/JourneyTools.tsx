@@ -20,6 +20,12 @@ export default function JourneyTools({ journey }: { journey: Journey }) {
     setPicking(false)
   }
 
+  // Print every day in full: open the folded "How you get there" lines first.
+  const printAll = () => {
+    document.querySelectorAll('details').forEach((d) => { d.open = true })
+    window.print()
+  }
+
   const sendHome = async () => {
     const text = familyText(journey, start || null, url)
     try {
@@ -43,7 +49,7 @@ export default function JourneyTools({ journey }: { journey: Journey }) {
       <button type="button" onClick={sendHome} className="btn-ghost" aria-live="polite">
         {sent ? <Check size={16} /> : <Send size={16} />} {sent ? 'Plan copied' : 'Send to family'}
       </button>
-      <button type="button" onClick={() => window.print()} className="btn-ghost hidden sm:inline-flex">
+      <button type="button" onClick={printAll} className="btn-ghost hidden sm:inline-flex">
         <Printer size={16} /> Print
       </button>
       {picking && (
