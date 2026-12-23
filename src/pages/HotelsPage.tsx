@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { MapPin, Search as SearchIcon, X } from 'lucide-react'
+import { Search as SearchIcon, X } from 'lucide-react'
 import { hotels } from '@/data/hotels'
 import type { Hotel, StayCategory } from '@/data/types'
 import { cn } from '@/lib/utils'
 import { categoryGradient, photo } from '@/lib/images'
-import { useHashHighlight } from '@/lib/useHashHighlight'
 import SmartImage from '@/components/SmartImage'
 import Seo from '@/components/Seo'
 import BookingActions from '@/components/listings/BookingActions'
 import SectionCallout from '@/components/listings/SectionCallout'
 import ReportError from '@/components/ReportError'
+import PlaceLine from '@/components/listings/PlaceLine'
 
 const CATEGORIES: ('All' | StayCategory)[] = [
   'All',
@@ -62,7 +62,6 @@ export default function HotelsPage() {
     })
   }, [category, query, area])
 
-  useHashHighlight([list.length])
 
   return (
     <div className="pt-16">
@@ -240,9 +239,7 @@ function StayRow({ h }: { h: Hotel }) {
         <h3 className="font-bold leading-tight text-ink-900">{h.name}</h3>
         <span className="shrink-0 rounded-full bg-brass-50 px-2 py-0.5 text-[11px] font-semibold text-brass-700">{h.category}</span>
       </div>
-      <p className="mt-1 flex items-center gap-1 text-[13px] text-ink-500">
-        <MapPin size={12} className="shrink-0" /> {h.location}
-      </p>
+      <PlaceLine location={h.location} className="mt-1" />
       <p className="mb-3 mt-2 text-[14px] leading-snug text-ink-600">{h.description}</p>
       <div className="mt-auto border-t border-ink-900/10 pt-3">
         <BookingActions

@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
-import { CalendarPlus, ExternalLink, MapPin, Music, PartyPopper } from 'lucide-react'
+import { CalendarPlus, ExternalLink, Music, PartyPopper } from 'lucide-react'
 import Seo from '@/components/Seo'
 import SmartImage from '@/components/SmartImage'
 import ReportError from '@/components/ReportError'
+import PlaceLine from '@/components/listings/PlaceLine'
 import { CURATED_EVENTS, EVENTS_CHECKED_ISO, FESTIVALS, eventLocation, eventSource, type Happening } from '@/data/events'
 import { downloadEvent } from '@/lib/eventCalendar'
 import { categoryGradient } from '@/lib/images'
@@ -111,9 +112,7 @@ export default function EventsPage() {
                       </p>
                       <h3 className="mt-1 text-[19px] font-bold leading-tight text-ink-900">{e.name}</h3>
                       <p className="text-[13px] font-semibold text-muted">{e.subtitle}</p>
-                      <p className="mt-2 flex items-start gap-1.5 text-[13px] text-muted">
-                        <MapPin size={14} className="mt-0.5 shrink-0" aria-hidden /> {eventLocation(e)}
-                      </p>
+                      <PlaceLine location={eventLocation(e)} />
                       <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
                         <button type="button" onClick={() => downloadEvent(e)} className="btn-outline text-[13px]">
                           <CalendarPlus size={15} /> Add to calendar
