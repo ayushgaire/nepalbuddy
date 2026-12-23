@@ -6,10 +6,10 @@ import { LogoMark } from '@/components/Logo'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
 
-// Primary nav, grouped the way a traveller thinks: pick a journey, browse
-// places, find things to do, see what's on, check conditions, then plan.
-// Groups open a small panel; single entries are plain links. Trip planning has
-// one entry point in the right-hand button ("Plan my trip" / "My trips").
+// Primary nav follows the trip, the way national tourism sites do: choose a
+// journey, browse places, get around, stay, find things to do, then the
+// practical planning. Groups open a small panel; single entries are links.
+// Trip planning has one entry point in the right-hand button.
 type NavLeaf = { to: string; label: string; ne?: string }
 type NavItem = NavLeaf | { label: string; items: NavLeaf[] }
 
@@ -29,23 +29,25 @@ const NAV: NavItem[] = [
       { to: cat('Lakes'), label: 'Lakes' },
     ],
   },
+  { to: '/getting-around', label: 'Flights & buses' },
+  { to: '/hotels', label: 'Stays' },
   {
     label: 'Things to do',
     items: [
       { to: '/activities', label: 'Experiences' },
-      { to: '/hotels', label: 'Stays' },
-      { to: '/agencies', label: 'Trek agencies' },
+      { to: '/events', label: 'What’s on' },
       { to: '/culture', label: 'Culture & customs' },
+      { to: '/agencies', label: 'Trek agencies' },
     ],
   },
-  { to: '/events', label: 'What’s on' },
-  { to: '/conditions', label: 'Nepal Now' },
   {
-    label: 'Travel info',
+    label: 'Plan',
     items: [
+      { to: '/when-to-go', label: 'When to go' },
       { to: '/arrival', label: 'Arriving in Nepal' },
       { to: '/permits', label: 'Permits & visas' },
       { to: '/prices', label: 'What things cost' },
+      { to: '/conditions', label: 'Nepal right now' },
       { to: '/travel-smart', label: 'Avoid scams' },
       { to: '/readiness', label: 'Trip readiness' },
     ],

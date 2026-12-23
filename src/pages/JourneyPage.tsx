@@ -16,7 +16,6 @@ import ModeChips from '@/components/journeys/ModeChips'
 import SeasonStrip from '@/components/journeys/SeasonStrip'
 import JourneyTools from '@/components/journeys/JourneyTools'
 import { EMERGENCY, EMERGENCY_SOURCE, routePermits } from '@/lib/journeyTools'
-import { AIRLINES, BUSES, TRANSPORT_CHECKED, TRANSPORT_SOURCE } from '@/data/transport'
 import NotFoundPage from '@/pages/NotFoundPage'
 
 const JourneyMap = lazy(() => import('@/components/journeys/JourneyMap'))
@@ -258,22 +257,20 @@ function JourneyView({ journey }: { journey: Journey }) {
         </div>
       </section>
 
-      {/* ── Book the legs yourself ── */}
+      {/* ── Flights and buses: booked with the operator, listed once on /getting-around ── */}
       {(hasFlight || hasBus) && (
         <section className="container-px pb-10" aria-labelledby="book-h">
-          <h2 id="book-h" className="h-luxe text-[26px] text-ink-900">Book the legs</h2>
-          <p className="mt-1 text-[13px] text-faint">Straight to the operator. NepalBuddy takes no payment or commission.</p>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {hasFlight && <Outlets icon={Plane} title="Domestic flights" items={AIRLINES} />}
-            {hasBus && <Outlets icon={Bus} title="Buses" items={BUSES} />}
+          <div className="flex flex-col gap-3 rounded-token-xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+            <div>
+              <h2 id="book-h" className="text-[18px] font-bold text-ink-900">Flights and buses on this route</h2>
+              <p className="mt-0.5 text-[13px] text-muted">You book with the airline or bus company. NepalBuddy takes no payment.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {hasFlight && <Link to="/getting-around#airlines" className="btn-outline"><Plane size={16} /> Airlines</Link>}
+              {hasBus && <Link to="/getting-around#buses" className="btn-outline"><Bus size={16} /> Bus tickets</Link>}
+              <Link to="/getting-around" className="btn-ghost">Compare times</Link>
+            </div>
           </div>
-          <p className="mt-3 text-[12px] text-faint">
-            Airlines from the{' '}
-            <a href={TRANSPORT_SOURCE.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
-              {TRANSPORT_SOURCE.label}
-            </a>{' '}
-            list, checked {TRANSPORT_CHECKED}. Fares and schedules live on each operator’s site.
-          </p>
         </section>
       )}
 
@@ -372,26 +369,4 @@ function Fact({ icon: Icon, label, text }: { icon: typeof Plane; label: string; 
   )
 }
 
-function Outlets({ icon: Icon, title, items }: { icon: typeof Plane; title: string; items: { name: string; url: string; note: string }[] }) {
-  return (
-    <div className="rounded-token-xl border border-line bg-surface p-4">
-      <p className="flex items-center gap-2 text-[15px] font-bold text-ink-900">
-        <Icon size={17} className="text-brand-600" aria-hidden /> {title}
-      </p>
-      <ul className="mt-2 divide-y divide-line">
-        {items.map((o) => (
-          <li key={o.name}>
-            <a href={o.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 py-2.5 hover:text-brand-700">
-              <span>
-                <span className="block text-[14px] font-semibold">{o.name}</span>
-                <span className="block text-[12px] text-faint">{o.note}</span>
-              </span>
-              <ExternalLink size={15} className="shrink-0 text-faint" aria-hidden />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
 

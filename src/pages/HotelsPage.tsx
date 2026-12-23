@@ -20,9 +20,27 @@ const CATEGORIES: ('All' | StayCategory)[] = [
   'Lodges & camps',
 ]
 
+/* Where you sleep follows where you go: stays grouped by the area of the trip. */
+const AREAS = [
+  { id: 'kathmandu', label: 'Kathmandu Valley', match: /kathmandu|lalitpur|bhaktapur|nagarkot|dhulikhel|thamel/i },
+  { id: 'pokhara', label: 'Pokhara & Annapurna', match: /pokhara|bandipur|jomsom|mustang|manang/i },
+  { id: 'jungle', label: 'Jungle & Terai', match: /chitwan|bardiya|kanchanpur|kailali|sunsari/i },
+  { id: 'south', label: 'Lumbini & Janakpur', match: /lumbini|janakpur/i },
+  { id: 'hills', label: 'Far east & west hills', match: /ilam|mugu|rara/i },
+] as const
+type AreaId = (typeof AREAS)[number]['id']
+const areaOf = (location: string): AreaId | undefined => AREAS.find((a) => a.match.test(location))?.id
+
 export default function HotelsPage() {
   const [params, setParams] = useSearchParams()
   const [category, setCategory] = useState<'All' | StayCategory>('All')
+  const area = (params.get('area') as AreaId | null) ?? null
+  const setArea = (a: AreaId | null) => {
+    const next = new URLSearchParams(params)
+    if (a) next.set('area', a)
+    else next.delete('area')
+    setParams(next, { replace: true })
+  }
   const [query, setQuery] = useState(params.get('q') ?? '')
   useEffect(() => setQuery(params.get('q') ?? ''), [params])
   const writeQuery = (v: string) => {
@@ -37,10 +55,11 @@ export default function HotelsPage() {
     const q = query.trim().toLowerCase()
     return hotels.filter((h) => {
       if (category !== 'All' && h.category !== category) return false
+      if (area && areaOf(h.location) !== area) return false
       if (q && !`${h.name} ${h.location} ${h.category} ${h.description}`.toLowerCase().includes(q)) return false
       return true
     })
-  }, [category, query])
+  }, [category, query, area])
 
   useHashHighlight([list.length])
 
@@ -77,6 +96,27 @@ export default function HotelsPage() {
           )}
         </div>
 
+        <div role="group" aria-label="Area" className="mb-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap">
+          <button
+            type="button"
+            aria-pressed={!area}
+            onClick={() => setArea(null)}
+            className={cn('shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition sm:px-4 sm:text-sm', !area ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25')}
+          >
+            Everywhere
+          </button>
+          {AREAS.map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              aria-pressed={area === a.id}
+              onClick={() => setArea(area === a.id ? null : a.id)}
+              className={cn('shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition sm:px-4 sm:text-sm', area === a.id ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25')}
+            >
+              {a.label} <span className="font-normal opacity-70">{hotels.filter((h) => areaOf(h.location) === a.id).length}</span>
+            </button>
+          ))}
+        </div>
         <div role="group" aria-label="Stay category" className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
@@ -112,10 +152,11 @@ export default function HotelsPage() {
                   Clear search
                 </button>
               )}
-              {category !== 'All' && (
+              {(category !== 'All' || area) && (
                 <button
                   onClick={() => {
                     setCategory('All')
+                    setArea(null)
                     writeQuery('')
                   }}
                   className="rounded-full bg-ink-900 px-4 py-2 text-[13px] font-bold text-white hover:bg-brand-600"

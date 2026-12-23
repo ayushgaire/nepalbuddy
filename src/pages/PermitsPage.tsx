@@ -20,12 +20,6 @@ const EMERGENCY = [
   { label: 'Nepal Tourism Board', number: '+977 1 4256909' },
 ]
 
-const SEASONS = [
-  { season: 'Spring · Mar–May', note: 'Rhododendron bloom, warm days, clear mountains. Peak trekking season.', tone: 'bg-emerald-50 text-emerald-700' },
-  { season: 'Monsoon · Jun–Aug', note: 'Rain and leeches in the hills — but ideal for rain-shadow Mustang & Dolpo.', tone: 'bg-sky-50 text-sky-700' },
-  { season: 'Autumn · Sep–Nov', note: 'The clearest skies and most stable trails. The busiest, best season.', tone: 'bg-amber-50 text-amber-700' },
-  { season: 'Winter · Dec–Feb', note: 'Cold and snowy high up; great for lower treks, valleys and wildlife.', tone: 'bg-indigo-50 text-indigo-700' },
-]
 
 const AMS = [
   { stage: 'AMS (mild)', signs: 'Headache, nausea, fatigue, poor sleep.', action: 'Stop ascending, rest, hydrate. Do not go higher until it clears.' },
@@ -85,17 +79,15 @@ export default function PermitsPage() {
         </Reveal>
       </section>
 
-      {/* Best seasons */}
-      <section className="container-px py-10" id="seasons">
-        <h2 className="font-display text-2xl font-bold text-ink-900">Best seasons</h2>
-        <Reveal className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SEASONS.map((s) => (
-            <div key={s.season} className="rounded-2xl border border-ink-900/[0.06] bg-white p-5">
-              <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${s.tone}`}>{s.season}</span>
-              <p className="mt-3 text-sm leading-relaxed text-ink-600">{s.note}</p>
-            </div>
-          ))}
-        </Reveal>
+      {/* Seasons live on /when-to-go now; keep the anchor for old links. */}
+      <section className="container-px py-6" id="seasons">
+        <Link to="/when-to-go" className="flex items-center justify-between gap-3 rounded-2xl border border-ink-900/[0.06] bg-white p-5 transition hover:border-brand-300">
+          <span>
+            <span className="block font-display text-xl font-bold text-ink-900">Best seasons</span>
+            <span className="block text-sm text-ink-500">Pick a month to see what&apos;s good</span>
+          </span>
+          <span className="text-sm font-bold text-brand-600">When to go</span>
+        </Link>
       </section>
 
       {/* Altitude */}

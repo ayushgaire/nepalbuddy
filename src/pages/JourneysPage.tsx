@@ -121,7 +121,7 @@ export default function JourneysPage() {
           <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
             {shown.map((j, i) => (
               <li key={j.trip.id}>
-                <JourneyCard journey={j} eager={i < 4} />
+                <JourneyCard journey={j} eager={i < 4} month={pickedMonth ?? undefined} />
               </li>
             ))}
           </ul>

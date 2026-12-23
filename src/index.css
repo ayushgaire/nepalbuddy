@@ -339,54 +339,6 @@
   }
 }
 
-/* ── Altitude slice 3D scene (components/home/AltitudeSlice.tsx) ── */
-@layer components {
-  /* Altitude slice: layered SVG ridges stacked in depth, tilted by the pointer. */
-  .slice-stage {
-    perspective: 1200px;
-    --rx: 16deg;
-    --ry: -10deg;
-  }
-  .slice-scene {
-    transform-style: preserve-3d;
-    transform: rotateX(var(--rx)) rotateY(var(--ry));
-    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .slice-range {
-    -webkit-appearance: none;
-    appearance: none;
-    height: 6px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #8db35a, #3f7062 40%, #dfe8f3);
-    cursor: pointer;
-  }
-  .slice-range::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 26px;
-    height: 26px;
-    border-radius: 999px;
-    background: #d8bc82;
-    border: 3px solid #0e0f12;
-    box-shadow: 0 0 0 2px #d8bc82;
-  }
-  .slice-range::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
-    border-radius: 999px;
-    background: #d8bc82;
-    border: 3px solid #0e0f12;
-  }
-  .slice-range:focus-visible {
-    outline: 3px solid #d8bc82;
-    outline-offset: 4px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .slice-scene {
-      transition: none;
-    }
-  }
-}
-
 /* Print a journey as a clean day-by-day sheet: no menus, maps or buttons. */
 @media print {
   .no-print,
