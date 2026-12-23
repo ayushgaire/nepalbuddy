@@ -1,3 +1,4 @@
+import Seo from '@/components/Seo'
 import { Link } from 'react-router-dom'
 import { Heart, Route, Trash2 } from 'lucide-react'
 import { useWishlist } from '@/context/WishlistContext'
@@ -12,6 +13,7 @@ export default function SavedPage() {
 
   return (
     <div className="pt-16">
+      <Seo title="Saved places" noindex />
       <div className="border-b border-ink-900/[0.07] bg-white">
         <div className="container-px flex flex-wrap items-end justify-between gap-4 py-10">
           <div>

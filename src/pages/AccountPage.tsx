@@ -1,3 +1,4 @@
+import Seo from '@/components/Seo'
 import BookingRequests from '@/components/listings/BookingRequests'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
@@ -99,6 +100,7 @@ export default function AccountPage() {
 
   return (
     <div className="container-px mx-auto max-w-2xl break-words pb-8 pt-24 sm:pb-16 sm:pt-28">
+      <Seo title="Your account" noindex />
       <div className="flex items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="font-display text-2xl font-bold text-ink-900 sm:text-3xl">Your account</h1>
