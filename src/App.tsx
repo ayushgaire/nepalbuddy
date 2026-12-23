@@ -29,6 +29,10 @@ const AccountPage = lazy(() => import('@/pages/AccountPage'))
 const AdminPage = lazy(() => import('@/pages/admin/AdminPage'))
 const BusinessPage = lazy(() => import('@/pages/business/BusinessPage'))
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'))
+const AboutPage = lazy(() => import('@/pages/AboutPage'))
+const TermsPage = lazy(() => import('@/pages/TermsPage'))
+const AccessibilityPage = lazy(() => import('@/pages/AccessibilityPage'))
+const DataSourcesPage = lazy(() => import('@/pages/DataSourcesPage'))
 const LoginPage = lazy(() => import('@/pages/auth/LoginPage'))
 const RegisterPage = lazy(() => import('@/pages/auth/RegisterPage'))
 const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'))
@@ -78,6 +82,10 @@ export default function App() {
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="/conditions" element={<ConditionsPage />} />
                 <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                <Route path="/accessibility" element={<AccessibilityPage />} />
+                <Route path="/data-sources" element={<DataSourcesPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
               {HeroLab && <Route path="/dev/heroes" element={<HeroLab />} />}

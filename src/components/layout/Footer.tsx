@@ -3,37 +3,50 @@ import { Mail, Mountain } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { localImage } from '@/lib/images'
 
+/* Four-column footer IA. Every link resolves to a real route — sections whose
+   dedicated pages arrive in a later phase point at the nearest existing page
+   (e.g. Transportation → /arrival, Travel essentials → /permits). */
 const COLS = [
   {
     title: 'Explore',
     links: [
-      { label: 'All destinations', to: '/explore' },
-      { label: 'Popular treks', to: '/explore?cat=Treks' },
-      { label: 'Day hikes', to: '/explore?cat=Day%20Hikes' },
-      { label: 'Temples', to: '/explore?cat=Religious%20Sites' },
-      { label: 'Wildlife & safari', to: '/explore?cat=Wildlife%20%26%20Safari' },
+      { label: 'Destinations', to: '/explore' },
+      { label: 'Experiences', to: '/activities' },
+      { label: 'Accommodation', to: '/hotels' },
+      { label: 'Explore map', to: '/explore?view=map' },
+      { label: 'Ask Nepal', to: '/' },
     ],
   },
   {
     title: 'Plan',
     links: [
-      { label: 'Trip planner', to: '/plan' },
+      { label: 'Find your trip', to: '/plan' },
       { label: 'Trip readiness', to: '/readiness' },
       { label: 'Trek agencies', to: '/agencies' },
-      { label: 'Hotels', to: '/hotels' },
-      { label: 'Activities', to: '/activities' },
-      { label: 'Saved destinations', to: '/saved' },
+      { label: 'Transportation', to: '/arrival' },
+      { label: 'Travel essentials', to: '/permits' },
+      { label: 'What things cost', to: '/prices' },
+      { label: 'Travel safety', to: '/permits#safety' },
     ],
   },
   {
-    title: 'Traveller info',
+    title: 'NepalBuddy',
     links: [
-      { label: 'First day in Nepal', to: '/arrival' },
-      { label: 'What things cost', to: '/prices' },
-      { label: 'Permits & costs', to: '/permits' },
-      { label: 'Safety center', to: '/permits#safety' },
-      { label: 'Best seasons', to: '/permits#seasons' },
-      { label: 'Emergency contacts', to: '/permits#emergency' },
+      { label: 'About us', to: '/about' },
+      { label: 'Our mission', to: '/about#mission' },
+      { label: 'Responsible tourism', to: '/about#responsible' },
+      { label: 'Contact', to: '/about#contact' },
+      { label: 'List your business', to: '/about#list-business' },
+      { label: 'Report incorrect info', to: '/about#report' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy policy', to: '/privacy' },
+      { label: 'Terms of use', to: '/terms' },
+      { label: 'Data & sources', to: '/data-sources' },
+      { label: 'Accessibility', to: '/accessibility' },
     ],
   },
 ]
@@ -58,15 +71,15 @@ export default function Footer() {
       </div>
 
       {/* ── links ── */}
-      <div className="relative z-10 container-px grid grid-cols-2 gap-x-4 gap-y-7 py-8 sm:grid-cols-3 sm:py-12 lg:grid-cols-6">
+      <div className="relative z-10 container-px grid grid-cols-2 gap-x-4 gap-y-7 py-8 sm:grid-cols-3 sm:py-12 lg:grid-cols-7">
         {/* friendly trek buddy, standing at the far-right edge of the footer */}
-        <div className="pointer-events-none absolute bottom-0 right-0 z-0 w-1/3 select-none sm:hidden lg:block lg:w-1/6">
+        <div className="pointer-events-none absolute bottom-0 right-0 z-0 w-1/3 select-none sm:hidden lg:block lg:w-[12%]">
           <div className="relative">
             <img
               src="/images/mascot.png"
               alt=""
               loading="lazy"
-              className="relative z-10 h-44 w-full object-contain object-bottom opacity-95 lg:h-60"
+              className="relative z-10 h-44 w-full object-contain object-bottom opacity-95 lg:h-56"
             />
             {/* contact shadow so the feet read as grounded */}
             <span className="absolute inset-x-0 bottom-0 z-0 mx-auto h-3.5 w-24 rounded-[50%] bg-black/45 blur-md" />
@@ -85,8 +98,8 @@ export default function Footer() {
             />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-200">
-            Your Nepal trip, guided from landing to leaving. Route intel, permits, budgets and safety,
-            all in one place.
+            Your Nepal trip, guided from landing to leaving. An independent travel guide — not a
+            booking platform, no commissions, no paid rankings.
           </p>
           <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-ink-300">
             <Mountain size={13} className="text-brand-400" /> Made with care for the Himalaya
@@ -115,12 +128,7 @@ export default function Footer() {
       {/* ── bottom bar ── */}
       <div className="relative z-10 border-t border-white/10 bg-ink-950/40 backdrop-blur-sm">
         <div className="container-px flex flex-col items-center justify-between gap-3 pb-24 pt-6 text-center text-xs leading-relaxed text-ink-300 sm:flex-row sm:text-left lg:pb-6">
-          <p className="shrink-0">
-            © {new Date().getFullYear()} NepalBuddy ·{' '}
-            <Link to="/privacy" className="underline underline-offset-2 transition hover:text-white">
-              Privacy &amp; terms
-            </Link>
-          </p>
+          <p className="shrink-0">© {new Date().getFullYear()} NepalBuddy · Independent travel guide for Nepal</p>
           <p className="sm:text-right">
             Please check the latest ticket, permit and entry-fee details before you travel.
           </p>
