@@ -107,6 +107,8 @@ export interface Hotel extends BookingInfo {
   category: StayCategory
   description: string
   image: string
+  /** True when `image` is a representative photo of the area, not the property itself. */
+  imageIsArea?: boolean
 }
 
 export interface Activity extends BookingInfo {
