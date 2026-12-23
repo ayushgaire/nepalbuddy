@@ -39,6 +39,7 @@ function a(act: Omit<Activity, 'image'> & { image?: string }): Activity {
 export const activities: Activity[] = [
   a({
     slug: 'sunrise-paragliding',
+    tags: ['air', 'adventure'],
     name: 'Tandem paragliding',
     operator: 'Sunrise Paragliding',
     location: 'Pokhara',
@@ -51,6 +52,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'highground-adventures',
+    tags: ['adventure', 'family'],
     name: 'Zipline & ATV rides',
     operator: 'HighGround Adventures',
     location: 'Pokhara',
@@ -63,6 +65,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'the-last-resort',
+    tags: ['adventure'],
     name: 'Bungy, canyon swing & canyoning',
     operator: 'The Last Resort',
     location: 'Bhote Koshi, Sindhupalchok',
@@ -75,6 +78,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'the-cliff-nepal',
+    tags: ['adventure'],
     name: 'Bungy, swing & sky cycle',
     operator: 'The Cliff Nepal',
     location: 'Kushma, Parbat',
@@ -87,6 +91,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'grg-adventure-kayaking',
+    tags: ['water', 'adventure'],
     name: 'Whitewater rafting & kayaking',
     operator: "GRG's Adventure Kayaking",
     location: 'Trishuli & other rivers',
@@ -99,6 +104,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'buddha-air-everest-experience',
+    tags: ['air'],
     name: 'Everest scenic flight',
     operator: 'Buddha Air',
     location: 'Kathmandu departure',
@@ -111,6 +117,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'himalayan-single-track',
+    tags: ['adventure'],
     name: 'Guided mountain biking',
     operator: 'Himalayan Single Track',
     location: 'Kathmandu Valley & beyond',
@@ -123,6 +130,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'socialtours-cook-like-a-local',
+    tags: ['food', 'culture'],
     name: 'Nepali cooking & market visit',
     operator: 'socialtours',
     location: 'Kathmandu Valley',
@@ -134,6 +142,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'community-homestay-panauti',
+    tags: ['culture', 'food'],
     name: 'Newar homestay & village experiences',
     operator: 'Community Homestay Network',
     location: 'Panauti, Kavre',
@@ -146,6 +155,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'tiger-tops',
+    tags: ['wildlife'],
     name: 'Jeep safari',
     operator: 'Tiger Tops',
     location: 'Chitwan & Bardiya',
@@ -165,6 +175,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'koshi-tappu-wildlife-camp',
+    tags: ['wildlife'],
     name: 'Wetland birding',
     operator: 'Koshi Tappu Wildlife Camp',
     location: 'Koshi Tappu, eastern Terai',
@@ -179,6 +190,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'lumbini-development-trust',
+    tags: ['culture'],
     name: 'Maya Devi Temple & Sacred Garden',
     operator: 'Lumbini Development Trust',
     location: 'Lumbini',
@@ -191,6 +203,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'manakamana-cable-car',
+    tags: ['culture', 'family'],
     name: 'Cable car & pilgrimage',
     operator: 'Manakamana Cable Car',
     location: 'Kurintar to Manakamana',
@@ -202,6 +215,7 @@ export const activities: Activity[] = [
   }),
   a({
     slug: 'yeti-travels',
+    tags: ['culture'],
     name: 'Private heritage & multi-city tours',
     operator: 'Yeti Travels',
     location: 'Nepal-wide',
@@ -216,4 +230,20 @@ export const activities: Activity[] = [
       { label: 'Award record', url: 'https://www.worldtravelawards.com/award-nepals-leading-tour-operator-2025' },
     ],
   }),
+  // ── Added 23 December 2026: more kinds and areas. Each checked on the operator's own site that day. ──
+  a({ slug: 'upper-seti-half-day-rafting', name: 'Half-day rafting, Upper Seti', operator: 'Paddle Nepal', location: 'Pokhara', description: 'Short class III to IV whitewater run close to Lakeside.', tags: ['water', 'adventure'], bookingUrl: 'https://www.paddlenepal.com/half-day-river-rafting/', bookingKind: 'book', phones: [{ value: '+977 61 455730' }], whatsapp: '+977 9840603592', email: 'info@paddlenepal.com', officialUrl: 'https://www.paddlenepal.com/' }),
+  a({ slug: 'lower-seti-family-rafting', name: 'Two-day family rafting, Lower Seti', operator: 'Paddle Nepal', location: 'Damauli to Gai Ghat', description: 'Gentle class II to III river with a night camping on the bank.', tags: ['water', 'family'], bookingUrl: 'https://www.paddlenepal.com/lower-seti-river-2-days/', bookingKind: 'book', phones: [{ value: '+977 61 455730' }], whatsapp: '+977 9840603592', email: 'info@paddlenepal.com', officialUrl: 'https://www.paddlenepal.com/' }),
+  a({ slug: 'sun-koshi-rafting-expedition', name: 'Nine-day Sun Koshi expedition', operator: 'Paddle Nepal', location: 'Dolalghat to Chatara', description: 'Class III+ to IV river journey with seven nights camping.', tags: ['water', 'adventure'], bookingUrl: 'https://www.paddlenepal.com/rafting-sun-koshi-river-rafting-9-days/', bookingKind: 'book', phones: [{ value: '+977 61 455730' }], whatsapp: '+977 9840603592', email: 'info@paddlenepal.com', officialUrl: 'https://www.paddlenepal.com/' }),
+  a({ slug: 'jalbire-canyoning', name: 'Canyoning, Jalbire waterfall', operator: 'Buddha Holidays', location: 'Chandi Bhajan, between Mugling and Narayanghat', description: 'A day canyoning down the 100 m Jalbire waterfall.', tags: ['adventure', 'water'], bookingUrl: 'https://holidays.buddhaair.com/package/jalbire-canyoning', bookingKind: 'request', phones: [{ value: '+977 9851333400' }, { value: '+977 1 5970900' }], officialUrl: 'https://holidays.buddhaair.com/' }),
+  a({ slug: 'everest-base-camp-helicopter-tour', name: 'Everest helicopter tour', operator: 'Air Dynasty Heli', location: 'Kathmandu departure', description: 'Morning flight from Kathmandu via Lukla toward Everest Base Camp and Kala Patthar.', tags: ['air'], bookingUrl: 'https://airdynastyheli.com/package/everest-base-camp-helicopter-tour/booking', bookingKind: 'book', phones: [{ value: '+977 9801089843' }], whatsapp: '+977 9801089842', email: 'booking@airdynastyheli.com', officialUrl: 'https://airdynastyheli.com/' }),
+  a({ slug: 'chandragiri-cable-car', name: 'Chandragiri cable car', operator: 'Chandragiri Hills', location: 'Chandragiri, Kathmandu', description: 'About ten minutes over pine forest to a hilltop with valley and Himalaya views.', tags: ['family', 'air'], bookingUrl: 'https://www.chandragirihills.com/cable-car-ride/', bookingKind: 'book', phones: [{ value: '+977 980 2069900' }, { value: '+977 1 5970796' }], email: 'sales@chandragirihills.com', officialUrl: 'https://www.chandragirihills.com/' }),
+  a({ slug: 'barahi-chitwan-jungle-walk', name: 'Jungle walk and Rapti boat safari', operator: 'Barahi Jungle Lodge', location: 'Meghauli, Chitwan', description: 'Naturalist-led jungle walks, jeep safaris, river trips and Tharu village walks.', tags: ['wildlife', 'culture'], bookingUrl: 'https://barahi.com/properties/barahi-jungle-lodge/activities-barahi-jungle-lodge/', bookingKind: 'request', phones: [{ value: '+977 9851355826' }, { value: '+977 1 4511113' }], email: 'reservation@barahi.com', officialUrl: 'https://barahi.com/properties/barahi-jungle-lodge/' }),
+  a({ slug: 'chitwan-national-park-entry', name: 'Chitwan National Park entry', operator: 'Chitwan National Park Office', location: 'Kasara, Chitwan', description: 'Official park tickets online; the HQ, museum and gharial centre are at Kasara.', tags: ['wildlife', 'family'], bookingUrl: 'https://chitwannationalpark.gov.np/pages/online-ticket-booking-at-chitwan-national-park/', bookingKind: 'book', phones: [{ value: '+977 9855092260' }, { value: '+977 56 411024' }], email: 'info@chitwannationalpark.gov.np', officialUrl: 'https://chitwannationalpark.gov.np/' }),
+  a({ slug: 'pashupatinath-evening-aarti', name: 'Evening aarti at Pashupatinath', operator: 'Pashupati Area Development Trust', location: 'Gaushala, Kathmandu', description: 'Watch the evening aarti from the Bagmati ghats; the inner temple is for Hindus only.', tags: ['culture'], bookingUrl: 'https://www.pashupati.org.np/contact/', bookingKind: 'request', phones: [{ value: '+977 1 4571828' }], officialUrl: 'https://www.pashupati.org.np/' }),
+  a({ slug: 'kathmandu-rickshaw-night-tour', name: 'Rickshaw ride through old Kathmandu', operator: 'Intrepid Day Trips', location: 'Thamel, Kathmandu', description: 'Guided evening ride via Asan bazaar and a hidden stupa to Durbar Square.', tags: ['culture', 'food'], bookingUrl: 'https://www.intrepiddaytrips.com/en/kathmandu/rickshaw-night-explorer', bookingKind: 'request', phones: [{ value: '+977 980 1880136' }], officialUrl: 'https://www.intrepiddaytrips.com/en/kathmandu' }),
+  a({ slug: 'patan-museum', name: 'Patan Museum', operator: 'Patan Museum', location: 'Patan Durbar Square, Lalitpur', description: 'Museum in the old royal palace courtyard on Patan Durbar Square.', tags: ['culture', 'family'], bookingUrl: 'https://patanmuseum.gov.np/contact-us/', bookingKind: 'request', officialUrl: 'https://patanmuseum.gov.np' }),
+  a({ slug: 'garden-of-dreams', name: 'Garden of Dreams', operator: 'Garden of Dreams', location: 'Thamel, Kathmandu', description: 'Restored historic garden across from the former Royal Palace.', tags: ['culture', 'family'], bookingUrl: 'https://gardenofdreams.org.np/contact/', bookingKind: 'request', phones: [{ value: '+977 1 4525340' }], email: 'info@gardenofdreams.org.np', officialUrl: 'https://gardenofdreams.org.np/' }),
+  a({ slug: 'kopan-buddhist-meditation-course', name: 'Meditation course at Kopan', operator: 'Kopan Monastery', location: 'Kathmandu Valley', description: 'Residential introductory courses on Buddhist meditation, with daily talks.', tags: ['wellness', 'culture'], bookingUrl: 'https://kopanmonastery.org/course-accommodation-form', bookingKind: 'book', phones: [{ value: '+977 1 4821268' }], officialUrl: 'https://kopanmonastery.org/' }),
+  a({ slug: 'vipassana-dhamma-shringa', name: 'Ten-day Vipassana, Kathmandu', operator: 'Dhamma Shringa', location: 'Budhanilkantha, Kathmandu', description: 'Silent ten-day meditation courses about 12 km north of Kathmandu.', tags: ['wellness'], bookingUrl: 'https://dhamma.org/en/schedules/schshringa', bookingKind: 'book', phones: [{ value: '+977 1 5350581' }], officialUrl: 'https://dhamma.org/en/schedules/schshringa' }),
+  a({ slug: 'vipassana-dhamma-pokhara', name: 'Ten-day Vipassana, Pokhara', operator: 'Dhamma Pokhara', location: 'Lekhnath, Pokhara', description: 'Silent ten-day meditation courses at a centre in east Pokhara.', tags: ['wellness'], bookingUrl: 'https://dhamma.org/en/schedules/schpokhara', bookingKind: 'book', phones: [{ value: '+977 9846232383' }], email: 'info@pokhara.dhamma.org', officialUrl: 'https://pokhara.vridhamma.org/node/17' }),
 ]
