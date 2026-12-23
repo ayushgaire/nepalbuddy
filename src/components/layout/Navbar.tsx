@@ -193,8 +193,8 @@ export default function Navbar() {
             <Search size={18} />
           </Link>
           <Link
-            to="/saved"
-            aria-label="Saved destinations"
+            to="/plan#saved"
+            aria-label="Saved places, in My trip"
             className={cn(
               'relative grid h-9 w-9 place-items-center rounded-full transition',
               focusRing,
