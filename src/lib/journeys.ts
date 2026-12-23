@@ -203,7 +203,8 @@ const STOPWORDS = new Set([
   'lakeside', 'trek', 'trekking', 'circuit', 'hill', 'hills', 'peak', 'durbar', 'square',
   'temple', 'mountain', 'view', 'river', 'east', 'west', 'eastern', 'western', 'central',
   'climb', 'stupa', 'koshi', 'gandaki', 'bagmati', 'lumbini', 'karnali', 'madhesh',
-  'sudurpashchim', 'foothills', 'rim',
+  'sudurpashchim', 'foothills', 'rim', 'wildlife', 'reserve', 'museum', 'cultural', 'dham',
+  'corridor', 'community', 'resort', 'terai',
 ])
 
 const SPELLING: Record<string, string> = { bardia: 'bardiya', janakpur: 'janakpurdham' }
@@ -218,6 +219,26 @@ function tokens(text: string): string[] {
     .map((w) => SPELLING[w] ?? w)
 }
 
+/* A listing "names" a word only as a whole word: "dham" must not match
+   "Janakpurdham", nor "patan" match a Pokhara street called Shanti Patan
+   when the route never goes to Pokhara (see TOWNS below). */
+const wordIn = (text: string, w: string) => new RegExp(`(^|[^a-z])${w}([^a-z]|$)`).test(text)
+
+/* Main tourist towns a listing's location can name (towns, not districts). A listing whose location names one
+   of these that the route or place does not, sits somewhere else. */
+const TOWNS = [
+  'kathmandu', 'pokhara', 'chitwan', 'bhaktapur', 'lalitpur', 'janakpurdham', 'bardiya',
+  'ilam', 'mustang', 'dhulikhel', 'nagarkot', 'bandipur', 'sauraha', 'jomsom',
+]
+
+function names(loc: string, words: Set<string>): boolean {
+  const l = loc.toLowerCase()
+  if (!Array.from(words).some((w) => wordIn(l, w))) return false
+  const elsewhere = TOWNS.filter((t) => wordIn(l, t) && !words.has(t))
+  const here = TOWNS.filter((t) => wordIn(l, t) && words.has(t))
+  return !(elsewhere.length && !here.length)
+}
+
 /**
  * Stays from the vetted hotels list whose location names a place on this route
  * (a night's base, a stop or the route's region). Text match only — hotels have
@@ -229,10 +250,7 @@ export function staysFor(j: Journey, limit = 4): Hotel[] {
   for (const s of j.stops) tokens(s.dest.shortName ?? s.dest.name).forEach((w) => words.add(w))
   tokens(j.trip.region).forEach((w) => words.add(w))
   if (!words.size) return []
-  const hit = hotels.filter((h) => {
-    const loc = h.location.toLowerCase()
-    return Array.from(words).some((w) => loc.includes(w))
-  })
+  const hit = hotels.filter((h) => names(h.location, words))
   return hit.slice(0, limit)
 }
 
@@ -248,10 +266,11 @@ export function listingsNear(dest: Destination, limit = 4): { stays: Hotel[]; th
   const area = new Set(tokens(dest.region))
   if (!own.size && !area.size) return { stays: [], things: [] }
   // Listings that name the place itself come before ones that only share its area.
+  const both = new Set([...own, ...area])
   const score = (loc: string) => {
+    if (!names(loc, both)) return 0
     const l = loc.toLowerCase()
-    if (Array.from(own).some((w) => l.includes(w))) return 2
-    return Array.from(area).some((w) => l.includes(w)) ? 1 : 0
+    return Array.from(own).some((w) => wordIn(l, w)) ? 2 : 1
   }
   const pick = <T extends { location: string }>(list: T[]) =>
     list
