@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUp, FileCheck2, Heart, List, Map as MapIcon, Plus, Route, X } from 'lucide-react'
 import Seo from '@/components/Seo'
+import { smallPhoto } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
 import { destinations, getDestination } from '@/data/destinations'
@@ -109,10 +110,10 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
 
   return (
     <div className="container-px pb-12 pt-24 sm:pt-28">
-      <Seo title={starter?.title ?? 'Build your Nepal trip'} />
+      <Seo title={starter?.title ?? 'My trip'} noindex />
       <header className="border-b border-line pb-5 sm:pb-7">
         <p className="text-sm font-semibold text-brand-700">Trip planner</p>
-        <h1 className="mt-1 max-w-4xl font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">{starter?.title ?? 'Build your Nepal trip'}</h1>
+        <h1 className="mt-1 max-w-4xl font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">{starter?.title ?? 'My trip'}</h1>
         <p className="mt-2 text-sm text-muted">
           {draft.days.length} {draft.days.length === 1 ? 'day' : 'days'} · {items.length} {items.length === 1 ? 'stop' : 'stops'}
         </p>
@@ -121,17 +122,12 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
             <MapIcon size={15} aria-hidden /> See this journey on the map
           </Link>
         )}
-        {/* Everything that is yours sits behind this one door: the places you
-            hearted, your saved trips and the checklist for before you fly. */}
+        {/* One door for everything that is yours: this page holds the plan, the
+            places you hearted (below) and, when signed in, your saved trips. */}
         <div className="mt-3 flex flex-wrap gap-2 print:hidden">
-          <Link to="/saved" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
+          <a href="#saved" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
             <Heart size={14} aria-hidden /> Saved places{saved.length > 0 && ` (${saved.length})`}
-          </Link>
-          {user && (
-            <Link to="/trips" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
-              <Route size={14} aria-hidden /> All my trips
-            </Link>
-          )}
+          </a>
           <Link to="/readiness" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
             <FileCheck2 size={14} aria-hidden /> Before you fly
           </Link>
@@ -139,6 +135,11 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
         {user && <SavedTripsStrip />}
         {!storageAvailable && <p role="status" className="mt-2 text-sm text-muted">Browser storage is unavailable. This draft may be lost on refresh.</p>}
       </header>
+
+      <SavedPlaces
+        days={draft.days}
+        onAdd={(slug) => setDraft((current) => appendStop(current, slug))}
+      />
 
       {starter && (starter.summary || starter.bestSeason || starter.costNote || starter.arrangeYourself?.length) && (
         <section aria-label="About this route" className="mt-5 rounded-token-xl border border-line bg-paper p-4 sm:p-5">
@@ -344,5 +345,50 @@ function SavedTripsStrip() {
       ))}
       {trips.length > 4 && <Link to="/trips" className="text-[13px] font-bold text-brand-600">All {trips.length}</Link>}
     </div>
+  )
+}
+
+/* Places hearted anywhere on the site, kept here so "My trip" is the one place
+   for everything you keep. Storage is unchanged: still the same saved list. */
+function SavedPlaces({ days, onAdd }: { days: string[][]; onAdd: (slug: string) => void }) {
+  const { saved, toggle } = useWishlist()
+  const places = saved.map(getDestination).filter((d): d is Destination => !!d)
+  return (
+    <section id="saved" aria-labelledby="saved-h" className="mt-5 scroll-mt-24 rounded-token-xl border border-line bg-surface p-4 sm:p-5 print:hidden">
+      <h2 id="saved-h" className="flex items-center gap-2 font-display text-xl font-bold">
+        <Heart size={18} className="text-brand-600" aria-hidden /> Saved places
+        <span className="text-sm font-semibold text-muted">{places.length}</span>
+      </h2>
+      {places.length === 0 ? (
+        <p className="mt-2 text-sm text-muted">
+          Tap the heart on any place to keep it here.{' '}
+          <Link to="/explore" className="font-semibold text-brand-700 underline">Browse places</Link>
+        </p>
+      ) : (
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {places.map((d) => {
+            const inPlan = days.some((day) => day.includes(d.slug))
+            return (
+              <li key={d.slug} className="flex min-w-0 items-center gap-3 rounded-xl border border-line bg-paper p-2">
+                <img src={smallPhoto(d.slug, 160, 120)} alt="" loading="lazy" className="h-11 w-14 shrink-0 rounded-md object-cover" />
+                <Link to={`/destinations/${d.slug}`} className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink-900 hover:text-brand-700">
+                  {d.shortName ?? d.name}
+                </Link>
+                {inPlan ? (
+                  <span className="shrink-0 text-[12px] font-semibold text-muted">In your plan</span>
+                ) : (
+                  <button type="button" onClick={() => onAdd(d.slug)} className="btn-outline shrink-0 px-3 py-1.5 text-[12px]">
+                    <Plus size={13} aria-hidden /> Add
+                  </button>
+                )}
+                <button type="button" onClick={() => toggle(d.slug)} aria-label={`Remove ${d.shortName ?? d.name} from saved places`} className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-ink-900/5">
+                  <X size={15} aria-hidden />
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </section>
   )
 }

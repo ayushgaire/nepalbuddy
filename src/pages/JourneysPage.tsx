@@ -28,19 +28,21 @@ export default function JourneysPage() {
   const pickedMonth: number | null =
     monthParam >= 1 && monthParam <= 12 ? monthParam - 1 : params.get('now') === '1' ? thisMonth : null
 
+  const alt = (params.get('alt') as AltBand | null) ?? null
   const shown = useMemo(
     () =>
       journeys.filter(
         (j) =>
           (!theme || j.theme === theme) &&
           (!length || j.length === length) &&
-          (pickedMonth == null || seasonFit(j, pickedMonth) === 'good'),
+          (pickedMonth == null || seasonFit(j, pickedMonth) === 'good') &&
+          (!alt || altitudeOf(j) === alt),
       ),
-    [theme, length, pickedMonth],
+    [theme, length, pickedMonth, alt],
   )
   const page = usePaged(shown, 12, params.toString())
 
-  const set = (key: 'theme' | 'days' | 'month', value: string | null) => {
+  const set = (key: 'theme' | 'days' | 'month' | 'alt', value: string | null) => {
     const next = new URLSearchParams(params)
     next.delete('now')
     if (value) next.set(key, value)
@@ -95,6 +97,19 @@ export default function JourneysPage() {
               </select>
             </label>
           </FilterRow>
+          <FilterRow label="Highest point" ariaLabel="Highest point">
+            <Chip active={!alt} onClick={() => set('alt', null)}>Any</Chip>
+            {ALT_BANDS.map((b) => (
+              <Chip key={b.id} active={alt === b.id} onClick={() => set('alt', alt === b.id ? null : b.id)}>
+                {b.label}
+              </Chip>
+            ))}
+          </FilterRow>
+          {alt === 'easy' && (
+            <p className="text-[12px] text-faint">
+              From the highest stop we list. City, jungle and lake routes with no listed height count as easy.
+            </p>
+          )}
           <FilterRow label="What you love" ariaLabel="Journey style">
             <Chip active={!theme} onClick={() => set('theme', null)}>Everything</Chip>
             {THEMES.map((t) => (
@@ -178,4 +193,19 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       {children}
     </button>
   )
+}
+
+/* Highest point, from the stops' listed altitudes. Families and older
+   travellers asked for an easy option; trekkers for the high routes. */
+type AltBand = 'easy' | 'mid' | 'high'
+const ALT_BANDS: { id: AltBand; label: string }[] = [
+  { id: 'easy', label: 'Under 2,500 m' },
+  { id: 'mid', label: '2,500 to 4,000 m' },
+  { id: 'high', label: 'Over 4,000 m' },
+]
+function altitudeOf(j: (typeof journeys)[number]): AltBand | null {
+  const top = j.topAltitude
+  if (top == null) return j.theme === 'mountains' ? null : 'easy'
+  if (top < 2500) return 'easy'
+  return top <= 4000 ? 'mid' : 'high'
 }

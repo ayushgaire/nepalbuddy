@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { usePaged } from '@/lib/usePaged'
 import ShowMore from '@/components/ShowMore'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
-import { LayoutGrid, List, Map as MapIcon, X, MapPin, Clock, Mountain, Check, LocateFixed } from 'lucide-react'
+import { LayoutGrid, List, Map as MapIcon, X, MapPin, Clock, Mountain, Check, LocateFixed, SlidersHorizontal } from 'lucide-react'
 import { destinations, distanceKm } from '@/data/destinations'
 import type { Category, Difficulty } from '@/data/types'
 import { cn } from '@/lib/utils'
@@ -77,6 +77,8 @@ export default function ExplorePage() {
   // "Hidden gems" entry from the home strip (?gem=1) → lesser-known places only.
   const gemOnly = params.get('gem') === '1'
   const hasCarried = Boolean(carriedDur || carriedRegion || carriedDiff || gemOnly)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const activeFilters = [category, difficulty, carriedDur, carriedRegion, carriedDiff, gemOnly].filter(Boolean).length
 
   // "Search nearby": coordinates are stashed in sessionStorage (never the URL) by
   // the hero search; here we read them to sort by real distance, nearest first.
@@ -179,17 +181,17 @@ export default function ExplorePage() {
   return (
     <div className="pt-16">
       <Seo
-        title="Explore Nepal"
-        description="Browse 106 destinations across Nepal — treks, day hikes, temples, lakes, safaris and heritage cities."
+        title="Places in Nepal"
+        description={`${destinations.length} places across Nepal: treks, day hikes, temples, lakes, wildlife parks and old towns, each on the map.`}
       />
       {/* Header */}
       <div className="relative overflow-hidden border-b border-line bg-white">
         <div className="nb-contour pointer-events-none absolute inset-0" aria-hidden />
         <div className="container-px relative py-12 sm:py-14">
           <p className="eyebrow-luxe mb-3">Destinations</p>
-          <h1 className="h-luxe text-[32px] leading-tight text-ink-900 sm:text-[42px]">Explore Nepal</h1>
+          <h1 className="h-luxe text-[32px] leading-tight text-ink-900 sm:text-[42px]">Places in Nepal</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-muted">
-            {destinations.length}+ destinations with route intel, permits and honest advice.
+            {destinations.length} places, each on the map with its permits, weather and how to get there.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <input
@@ -197,7 +199,7 @@ export default function ExplorePage() {
               onChange={(e) => writeQuery(e.target.value)}
               placeholder="Search this list — name, region, “easy trek”, “sunrise”…"
               aria-label="Filter destinations"
-              className="h-11 min-w-0 flex-1 rounded-full border border-ink-900/10 bg-canvas px-5 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="h-11 w-full min-w-0 basis-full rounded-full border border-ink-900/10 bg-canvas px-5 text-sm sm:w-auto sm:flex-1 sm:basis-0 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
             <select
               value={nearPoint ? 'featured' : sort}
@@ -243,8 +245,19 @@ export default function ExplorePage() {
       </div>
 
       <div className="container-px grid gap-8 py-10 lg:grid-cols-[260px_1fr]">
-        {/* Sidebar */}
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        {/* Sidebar. On phones the filters fold behind one button, so the
+            results come first (as AllTrails and most travel apps do). */}
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((v) => !v)}
+          aria-expanded={filtersOpen}
+          aria-controls="place-filters"
+          className="btn-outline justify-self-start lg:hidden"
+        >
+          <SlidersHorizontal size={15} aria-hidden /> {filtersOpen ? 'Hide filters' : 'Filters'}
+          {activeFilters > 0 && <span className="rounded-full bg-ink-900 px-1.5 text-[11px] text-white">{activeFilters}</span>}
+        </button>
+        <aside id="place-filters" className={cn('lg:sticky lg:top-24 lg:block lg:self-start', !filtersOpen && 'hidden')}>
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">Filters</h2>
             {(category || difficulty || hasCarried) && (
@@ -299,7 +312,7 @@ export default function ExplorePage() {
         {/* Results */}
         <div>
           <p className="mb-3 text-sm text-ink-500">
-            <span className="font-bold text-ink-900">{results.length}</span> destinations
+            <span className="font-bold text-ink-900">{results.length}</span> {results.length === 1 ? "place" : "places"}
             {query.trim() && <> for “<span className="font-semibold text-ink-700">{query.trim()}</span>”</>}
           </p>
 
