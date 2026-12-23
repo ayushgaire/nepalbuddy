@@ -10,13 +10,26 @@ interface SmartImageProps {
   className?: string
   imgClassName?: string
   eager?: boolean
+  /** How wide the image shows, for the browser's choice of file. */
+  sizes?: string
+}
+
+/* Every local photo also comes in a 720 px copy under /images/sm/, so phones and
+   small cards don't download the full 1600 px file. */
+function responsive(src: string, eager?: boolean, sizes?: string) {
+  const m = /^\/images\/([a-z0-9-]+)\.jpg$/.exec(src)
+  if (!m) return {}
+  return {
+    srcSet: `/images/sm/${m[1]}.jpg 720w, ${src} 1600w`,
+    sizes: sizes ?? (eager ? '100vw' : '(max-width: 640px) 60vw, 34vw'),
+  }
 }
 
 export default function SmartImage(props: SmartImageProps) {
   return <PlaceImage key={props.src} {...props} />
 }
 
-function PlaceImage({ src, alt, gradient, className, imgClassName, eager }: SmartImageProps) {
+function PlaceImage({ src, alt, gradient, className, imgClassName, eager, sizes }: SmartImageProps) {
   const [failed, setFailed] = useState(false)
   const showImage = src && !failed
   // Only impose `relative` when the caller hasn't set its own positioning.
@@ -32,6 +45,7 @@ function PlaceImage({ src, alt, gradient, className, imgClassName, eager }: Smar
       {showImage ? (
         <img
           src={src}
+          {...responsive(src, eager, sizes)}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
           // React 18 doesn't recognise the camelCase `fetchPriority` prop (it's

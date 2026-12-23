@@ -14,6 +14,32 @@ export default function Layout() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [pathname, hash])
 
+  // A link like /hotels#barahi-jungle-lodge should land on that stay. The
+  // browser's own jump runs before the page has drawn it, and photos loading
+  // above it push it down again, so wait for it, jump below the fixed header,
+  // jump once more after the page settles, and mark it for a moment.
+  useEffect(() => {
+    if (!hash || hash.length < 2) return
+    const id = decodeURIComponent(hash.slice(1))
+    let tries = 0
+    const timers: number[] = []
+    const jump = (el: HTMLElement) =>
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' as ScrollBehavior })
+    const find = () => {
+      const el = document.getElementById(id)
+      if (!el) {
+        if (tries++ < 20) timers.push(window.setTimeout(find, 100))
+        return
+      }
+      jump(el)
+      timers.push(window.setTimeout(() => jump(el), 450))
+      el.classList.add('nb-target')
+      timers.push(window.setTimeout(() => el.classList.remove('nb-target'), 2400))
+    }
+    find()
+    return () => timers.forEach((t) => window.clearTimeout(t))
+  }, [pathname, hash])
+
   const section = sectionFor(pathname)
 
   return (

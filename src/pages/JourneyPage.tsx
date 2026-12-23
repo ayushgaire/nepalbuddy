@@ -289,7 +289,7 @@ function JourneyView({ journey }: { journey: Journey }) {
           </div>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {stays.map((h) => (
-              <li key={h.slug}>
+              <li key={h.slug} className="min-w-0">
                 <Link to={`/hotels#${h.slug}`} className="group flex items-center gap-3 rounded-token-xl border border-line bg-surface p-3 transition hover:border-brand-300">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-600">
                     <BedDouble size={18} aria-hidden />

@@ -1,3 +1,4 @@
+import Seo from '@/components/Seo'
 import type { ReactNode } from 'react'
 import authHero from '@/assets/illustrations/auth-hero.webp'
 
@@ -12,6 +13,7 @@ export default function AuthShell({
 }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
+      <Seo title={title} noindex />
       {/* Visual side */}
       <div className="relative hidden lg:block">
         <img src={authHero} alt="" className="absolute inset-0 h-full w-full select-none object-cover" />

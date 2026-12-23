@@ -181,6 +181,7 @@ export default function HotelsPage() {
                     src={photo(a.photo)}
                     alt=""
                     gradient={categoryGradient('Heritage & Cities')}
+                    sizes="(max-width: 640px) 100vw, 1200px"
                     className="h-full w-full"
                     imgClassName="absolute inset-0"
                   />

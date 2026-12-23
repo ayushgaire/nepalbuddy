@@ -740,7 +740,7 @@ function NearHere({ dest }: { dest: NonNullable<ReturnType<typeof getDestination
       <h2 id="near-here-h" className="h-luxe mb-5 text-[26px] leading-tight text-ink-900 sm:text-[30px]">
         Stay and do nearby
       </h2>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         {stays.length > 0 && (
           <div>
             <p className="mb-2 flex items-center justify-between text-[12px] font-bold uppercase tracking-[0.14em] text-faint">

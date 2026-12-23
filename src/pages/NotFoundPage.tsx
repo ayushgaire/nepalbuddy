@@ -1,9 +1,11 @@
+import Seo from '@/components/Seo'
 import { Link } from 'react-router-dom'
 import { Compass } from 'lucide-react'
 
 export default function NotFoundPage() {
   return (
     <div className="container-px flex min-h-[70vh] flex-col items-center justify-center pt-16 text-center">
+      <Seo title="Page not found" noindex />
       <span className="grid h-16 w-16 place-items-center rounded-full bg-brand-500/10 text-brand-500">
         <Compass size={30} />
       </span>

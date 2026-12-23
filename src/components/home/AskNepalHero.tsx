@@ -93,6 +93,7 @@ export default function AskNepalHero() {
             key={`prev-${prev.slug}`}
             src={localImage(prev.slug) ?? ''}
             alt=""
+            sizes="100vw"
             className="absolute inset-0 -z-30 h-full w-full"
           />
         )}
