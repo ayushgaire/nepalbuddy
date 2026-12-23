@@ -6,11 +6,15 @@ import { activities } from '@/data/activities'
 import { categoryGradient } from '@/lib/images'
 import { useHashHighlight } from '@/lib/useHashHighlight'
 import SmartImage from '@/components/SmartImage'
+import { destinations } from '@/data/destinations'
 import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
 import BookingActions from '@/components/listings/BookingActions'
 import SectionCallout from '@/components/listings/SectionCallout'
 import ReportError from '@/components/ReportError'
+
+/* A photo that belongs to a place page, not to the operator: say so. */
+const AREA_PHOTOS = new Set(destinations.map((d) => d.image))
 
 export default function ActivitiesPage() {
   const { listings } = useBookingListings()
@@ -108,12 +112,17 @@ export default function ActivitiesPage() {
               <div className="relative aspect-[2/1] overflow-hidden min-[480px]:aspect-[16/10]">
                 <SmartImage
                   src={act.image}
-                  alt={act.name}
+                  alt={AREA_PHOTOS.has(act.image) ? `${act.location}, area view` : act.name}
                   gradient={categoryGradient('Adventure')}
                   className="h-full w-full"
                   imgClassName="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                {AREA_PHOTOS.has(act.image) && (
+                  <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
+                    Area view
+                  </span>
+                )}
                 <h2 className="absolute inset-x-4 bottom-3 font-bold leading-tight text-white sm:text-lg">
                   {act.name}
                 </h2>

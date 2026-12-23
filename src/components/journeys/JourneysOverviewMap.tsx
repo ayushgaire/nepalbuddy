@@ -3,14 +3,9 @@ import { MapContainer, TileLayer, CircleMarker, Tooltip, ZoomControl, useMap } f
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useNavigate } from 'react-router-dom'
-import type { Journey, JourneyTheme } from '@/lib/journeys'
+import { THEME_COLOR, type Journey } from '@/lib/journeys'
 
-export const THEME_COLOR: Record<JourneyTheme, string> = {
-  mountains: '#c85a2e',
-  wildlife: '#1f7a53',
-  heritage: '#003893',
-  lakes: '#1c86c4',
-}
+export { THEME_COLOR }
 
 function Fit({ points }: { points: [number, number][] }) {
   const map = useMap()

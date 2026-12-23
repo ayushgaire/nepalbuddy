@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
-  ArrowLeft, BedDouble, Bus, CalendarDays, ExternalLink, Mountain, Navigation, Plane, Share2,
+  ArrowLeft, BedDouble, Bus, CalendarDays, ExternalLink, FileCheck2, Mountain, Navigation, Phone, Plane, Share2,
   Sparkles, Wallet,
 } from 'lucide-react'
 import Seo from '@/components/Seo'
@@ -14,6 +14,8 @@ import {
 } from '@/lib/journeys'
 import ModeChips from '@/components/journeys/ModeChips'
 import SeasonStrip from '@/components/journeys/SeasonStrip'
+import JourneyTools from '@/components/journeys/JourneyTools'
+import { EMERGENCY, EMERGENCY_SOURCE, routePermits } from '@/lib/journeyTools'
 import { AIRLINES, BUSES, TRANSPORT_CHECKED, TRANSPORT_SOURCE } from '@/data/transport'
 import NotFoundPage from '@/pages/NotFoundPage'
 
@@ -38,6 +40,7 @@ function JourneyView({ journey }: { journey: Journey }) {
   const trekStop = stops.find((s) => s.dest.category === 'Treks' && (s.dest.route?.length ?? 0) >= 3)
   const hasFlight = journey.modes.includes('flight')
   const hasBus = journey.modes.includes('bus')
+  const permits = useMemo(() => routePermits(journey), [journey])
 
   // Scroll-linked: whichever day is in the middle of the screen drives the map.
   useEffect(() => {
@@ -114,7 +117,7 @@ function JourneyView({ journey }: { journey: Journey }) {
       <div className="dhaka-band" aria-hidden />
 
       {/* ── Quick actions ── */}
-      <div className="container-px flex flex-wrap items-center gap-2.5 py-5">
+      <div className="no-print container-px flex flex-wrap items-center gap-2.5 py-5">
         <Link to={`/plan?starter=${trip.id}`} className="btn-primary">
           <Sparkles size={16} /> Make it my trip
         </Link>
@@ -126,6 +129,7 @@ function JourneyView({ journey }: { journey: Journey }) {
         <button type="button" onClick={share} className="btn-ghost" aria-live="polite">
           <Share2 size={16} /> {copied ? 'Link copied' : 'Share'}
         </button>
+        <JourneyTools journey={journey} />
       </div>
 
       {/* ── Map + days ── */}
@@ -209,6 +213,51 @@ function JourneyView({ journey }: { journey: Journey }) {
         </section>
       )}
 
+      {/* ── Before you go: permits on the route + who to call ── */}
+      <section className="container-px pb-10" aria-labelledby="ready-h">
+        <h2 id="ready-h" className="h-luxe mb-4 text-[26px] text-ink-900">Before you go</h2>
+        <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
+          <div className="rounded-token-xl border border-line bg-surface p-4 sm:p-5">
+            <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-faint">
+              <FileCheck2 size={15} className="text-brand-600" aria-hidden /> Permits on this route
+            </p>
+            {permits.length ? (
+              <ul className="mt-3 divide-y divide-line">
+                {permits.map((p) => (
+                  <li key={p.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5">
+                    <span className="text-[14px] font-semibold text-ink-900">{p.name}</span>
+                    <span className="text-[13px] font-bold text-ink-700">{p.cost}</span>
+                    <span className="w-full text-[12px] text-faint">For {p.where.join(', ')}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-[14px] text-muted">No trekking permit on this route. Site entry fees may still apply.</p>
+            )}
+            <Link to="/permits" className="mt-3 inline-flex text-[13px] font-bold text-brand-600 hover:text-brand-700">How to get permits</Link>
+          </div>
+          <div className="rounded-token-xl bg-ink-900 p-4 text-white sm:p-5">
+            <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-white/60">
+              <Phone size={15} aria-hidden /> If something goes wrong
+            </p>
+            <ul className="mt-3 grid grid-cols-3 gap-2">
+              {EMERGENCY.map((e) => (
+                <li key={e.number}>
+                  <a href={`tel:${e.number}`} className="block rounded-xl bg-white/10 p-3 text-center transition hover:bg-white/20">
+                    <span className="block text-[22px] font-bold tabular-nums leading-none">{e.number}</span>
+                    <span className="mt-1 block text-[11px] text-white/70">{e.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[11px] text-white/50">
+              Tourist Police speak English. Source:{' '}
+              <a href={EMERGENCY_SOURCE} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">UK travel advice</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ── Book the legs yourself ── */}
       {(hasFlight || hasBus) && (
         <section className="container-px pb-10" aria-labelledby="book-h">
@@ -235,15 +284,17 @@ function JourneyView({ journey }: { journey: Journey }) {
             <h2 id="stay-h" className="h-luxe text-[26px] text-ink-900">Stay on the way</h2>
             <Link to="/hotels" className="text-sm font-bold text-brand-600 hover:text-brand-700">All stays</Link>
           </div>
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {stays.map((h) => (
               <li key={h.slug}>
-                <Link to={`/hotels#${h.slug}`} className="group block overflow-hidden rounded-token-xl border border-line bg-surface">
-                  <SmartImage src={h.image} alt={h.name} gradient={categoryGradient('Heritage & Cities')} className="aspect-[4/3] w-full" imgClassName="transition duration-500 group-hover:scale-105" />
-                  <div className="p-3">
-                    <p className="text-[14px] font-bold sm:text-[15px] leading-tight text-ink-900">{h.name}</p>
-                    <p className="mt-0.5 text-[12px] text-faint">{h.location} · {h.category}</p>
-                  </div>
+                <Link to={`/hotels#${h.slug}`} className="group flex items-center gap-3 rounded-token-xl border border-line bg-surface p-3 transition hover:border-brand-300">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-600">
+                    <BedDouble size={18} aria-hidden />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[14px] font-bold leading-tight text-ink-900">{h.name}</span>
+                    <span className="block truncate text-[12px] text-faint">{h.location} · {h.category}</span>
+                  </span>
                 </Link>
               </li>
             ))}

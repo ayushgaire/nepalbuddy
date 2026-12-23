@@ -14,15 +14,12 @@ import {
   ArrowRight,
   Soup,
 } from 'lucide-react'
-import { FESTIVALS, eventSource, eventLocation, type Festival } from '@/data/events'
+import { FESTIVALS, type Festival } from '@/data/events'
 import { destinations } from '@/data/destinations'
 import { PageHeader } from './HotelsPage'
 import Seo from '@/components/Seo'
-import Reveal from '@/components/Reveal'
-import SmartImage from '@/components/SmartImage'
 import ReportError from '@/components/ReportError'
 import { SourceNote } from '@/components/SourceNote'
-import { categoryGradient } from '@/lib/images'
 
 /* Culture & customs — a compact, visual guide to travelling respectfully in
    Nepal: etiquette essentials, the festivals you can actually catch (real data),
@@ -129,47 +126,25 @@ export default function CulturePage() {
         </div>
       </section>
 
-      {/* Festivals to catch */}
-      <section id="festivals" className="bg-canvas py-10">
-        <div className="container-px">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="h-luxe text-[22px] text-ink-900">Festivals to catch</h2>
-              <p className="mt-1 max-w-2xl text-sm text-muted">Real festivals in the weeks ahead — plan a day around one.</p>
-            </div>
-            <Link to="/conditions" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
-              See Nepal now <ArrowRight size={15} />
-            </Link>
+      {/* Festivals: the full calendar lives on What's on. Here, just the next few. */}
+      <section id="festivals" className="bg-canvas py-8">
+        <div className="container-px flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h2 className="h-luxe text-[22px] text-ink-900">Festivals coming up</h2>
+            {upcoming.length > 0 && (
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {upcoming.slice(0, 3).map((f) => (
+                  <li key={`${f.name}-${f.date}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-semibold text-ink-900">
+                    <CalendarDays size={13} className="text-brand-600" aria-hidden /> {f.name}
+                    <span className="font-normal text-muted">· {countdown(f, today)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-
-          {upcoming.length > 0 ? (
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {upcoming.map((f) => {
-                const src = eventSource(f)
-                return (
-                  <Reveal key={`${f.name}-${f.date}`} className="overflow-hidden rounded-token-xl border border-line bg-surface">
-                    <div className="relative">
-                      <SmartImage src={f.image} alt={f.name} gradient={categoryGradient('Heritage & Cities')} className="aspect-[16/9] w-full" />
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white">
-                        <CalendarDays size={12} /> {countdown(f, today)}
-                      </span>
-                    </div>
-                    <div className="p-4">
-                      <p className="font-semibold text-ink-900">{f.name}</p>
-                      <p className="text-[13px] text-muted">{f.subtitle}</p>
-                      <p className="mt-2 inline-flex items-center gap-1 text-xs text-ink-500"><MapPin size={12} /> {eventLocation(f)}</p>
-                      <p className="mt-2 text-[13px] leading-relaxed text-ink-600">{f.blurb}</p>
-                      <div className="mt-3"><SourceNote source={src} /></div>
-                    </div>
-                  </Reveal>
-                )
-              })}
-            </div>
-          ) : (
-            <p className="mt-5 rounded-token-xl border border-dashed border-line bg-surface p-5 text-sm text-muted">
-              No festivals in our window right now — check <Link to="/conditions" className="font-semibold text-brand-600 underline">Nepal now</Link> for the latest.
-            </p>
-          )}
+          <Link to="/events" className="btn-primary shrink-0">
+            Festival calendar <ArrowRight size={15} />
+          </Link>
         </div>
       </section>
 

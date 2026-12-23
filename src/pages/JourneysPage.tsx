@@ -3,9 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Map as MapIcon, Sparkles } from 'lucide-react'
 import Seo from '@/components/Seo'
 import JourneyCard from '@/components/journeys/JourneyCard'
-import { THEME_COLOR } from '@/components/journeys/JourneysOverviewMap'
 import {
-  journeys, LENGTH_LABEL, MONTH_SHORT, nepalMonth, seasonFit, THEME_LABEL, THEME_LABEL_NE,
+  journeys, LENGTH_LABEL, MONTH_SHORT, THEME_COLOR, nepalMonth, seasonFit, THEME_LABEL, THEME_LABEL_NE,
   type JourneyTheme, type LengthBucket,
 } from '@/lib/journeys'
 import { cn } from '@/lib/utils'
@@ -21,19 +20,26 @@ export default function JourneysPage() {
   const [params, setParams] = useSearchParams()
   const theme = (params.get('theme') as JourneyTheme | null) ?? null
   const length = (params.get('days') as LengthBucket | null) ?? null
-  const nowOnly = params.get('now') === '1'
-  const month = MONTH_SHORT[nepalMonth()]
+  // ?month=1..12 picks any month; the older ?now=1 means this month in Nepal.
+  const thisMonth = nepalMonth()
+  const monthParam = Number(params.get('month'))
+  const pickedMonth: number | null =
+    monthParam >= 1 && monthParam <= 12 ? monthParam - 1 : params.get('now') === '1' ? thisMonth : null
 
   const shown = useMemo(
     () =>
       journeys.filter(
-        (j) => (!theme || j.theme === theme) && (!length || j.length === length) && (!nowOnly || seasonFit(j) === 'good'),
+        (j) =>
+          (!theme || j.theme === theme) &&
+          (!length || j.length === length) &&
+          (pickedMonth == null || seasonFit(j, pickedMonth) === 'good'),
       ),
-    [theme, length, nowOnly],
+    [theme, length, pickedMonth],
   )
 
-  const set = (key: 'theme' | 'days' | 'now', value: string | null) => {
+  const set = (key: 'theme' | 'days' | 'month', value: string | null) => {
     const next = new URLSearchParams(params)
+    next.delete('now')
     if (value) next.set(key, value)
     else next.delete(key)
     setParams(next, { replace: true })
@@ -67,8 +73,24 @@ export default function JourneysPage() {
             ))}
           </FilterRow>
           <FilterRow label="When" ariaLabel="When you travel">
-            <Chip active={!nowOnly} onClick={() => set('now', null)}>Any time</Chip>
-            <Chip active={nowOnly} onClick={() => set('now', nowOnly ? null : '1')}>Good in {month}</Chip>
+            <Chip active={pickedMonth == null} onClick={() => set('month', null)}>Any time</Chip>
+            <Chip active={pickedMonth === thisMonth} onClick={() => set('month', pickedMonth === thisMonth ? null : String(thisMonth + 1))}>
+              Good now ({MONTH_SHORT[thisMonth]})
+            </Chip>
+            <label className="relative inline-flex shrink-0">
+              <span className="sr-only">Pick another month</span>
+              <select
+                value={pickedMonth != null && pickedMonth !== thisMonth ? String(pickedMonth + 1) : ''}
+                onChange={(e) => set('month', e.target.value || null)}
+                className={cn(
+                  'min-h-10 cursor-pointer rounded-full border px-4 text-[13px] font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500',
+                  pickedMonth != null && pickedMonth !== thisMonth ? 'border-ink-900 bg-ink-900 text-white' : 'border-line bg-surface text-ink-700',
+                )}
+              >
+                <option value="">Another month…</option>
+                {MONTH_SHORT.map((m, i) => (i === thisMonth ? null : <option key={m} value={i + 1}>Good in {m}</option>))}
+              </select>
+            </label>
           </FilterRow>
           <FilterRow label="What you love" ariaLabel="Journey style">
             <Chip active={!theme} onClick={() => set('theme', null)}>Everything</Chip>

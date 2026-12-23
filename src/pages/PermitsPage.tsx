@@ -1,11 +1,15 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { FileText, Phone, Activity, CloudSun, AlertTriangle, Mountain } from 'lucide-react'
 import { permits } from '@/data/permits'
 import { PageHeader } from './HotelsPage'
 import Reveal from '@/components/Reveal'
 import Seo from '@/components/Seo'
 import ReportError from '@/components/ReportError'
+import WeatherIcon from '@/components/WeatherIcon'
+import { useAsync } from '@/hooks/useAsync'
+import { fetchPointWeather, weatherLabel } from '@/lib/live'
+import { getDestination } from '@/data/destinations'
 
 const EMERGENCY = [
   { label: 'Police', number: '100' },
@@ -146,22 +150,52 @@ export default function PermitsPage() {
             <CloudSun size={20} className="text-brand-500" />
             <h2 className="font-display text-xl font-bold text-ink-900">Live weather</h2>
           </div>
-          <p className="mt-2 text-sm text-ink-500">
-            Mountain forecasts for the main trekking regions will plug in here once the weather API is wired to
-            the backend.
-          </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {['Everest / Khumbu', 'Annapurna', 'Langtang', 'Manaslu'].map((r) => (
-              <div key={r} className="flex items-center justify-between rounded-xl bg-gradient-to-br from-sky-50 to-white px-4 py-3">
-                <span className="flex items-center gap-1.5 text-sm font-medium text-ink-700">
-                  <Mountain size={14} className="text-sky-500" /> {r}
-                </span>
-                <span className="text-sm font-semibold text-ink-400">—°C</span>
-              </div>
-            ))}
-          </div>
+          <TrekWeather />
         </div>
       </section>
     </div>
+  )
+}
+
+/* Live conditions at four trekking areas, at each destination's own map point
+   (Open-Meteo). Replaces a placeholder that showed "—°C". */
+const TREK_POINTS = ['everest-base-camp', 'annapurna-base-camp', 'langtang-valley', 'manaslu-circuit']
+
+function TrekWeather() {
+  const points = TREK_POINTS.map((slug) => getDestination(slug)).filter((d): d is NonNullable<typeof d> => Boolean(d?.lat && d?.lng))
+  const { data, error } = useAsync(
+    () => Promise.all(points.map((d) => fetchPointWeather(d.lat!, d.lng!))),
+    30 * 60_000,
+  )
+  return (
+    <>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        {points.map((d, i) => {
+          const w = data?.[i]
+          return (
+            <Link key={d.slug} to={`/destinations/${d.slug}`} className="flex items-center justify-between rounded-xl bg-gradient-to-br from-sky-50 to-white px-4 py-3 transition hover:from-sky-100">
+              <span className="flex items-center gap-1.5 text-sm font-medium text-ink-700">
+                <Mountain size={14} className="text-sky-500" /> {d.name.replace(/ Trek$/, '')}
+              </span>
+              <span className="flex items-center gap-1.5 text-sm font-semibold text-ink-900">
+                {w && w.tempC != null ? (
+                  <>
+                    <WeatherIcon code={w.code} size={16} className="text-sky-600" aria-label={weatherLabel(w.code).label} />
+                    {Math.round(w.tempC)}°C
+                  </>
+                ) : (
+                  <span className="text-ink-400">{error ? 'n/a' : '…'}</span>
+                )}
+              </span>
+            </Link>
+          )
+        })}
+      </div>
+      <p className="mt-3 text-[12px] text-ink-400">
+        Now, at each route&apos;s map point. Source:{' '}
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="underline">Open-Meteo</a>. Full forecast on{' '}
+        <Link to="/conditions" className="font-semibold text-brand-600 underline">Nepal now</Link>.
+      </p>
+    </>
   )
 }

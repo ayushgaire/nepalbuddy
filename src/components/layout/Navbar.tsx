@@ -136,7 +136,7 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 border-b border-ink-900/[0.07] bg-white transition-shadow duration-300',
+        'no-print fixed inset-x-0 top-0 z-50 border-b border-ink-900/[0.07] bg-white transition-shadow duration-300',
         scrolled ? 'shadow-md' : 'shadow-sm',
       )}
     >

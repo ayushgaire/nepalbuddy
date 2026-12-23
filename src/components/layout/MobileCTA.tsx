@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, Route } from 'lucide-react'
 
 /**
@@ -8,6 +8,7 @@ import { ArrowRight, Route } from 'lucide-react'
  */
 export default function MobileCTA() {
   const [show, setShow] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 520)
@@ -16,9 +17,13 @@ export default function MobileCTA() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Home has the trip finder and /journeys is the list itself: a second
+  // "Find your journey" bar there would only repeat what is on screen.
+  if (pathname === '/' || pathname.startsWith('/journeys')) return null
+
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 lg:hidden transition-transform duration-300 ${
+      className={`no-print fixed inset-x-0 bottom-0 z-40 lg:hidden transition-transform duration-300 ${
         show ? 'translate-y-0' : 'translate-y-full'
       }`}
     >

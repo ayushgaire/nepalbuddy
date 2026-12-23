@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Map, MapPin, ChevronDown, Route } from 'lucide-react'
+import { Map, MapPin, Route, Search } from 'lucide-react'
 import { askNepal, ASK_EXAMPLES, type AskResult, type AskFollowup } from '@/lib/search'
 import AskBar, { AskExamples } from '@/components/ask/AskBar'
 import AskResultBoard from '@/components/ask/AskResultBoard'
@@ -10,6 +10,7 @@ import type { Destination } from '@/data/types'
 import SmartImage from '@/components/SmartImage'
 import HeroPlaceMap from '@/components/home/HeroPlaceMap'
 import { HERO_POOL, HERO_ROTATE_MS } from '@/components/home/heroPool'
+import TripFinder from '@/components/home/TripFinder'
 
 /** A fresh random start on every visit, then a slow fade to the next photo. */
 function useHeroShot() {
@@ -50,10 +51,28 @@ export default function AskNepalHero() {
     setQuery('')
     setResult(null)
   }
+  // One box, two ways in: tap through the finder, or type a question.
+  const [asking, setAsking] = useState(false)
+  const panel = asking ? (
+    <div className="rounded-token-xl bg-surface p-4 text-ink shadow-lift sm:p-5">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <p className="flex items-center gap-2 text-[15px] font-bold text-ink-900">
+          <Search size={17} className="text-brand-600" aria-hidden /> Ask Nepal
+        </p>
+        <button type="button" onClick={() => setAsking(false)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-muted hover:bg-canvas hover:text-ink-900">
+          <Route size={14} aria-hidden /> Use the finder
+        </button>
+      </div>
+      <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" placeholder="Treks, cities, weekend trips…" />
+      {!result && <div className="mt-3"><AskExamples examples={ASK_EXAMPLES.slice(0, 3)} onPick={run} tone="dark" /></div>}
+    </div>
+  ) : (
+    <TripFinder onAsk={() => setAsking(true)} />
+  )
 
   return (
-    <section aria-label="Ask Nepal">
-      <div className="relative isolate flex min-h-[32rem] items-end overflow-hidden bg-ink sm:min-h-[40rem] lg:min-h-[78svh]">
+    <section aria-label="Find your Nepal trip">
+      <div className="relative isolate overflow-hidden bg-ink">
         {/* Cross-fading photo stack: the last shot stays underneath while the new one fades in. */}
         {prev && (
           <SmartImage
@@ -71,71 +90,54 @@ export default function AskNepalHero() {
           className={`absolute inset-0 -z-20 h-full w-full ${prev ? 'motion-safe:animate-hero-fade' : ''}`}
           imgClassName="motion-safe:animate-ken-burns"
         />
-        {/* Deep base scrim for legibility; a whisper at the top keeps the nav readable */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/50 to-black/10" />
-        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-black/45 to-transparent" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/45 to-black/25 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/40 lg:to-black/10" />
 
-        <div className="container-px w-full pb-14 pt-28 text-white sm:pb-20">
-          {/* नमस्ते is set large, upright and untracked: letter-spacing and small
-              caps break Devanagari joins, and thin orange on a photo vanished. */}
-          <p className="mb-4 flex items-center gap-3 motion-safe:animate-fade-up">
-            <span lang="ne" className="font-deva text-[30px] font-semibold leading-none tracking-normal text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.6)] sm:text-[38px]">
-              नमस्ते
-            </span>
-            <span aria-hidden className="h-6 w-px bg-brass-300/70" />
-            <span className="text-[12px] font-semibold uppercase tracking-[0.24em] text-brass-300 [text-shadow:0_1px_8px_rgba(0,0,0,.75)] sm:text-[13px]">Welcome to Nepal</span>
-          </p>
-          <h1
-            className="h-luxe max-w-3xl text-5xl leading-[0.98] motion-safe:animate-fade-up sm:text-6xl lg:text-7xl"
-            style={{ animationDelay: '90ms' }}
-          >
-            Where the Himalaya <em className="not-italic text-brass-300">begins.</em>
-          </h1>
-          <p
-            className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/80 motion-safe:animate-fade-up sm:text-[17px]"
-            style={{ animationDelay: '170ms' }}
-          >
-            Ready-made routes with every stop on the map, from your first night to your flight home.
-          </p>
-          <div
-            className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 motion-safe:animate-fade-up"
-            style={{ animationDelay: '250ms' }}
-          >
-            <Link to="/journeys" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brass-500 px-6 text-sm font-bold text-ink shadow-lift transition hover:bg-brass-300">
-              <Route size={17} /> Find your journey <ArrowRight size={17} />
-            </Link>
-            <Link to="/explore?view=map" className="inline-flex min-h-12 items-center gap-2 text-sm font-bold text-white/90 underline-offset-4 hover:underline">
-              <Map size={17} /> Explore the map
-            </Link>
+        <div className="container-px grid min-h-[30rem] items-end gap-8 pb-24 pt-28 text-white sm:min-h-[34rem] lg:min-h-[44rem] lg:grid-cols-[1.1fr_minmax(0,25rem)] lg:items-center lg:pb-16">
+          <div>
+            {/* नमस्ते is set large, upright and untracked: letter-spacing and small
+                caps break Devanagari joins, and thin orange on a photo vanished. */}
+            <p className="mb-4 flex items-center gap-3 motion-safe:animate-fade-up">
+              <span lang="ne" className="font-deva text-[30px] font-semibold leading-none tracking-normal text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.6)] sm:text-[38px]">
+                नमस्ते
+              </span>
+              <span aria-hidden className="h-6 w-px bg-brass-300/70" />
+              <span className="text-[12px] font-semibold uppercase tracking-[0.24em] text-brass-300 [text-shadow:0_1px_8px_rgba(0,0,0,.75)] sm:text-[13px]">Welcome to Nepal</span>
+            </p>
+            <h1
+              className="h-luxe max-w-2xl text-5xl leading-[0.98] motion-safe:animate-fade-up sm:text-6xl lg:text-7xl"
+              style={{ animationDelay: '90ms' }}
+            >
+              Where the Himalaya <em className="not-italic text-brass-300">begins.</em>
+            </h1>
+            <p className="mt-4 max-w-md text-[15px] text-white/80 motion-safe:animate-fade-up sm:text-[17px]" style={{ animationDelay: '170ms' }}>
+              Pick a route. Every stop is on the map.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-2 motion-safe:animate-fade-up" style={{ animationDelay: '250ms' }}>
+              <Link to="/explore?view=map" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white/10 px-4 text-[13px] font-bold text-white ring-1 ring-white/20 backdrop-blur transition hover:bg-white/20">
+                <Map size={15} /> Explore the map
+              </Link>
+              <button
+                type="button"
+                onClick={() => setOpenPlace(place)}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/10 px-4 text-[13px] font-semibold text-white/95 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20"
+              >
+                <MapPin size={14} /> {shot.label}
+              </button>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => setOpenPlace(place)}
-            className="mt-6 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/95 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20 motion-safe:animate-fade-up"
-            style={{ animationDelay: '330ms' }}
-          >
-            <MapPin size={14} /> {shot.label}
-          </button>
-        </div>
 
-        {/* Elegant scroll cue — desktop only, hidden under reduced motion by motion-safe */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-5 hidden flex-col items-center gap-1 text-white/55 lg:flex"
-        >
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em]">Scroll</span>
-          <ChevronDown size={16} className="motion-safe:animate-scroll-cue" />
+          {/* Desktop: the finder sits in the photo. */}
+          <div className="hidden lg:block">{panel}</div>
         </div>
       </div>
       <div className="dhaka-band" aria-hidden />
-      <div className="container-px py-5 sm:py-7">
-        <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" placeholder="Ask Nepal about treks, cities or weekend trips" />
-        {!result && <div className="mt-3"><AskExamples examples={ASK_EXAMPLES.slice(0, 2)} onPick={run} tone="dark" /></div>}
-      </div>
+
+      {/* Phone and tablet: the finder overlaps the bottom of the photo. */}
+      <div className="container-px relative z-10 -mt-20 lg:hidden">{panel}</div>
 
       {/* The answer board — grounded only in the real catalogue. */}
       {result && (
-        <div className="relative z-10 mx-auto max-w-5xl px-4 pb-4 sm:px-6">
+        <div className="relative z-10 mx-auto mt-4 max-w-5xl px-4 sm:px-6">
           <div
             className="rounded-token-xl border border-line bg-surface p-4 shadow-lift sm:p-6"
             role="region"
@@ -144,7 +146,6 @@ export default function AskNepalHero() {
           >
             <AskResultBoard result={result} onFollowup={onFollowup} onReset={reset} />
           </div>
-
         </div>
       )}
 
