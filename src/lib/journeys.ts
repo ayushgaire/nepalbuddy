@@ -31,10 +31,10 @@ export const THEME_LABEL_NE: Record<JourneyTheme, string> = {
 
 /** One colour per theme, shared by map dots, chips and the finder. */
 export const THEME_COLOR: Record<JourneyTheme, string> = {
-  mountains: '#c85a2e',
-  wildlife: '#1f7a53',
-  heritage: '#003893',
-  lakes: '#1c86c4',
+  mountains: '#2b3f57',
+  wildlife: '#7a6a52',
+  heritage: '#5c4033',
+  lakes: '#5f87a6',
 }
 
 export const LENGTH_LABEL: Record<LengthBucket, string> = {

@@ -155,8 +155,8 @@ function EmptyState() {
 }
 
 const GUIDE_STYLES: Record<GuideLevel, string> = {
-  'mandatory-agency': 'bg-brand-500/10 text-[#9a3f1c]',
-  mandatory: 'bg-brand-500/10 text-[#9a3f1c]',
+  'mandatory-agency': 'bg-brand-500/10 text-brand-700',
+  mandatory: 'bg-brand-500/10 text-brand-700',
   recommended: 'bg-amber-500/10 text-amber-700',
   optional: 'bg-emerald-500/10 text-emerald-700',
 }
@@ -164,7 +164,7 @@ const GUIDE_STYLES: Record<GuideLevel, string> = {
 const FIT_STYLES: Record<SeasonFit, { label: string; className: string } | null> = {
   ideal: { label: 'Ideal season', className: 'bg-emerald-500/10 text-emerald-700' },
   shoulder: { label: 'Shoulder season', className: 'bg-amber-500/10 text-amber-700' },
-  off: { label: 'Off season', className: 'bg-brand-500/10 text-[#9a3f1c]' },
+  off: { label: 'Off season', className: 'bg-brand-500/10 text-brand-700' },
   'year-round': { label: 'Year-round', className: 'bg-emerald-500/10 text-emerald-700' },
   unknown: null,
 }
