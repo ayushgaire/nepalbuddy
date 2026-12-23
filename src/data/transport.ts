@@ -37,3 +37,17 @@ export const TRANSPORT_SOURCE = {
   label: 'CAAN domestic operators',
   url: 'https://caanepal.gov.np/air-transports/domestic',
 }
+
+/**
+ * Getting around inside the cities. Each line comes from the operator's or the
+ * airport's own page, read on 23 December 2026. No fares: none of these pages
+ * publish one. Pokhara has no official city bus page, and Pathao's own site
+ * names only Kathmandu, so those stay out.
+ */
+export const CITY_TRANSPORT: BookingOutlet[] = [
+  { name: 'Pathao', url: 'https://pathao.com/np/', note: 'Bike and car rides in Kathmandu' },
+  { name: 'inDrive', url: 'https://indrive.com/en-np/city-rides', note: 'Car rides in Kathmandu and Pokhara' },
+  { name: 'Sajha Yatayat', url: 'https://sajhayatayat.com.np/short-routes/', note: 'Valley city buses, some electric' },
+  { name: 'Sajha night buses', url: 'https://sajhayatayat.com.np/sajha-yatayat-night-buses-safer-smarter-late-night-travel/', note: 'Evening buses on two Valley lines' },
+  { name: 'Airport prepaid taxi', url: 'https://www.tiairport.com.np/arrival-information', note: 'Prepaid counter after arrivals' },
+]
