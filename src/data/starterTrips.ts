@@ -43,7 +43,7 @@ export const starterTrips: StarterTrip[] = [
     id: 'kathmandu-weekend',
     title: 'Kathmandu Valley weekend',
     region: 'Kathmandu Valley',
-    photo: 'bhaktapur-durbar-square',
+    photo: 'swayambhunath',
     days: [
       { stops: ['swayambhunath', 'kathmandu-durbar-square'] },
       { stops: ['bhaktapur-durbar-square'] },
