@@ -6,7 +6,9 @@
 import { starterTrips, type StarterTrip } from '@/data/starterTrips'
 import { getDestination, distanceKm } from '@/data/destinations'
 import { hotels } from '@/data/hotels'
-import type { Category, Destination, Hotel } from '@/data/types'
+import { activities } from '@/data/activities'
+import { agencies } from '@/data/agencies'
+import type { Activity, Agency, Category, Destination, Hotel } from '@/data/types'
 
 export type JourneyTheme = 'mountains' | 'wildlife' | 'heritage' | 'lakes'
 export type LengthBucket = 'short' | 'week' | 'long'
@@ -232,6 +234,40 @@ export function staysFor(j: Journey, limit = 4): Hotel[] {
     return Array.from(words).some((w) => loc.includes(w))
   })
   return hit.slice(0, limit)
+}
+
+/**
+ * Stays and things to do whose location names this place or its area. Text
+ * match only, like staysFor: listings have no coordinates, so it keeps to
+ * words that name a place.
+ */
+export function listingsNear(dest: Destination, limit = 4): { stays: Hotel[]; things: Activity[] } {
+  const own = new Set(tokens(dest.shortName ?? dest.name))
+  const name = (dest.shortName ?? dest.name).toLowerCase()
+  if (/^[a-z]{4,}$/.test(name)) own.add(name)
+  const area = new Set(tokens(dest.region))
+  if (!own.size && !area.size) return { stays: [], things: [] }
+  // Listings that name the place itself come before ones that only share its area.
+  const score = (loc: string) => {
+    const l = loc.toLowerCase()
+    if (Array.from(own).some((w) => l.includes(w))) return 2
+    return Array.from(area).some((w) => l.includes(w)) ? 1 : 0
+  }
+  const pick = <T extends { location: string }>(list: T[]) =>
+    list
+      .map((x) => ({ x, s: score(x.location) }))
+      .filter((r) => r.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, limit)
+      .map((r) => r.x)
+  return { stays: pick(hotels), things: pick(activities) }
+}
+
+/** Trek agencies whose route tags name this place's area, best match first. */
+export function agenciesFor(dest: Destination): Agency[] {
+  const hay = `${dest.name} ${dest.region}`.toLowerCase().replace(/-/g, ' ')
+  const fits = (t: string) => (t === 'Peak climbing' ? /\bpeak\b/i.test(dest.name) : hay.includes(t.toLowerCase()))
+  return agencies.filter((a) => a.tags?.some(fits))
 }
 
 /** The other journeys most like this one (same theme first, then nearest length). */
