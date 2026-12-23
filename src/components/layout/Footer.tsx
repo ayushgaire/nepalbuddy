@@ -3,53 +3,26 @@ import { Mail, Mountain } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { localImage } from '@/lib/images'
 
-/* Four-column footer IA, matching the main menu. Every link is a real route. */
+/* Footer: ten links in two short columns. Everything else is in the menu. */
 const COLS = [
   {
-    title: 'Explore',
+    title: 'Your trip',
     links: [
       { label: 'Journeys', to: '/journeys' },
-      { label: 'All places', to: '/explore' },
-      { label: 'Places on the map', to: '/explore?view=map' },
-      { label: 'Flights & buses', to: '/getting-around' },
+      { label: 'Places', to: '/explore' },
       { label: 'Stays', to: '/hotels' },
-      { label: 'Experiences', to: '/activities' },
-      { label: 'What’s on', to: '/events' },
-      { label: 'Culture & customs', to: '/culture' },
-    ],
-  },
-  {
-    title: 'Plan',
-    links: [
-      { label: 'Plan my trip', to: '/plan' },
+      { label: 'Flights & buses', to: '/getting-around' },
       { label: 'When to go', to: '/when-to-go' },
-      { label: 'Arriving in Nepal', to: '/arrival' },
+    ],
+  },
+  {
+    title: 'Help',
+    links: [
       { label: 'Permits & visas', to: '/permits' },
-      { label: 'What things cost', to: '/prices' },
       { label: 'Emergency numbers', to: '/permits#emergency' },
-      { label: 'Avoid scams', to: '/travel-smart' },
-      { label: 'Trip readiness', to: '/readiness' },
-      { label: 'Trek agencies', to: '/agencies' },
-    ],
-  },
-  {
-    title: 'NepalBuddy',
-    links: [
-      { label: 'About us', to: '/about' },
-      { label: 'Our mission', to: '/about#mission' },
-      { label: 'Responsible tourism', to: '/about#responsible' },
-      { label: 'Contact', to: '/about#contact' },
-      { label: 'List your business', to: '/about#list-business' },
-      { label: 'Report incorrect info', to: '/about#report' },
-    ],
-  },
-  {
-    title: 'Legal',
-    links: [
-      { label: 'Privacy policy', to: '/privacy' },
-      { label: 'Terms of use', to: '/terms' },
-      { label: 'Data & sources', to: '/data-sources' },
-      { label: 'Accessibility', to: '/accessibility' },
+      { label: 'About & contact', to: '/about' },
+      { label: 'Privacy', to: '/privacy' },
+      { label: 'Terms', to: '/terms' },
     ],
   },
 ]
@@ -74,7 +47,7 @@ export default function Footer() {
       </div>
 
       {/* ── links ── */}
-      <div className="relative z-10 container-px grid grid-cols-2 gap-x-4 gap-y-7 py-8 sm:grid-cols-3 sm:py-12 lg:grid-cols-7">
+      <div className="relative z-10 container-px grid grid-cols-2 gap-x-4 gap-y-7 py-8 sm:grid-cols-3 sm:py-12 lg:grid-cols-5">
         {/* friendly trek buddy, standing at the far-right edge of the footer */}
         <div className="pointer-events-none absolute bottom-0 right-0 z-0 w-1/3 select-none sm:hidden lg:block lg:w-[12%]">
           <div className="relative">
@@ -133,7 +106,8 @@ export default function Footer() {
         <div className="container-px flex flex-col items-center justify-between gap-3 pb-24 pt-6 text-center text-xs leading-relaxed text-ink-300 sm:flex-row sm:text-left lg:pb-6">
           <p className="shrink-0">© {new Date().getFullYear()} NepalBuddy · Independent travel guide for Nepal</p>
           <p className="sm:text-right">
-            Please check the latest ticket, permit and entry-fee details before you travel.
+            Check tickets, permits and fees before you travel ·{' '}
+            <Link to="/accessibility" className="underline hover:text-white">Accessibility</Link>
           </p>
         </div>
       </div>

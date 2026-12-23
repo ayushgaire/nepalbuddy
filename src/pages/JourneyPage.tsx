@@ -145,7 +145,12 @@ function JourneyView({ journey }: { journey: Journey }) {
           </Suspense>
         </div>
 
-        <ol className="space-y-4 lg:order-1" aria-label="Day by day">
+        {/* Day table, like kimkim's brief itinerary: day, highlight, overnight.
+            How you get there opens on tap, so the page stays short. */}
+        <ol className="space-y-2.5 lg:order-1" aria-label="Day by day">
+          <li aria-hidden className="hidden grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,11rem)] gap-3 px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-faint sm:grid">
+            <span>Day</span><span>Highlight</span><span>Overnight</span>
+          </li>
           {trip.days.map((day, i) => {
             const dayStops = stops.filter((s) => s.day === i)
             const modes = legModes(day.transfer)
@@ -155,33 +160,33 @@ function JourneyView({ journey }: { journey: Journey }) {
                 key={i}
                 ref={(el) => { dayRefs.current[i] = el }}
                 data-day={i}
-                className={`scroll-mt-80 rounded-token-xl border bg-surface p-4 transition sm:p-5 lg:scroll-mt-28 ${
+                className={`scroll-mt-80 rounded-token-xl border bg-surface p-3 transition sm:p-4 lg:scroll-mt-28 ${
                   active ? 'border-brand-300 shadow-card' : 'border-line'
                 }`}
               >
-                <button type="button" onClick={() => setActiveDay(i)} className="w-full text-left">
-                  <h2 className="text-[17px] font-bold leading-snug text-ink-900">
-                    <span className="h-luxe mr-1.5 text-[19px] text-brand-600">Day {i + 1}</span>
-                    {day.title}
-                  </h2>
+                <button type="button" onClick={() => setActiveDay(i)} className="grid w-full grid-cols-[3.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 text-left sm:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,11rem)] sm:items-center">
+                  <span className="h-luxe text-[18px] text-brand-600">Day {i + 1}</span>
+                  <h2 className="text-[15px] font-bold leading-snug text-ink-900">{day.title}</h2>
+                  <span className="col-start-2 inline-flex items-center gap-1 text-[12px] font-semibold text-muted sm:col-start-3">
+                    {day.base ? <><BedDouble size={13} aria-hidden /> {day.base}</> : <span className="text-faint">On the move</span>}
+                  </span>
                 </button>
-                {(modes.length > 0 || day.base) && (
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <ModeChips modes={modes} />
-                    {day.base && (
-                      <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-faint">
-                        <BedDouble size={13} aria-hidden /> {day.base}
-                      </span>
-                    )}
-                  </div>
-                )}
-                {day.transfer && <p className="mt-2 text-[13px] leading-relaxed text-muted">{day.transfer}</p>}
                 {dayStops.length > 0 && (
-                  <ul className="mt-3 space-y-2">
+                  <ul className="mt-2.5 space-y-2">
                     {dayStops.map((s) => (
                       <StopRow key={s.slug} stop={s} />
                     ))}
                   </ul>
+                )}
+                {(modes.length > 0 || day.transfer) && (
+                  <details className="group mt-2">
+                    <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 text-[12px] font-bold text-ink-700 [&::-webkit-details-marker]:hidden">
+                      <ModeChips modes={modes} />
+                      <span className="text-brand-600 group-open:hidden">How you get there</span>
+                      <span className="hidden text-brand-600 group-open:inline">Hide</span>
+                    </summary>
+                    {day.transfer && <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{day.transfer}</p>}
+                  </details>
                 )}
               </li>
             )
