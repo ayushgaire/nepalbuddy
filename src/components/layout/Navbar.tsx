@@ -46,6 +46,7 @@ const NAV: NavItem[] = [
       { to: '/arrival', label: 'Arriving in Nepal' },
       { to: '/permits', label: 'Permits & visas' },
       { to: '/prices', label: 'What things cost' },
+      { to: '/travel-smart', label: 'Avoid scams' },
       { to: '/readiness', label: 'Trip readiness' },
     ],
   },
