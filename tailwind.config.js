@@ -84,6 +84,10 @@ export default {
         'token-xl': '1.75rem',
       },
       keyframes: {
+        'hero-fade': {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
         'fade-up': {
           '0%': { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
@@ -111,6 +115,7 @@ export default {
       animation: {
         'fade-up': 'fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
         'ken-burns': 'ken-burns 12s ease-out both',
+        'hero-fade': 'hero-fade 2.4s ease-in-out both',
         'scroll-cue': 'scroll-cue 1.8s ease-in-out infinite',
         marquee: 'marquee 40s linear infinite',
         'glow-pulse': 'glow-pulse 6s ease-in-out infinite',
