@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { Clock, Mountain, Calendar } from 'lucide-react'
 import type { Destination } from '@/data/types'
 import { categoryGradient } from '@/lib/images'
-import { formatPriceRange } from '@/lib/utils'
 import SmartImage from './SmartImage'
 import WishlistButton from './WishlistButton'
 
@@ -15,7 +14,6 @@ const difficultyColor: Record<string, string> = {
 }
 
 export default function DestinationCard({ dest }: { dest: Destination }) {
-  const price = formatPriceRange(dest.costPerDayMin, dest.costPerDayMax)
   return (
     <Link
       to={`/destinations/${dest.slug}`}
@@ -66,7 +64,6 @@ export default function DestinationCard({ dest }: { dest: Destination }) {
               <Calendar size={13} /> {dest.bestSeason}
             </span>
           )}
-          {price && <span className="text-[12px] font-semibold text-ink-700">{price}</span>}
         </div>
       </div>
     </Link>

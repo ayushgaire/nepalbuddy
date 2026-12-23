@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
+import { usePaged } from '@/lib/usePaged'
+import ShowMore from '@/components/ShowMore'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import { LayoutGrid, List, Map as MapIcon, X, MapPin, Clock, Mountain, Check, LocateFixed } from 'lucide-react'
 import { destinations, distanceKm } from '@/data/destinations'
 import type { Category, Difficulty } from '@/data/types'
-import { cn, formatPriceRange } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 import { categoryGradient } from '@/lib/images'
 import DestinationCard from '@/components/DestinationCard'
 import SmartImage from '@/components/SmartImage'
@@ -151,6 +153,7 @@ export default function ExplorePage() {
     }
     return list
   }, [category, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff, gemOnly, nearPoint])
+  const page = usePaged(results, 24, JSON.stringify([category, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff, gemOnly, nearPoint]))
 
   const mappedResults = useMemo(
     () => results.filter((d) => d.lat != null && d.lng != null),
@@ -407,15 +410,17 @@ export default function ExplorePage() {
               </div>
             </div>
           ) : view === 'grid' ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
-              {results.map((d) => (
-                <DestinationCard key={d.slug} dest={d} />
-              ))}
+            <div>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+                {page.visible.map((d) => (
+                  <DestinationCard key={d.slug} dest={d} />
+                ))}
+              </div>
+              <ShowMore left={page.left} onClick={page.more} noun="places" />
             </div>
           ) : (
             <div className="flex flex-col gap-3">
-              {results.map((d) => {
-                const price = formatPriceRange(d.costPerDayMin, d.costPerDayMax)
+              {page.visible.map((d) => {
                 return (
                   <Link
                     key={d.slug}
@@ -448,13 +453,13 @@ export default function ExplorePage() {
                             <Mountain size={12} /> {d.maxAltitude}
                           </span>
                         )}
-                        {price && <span className="font-semibold text-ink-700">{price}</span>}
                       </div>
                     </div>
                     <WishlistButton slug={d.slug} className="absolute right-3 top-3 h-8 w-8" size={15} />
                   </Link>
                 )
               })}
+              <ShowMore left={page.left} onClick={page.more} noun="places" />
             </div>
           )}
         </div>

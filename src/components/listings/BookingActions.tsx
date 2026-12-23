@@ -14,7 +14,7 @@ export default function BookingActions({
   name,
   kind,
   slug,
-  label = info.bookingKind === 'book' ? 'Open booking page' : 'Contact provider',
+  label = info.bookingKind === 'book' ? 'Book on their site' : 'Contact provider',
 }: {
   info: BookingInfo
   name: string
@@ -49,7 +49,8 @@ export default function BookingActions({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${label} — ${name}`}
-            className="btn-primary flex w-full items-center justify-center gap-1.5 px-2 py-2.5 text-center text-[13px] sm:text-sm"
+            // Outlined, not solid: a list of 40 cards shouldn't be a wall of orange.
+            className="btn flex w-full items-center justify-center gap-1.5 border border-brand-500 bg-white px-2 py-2.5 text-center text-[13px] text-brand-700 hover:bg-brand-50 sm:text-sm"
           >
             <span>{label}</span> <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
           </a>

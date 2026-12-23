@@ -39,6 +39,11 @@ export function placeholderImage(seed: string, w = 1200, h = 800): string {
  * Photo URL for a destination. Prefers a real local photo; otherwise returns an
  * on-brand named placeholder tile (never a blank frame or a random stock image).
  */
+/** The 720 px copy of a local photo, for thumbnails; falls back to photo(). */
+export function smallPhoto(slug: string, w = 320, h = 240): string {
+  return LOCAL_IMAGE_SLUGS.has(slug) ? `/images/sm/${slug}.jpg` : placeholderImage(slug, w, h)
+}
+
 export function photo(slug: string, w = 1200, h = 800): string {
   return localImage(slug) ?? placeholderImage(slug, w, h)
 }

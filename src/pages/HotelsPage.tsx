@@ -247,7 +247,6 @@ function StayRow({ h }: { h: Hotel }) {
           slug={h.slug}
           info={h}
           name={h.name}
-          label={h.bookingAction === 'Request a stay' ? 'Request on provider website' : h.bookingAction}
         />
       </div>
     </article>

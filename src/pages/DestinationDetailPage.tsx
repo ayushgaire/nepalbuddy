@@ -21,13 +21,11 @@ import {
 import { destinations, getDestination, nearby, RETIRED_PLACES } from '@/data/destinations'
 import { agencies, AGENCY_DIRECTORIES } from '@/data/agencies'
 import { categoryGradient, localImage } from '@/lib/images'
-import { formatPriceRange } from '@/lib/utils'
 import { fetchPointWeather, weatherLabel } from '@/lib/live'
 import { useAsync } from '@/hooks/useAsync'
 import SmartImage from '@/components/SmartImage'
 import WishlistButton from '@/components/WishlistButton'
 import DestinationCard from '@/components/DestinationCard'
-import BookingModal from '@/components/BookingModal'
 import NepalMap from '@/components/map/NepalMap'
 import Reveal from '@/components/Reveal'
 import ElevationProfile from '@/components/trek/ElevationProfile'
@@ -69,7 +67,6 @@ function DestinationDetail() {
   const { slug } = useParams()
   const dest = slug ? getDestination(slug) : undefined
   const [searchParams, setSearchParams] = useSearchParams()
-  const [booking, setBooking] = useState(false)
   const [copied, setCopied] = useState(false)
 
   const related = useMemo(() => {
@@ -89,7 +86,6 @@ function DestinationDetail() {
     )
   }
 
-  const price = formatPriceRange(dest.costPerDayMin, dest.costPerDayMax)
 
   const visibleTabs = TABS.filter((t) => {
     if (t === 'Route & elevation') return ROUTE_CATEGORIES.has(dest.category) || (dest.route?.length ?? 0) > 0
@@ -311,17 +307,10 @@ function DestinationDetail() {
           </div>
         </div>
 
-        {/* Booking sidebar */}
+        {/* Plan sidebar: no booking or prices here, only the next step. */}
         <aside className="lg:sticky lg:top-32 lg:self-start">
           <div className="card p-6">
-            <p className="text-2xl font-extrabold text-ink-900">{price ?? 'Price on request'}</p>
-            <p className="text-sm text-ink-500">
-              {price ? 'estimated per person, per day' : 'Ask a local operator for a quote'}
-            </p>
-            <button onClick={() => setBooking(true)} className="btn-primary mt-5 w-full py-3">
-              Request booking
-            </button>
-            <Link to={`/plan?add=${dest.slug}`} className="btn-outline mt-3 w-full py-3">
+            <Link to={`/plan?add=${dest.slug}`} className="btn-primary w-full py-3">
               Add to my trip plan
             </Link>
             <Link to={`/readiness?dest=${dest.slug}`} className="btn-outline mt-3 w-full py-3">
@@ -329,7 +318,7 @@ function DestinationDetail() {
             </Link>
             <div className="mt-5 flex items-center gap-2 border-t border-ink-900/5 pt-5 text-xs text-ink-500">
               <ShieldCheck size={15} className="text-emerald-600" />
-              No payment now — book directly with a licensed local operator.
+              NepalBuddy doesn&apos;t sell trips or take bookings.
             </div>
           </div>
         </aside>
@@ -355,12 +344,6 @@ function DestinationDetail() {
         </section>
       )}
 
-      {booking && (
-        <BookingModal
-          subject={{ kind: 'destination', slug: dest.slug, label: dest.name }}
-          onClose={() => setBooking(false)}
-        />
-      )}
     </div>
   )
 }
@@ -655,14 +638,9 @@ function WeatherTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
 
 function PermitsTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
   if (!dest) return null
-  const price = formatPriceRange(dest.costPerDayMin, dest.costPerDayMax)
   return (
     <div className="animate-fade-up">
       <h2 className="h-luxe text-[22px] text-ink-900">Permits & costs</h2>
-      <div className="mt-5 rounded-2xl border border-ink-900/[0.06] bg-white p-5">
-        <p className="text-sm text-ink-500">Estimated daily budget</p>
-        <p className="text-2xl font-extrabold text-ink-900">{price ?? 'Varies'}</p>
-      </div>
       {dest.permits && dest.permits.length > 0 ? (
         <div className="mt-5 overflow-hidden rounded-2xl border border-ink-900/[0.06]">
           {dest.permits.map((p, i) => (

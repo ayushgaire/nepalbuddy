@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUp, FileCheck2, Heart, List, Map as MapIcon, Plus, Route, X } from 'lucide-react'
-import BookingModal from '@/components/BookingModal'
 import Seo from '@/components/Seo'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
@@ -33,7 +32,6 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
   const [selected, setSelected] = useState<string | null>(null)
   const [showMobileMap, setShowMobileMap] = useState(false)
   const [travelerCategory, setTravelerCategory] = useState<TravelerCategory | ''>('')
-  const [quoting, setQuoting] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
 
@@ -64,11 +62,7 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
     return scores[0].score ? scores[0].name : null
   }, [items])
   const tripName = starter?.title ?? 'My Nepal trip'
-  const quoteLabel = items.length
-    ? `${tripName} · ${items.slice(0, 3).map((item) => item.shortName ?? item.name).join(', ')} · ${draft.season} · ${draft.people} travelers`
-    : tripName
   const chosen = selected && getDestination(selected)
-  const missingPrices = items.filter((item) => item.costPerDayMin == null && !admissionPrices.some((price) => price.slug === item.slug)).length
   const admission = admissionPrices.filter((price) => items.some((item) => item.slug === price.slug))
   const admissionTotal = travelerCategory ? admission.reduce((total, line) => total + line[travelerCategory], 0) * draft.people : null
   const available = stopOptions.filter((item) => !items.includes(item))
@@ -273,7 +267,7 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
             </div>}
           </div>
           <div className="rounded-token-xl border border-line bg-surface p-4 sm:p-5">
-            <h2 className="font-display text-xl font-bold">Budget &amp; quotes</h2>
+            <h2 className="font-display text-xl font-bold">Travelers &amp; entry fees</h2>
             <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
               <label className="min-w-0 font-semibold">Travelers
                 <input type="number" min={1} max={99} value={draft.people} onChange={(event) => {
@@ -316,18 +310,9 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
                 <p className="mt-2 text-xs text-muted">One entry per listed stop. Select the category for your party. Mixed groups and children may pay different rates.</p>
               </div>
             )}
-            {items.length > 0 && (
-              <ul className="mt-4 space-y-1 text-sm">
-                {items.filter((item) => item.costPerDayMin != null).map((item) => (
-                  <li key={item.slug} className="flex justify-between gap-3"><span>{item.shortName ?? item.name}</span><span className="shrink-0 font-semibold">US${item.costPerDayMin}{item.costPerDayMax != null && item.costPerDayMax !== item.costPerDayMin ? `–${item.costPerDayMax}` : '+'}/day</span></li>
-                ))}
-                {missingPrices > 0 && <li className="text-muted">{missingPrices} {missingPrices === 1 ? 'stop needs' : 'stops need'} a price check.</li>}
-              </ul>
-            )}
-            <p className="mt-3 text-xs text-muted">Catalog estimates are per person. Transport, rooms and admission can be priced separately. Ask for a quote for the full trip.</p>
+            <p className="mt-3 text-xs text-muted">Only official entry fees are shown. Rooms, transport and guides are priced by each provider.</p>
             <Link to="/prices" className="mt-2 inline-block text-sm font-bold underline underline-offset-2">What things cost</Link>
             <div className="mt-4 flex flex-wrap gap-2 print:hidden">
-              <button type="button" className="btn-primary disabled:opacity-50" disabled={!items.length} onClick={() => setQuoting(true)}>Request quotes</button>
               {user && <button type="button" className="btn-outline disabled:opacity-50" disabled={!items.length || saving} onClick={saveAsTrip}>{saving ? 'Saving…' : 'Save as a trip'}</button>}
               <button type="button" className="btn-outline disabled:opacity-50" disabled={!items.length} onClick={() => window.print()}>Print itinerary</button>
             </div>
@@ -335,7 +320,6 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
           </div>
         </aside>
       </div>
-      {quoting && <BookingModal subject={{ kind: 'tour', label: quoteLabel }} onClose={() => setQuoting(false)} />}
     </div>
   )
 }

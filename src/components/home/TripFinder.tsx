@@ -53,7 +53,7 @@ export default function TripFinder({ onAsk }: { onAsk?: () => void }) {
         </p>
         {onAsk && (
           <button type="button" onClick={onAsk} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-muted hover:bg-canvas hover:text-ink-900">
-            <Search size={14} aria-hidden /> Ask instead
+            <Search size={14} aria-hidden /> Search instead
           </button>
         )}
       </div>

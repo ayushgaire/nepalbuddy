@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { CalendarDays, Clock, Coins, Phone, ArrowUpRight, Thermometer } from 'lucide-react'
 import { useAsync } from '@/hooks/useAsync'
-import { fetchPointWeather, nepalNow, offsetLabel, weatherLabel } from '@/lib/live'
+import { fetchPointWeather, forexOnce, nepalNow, offsetLabel, weatherLabel } from '@/lib/live'
 import WeatherIcon from '@/components/WeatherIcon'
 import RupeeConverter from '@/components/tools/RupeeConverter'
 import { CURATED_EVENTS, FESTIVALS } from '@/data/events'
@@ -34,6 +34,12 @@ function nextEvent() {
 export default function RightNow() {
   const clock = useNepalClock()
   const weather = useAsync(() => fetchPointWeather(KATHMANDU.lat, KATHMANDU.lng), 30 * 60_000)
+  // A tile whose live source is down is left out rather than shown as
+  // "unavailable", which reads as a broken site. Nepal right now still has
+  // the full page with its sources.
+  const rates = useAsync(forexOnce)
+  const weatherDown = Boolean(weather.error && !weather.data)
+  const ratesDown = Boolean(rates.error && !rates.data)
   const event = nextEvent()
 
   return (
@@ -51,6 +57,7 @@ export default function RightNow() {
           <p className="mt-1.5 text-[12px] text-muted">{offsetLabel(clock.diffH)}</p>
         </Tile>
 
+        {!weatherDown && (
         <Tile to="/conditions" icon={<Thermometer size={15} />} label="Kathmandu now">
           {weather.data && weather.data.tempC != null ? (
             <>
@@ -61,16 +68,19 @@ export default function RightNow() {
               <p className="mt-1.5 text-[12px] text-muted">{weatherLabel(weather.data.code).label} · Open-Meteo</p>
             </>
           ) : (
-            <p className="text-[13px] text-muted">{weather.error ? 'Forecast unavailable' : 'Loading…'}</p>
+            <p className="text-[13px] text-muted">Loading…</p>
           )}
         </Tile>
+        )}
 
-        <div className="col-span-2 rounded-token-xl border border-line bg-surface p-3.5 lg:col-span-1">
-          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-faint">
-            <Coins size={15} className="text-brand-600" aria-hidden /> Rupee converter
-          </p>
-          <RupeeConverter />
-        </div>
+        {!ratesDown && (
+          <div className="col-span-2 rounded-token-xl border border-line bg-surface p-3.5 lg:col-span-1">
+            <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-faint">
+              <Coins size={15} className="text-brand-600" aria-hidden /> Rupee converter
+            </p>
+            <RupeeConverter />
+          </div>
+        )}
 
         <Tile to="/events" icon={<CalendarDays size={15} />} label="Next on">
           {event ? (

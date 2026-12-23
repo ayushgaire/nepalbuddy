@@ -49,7 +49,7 @@ export default function Footer() {
       {/* ── links ── */}
       <div className="relative z-10 container-px grid grid-cols-2 gap-x-4 gap-y-7 py-8 sm:grid-cols-3 sm:py-12 lg:grid-cols-5">
         {/* friendly trek buddy, standing at the far-right edge of the footer */}
-        <div className="pointer-events-none absolute bottom-0 right-0 z-0 w-1/3 select-none sm:hidden lg:block lg:w-[12%]">
+        <div className="pointer-events-none absolute bottom-0 right-0 z-0 hidden select-none lg:block lg:w-[12%]">
           <div className="relative">
             <img
               src="/images/mascot.png"
