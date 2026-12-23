@@ -6,16 +6,23 @@ import { LogoMark } from '@/components/Logo'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
 
+// Single compact primary nav, ordered by the travel journey. Trip planning is
+// NOT listed here — it is the one primary CTA on the right ("Build my trip" for
+// guests → /plan, "My trips" for members → /trips), so there is exactly one
+// itinerary entry point and no duplicate "Plan" link.
 const NAV = [
   { to: '/explore', label: 'Explore' },
-  { to: '/plan', label: 'Plan' },
+  { to: '/activities', label: 'Activities' },
+  { to: '/hotels', label: 'Hotels' },
+  { to: '/agencies', label: 'Trek Agencies' },
+  { to: '/permits', label: 'Traveller Info' },
   { to: '/readiness', label: 'Readiness' },
   { to: '/conditions', label: 'Nepal Now' },
-  { to: '/activities', label: 'Activities' },
-  { to: '/agencies', label: 'Trek Agencies' },
-  { to: '/hotels', label: 'Hotels' },
-  { to: '/permits', label: 'Traveller Info' },
 ]
+
+// Shared visible focus ring for keyboard users (WCAG 2.4.7).
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white'
 
 export default function Navbar() {
   const location = useLocation()
@@ -36,10 +43,6 @@ export default function Navbar() {
   // Clean, solid white header everywhere — dark text on light, orange CTA.
   const onDark = false
 
-  // Guests get "Build my trip" as the primary CTA, which already points at /plan,
-  // so drop the duplicate "Plan" nav link for them.
-  const navItems = user ? NAV : NAV.filter((item) => item.to !== '/plan')
-
   return (
     <header
       className={cn(
@@ -48,7 +51,7 @@ export default function Navbar() {
       )}
     >
       <nav className="container-px flex h-16 items-center justify-between gap-4 max-[374px]:gap-1 max-[374px]:px-3">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5 max-[374px]:gap-1.5" aria-label="NepalBuddy — home">
+        <Link to="/" className={cn('flex shrink-0 items-center gap-2.5 rounded-lg max-[374px]:gap-1.5', focusRing)} aria-label="NepalBuddy — home">
           <LogoMark size={38} className="max-[374px]:max-h-7" />
           <span className="flex items-end text-[19px] font-extrabold tracking-tight max-[374px]:text-base">
             <span className={onDark ? 'text-white' : 'text-ink-900'}>Nepal</span>
@@ -56,14 +59,15 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 min-[1200px]:flex">
-          {navItems.map((item) => (
+        <div className="hidden items-center gap-1 min-[1120px]:flex">
+          {NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
                 cn(
                   'whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition',
+                  focusRing,
                   onDark
                     ? 'text-white/85 hover:bg-white/10 hover:text-white'
                     : isActive
@@ -84,6 +88,7 @@ export default function Navbar() {
             aria-label="Search"
             className={cn(
               'grid h-9 w-9 place-items-center rounded-full transition',
+              focusRing,
               onDark ? 'text-white hover:bg-white/10' : 'text-ink-700 hover:bg-ink-900/5',
             )}
           >
@@ -94,6 +99,7 @@ export default function Navbar() {
             aria-label="Saved destinations"
             className={cn(
               'relative grid h-9 w-9 place-items-center rounded-full transition',
+              focusRing,
               onDark ? 'text-white hover:bg-white/10' : 'text-ink-700 hover:bg-ink-900/5',
             )}
           >
@@ -105,11 +111,11 @@ export default function Navbar() {
             )}
           </Link>
 
-          <div className="ml-1 hidden items-center gap-2 md:flex">
+          <div className="ml-1 hidden items-center gap-2 min-[1120px]:flex">
             {user && isBusiness && (
               <Link
                 to="/business"
-                className={cn('text-sm font-semibold', onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
+                className={cn('rounded px-1 text-sm font-semibold', focusRing, onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
               >
                 Business
               </Link>
@@ -117,7 +123,7 @@ export default function Navbar() {
             {user && isAdmin && (
               <Link
                 to="/admin"
-                className={cn('text-sm font-semibold', onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
+                className={cn('rounded px-1 text-sm font-semibold', focusRing, onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
               >
                 Admin
               </Link>
@@ -125,19 +131,19 @@ export default function Navbar() {
             {user ? (
               <Link
                 to="/account"
-                className={cn('text-sm font-semibold', onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
+                className={cn('rounded px-1 text-sm font-semibold', focusRing, onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
               >
                 Account
               </Link>
             ) : (
               <Link
                 to="/auth/login"
-                className={cn('text-sm font-semibold', onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
+                className={cn('rounded px-1 text-sm font-semibold', focusRing, onDark ? 'text-white/90 hover:text-white' : 'text-ink-700 hover:text-ink-900')}
               >
                 Sign in
               </Link>
             )}
-            <Link to={user ? '/trips' : '/plan'} className="btn-primary text-sm">
+            <Link to={user ? '/trips' : '/plan'} className={cn('btn-primary text-sm', focusRing)}>
               {user ? 'My trips' : 'Build my trip'}
             </Link>
           </div>
@@ -147,8 +153,10 @@ export default function Navbar() {
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             className={cn(
-              'grid h-9 w-9 place-items-center rounded-full transition min-[1200px]:hidden',
+              'grid h-9 w-9 place-items-center rounded-full transition min-[1120px]:hidden',
+              focusRing,
               onDark ? 'text-white hover:bg-white/10' : 'text-ink-700 hover:bg-ink-900/5',
             )}
           >
@@ -158,9 +166,13 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-900/10 bg-white min-[1200px]:hidden">
+        <nav
+          id="mobile-menu"
+          aria-label="Main menu"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-900/10 bg-white min-[1120px]:hidden"
+        >
           <div className="container-px flex flex-col py-3">
-            {navItems.map((item) => (
+            {NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -168,6 +180,7 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   cn(
                     'rounded-lg px-3 py-3 text-sm font-semibold transition',
+                    focusRing,
                     isActive
                       ? 'bg-brand-50 text-brand-700'
                       : 'text-ink-700 hover:bg-ink-900/5',
@@ -178,31 +191,31 @@ export default function Navbar() {
               </NavLink>
             ))}
             {user && isBusiness && (
-              <NavLink to="/business" className="rounded-lg px-2 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-900/5">
+              <NavLink to="/business" onClick={() => setOpen(false)} className={cn('rounded-lg px-3 py-3 text-sm font-semibold text-ink-700 hover:bg-ink-900/5', focusRing)}>
                 Business dashboard
               </NavLink>
             )}
             {user && isAdmin && (
-              <NavLink to="/admin" className="rounded-lg px-2 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-900/5">
+              <NavLink to="/admin" onClick={() => setOpen(false)} className={cn('rounded-lg px-3 py-3 text-sm font-semibold text-ink-700 hover:bg-ink-900/5', focusRing)}>
                 Admin
               </NavLink>
             )}
-            <div className={cn('mt-2 flex gap-2 border-t pt-3', 'border-ink-900/10')}>
+            <div className="mt-2 flex gap-2 border-t border-ink-900/10 pt-3">
               {user ? (
-                <Link to="/account" className="btn-outline flex-1 text-sm">
+                <Link to="/account" onClick={() => setOpen(false)} className={cn('btn-outline flex-1 text-sm', focusRing)}>
                   Account
                 </Link>
               ) : (
-                <Link to="/auth/login" className="btn-outline flex-1 text-sm">
+                <Link to="/auth/login" onClick={() => setOpen(false)} className={cn('btn-outline flex-1 text-sm', focusRing)}>
                   Sign in
                 </Link>
               )}
-              <Link to={user ? '/trips' : '/plan'} className="btn-primary flex-1 text-sm">
+              <Link to={user ? '/trips' : '/plan'} onClick={() => setOpen(false)} className={cn('btn-primary flex-1 text-sm', focusRing)}>
                 {user ? 'My trips' : 'Build my trip'}
               </Link>
             </div>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   )
