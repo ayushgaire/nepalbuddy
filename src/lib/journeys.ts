@@ -236,3 +236,49 @@ export function similarJourneys(j: Journey, limit = 3): Journey[] {
     })
     .slice(0, limit)
 }
+
+// ── Season fit ──────────────────────────────────────────────────────────────
+// Reads the good-months window from the route's own "best season" note (its
+// first sentence, which always states the window) and says whether a month is
+// inside it. Returns undefined when the note gives no months we can read.
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const M = '\\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\b'
+
+/** 0-based months a route's best-season note recommends, or undefined. */
+export function goodMonths(bestSeason?: string): Set<number> | undefined {
+  if (!bestSeason) return undefined
+  const first = bestSeason.split(/\.\s/)[0].toLowerCase()
+  if (/^year-round|^all year/.test(first)) return new Set(MONTHS.map((_, i) => i))
+  const out = new Set<number>()
+  const re = new RegExp(`(?:mid-)?${M}\\s*(?:–|-|to)\\s*(?:mid-)?${M}|(?:mid-)?${M}`, 'g')
+  for (const m of first.matchAll(re)) {
+    if (m[1] && m[2]) {
+      let a = MONTHS.indexOf(m[1])
+      const b = MONTHS.indexOf(m[2])
+      out.add(a)
+      while (a !== b) {
+        a = (a + 1) % 12
+        out.add(a)
+      }
+    } else if (m[3]) {
+      out.add(MONTHS.indexOf(m[3]))
+    }
+  }
+  return out.size ? out : undefined
+}
+
+/** The current month in Nepal (0-based). */
+export function nepalMonth(now = new Date()): number {
+  const m = new Intl.DateTimeFormat('en-US', { month: 'numeric', timeZone: 'Asia/Kathmandu' }).format(now)
+  return Number(m) - 1
+}
+
+export const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** 'good' if the month is in the route's window, 'off' if not, undefined if unknown. */
+export function seasonFit(j: Journey, month = nepalMonth()): 'good' | 'off' | undefined {
+  const good = goodMonths(j.trip.bestSeason)
+  if (!good) return undefined
+  return good.has(month) ? 'good' : 'off'
+}

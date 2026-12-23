@@ -114,7 +114,7 @@ export default function NepalIn3D() {
             <Box size={15} aria-hidden /> Nepal in 3D
           </p>
           <h2 id="nepal3d-h" className="h-luxe text-[34px] leading-[1.04] sm:text-[46px]">
-            From about 60 m to <span className="text-brass-300">8,849 m</span>, in 150–250 km.
+            From about 60&nbsp;m to <span className="whitespace-nowrap text-brass-300">8,849&nbsp;m</span>, in 150–250&nbsp;km.
           </h2>
           <p className="mt-3 max-w-md text-[15px] text-white/75">Three worlds stacked side by side. Tap one.</p>
 

@@ -5,7 +5,8 @@ import Seo from '@/components/Seo'
 import JourneyCard from '@/components/journeys/JourneyCard'
 import { THEME_COLOR } from '@/components/journeys/JourneysOverviewMap'
 import {
-  journeys, LENGTH_LABEL, THEME_LABEL, THEME_LABEL_NE, type JourneyTheme, type LengthBucket,
+  journeys, LENGTH_LABEL, MONTH_SHORT, nepalMonth, seasonFit, THEME_LABEL, THEME_LABEL_NE,
+  type JourneyTheme, type LengthBucket,
 } from '@/lib/journeys'
 import { cn } from '@/lib/utils'
 
@@ -20,13 +21,18 @@ export default function JourneysPage() {
   const [params, setParams] = useSearchParams()
   const theme = (params.get('theme') as JourneyTheme | null) ?? null
   const length = (params.get('days') as LengthBucket | null) ?? null
+  const nowOnly = params.get('now') === '1'
+  const month = MONTH_SHORT[nepalMonth()]
 
   const shown = useMemo(
-    () => journeys.filter((j) => (!theme || j.theme === theme) && (!length || j.length === length)),
-    [theme, length],
+    () =>
+      journeys.filter(
+        (j) => (!theme || j.theme === theme) && (!length || j.length === length) && (!nowOnly || seasonFit(j) === 'good'),
+      ),
+    [theme, length, nowOnly],
   )
 
-  const set = (key: 'theme' | 'days', value: string | null) => {
+  const set = (key: 'theme' | 'days' | 'now', value: string | null) => {
     const next = new URLSearchParams(params)
     if (value) next.set(key, value)
     else next.delete(key)
@@ -59,6 +65,10 @@ export default function JourneysPage() {
                 {LENGTH_LABEL[l]}
               </Chip>
             ))}
+          </FilterRow>
+          <FilterRow label="When" ariaLabel="When you travel">
+            <Chip active={!nowOnly} onClick={() => set('now', null)}>Any time</Chip>
+            <Chip active={nowOnly} onClick={() => set('now', nowOnly ? null : '1')}>Good in {month}</Chip>
           </FilterRow>
           <FilterRow label="What you love" ariaLabel="Journey style">
             <Chip active={!theme} onClick={() => set('theme', null)}>Everything</Chip>

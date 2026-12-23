@@ -13,6 +13,7 @@ import {
   THEME_LABEL, THEME_LABEL_NE, type Journey, type JourneyStop,
 } from '@/lib/journeys'
 import ModeChips from '@/components/journeys/ModeChips'
+import SeasonStrip from '@/components/journeys/SeasonStrip'
 import { AIRLINES, BUSES, TRANSPORT_CHECKED, TRANSPORT_SOURCE } from '@/data/transport'
 import NotFoundPage from '@/pages/NotFoundPage'
 
@@ -99,12 +100,15 @@ function JourneyView({ journey }: { journey: Journey }) {
           <h1 className="h-luxe max-w-3xl text-[40px] leading-[1.02] sm:text-6xl">{trip.title}</h1>
           <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/90">
             <div className="flex items-center gap-1.5"><CalendarDays size={16} aria-hidden /><dt className="sr-only">Length</dt><dd>{journey.days} days</dd></div>
-            <div className="flex items-center gap-1.5"><Navigation size={16} aria-hidden /><dt className="sr-only">Stops</dt><dd>{stops.length} stops · {trip.region}</dd></div>
+            <div className="flex items-center gap-1.5"><Navigation size={16} aria-hidden /><dt className="sr-only">Stops</dt><dd>{stops.length} {stops.length === 1 ? 'stop' : 'stops'} · {trip.region}</dd></div>
             {journey.topAltitude && (
               <div className="flex items-center gap-1.5"><Mountain size={16} aria-hidden /><dt className="sr-only">Highest point</dt><dd>Up to {journey.topAltitude.toLocaleString('en')} m</dd></div>
             )}
           </dl>
           <div className="mt-4"><ModeChips modes={journey.modes} tone="dark" /></div>
+          {trip.bestSeason && (
+            <div className="mt-5 max-w-md"><SeasonStrip bestSeason={trip.bestSeason} tone="dark" /></div>
+          )}
         </div>
       </header>
       <div className="dhaka-band" aria-hidden />

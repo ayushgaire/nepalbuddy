@@ -32,6 +32,8 @@ import Reveal from '@/components/Reveal'
 import ElevationProfile from '@/components/trek/ElevationProfile'
 import WeatherIcon from '@/components/WeatherIcon'
 import Seo from '@/components/Seo'
+import JourneyCard from '@/components/journeys/JourneyCard'
+import { journeys } from '@/lib/journeys'
 import ReportError from '@/components/ReportError'
 
 const TABS = ['Overview', 'Route & elevation', 'Agencies', 'Weather & map', 'Permits & costs', 'Good to know'] as const
@@ -323,6 +325,9 @@ export default function DestinationDetailPage() {
           </div>
         </aside>
       </div>
+
+      {/* Journeys that stop here — the ready-made routes on a map */}
+      <JourneysHere slug={dest.slug} />
 
       {/* Related */}
       {related.length > 0 && (
@@ -692,5 +697,25 @@ function GoodToKnowTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
         ))}
       </ul>
     </div>
+  )
+}
+
+/* Ready-made journeys with this place on them. Hidden when there are none. */
+function JourneysHere({ slug }: { slug: string }) {
+  const list = journeys.filter((j) => j.stops.some((s) => s.slug === slug)).slice(0, 3)
+  if (!list.length) return null
+  return (
+    <section className="container-px pb-4 pt-10" aria-labelledby="journeys-here-h">
+      <h2 id="journeys-here-h" className="h-luxe mb-5 text-[26px] leading-tight text-ink-900 sm:text-[30px]">
+        Journeys that stop here
+      </h2>
+      <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        {list.map((j) => (
+          <li key={j.trip.id}>
+            <JourneyCard journey={j} />
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

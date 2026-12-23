@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mountain } from 'lucide-react'
 import { photo } from '@/lib/images'
-import { THEME_LABEL, type Journey } from '@/lib/journeys'
+import { MONTH_SHORT, nepalMonth, seasonFit, THEME_LABEL, type Journey } from '@/lib/journeys'
 import { MODE_ICON } from './ModeChips'
 import RouteSpark from './RouteSpark'
 
@@ -24,13 +24,18 @@ export default function JourneyCard({ journey, eager = false }: { journey: Journ
           className="aspect-[4/5] w-full object-cover opacity-95 transition duration-700 group-hover:scale-105"
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+        {seasonFit(journey) === 'good' && (
+          <span className="absolute left-2 top-2 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm sm:left-3 sm:top-3">
+            Good in {MONTH_SHORT[nepalMonth()]}
+          </span>
+        )}
         <RouteSpark stops={journey.stops} className="absolute right-2 top-2 h-10 w-10 rounded-full bg-black/35 p-1 text-brass-300 backdrop-blur-sm sm:right-3 sm:top-3 sm:h-14 sm:w-14 sm:p-1.5" />
         <div className="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
           <p className="hidden text-[11px] font-bold uppercase tracking-[0.14em] text-brass-300 sm:block">{THEME_LABEL[journey.theme]}</p>
           <h3 className="h-luxe text-[17px] leading-tight sm:mt-1 sm:text-[22px]">{trip.title}</h3>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-white/85 sm:mt-2 sm:text-[12px]">
             <span>{journey.days} days</span>
-            <span className="hidden sm:inline">{journey.stops.length} stops</span>
+            <span className="hidden sm:inline">{journey.stops.length} {journey.stops.length === 1 ? 'stop' : 'stops'}</span>
             {journey.topAltitude && (
               <span className="inline-flex items-center gap-1"><Mountain size={12} aria-hidden />{journey.topAltitude.toLocaleString('en')} m</span>
             )}
