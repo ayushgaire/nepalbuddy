@@ -3,9 +3,7 @@ import { Mail, Mountain } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { localImage } from '@/lib/images'
 
-/* Four-column footer IA. Every link resolves to a real route — sections whose
-   dedicated pages arrive in a later phase point at the nearest existing page
-   (e.g. Transportation → /arrival, Travel essentials → /permits). */
+/* Four-column footer IA, matching the main menu. Every link is a real route. */
 const COLS = [
   {
     title: 'Explore',
@@ -13,23 +11,25 @@ const COLS = [
       { label: 'Journeys', to: '/journeys' },
       { label: 'All places', to: '/explore' },
       { label: 'Places on the map', to: '/explore?view=map' },
-      { label: 'Experiences', to: '/activities' },
+      { label: 'Flights & buses', to: '/getting-around' },
       { label: 'Stays', to: '/hotels' },
-      { label: 'Culture & customs', to: '/culture' },
+      { label: 'Experiences', to: '/activities' },
       { label: 'What’s on', to: '/events' },
+      { label: 'Culture & customs', to: '/culture' },
     ],
   },
   {
     title: 'Plan',
     links: [
       { label: 'Plan my trip', to: '/plan' },
+      { label: 'When to go', to: '/when-to-go' },
+      { label: 'Arriving in Nepal', to: '/arrival' },
+      { label: 'Permits & visas', to: '/permits' },
+      { label: 'What things cost', to: '/prices' },
+      { label: 'Emergency numbers', to: '/permits#emergency' },
+      { label: 'Avoid scams', to: '/travel-smart' },
       { label: 'Trip readiness', to: '/readiness' },
       { label: 'Trek agencies', to: '/agencies' },
-      { label: 'Transportation', to: '/arrival' },
-      { label: 'Travel essentials', to: '/permits' },
-      { label: 'What things cost', to: '/prices' },
-      { label: 'Travel safety', to: '/permits#safety' },
-      { label: 'Avoid scams', to: '/travel-smart' },
     ],
   },
   {
@@ -57,7 +57,7 @@ const COLS = [
 export default function Footer() {
   const backdrop = localImage('annapurna-base-camp')
   return (
-    <footer className="relative mt-12 overflow-hidden bg-ink-950 text-ink-200">
+    <footer className="no-print relative mt-12 overflow-hidden bg-ink-950 text-ink-200">
       {/* real Himalaya backdrop, darkened so text stays crisp */}
       <div aria-hidden className="absolute inset-0">
         {backdrop && (

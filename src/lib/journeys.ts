@@ -27,6 +27,14 @@ export const THEME_LABEL_NE: Record<JourneyTheme, string> = {
   lakes: 'ताल र आराम',
 }
 
+/** One colour per theme, shared by map dots, chips and the finder. */
+export const THEME_COLOR: Record<JourneyTheme, string> = {
+  mountains: '#c85a2e',
+  wildlife: '#1f7a53',
+  heritage: '#003893',
+  lakes: '#1c86c4',
+}
+
 export const LENGTH_LABEL: Record<LengthBucket, string> = {
   short: '1–4 days',
   week: '5–9 days',

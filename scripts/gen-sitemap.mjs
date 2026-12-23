@@ -37,7 +37,7 @@ const slugs = [...destSrc.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
 const destPaths = slugs.map((s) => `/destinations/${s}`)
 
 // New sections (kept apart from the list above so other edits to it merge cleanly).
-const sectionPaths = ['/journeys', '/events', '/culture']
+const sectionPaths = ['/journeys', '/events', '/culture', '/getting-around', '/when-to-go']
 
 // Journey pages — one per ready-made route.
 const tripSrc = readFileSync(join(root, 'src/data/starterTrips.ts'), 'utf8')

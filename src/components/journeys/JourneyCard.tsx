@@ -7,8 +7,9 @@ import RouteSpark from './RouteSpark'
 
 /* A journey as a tilting postcard: the photo, its real route shape, and the
    three facts a traveller scans for (how long, how high, how you get around). */
-export default function JourneyCard({ journey, eager = false }: { journey: Journey; eager?: boolean }) {
+export default function JourneyCard({ journey, eager = false, month }: { journey: Journey; eager?: boolean; month?: number }) {
   const { trip } = journey
+  const m = month ?? nepalMonth()
   return (
     <Link
       to={`/journeys/${trip.id}`}
@@ -24,9 +25,9 @@ export default function JourneyCard({ journey, eager = false }: { journey: Journ
           className="aspect-[4/5] w-full object-cover opacity-95 transition duration-700 group-hover:scale-105"
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-        {seasonFit(journey) === 'good' && (
+        {seasonFit(journey, m) === 'good' && (
           <span className="absolute left-2 top-2 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm sm:left-3 sm:top-3">
-            Good in {MONTH_SHORT[nepalMonth()]}
+            Good in {MONTH_SHORT[m]}
           </span>
         )}
         <RouteSpark stops={journey.stops} className="absolute right-2 top-2 h-10 w-10 rounded-full bg-black/35 p-1 text-brass-300 backdrop-blur-sm sm:right-3 sm:top-3 sm:h-14 sm:w-14 sm:p-1.5" />

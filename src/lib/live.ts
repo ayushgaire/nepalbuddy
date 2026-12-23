@@ -80,7 +80,8 @@ export interface Rate {
   unit: number
   buy: number
   sell: number
-  /** NPR for one unit of the currency (sell side). */
+  /** NPR you get for one unit of the currency: the NRB buying rate, which is
+   *  what applies when a traveller changes foreign money into rupees. */
   perOne: number
 }
 export interface Forex {
@@ -102,14 +103,14 @@ export async function fetchForex(): Promise<Forex> {
     .filter((r: any) => FOREX_WANT.includes(r.currency?.iso3))
     .map((r: any) => {
       const unit = r.currency.unit || 1
-      const sell = parseFloat(r.sell)
+      const buy = parseFloat(r.buy)
       return {
         iso3: r.currency.iso3,
         name: r.currency.name,
         unit,
-        buy: parseFloat(r.buy),
-        sell,
-        perOne: sell / unit,
+        buy,
+        sell: parseFloat(r.sell),
+        perOne: buy / unit,
       }
     })
     // keep the order we asked for
@@ -200,4 +201,14 @@ export function offsetLabel(diffH: number): string {
   const m = Math.round((abs - h) * 60)
   const parts = [h ? `${h}h` : '', m ? `${m}m` : ''].filter(Boolean).join(' ')
   return `${parts} ${ahead ? 'ahead of' : 'behind'} you`
+}
+
+// One shared request per page view for widgets that only need today's rates.
+let forexOnceP: Promise<Forex> | null = null
+export function forexOnce(): Promise<Forex> {
+  forexOnceP ??= fetchForex().catch((e) => {
+    forexOnceP = null
+    throw e
+  })
+  return forexOnceP
 }

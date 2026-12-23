@@ -339,31 +339,21 @@
   }
 }
 
-/* ── "Nepal in 3D" block model (components/home/NepalIn3D.tsx) ── */
-@layer components {
-  .nb3d-stage {
-    perspective: 1100px;
-    --rx: -18deg;
-    --ry: -34deg;
+/* Print a journey as a clean day-by-day sheet: no menus, maps or buttons. */
+@media print {
+  .no-print,
+  .leaflet-container,
+  .dhaka-band {
+    display: none !important;
   }
-  .nb3d-scene {
-    transform-style: preserve-3d;
-    transform: rotateX(var(--rx)) rotateY(var(--ry));
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  body {
+    background: #fff !important;
   }
-  .nb3d-block {
-    transform-style: preserve-3d;
-    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-    cursor: pointer;
+  .sticky {
+    position: static !important;
   }
-  .nb3d-block:focus-visible > span:first-child {
-    outline: 3px solid #d8bc82;
-    outline-offset: 2px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .nb3d-scene,
-    .nb3d-block {
-      transition: none;
-    }
+  li,
+  section {
+    break-inside: avoid;
   }
 }

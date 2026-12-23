@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { PlaneLanding, Clock, Map, Wallet, FileText, Users, ArrowRight } from 'lucide-react'
+import { Clock, Map, Wallet, FileText, Users, ArrowRight } from 'lucide-react'
 import {
   ARRIVAL_CHECKED_ISO, ARRIVAL_ESSENTIALS, LANDING_WINDOWS,
 } from '@/data/arrival'
 
 const QUICK_LINKS = [
-  { icon: PlaneLanding, label: 'Full arrival guide', to: '/arrival' },
   { icon: Wallet, label: 'What things cost', to: '/prices' },
   { icon: FileText, label: 'Permits & safety', to: '/permits' },
   { icon: Users, label: 'Local agencies', to: '/agencies' },
@@ -16,28 +15,18 @@ const QUICK_LINKS = [
 const checked = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
   .format(new Date(ARRIVAL_CHECKED_ISO))
 
-/* "Just landed in Nepal" — the first-hours experience. Pick when you land and
-   it lays out your first few hours, with the real numbers a new arrival needs
-   and the links to go deeper. Everything here is sourced and dated. */
+/* The first-hours planner on /arrival (it used to sit on the home page too,
+   which made two arrival guides). Pick when you land and it lays out your
+   first few hours, with the real numbers a new arrival needs. Everything here
+   is sourced and dated. */
 export default function JustLanded() {
   const [key, setKey] = useState(LANDING_WINDOWS[0].key)
   const window = LANDING_WINDOWS.find((w) => w.key === key) ?? LANDING_WINDOWS[0]
 
   return (
-    <section className="border-y border-line bg-surface py-14 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-7 max-w-xl">
-          <p className="eyebrow-luxe mb-2">
-            <PlaneLanding size={15} /> Just landed
-          </p>
-          <h2 className="h-luxe text-[32px] leading-tight text-ink sm:text-[42px]">
-            Your first hours in Nepal
-          </h2>
-          <p className="mt-2 text-[15px] leading-relaxed text-muted">
-            Tell us when you land and we lay out the first few hours.
-          </p>
-        </div>
-
+    <section aria-labelledby="land-h">
+      <div>
+        <h2 id="land-h" className="mb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-faint">When do you land?</h2>
         <div className="grid gap-5 lg:grid-cols-5">
           {/* Chooser + essentials */}
           <div className="space-y-5 lg:col-span-2">

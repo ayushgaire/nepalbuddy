@@ -1,7 +1,6 @@
 // Arrival-in-Nepal essentials. Figures are indicative and sourced; always
-// shown with a "checked on" date, never as a live quote. Used by the /arrival
-// guide page (ARRIVAL_STAGES) and the home "Just landed" section (ESSENTIALS,
-// LANDING_WINDOWS).
+// shown with a "checked on" date, never as a live quote. Used by /arrival: the
+// step list (ARRIVAL_STAGES) and the first-hours planner (ESSENTIALS, LANDING_WINDOWS).
 
 export const ARRIVAL_CHECKED_ISO = '2026-12-18'
 

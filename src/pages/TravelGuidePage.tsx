@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import Seo from '@/components/Seo'
+import JustLanded from '@/components/arrival/JustLanded'
+import RupeeConverter from '@/components/tools/RupeeConverter'
 import { SourceNote, VerifiedBadge } from '@/components/SourceNote'
 import { ARRIVAL_CHECKED_ISO, ARRIVAL_STAGES } from '@/data/arrival'
 
@@ -44,17 +46,25 @@ export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }
         </div>
       </header>
       {isArrival ? (
+        <>
+        <JustLanded />
+        <h2 className="mb-4 mt-12 text-[12px] font-bold uppercase tracking-[0.14em] text-faint">Each step, with its source</h2>
         <ol className="grid gap-4 md:grid-cols-2">
           {ARRIVAL_STAGES.map((stage, index) => (
             <li key={stage.title} className="rounded-token-xl border border-line bg-surface p-5">
-              <h2 className="font-display text-xl font-bold"><span className="mr-2 text-brand-600">{index + 1}.</span>{stage.title}</h2>
+              <h3 className="font-display text-xl font-bold"><span className="mr-2 text-brand-600">{index + 1}.</span>{stage.title}</h3>
               <p className="my-3 text-sm text-muted">{stage.body}</p>
               <SourceNote source={{ label: stage.source, url: stage.url }} />
             </li>
           ))}
         </ol>
+        </>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
+          <div className="rounded-token-xl border border-brand-300 bg-surface p-5 md:col-span-2 md:max-w-md">
+            <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-faint">Rupees in your money</p>
+            <RupeeConverter />
+          </div>
           {prices.map((entry) => (
             <article key={entry.title} className="rounded-token-xl border border-line bg-surface p-5">
               <h2 className="font-display text-xl font-bold">{entry.title}</h2>

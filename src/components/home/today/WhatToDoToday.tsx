@@ -62,7 +62,7 @@ export default function WhatToDoToday() {
         {/* Header */}
         <div className="min-w-0">
           <div className="flex items-center gap-3">
-            <span className="eyebrow-luxe">Nepal right now</span>
+            <span className="eyebrow-luxe">Plan today</span>
             <span aria-hidden className="h-px w-16 bg-brass-500/45 sm:w-24" />
           </div>
           <h2 className="mt-2 text-balance h-luxe text-[30px] leading-[1.05] text-ink-900 sm:text-[42px]">

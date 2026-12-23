@@ -223,7 +223,7 @@ function Currency() {
             ))}
           </div>
           <p className="mt-3 text-[11px] text-[#9aa3b8]">
-            Official buy rate, {data!.date}. Money changers differ slightly.
+            Official buying rate, {data!.date}: what you get for 1 unit. Money changers differ slightly.
           </p>
         </>
       )}
