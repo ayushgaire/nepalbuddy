@@ -16,12 +16,19 @@ const staticPaths = [
   '/agencies',
   '/hotels',
   '/activities',
+  '/culture',
   '/permits',
   '/arrival',
   '/prices',
+  '/travel-smart',
   '/conditions',
-  '/privacy',
+  '/readiness',
   '/plan',
+  '/about',
+  '/privacy',
+  '/terms',
+  '/accessibility',
+  '/data-sources',
 ]
 
 // Destination detail pages — the bulk of the indexable surface.
