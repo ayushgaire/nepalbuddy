@@ -4,6 +4,7 @@ import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
 import BookingActions from '@/components/listings/BookingActions'
 import SectionCallout from '@/components/listings/SectionCallout'
+import ReportError from '@/components/ReportError'
 
 const chip =
   'inline-flex items-center gap-1 rounded-full border border-ink-900/10 px-2.5 py-1 text-[11px] font-semibold text-ink-600 transition hover:border-brand-400 hover:text-brand-600'
@@ -114,6 +115,7 @@ export default function AgenciesPage() {
               </a>
             ))}
           </div>
+          <div className="mt-3"><ReportError context="Trek agencies" /></div>
         </div>
 
         <SectionCallout
