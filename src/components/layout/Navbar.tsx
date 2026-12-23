@@ -1,24 +1,113 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Search, Heart, Menu, X } from 'lucide-react'
+import { Search, Heart, Menu, X, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { LogoMark } from '@/components/Logo'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
 
-// Single compact primary nav, ordered by the travel journey. Trip planning is
-// NOT listed here — it is the one primary CTA on the right ("Build my trip" for
-// guests → /plan, "My trips" for members → /trips), so there is exactly one
-// itinerary entry point and no duplicate "Plan" link.
-const NAV = [
-  { to: '/explore', label: 'Explore' },
-  { to: '/activities', label: 'Activities' },
-  { to: '/hotels', label: 'Hotels' },
-  { to: '/agencies', label: 'Trek Agencies' },
-  { to: '/permits', label: 'Traveller Info' },
-  { to: '/readiness', label: 'Readiness' },
+// Primary nav, grouped the way a traveller thinks: pick a journey, browse
+// places, find things to do, see what's on, check conditions, then plan.
+// Groups open a small panel; single entries are plain links. Trip planning has
+// one entry point in the right-hand button ("Plan my trip" / "My trips").
+type NavLeaf = { to: string; label: string; ne?: string }
+type NavItem = NavLeaf | { label: string; items: NavLeaf[] }
+
+const cat = (c: string) => `/explore?cat=${encodeURIComponent(c)}`
+
+const NAV: NavItem[] = [
+  { to: '/journeys', label: 'Journeys', ne: 'यात्रा' },
+  {
+    label: 'Places',
+    items: [
+      { to: '/explore', label: 'All places' },
+      { to: '/explore?view=map', label: 'On the map' },
+      { to: cat('Treks'), label: 'Mountains & treks' },
+      { to: cat('Wildlife & Safari'), label: 'Jungle & wildlife' },
+      { to: cat('Heritage & Cities'), label: 'Old towns & cities' },
+      { to: cat('Religious Sites'), label: 'Temples & sacred sites' },
+      { to: cat('Lakes'), label: 'Lakes' },
+    ],
+  },
+  {
+    label: 'Things to do',
+    items: [
+      { to: '/activities', label: 'Experiences' },
+      { to: '/hotels', label: 'Stays' },
+      { to: '/agencies', label: 'Trek agencies' },
+      { to: '/culture', label: 'Culture & customs' },
+    ],
+  },
+  { to: '/events', label: 'What’s on' },
   { to: '/conditions', label: 'Nepal Now' },
+  {
+    label: 'Travel info',
+    items: [
+      { to: '/arrival', label: 'Arriving in Nepal' },
+      { to: '/permits', label: 'Permits & visas' },
+      { to: '/prices', label: 'What things cost' },
+      { to: '/readiness', label: 'Trip readiness' },
+    ],
+  },
 ]
+
+const isLeaf = (i: NavItem): i is NavLeaf => 'to' in i
+
+// On phones, single links come first, then the grouped lists.
+const MOBILE_NAV: NavItem[] = [...NAV.filter(isLeaf), ...NAV.filter((i) => !isLeaf(i))]
+
+function NavGroup({ label, items, onDark }: { label: string; items: NavLeaf[]; onDark: boolean }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  const location = useLocation()
+  const here = location.pathname + location.search
+  const active = items.some((i) => (i.to.includes('?') ? here === i.to : location.pathname === i.to))
+  useEffect(() => setOpen(false), [location.pathname, location.search])
+  useEffect(() => {
+    if (!open) return
+    const onDoc = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('mousedown', onDoc)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDoc)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  const id = `nav-${label.toLowerCase().replace(/[^a-z]+/g, '-')}`
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition',
+          focusRing,
+          onDark ? 'text-white/85 hover:bg-white/10' : active ? 'bg-brand-50 text-brand-700' : 'text-ink-600 hover:bg-ink-900/5 hover:text-ink-900',
+        )}
+      >
+        {label} <ChevronDown size={14} className={cn('transition', open && 'rotate-180')} aria-hidden />
+      </button>
+      {open && (
+        <div id={id} className="absolute left-0 top-full z-50 pt-2">
+          <ul className="min-w-56 rounded-2xl border border-ink-900/10 bg-white p-2 shadow-lift">
+            {items.map((i) => (
+              <li key={i.to}>
+                <Link to={i.to} className={cn('block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-700 hover:bg-canvas hover:text-ink-900', focusRing)}>
+                  {i.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  )
+}
 
 // Shared visible focus ring for keyboard users (WCAG 2.4.7).
 const focusRing =
@@ -60,26 +149,29 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden items-center gap-1 min-[1120px]:flex">
-          {NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                cn(
-                  'whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition',
-                  focusRing,
-                  onDark
-                    ? 'text-white/85 hover:bg-white/10 hover:text-white'
-                    : isActive
-                      ? 'bg-brand-50 text-brand-700'
-                      : 'text-ink-600 hover:bg-ink-900/5 hover:text-ink-900',
-                  isActive && onDark && 'text-white',
-                )
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+          {NAV.map((item) =>
+            isLeaf(item) ? (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  cn(
+                    'whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition',
+                    focusRing,
+                    onDark
+                      ? 'text-white/85 hover:bg-white/10 hover:text-white'
+                      : isActive
+                        ? 'bg-brand-50 text-brand-700'
+                        : 'text-ink-600 hover:bg-ink-900/5 hover:text-ink-900',
+                  )
+                }
+              >
+                {item.label}
+              </NavLink>
+            ) : (
+              <NavGroup key={item.label} label={item.label} items={item.items} onDark={onDark} />
+            ),
+          )}
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -144,7 +236,7 @@ export default function Navbar() {
               </Link>
             )}
             <Link to={user ? '/trips' : '/plan'} className={cn('btn-primary text-sm', focusRing)}>
-              {user ? 'My trips' : 'Build my trip'}
+              {user ? 'My trips' : 'Plan my trip'}
             </Link>
           </div>
 
@@ -172,24 +264,41 @@ export default function Navbar() {
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-900/10 bg-white min-[1120px]:hidden"
         >
           <div className="container-px flex flex-col py-3">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  cn(
-                    'rounded-lg px-3 py-3 text-sm font-semibold transition',
-                    focusRing,
-                    isActive
-                      ? 'bg-brand-50 text-brand-700'
-                      : 'text-ink-700 hover:bg-ink-900/5',
-                  )
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {MOBILE_NAV.map((item) =>
+              isLeaf(item) ? (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex items-center justify-between rounded-lg px-3 py-3 text-[15px] font-bold transition',
+                      focusRing,
+                      isActive ? 'bg-brand-50 text-brand-700' : 'text-ink-900 hover:bg-ink-900/5',
+                    )
+                  }
+                >
+                  {item.label}
+                  {item.ne && <span lang="ne" className="font-deva text-[14px] font-medium text-faint">{item.ne}</span>}
+                </NavLink>
+              ) : (
+                <div key={item.label} className="mt-2 border-t border-ink-900/10 pt-2">
+                  <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{item.label}</p>
+                  <div className="grid grid-cols-2">
+                    {item.items.map((leaf) => (
+                      <Link
+                        key={leaf.to}
+                        to={leaf.to}
+                        onClick={() => setOpen(false)}
+                        className={cn('rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-900/5', focusRing)}
+                      >
+                        {leaf.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ),
+            )}
             {user && isBusiness && (
               <NavLink to="/business" onClick={() => setOpen(false)} className={cn('rounded-lg px-3 py-3 text-sm font-semibold text-ink-700 hover:bg-ink-900/5', focusRing)}>
                 Business dashboard
@@ -211,7 +320,7 @@ export default function Navbar() {
                 </Link>
               )}
               <Link to={user ? '/trips' : '/plan'} onClick={() => setOpen(false)} className={cn('btn-primary flex-1 text-sm', focusRing)}>
-                {user ? 'My trips' : 'Build my trip'}
+                {user ? 'My trips' : 'Plan my trip'}
               </Link>
             </div>
           </div>

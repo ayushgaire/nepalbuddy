@@ -10,18 +10,19 @@ const COLS = [
   {
     title: 'Explore',
     links: [
-      { label: 'Destinations', to: '/explore' },
+      { label: 'Journeys', to: '/journeys' },
+      { label: 'All places', to: '/explore' },
+      { label: 'Places on the map', to: '/explore?view=map' },
       { label: 'Experiences', to: '/activities' },
-      { label: 'Accommodation', to: '/hotels' },
+      { label: 'Stays', to: '/hotels' },
       { label: 'Culture & customs', to: '/culture' },
-      { label: 'Explore map', to: '/explore?view=map' },
-      { label: 'Ask Nepal', to: '/' },
+      { label: 'What’s on', to: '/events' },
     ],
   },
   {
     title: 'Plan',
     links: [
-      { label: 'Find your trip', to: '/plan' },
+      { label: 'Plan my trip', to: '/plan' },
       { label: 'Trip readiness', to: '/readiness' },
       { label: 'Trek agencies', to: '/agencies' },
       { label: 'Transportation', to: '/arrival' },
