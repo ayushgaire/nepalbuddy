@@ -85,6 +85,7 @@ function JourneyView({ journey }: { journey: Journey }) {
         title={trip.title}
         description={trip.summary ?? `${journey.days}-day route through ${trip.region}, mapped stop by stop.`}
         image={photo(trip.photo)}
+        jsonLd={journeyLd(journey)}
       />
 
       {/* ── Hero ── */}
@@ -374,4 +375,31 @@ function Fact({ icon: Icon, label, text }: { icon: typeof Plane; label: string; 
   )
 }
 
-
+/* Structured data for search engines: the route as a TouristTrip whose
+   itinerary lists each stop with its map point. Facts only from our own data. */
+function journeyLd(j: Journey) {
+  const site = 'https://nepalbuddy.com'
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    name: j.trip.title,
+    description: j.trip.summary ?? `${j.days}-day route through ${j.trip.region}.`,
+    url: `${site}/journeys/${j.trip.id}`,
+    image: `${site}${photo(j.trip.photo)}`,
+    touristType: THEME_LABEL[j.theme],
+    itinerary: {
+      '@type': 'ItemList',
+      numberOfItems: j.stops.length,
+      itemListElement: j.stops.map((s, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'TouristAttraction',
+          name: s.dest.name,
+          url: `${site}/destinations/${s.slug}`,
+          ...(s.lat != null && s.lng != null ? { geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lng } } : {}),
+        },
+      })),
+    },
+  }
+}
