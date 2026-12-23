@@ -13,6 +13,7 @@ const COLS = [
       { label: 'Destinations', to: '/explore' },
       { label: 'Experiences', to: '/activities' },
       { label: 'Accommodation', to: '/hotels' },
+      { label: 'Culture & customs', to: '/culture' },
       { label: 'Explore map', to: '/explore?view=map' },
       { label: 'Ask Nepal', to: '/' },
     ],

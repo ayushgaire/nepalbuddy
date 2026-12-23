@@ -39,6 +39,7 @@ const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'))
 const ResetPasswordPage = lazy(() => import('@/pages/auth/ResetPasswordPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const ConditionsPage = lazy(() => import('@/pages/ConditionsPage'))
+const CulturePage = lazy(() => import('@/pages/CulturePage'))
 // Dev-only: the Phase 1 hero concept comparison lab. Excluded from production builds.
 const HeroLab = import.meta.env.DEV ? lazy(() => import('@/pages/dev/HeroLab')) : null
 
@@ -81,6 +82,7 @@ export default function App() {
                 <Route path="/business" element={<BusinessPage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="/conditions" element={<ConditionsPage />} />
+                <Route path="/culture" element={<CulturePage />} />
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/terms" element={<TermsPage />} />
