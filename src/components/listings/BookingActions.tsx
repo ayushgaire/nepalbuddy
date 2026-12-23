@@ -59,9 +59,17 @@ export default function BookingActions({
 
       {hasContacts && (
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {info.phones?.map((p) => (
-            <a key={p.value} href={telHref(p.value)} className={chip} title={`Call ${p.value}`}>
-              <Phone size={12} /> {p.label ?? 'Call'}
+          {info.phones?.map((p, i, all) => (
+            <a
+              key={p.value}
+              href={telHref(p.value)}
+              className={chip}
+              title={`Call ${p.value}`}
+              aria-label={`Call ${name} on ${p.value}`}
+            >
+              {/* Two unlabelled numbers used to read "Call · Call"; a second one now
+                  shows its last digits so the buttons can be told apart. */}
+              <Phone size={12} /> {p.label ?? (all.length > 1 && i > 0 ? `Call …${p.value.replace(/\D/g, '').slice(-4)}` : 'Call')}
             </a>
           ))}
           {info.whatsapp && (
