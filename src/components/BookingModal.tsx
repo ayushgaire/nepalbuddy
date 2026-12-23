@@ -91,7 +91,7 @@ export default function BookingModal({ subject, onClose }: { subject: BookingSub
             <p className="text-sm text-ink-600">
               Thanks, {form.name || 'traveller'} — your enquiry about <strong>{subject.label}</strong> is in.
             </p>
-            <div className="flex items-center gap-2 rounded-xl bg-[#faf8f5] px-4 py-2.5">
+            <div className="flex items-center gap-2 rounded-xl bg-canvas px-4 py-2.5">
               <span className="text-xs text-ink-500">Reference</span>
               <code className="text-sm font-bold text-ink-900">{reference}</code>
               <button

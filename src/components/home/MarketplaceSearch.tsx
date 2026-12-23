@@ -107,7 +107,7 @@ function CategoryChips({
               aria-disabled="true"
               title="Coming soon — no searchable inventory yet"
               className={cn(
-                'inline-flex cursor-not-allowed items-center gap-1 rounded-full border border-[#e4e6ec] bg-[#f6f4ef] font-semibold text-[#b4b8c2]',
+                'inline-flex cursor-not-allowed items-center gap-1 rounded-full border border-line bg-paper font-semibold text-[#b4b8c2]',
                 size === 'sm' ? 'px-3 py-1.5 text-[13px]' : 'px-4 py-2 text-[13px]',
               )}
             >
@@ -130,7 +130,7 @@ function CategoryChips({
               size === 'sm' ? 'px-3 py-1.5 text-[13px]' : 'px-4 py-2 text-[13px]',
               on
                 ? 'border-brand-500 bg-brand-500 text-white'
-                : 'border-[#e4e6ec] bg-white text-[#55607a] hover:border-brand-500/40 hover:text-[#16213b]',
+                : 'border-line bg-white text-[#55607a] hover:border-brand-500/40 hover:text-[#16213b]',
             )}
           >
             {c.label}
@@ -188,7 +188,7 @@ function SuggestionRow({
       onMouseEnter={onHover}
       className={cn(
         'flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5',
-        active && 'bg-[#f6f4ef]',
+        active && 'bg-paper',
       )}
     >
       <span className="min-w-0">
@@ -216,7 +216,7 @@ function NearbyFallback({
 }) {
   const [place, setPlace] = useState('')
   return (
-    <div className="rounded-2xl border border-[#e4e6ec] bg-[#faf8f5] p-3">
+    <div className="rounded-2xl border border-line bg-canvas p-3">
       <p className="text-[13px] font-semibold text-[#16213b]">
         {status === 'denied'
           ? 'Location is off. Enter a place instead.'
@@ -234,7 +234,7 @@ function NearbyFallback({
           onChange={(e) => setPlace(e.target.value)}
           placeholder="e.g. Pokhara, Everest, Chitwan"
           aria-label="Enter a place"
-          className="h-10 min-w-0 flex-1 rounded-full border border-[#e4e6ec] bg-white px-4 text-[14px] focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          className="h-10 min-w-0 flex-1 rounded-full border border-line bg-white px-4 text-[14px] focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
         <button type="submit" className="btn-primary h-10 px-4 text-[13px]">
           Go
@@ -304,7 +304,7 @@ function DesktopSearch() {
 
       <div className="relative mt-3">
         <div className="flex items-center gap-2">
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-[#e4e6ec] bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
             <SearchIcon size={18} className="shrink-0 text-[#9aa3b8]" />
             <input
               ref={inputRef}
@@ -393,7 +393,7 @@ function DesktopSearch() {
               type="button"
               onClick={() => c.runShortcut(s, nearby.request)}
               disabled={s.kind === 'nearby' && nearby.status === 'loading'}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e6ec] bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#55607a] transition hover:border-brand-500/40 hover:text-[#16213b] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#55607a] transition hover:border-brand-500/40 hover:text-[#16213b] disabled:opacity-60"
             >
               {s.kind === 'nearby' &&
                 (nearby.status === 'loading' ? (
@@ -455,7 +455,7 @@ function MobileSearch() {
         <button
           type="button"
           onClick={() => setFullscreen(true)}
-          className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-[#e4e6ec] bg-[#faf8f5] px-4 py-2.5 text-left"
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2.5 text-left"
         >
           <SearchIcon size={18} className="shrink-0 text-[#9aa3b8]" />
           <span className={cn('min-w-0 flex-1 truncate text-[15px]', c.query ? 'text-[#16213b]' : 'text-[#9aa3b8]')}>
@@ -473,7 +473,7 @@ function MobileSearch() {
             key={s.label}
             type="button"
             onClick={() => c.runShortcut(s, nearby.request)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e6ec] bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#55607a] hover:border-brand-500/40"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#55607a] hover:border-brand-500/40"
           >
             {s.kind === 'nearby' && <LocateFixed size={13} className="text-brand-500" />}
             {s.label}
@@ -503,7 +503,7 @@ function MobileSearch() {
           <div className="border-b border-[#eceae4] px-4 py-3">
             <CategoryChips category={c.category} onChange={c.setCategory} size="sm" />
             <div className="mt-3 flex items-center gap-2">
-              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-[#e4e6ec] bg-[#faf8f5] px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
+              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2.5 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
                 <SearchIcon size={18} className="shrink-0 text-[#9aa3b8]" />
                 <input
                   ref={inputRef}
@@ -578,7 +578,7 @@ function MobileSearch() {
                       <button
                         type="button"
                         onClick={() => c.runShortcut(s, nearby.request)}
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-[#f6f4ef]"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-paper"
                       >
                         {s.kind === 'nearby' ? (
                           <LocateFixed size={18} className="shrink-0 text-brand-500" />

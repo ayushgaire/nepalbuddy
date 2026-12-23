@@ -62,7 +62,7 @@ export default function PermitsPage() {
             <div
               key={p.slug}
               className={`grid gap-1 p-5 sm:grid-cols-[1.4fr_1fr_1.2fr] sm:items-center ${
-                i % 2 ? 'bg-white' : 'bg-[#faf8f5]'
+                i % 2 ? 'bg-white' : 'bg-canvas'
               } border-b border-ink-900/5 last:border-0`}
             >
               <div>
@@ -132,7 +132,7 @@ export default function PermitsPage() {
               <a
                 key={e.label}
                 href={`tel:${e.number.replace(/\s/g, '')}`}
-                className="flex items-center justify-between rounded-xl border border-ink-900/5 bg-[#faf8f5] px-4 py-3 transition hover:border-brand-300"
+                className="flex items-center justify-between rounded-xl border border-ink-900/5 bg-canvas px-4 py-3 transition hover:border-brand-300"
               >
                 <span className="text-sm font-medium text-ink-700">{e.label}</span>
                 <span className="font-bold text-brand-600">{e.number}</span>

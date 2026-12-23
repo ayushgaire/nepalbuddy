@@ -258,7 +258,7 @@ export default function DestinationDetailPage() {
       </section>
 
       {/* Tabs + content */}
-      <div className="sticky top-16 z-30 border-b border-ink-900/[0.07] bg-[#faf8f5]/90 backdrop-blur">
+      <div className="sticky top-16 z-30 border-b border-ink-900/[0.07] bg-canvas/90 backdrop-blur">
         <div
           role="tablist"
           aria-label={`${dest.name} details`}

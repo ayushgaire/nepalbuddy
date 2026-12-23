@@ -159,7 +159,7 @@ export default function AccountPage() {
                 setNameResult(null)
               }}
               placeholder="Your name"
-              className="w-full rounded-xl border border-ink-900/12 bg-[#faf8f5] px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
+              className="w-full rounded-xl border border-ink-900/12 bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
             />
           </label>
           <div className="flex flex-wrap items-center gap-3">
@@ -188,7 +188,7 @@ export default function AccountPage() {
                 setPwResult(null)
               }}
               placeholder="At least 6 characters"
-              className="w-full rounded-xl border border-ink-900/12 bg-[#faf8f5] px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
+              className="w-full rounded-xl border border-ink-900/12 bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
             />
           </label>
           <div className="flex flex-wrap items-center gap-3">

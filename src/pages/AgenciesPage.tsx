@@ -95,7 +95,7 @@ export default function AgenciesPage() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-ink-900/[0.06] bg-[#faf8f5] p-5 text-sm text-ink-500">
+        <div className="mt-8 rounded-2xl border border-ink-900/[0.06] bg-canvas p-5 text-sm text-ink-500">
           <p>
             For a trek deposit, match the agency's legal name against TAAN's directory and ask for a written
             quote spelling out guide and porter arrangements, permits, transport, meals, cancellation terms and

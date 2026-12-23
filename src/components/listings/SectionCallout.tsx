@@ -18,7 +18,7 @@ export default function SectionCallout({
   href: string
 }) {
   return (
-    <div className="mt-10 rounded-token-xl border border-gold-500/40 bg-surface px-6 py-8 text-center shadow-card sm:px-10 sm:py-10">
+    <div className="mt-10 rounded-token-xl border border-brass-500/40 bg-surface px-6 py-8 text-center shadow-card sm:px-10 sm:py-10">
       <p className="eyebrow-luxe mb-3">For operators</p>
       <h2 className="h-luxe text-[24px] leading-tight text-ink-900 sm:text-[28px]">{title}</h2>
       <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-muted">{children}</p>

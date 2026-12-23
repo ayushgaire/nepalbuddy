@@ -295,7 +295,7 @@ function InquiriesPanel() {
                 {q.party_size ? `${q.party_size} travellers` : 'party size n/a'}
                 {q.travel_date ? ` · ${q.travel_date}` : ''}
               </p>
-              {q.message && <p className="mt-2 whitespace-pre-wrap rounded-lg bg-[#faf8f5] p-3 text-sm text-ink-600">{q.message}</p>}
+              {q.message && <p className="mt-2 whitespace-pre-wrap rounded-lg bg-canvas p-3 text-sm text-ink-600">{q.message}</p>}
             </div>
             <select
               value={q.status}
