@@ -1507,7 +1507,7 @@ export const starterTrips: StarterTrip[] = [
         transfer: 'Several days through forest and villages to Ghunsa (~3,595 m), a key acclimatisation stop.',
       },
       {
-        stops: [],
+        stops: ['kanchenjunga-base-camp-trek'],
         title: 'North Base Camp — Pangpema',
         base: 'Lhonak / Pangpema',
         transfer: 'Via Kambachen and Lhonak to Pangpema, the north base camp below Kanchenjunga\u2019s great north face.',
@@ -1566,7 +1566,7 @@ export const starterTrips: StarterTrip[] = [
         transfer: 'A long day over Khongma La, Shipton La (~4,200 m) and Keke La to Dobate.',
       },
       {
-        stops: [],
+        stops: ['makalu-base-camp'],
         title: 'Into the Barun to base camp',
         base: 'Makalu Base Camp',
         transfer: 'Through Yangle Kharka and Langmale to Makalu Base Camp (figures range from ~4,800 m upward — confirm with your guide), beneath the south face.',

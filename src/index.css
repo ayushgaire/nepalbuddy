@@ -319,3 +319,51 @@
     scrollbar-color: #3a3b42 transparent;
   }
 }
+
+/* ── 3D tilt postcards (journey cards). Pure CSS: a gentle lean on hover,
+      flat under reduced motion. ── */
+@layer components {
+  .nb-tilt {
+    perspective: 900px;
+  }
+  .nb-tilt-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .nb-tilt:hover .nb-tilt-inner,
+    .nb-tilt:focus-visible .nb-tilt-inner {
+      transform: rotateX(4deg) rotateY(-6deg) translateY(-4px);
+      box-shadow: 18px 24px 40px -18px rgba(22, 24, 28, 0.45);
+    }
+  }
+}
+
+/* ── "Nepal in 3D" block model (components/home/NepalIn3D.tsx) ── */
+@layer components {
+  .nb3d-stage {
+    perspective: 1100px;
+    --rx: -18deg;
+    --ry: -34deg;
+  }
+  .nb3d-scene {
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nb3d-block {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    cursor: pointer;
+  }
+  .nb3d-block:focus-visible > span:first-child {
+    outline: 3px solid #d8bc82;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nb3d-scene,
+    .nb3d-block {
+      transition: none;
+    }
+  }
+}
