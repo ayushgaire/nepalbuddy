@@ -13,6 +13,7 @@
 
 export type HubId =
   | 'kathmandu' | 'pokhara' | 'chitwan' | 'lumbini' | 'lukla' | 'jomsom' | 'ilam' | 'bardia' | 'janakpur'
+  | 'koshi' | 'tumlingtar' | 'rara' | 'juphal' | 'shuklaphanta'
 
 export const HUBS: { id: HubId; name: string; ne: string; hint: string }[] = [
   { id: 'kathmandu', name: 'Kathmandu', ne: 'काठमाडौं', hint: 'International airport' },
@@ -24,6 +25,11 @@ export const HUBS: { id: HubId; name: string; ne: string; hint: string }[] = [
   { id: 'ilam', name: 'Ilam', ne: 'इलाम', hint: 'Tea country, far east' },
   { id: 'bardia', name: 'Bardia', ne: 'बर्दिया', hint: 'Tigers, far west' },
   { id: 'janakpur', name: 'Janakpur', ne: 'जनकपुर', hint: 'Janaki Mandir, Mithila art' },
+  { id: 'koshi', name: 'Koshi Tappu', ne: 'कोशी टप्पु', hint: 'Wetland birds, far east' },
+  { id: 'tumlingtar', name: 'Tumlingtar (Makalu)', ne: 'तुम्लिङटार', hint: 'Makalu treks start here' },
+  { id: 'rara', name: 'Rara Lake', ne: 'रारा', hint: 'Nepal’s biggest lake, far west' },
+  { id: 'juphal', name: 'Juphal (Dolpo)', ne: 'जुफाल', hint: 'Dolpo treks start here' },
+  { id: 'shuklaphanta', name: 'Shuklaphanta', ne: 'शुक्लाफाँटा', hint: 'Grassland wildlife, far west' },
 ]
 
 export type RouteMode = 'flight' | 'bus' | 'drive' | 'jeep'
@@ -107,6 +113,28 @@ export const HUB_ROUTES: HubRoute[] = [
   {
     a: 'kathmandu', b: 'janakpur', source: OUR_NOTES,
     options: [{ mode: 'flight', time: 'About 25–30 min', note: 'Several flights a day', book: 'airlines' }],
+  },
+  {
+    a: 'kathmandu', b: 'koshi', source: OUR_NOTES,
+    options: [{ mode: 'flight', time: 'Flight, then road', note: 'Fly to Biratnagar, then drive to the reserve', book: 'airlines' }],
+  },
+  {
+    a: 'kathmandu', b: 'tumlingtar', source: OUR_NOTES,
+    options: [{ mode: 'flight', time: 'Direct flight', note: 'Then drive on to Num for the Makalu trail', book: 'airlines' }],
+  },
+  {
+    a: 'kathmandu', b: 'rara', source: OUR_NOTES,
+    options: [
+      { mode: 'flight', time: '1 hr, then 45–50 min + 2–3 hr walk', note: 'A night in Nepalgunj, then a mountain flight to Talcha. Cloud often delays it.', book: 'airlines' },
+    ],
+  },
+  {
+    a: 'kathmandu', b: 'juphal', source: OUR_NOTES,
+    options: [{ mode: 'flight', time: 'Two flights via Nepalgunj', note: 'Juphal is the Dolpo airstrip; walk down to Dunai', book: 'airlines' }],
+  },
+  {
+    a: 'kathmandu', b: 'shuklaphanta', source: OUR_NOTES,
+    options: [{ mode: 'flight', time: 'About 1 hr 10, then 1–3 hr road', note: 'Fly to Dhangadhi, then drive toward Mahendranagar', book: 'airlines' }],
   },
 ]
 

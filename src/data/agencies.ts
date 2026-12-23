@@ -86,7 +86,7 @@ export const agencies: Agency[] = [
     bookingKind: 'book',
     whatsapp: '+977 9840055491',
     email: 'info@discoveryworldtrekking.com',
-    tags: ['Upper Mustang'],
+    tags: ['Mustang'],
   }),
   ag({
     slug: 'royal-mountain-travel',
@@ -113,7 +113,7 @@ export const agencies: Agency[] = [
     bookingKind: 'book',
     phones: [{ value: '+977 9851025066' }],
     email: 'enquiry@exploredolpotrekking.com',
-    tags: ['Dolpo', 'Western Nepal'],
+    tags: ['Dolpo', 'Far West'],
   }),
   ag({
     slug: 'nepal-adventure-team',
@@ -155,4 +155,13 @@ export const agencies: Agency[] = [
     email: 'contact@asian-trekking.com',
     tags: ['Expeditions', 'Peak climbing'],
   }),
+  // ── Added 23 December 2026. Each read on its own site that day; licence or TAAN membership noted in sources. ──
+  ag({ slug: 'kanchenjunga-guides', name: 'Kanchenjunga Guides', base: 'Thamel, Kathmandu', bestFit: 'Kanchenjunga north and south base camp treks, with a field office in Taplejung.', website: 'https://kanchenjungaguides.com/', bookingUrl: 'https://kanchenjungaguides.com/departures', bookingKind: 'book', phones: [{ value: '+977 1 5357629', label: 'SOS 24/7' }], whatsapp: '+977 9841619019', email: 'mail@kanchenjungaguides.com', tags: ['Kanchenjunga', 'Makalu'], sources: [{ label: 'TAAN member record', url: 'https://www.taan.org.np/members/1010' }] }),
+  ag({ slug: 'mustang-trekking', name: 'Mustang Trekking', base: 'Kathmandu', bestFit: 'Upper Mustang only: treks, overland trips and Tiji or Yartung festival trips.', website: 'https://mustang-trekking.com/', bookingUrl: 'https://mustang-trekking.com/contact/', bookingKind: 'request', phones: [{ value: '+977 9851078748' }], whatsapp: '+977 9851078748', email: 'trek@mustang-trekking.com', tags: ['Mustang'], sources: [{ label: 'TAAN members list (N)', url: 'https://www.taan.org.np/members?l=n' }] }),
+  ag({ slug: 'responsible-adventures', name: 'Responsible Adventures', base: 'Kathmandu', bestFit: 'Small carbon-neutral groups to remote places like Limi Valley and far-west homestays.', website: 'https://responsibleadventures.com/', bookingUrl: 'https://responsibleadventures.com/contact', bookingKind: 'request', phones: [{ value: '+977 9801082108' }], whatsapp: '+977 9801082108', email: 'raj@responsibleadventures.com', tags: ['Far West', 'Dolpo', 'Mustang'] }),
+  ag({ slug: 'asian-hiking-team', name: 'Asian Hiking Team', base: 'Kathmandu', bestFit: 'Manaslu and Tsum Valley treks with set group dates you can book.', website: 'https://www.asianhikingteam.com/', bookingUrl: 'https://www.asianhikingteam.com/tsum-valley-trekking#fixed-dates', bookingKind: 'book', phones: [{ value: '+977 9841306857' }, { value: '+977 1 4520858' }], whatsapp: '+977 9841306857', email: 'info@asianhikingteam.com', tags: ['Manaslu', 'Makalu', 'Mustang'], sources: [{ label: 'TAAN members list (A)', url: 'https://www.taan.org.np/members?l=a' }] }),
+  ag({ slug: 'nepal-social-treks', name: 'Nepal Social Treks & Expedition', base: 'Thamel, Kathmandu', bestFit: 'Treks where 10% of company income goes to rural social foundations.', website: 'https://www.nepalsocialtreks.com/', bookingUrl: 'https://nepalsocialtreks.com/contact-us/', bookingKind: 'request', phones: [{ value: '+977 9841365230' }], whatsapp: '+977 9841365230', tags: ['Annapurna', 'Everest', 'Langtang'], sources: [{ label: 'TAAN member record', url: 'https://www.taan.org.np/members/957' }] }),
+  ag({ slug: 'pioneer-adventure', name: 'Pioneer Adventure', base: 'Budhanilkantha, Kathmandu', bestFit: 'Climbing-led operator for Mera, Island, Lobuche and other trekking peaks.', website: 'https://www.pioneeradventure.com/', bookingUrl: 'https://www.pioneeradventure.com/inquiry', bookingKind: 'request', phones: [{ value: '+977 1 4811067' }, { value: '+977 9851325603' }], whatsapp: '+977 9851325603', email: 'pioneeradvent@gmail.com', tags: ['Peak climbing', 'Everest'] }),
+  ag({ slug: 'north-nepal-travel-trek', name: 'North Nepal Travel & Trek', base: 'Lakeside, Pokhara', bestFit: 'A Pokhara office for Annapurna treks that start in Pokhara.', website: 'https://northnepaltrek.com/', bookingUrl: 'https://northnepaltrek.com/contact-us', bookingKind: 'request', phones: [{ value: '+977 9856016904' }, { value: '+977 61 454885' }], whatsapp: '+977 9856016904', tags: ['Annapurna', 'Manaslu'], sources: [{ label: 'TAAN member record', url: 'https://taan.org.np/members/1911' }] }),
+  ag({ slug: 'langtang-ri-trekking', name: 'Langtang Ri Trekking & Expedition', base: 'Kathmandu', bestFit: 'Long-running Langtang operator: Kyanjin Gompa, Gosaikunda and Laurebina Pass.', website: 'https://langtang.com/', bookingUrl: 'https://langtang.com/contact-us/', bookingKind: 'request', phones: [{ value: '+977 9851053635' }, { value: '+977 1 4524268' }], whatsapp: '+977 9851053635', email: 'info@langtang.com', tags: ['Langtang'], sources: [{ label: 'TAAN member record', url: 'https://taan.org.np/members/744' }] }),
 ]
