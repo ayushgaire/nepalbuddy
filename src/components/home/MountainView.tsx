@@ -19,6 +19,8 @@ const nepalHour = () =>
 export default function MountainView() {
   const forecast = useAsync(() => fetchMountainForecast(), 60 * 60_000)
   const [day, setDay] = useState<0 | 1>(nepalHour() >= 9 ? 1 : 0)
+  // The section is the forecast: if the forecast service is down, leave it out.
+  if (forecast.error && !forecast.data) return null
   const rows = forecast.data?.days[day]
 
   return (

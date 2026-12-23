@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BedDouble, CalendarDays, FileCheck2, Plane, Route } from 'lucide-react'
+import { ArrowRight, BedDouble, FileCheck2, Plane } from 'lucide-react'
 import RouteFinder from '@/components/tools/RouteFinder'
-import { journeys, MONTH_SHORT, nepalMonth, seasonFit } from '@/lib/journeys'
 
 const STAY_AREAS = [
   { id: 'kathmandu', label: 'Kathmandu' },
@@ -10,36 +9,25 @@ const STAY_AREAS = [
   { id: 'south', label: 'Lumbini' },
 ]
 
-/* The whole trip in four steps, the way the best tourism sites structure it:
-   choose, get there, stay, get ready. Step 2 is a working route finder. */
+/* After the hero's journey picker (the first step), the rest of the trip in
+   three: get there, stay, get ready. The picker isn't repeated here. */
 export default function PlanSteps() {
-  const month = nepalMonth()
-  const goodNow = journeys.filter((j) => seasonFit(j, month) === 'good').length
-
   return (
     <section aria-labelledby="plan-h" className="container-px py-12 sm:py-14">
-      <h2 id="plan-h" className="h-luxe mb-5 text-[28px] text-ink-900 sm:text-[34px]">Your trip in four steps</h2>
-      <div className="grid gap-3 lg:grid-cols-2 lg:grid-rows-[auto_auto_auto]">
-        <Step n={1} icon={<Route size={18} />} title="Choose a journey">
-          <div className="flex flex-wrap gap-2">
-            <Pill to="/journeys">All {journeys.length} journeys</Pill>
-            <Pill to={`/journeys?month=${month + 1}`}>{goodNow} good in {MONTH_SHORT[month]}</Pill>
-            <Pill to="/when-to-go" icon={<CalendarDays size={13} />}>When to go</Pill>
-          </div>
-        </Step>
-
-        <div className="rounded-token-xl border border-line bg-surface p-4 sm:p-5 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-          <StepHead n={2} icon={<Plane size={18} />} title="Get there" to="/getting-around" />
+      <h2 id="plan-h" className="h-luxe mb-5 text-[28px] text-ink-900 sm:text-[34px]">Picked a journey? Three steps left</h2>
+      <div className="grid gap-3 lg:grid-cols-2 lg:grid-rows-[auto_auto]">
+        <div className="rounded-token-xl border border-line bg-surface p-4 sm:p-5 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <StepHead n={1} icon={<Plane size={18} />} title="Get there" to="/getting-around" />
           <RouteFinder compact />
         </div>
 
-        <Step n={3} icon={<BedDouble size={18} />} title="Find a stay" to="/hotels">
+        <Step n={2} icon={<BedDouble size={18} />} title="Find a stay" to="/hotels">
           <div className="flex flex-wrap gap-2">
             {STAY_AREAS.map((a) => <Pill key={a.id} to={`/hotels?area=${a.id}`}>{a.label}</Pill>)}
           </div>
         </Step>
 
-        <Step n={4} icon={<FileCheck2 size={18} />} title="Get ready" to="/readiness">
+        <Step n={3} icon={<FileCheck2 size={18} />} title="Get ready" to="/readiness">
           <div className="flex flex-wrap gap-2">
             <Pill to="/permits">Permits</Pill>
             <Pill to="/prices">Costs</Pill>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarPlus, Printer, Send, Check } from 'lucide-react'
+import { CalendarPlus, Printer, Share2, Check } from 'lucide-react'
 import type { Journey } from '@/lib/journeys'
 import { familyText, journeyIcs } from '@/lib/journeyTools'
 import { downloadIcs } from '@/lib/eventCalendar'
@@ -26,6 +26,8 @@ export default function JourneyTools({ journey }: { journey: Journey }) {
     window.print()
   }
 
+  // One Share for the page: it sends the day-by-day plan, the link and the
+  // emergency numbers, so a separate "send to family" isn't needed.
   const sendHome = async () => {
     const text = familyText(journey, start || null, url)
     try {
@@ -47,7 +49,7 @@ export default function JourneyTools({ journey }: { journey: Journey }) {
         <CalendarPlus size={16} /> Add to calendar
       </button>
       <button type="button" onClick={sendHome} className="btn-ghost" aria-live="polite">
-        {sent ? <Check size={16} /> : <Send size={16} />} {sent ? 'Plan copied' : 'Send to family'}
+        {sent ? <Check size={16} /> : <Share2 size={16} />} {sent ? 'Plan copied' : 'Share'}
       </button>
       <button type="button" onClick={printAll} className="btn-ghost hidden sm:inline-flex">
         <Printer size={16} /> Print

@@ -1,13 +1,13 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
-  ArrowLeft, BedDouble, Bus, CalendarDays, ExternalLink, FileCheck2, Mountain, Navigation, Phone, Plane, Share2,
+  ArrowLeft, BedDouble, Bus, CalendarDays, ExternalLink, FileCheck2, Mountain, Navigation, Phone, Plane,
   Sparkles, Wallet,
 } from 'lucide-react'
 import Seo from '@/components/Seo'
 import SmartImage from '@/components/SmartImage'
 import ReportError from '@/components/ReportError'
-import { photo, categoryGradient } from '@/lib/images'
+import { photo, smallPhoto, categoryGradient } from '@/lib/images'
 import {
   getJourney, legModes, metres, routeMapsUrl, similarJourneys, staysFor, stopMapsUrl,
   THEME_LABEL, THEME_LABEL_NE, type Journey, type JourneyStop,
@@ -31,7 +31,6 @@ export default function JourneyPage() {
 function JourneyView({ journey }: { journey: Journey }) {
   const { trip, stops } = journey
   const [activeDay, setActiveDay] = useState<number | null>(null)
-  const [copied, setCopied] = useState(false)
   const dayRefs = useRef<(HTMLElement | null)[]>([])
   const mapsUrl = routeMapsUrl(stops)
   const stays = useMemo(() => staysFor(journey), [journey])
@@ -62,21 +61,6 @@ function JourneyView({ journey }: { journey: Journey }) {
   const pickStop = (s: JourneyStop) => {
     setActiveDay(s.day)
     dayRefs.current[s.day]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }
-
-  const share = async () => {
-    const url = window.location.href
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: `${trip.title} · NepalBuddy`, url })
-        return
-      }
-      await navigator.clipboard.writeText(url)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      /* user closed the share sheet */
-    }
   }
 
   return (
@@ -126,9 +110,6 @@ function JourneyView({ journey }: { journey: Journey }) {
             <Navigation size={16} /> Route in Google Maps
           </a>
         )}
-        <button type="button" onClick={share} className="btn-ghost" aria-live="polite">
-          <Share2 size={16} /> {copied ? 'Link copied' : 'Share'}
-        </button>
         <JourneyTools journey={journey} />
       </div>
 
@@ -339,9 +320,9 @@ function StopRow({ stop }: { stop: JourneyStop }) {
   return (
     <li className="flex items-center gap-3 rounded-token bg-canvas p-2">
       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-[12px] font-bold text-white">{stop.n}</span>
-      <img src={photo(d.slug, 160, 120)} alt="" loading="lazy" className="h-12 w-16 shrink-0 rounded-md object-cover" />
+      <img src={smallPhoto(d.slug, 160, 120)} alt="" loading="lazy" className="h-12 w-16 shrink-0 rounded-md object-cover" />
       <div className="min-w-0 flex-1">
-        <Link to={`/destinations/${d.slug}`} className="block truncate text-[14px] font-bold text-ink-900 hover:text-brand-700">
+        <Link to={`/destinations/${d.slug}`} className="line-clamp-2 block text-[14px] font-bold leading-tight text-ink-900 hover:text-brand-700">
           {d.shortName ?? d.name}
         </Link>
         <p className="truncate text-[12px] text-faint">

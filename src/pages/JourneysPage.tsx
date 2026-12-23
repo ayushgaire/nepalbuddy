@@ -1,4 +1,6 @@
 import { lazy, Suspense, useMemo } from 'react'
+import { usePaged } from '@/lib/usePaged'
+import ShowMore from '@/components/ShowMore'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Map as MapIcon, Sparkles } from 'lucide-react'
 import Seo from '@/components/Seo'
@@ -36,6 +38,7 @@ export default function JourneysPage() {
       ),
     [theme, length, pickedMonth],
   )
+  const page = usePaged(shown, 12, params.toString())
 
   const set = (key: 'theme' | 'days' | 'month', value: string | null) => {
     const next = new URLSearchParams(params)
@@ -119,13 +122,15 @@ export default function JourneysPage() {
         </p>
         {shown.length ? (
           <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-            {shown.map((j, i) => (
+            {page.visible.map((j, i) => (
               <li key={j.trip.id}>
                 <JourneyCard journey={j} eager={i < 4} month={pickedMonth ?? undefined} />
               </li>
             ))}
           </ul>
-        ) : (
+        ) : null}
+        <ShowMore left={page.left} onClick={page.more} noun="journeys" />
+        {shown.length ? null : (
           <div className="mt-4 rounded-token-xl border border-line bg-surface p-8 text-center">
             <p className="font-semibold text-ink-900">No journey fits both picks yet.</p>
             <button type="button" className="btn-outline mt-4" onClick={() => setParams({}, { replace: true })}>
