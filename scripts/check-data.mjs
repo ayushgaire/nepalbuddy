@@ -48,10 +48,22 @@ function unique(label, items, key) {
   }
 }
 
+// Domains our research found taken over by spam or gambling pages (23 December
+// 2026). A link to any of them, or a subdomain, stops the build.
+const BLOCKED_HOSTS = [
+  'tharumuseum.org',
+  'internationalmountainmuseum.org',
+  'dhulikhelmountainresort.com',
+  'hotelfewa.com',
+  'summit-nepal.com',
+]
+
 function httpsUrl(label, url) {
   if (url == null) return
   try {
     const u = new URL(url)
+    const host = u.hostname.replace(/^www\./, '')
+    if (BLOCKED_HOSTS.some((b) => host === b || host.endsWith('.' + b))) fail(`${label}: links to ${host}, a site that now shows spam`)
     if (u.protocol !== 'https:' && u.protocol !== 'mailto:' && u.protocol !== 'tel:') fail(`${label}: not https (${url})`)
   } catch {
     fail(`${label}: not a valid link (${url})`)
