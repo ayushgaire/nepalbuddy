@@ -28,6 +28,7 @@ const COLS = [
       { label: 'Travel essentials', to: '/permits' },
       { label: 'What things cost', to: '/prices' },
       { label: 'Travel safety', to: '/permits#safety' },
+      { label: 'Avoid scams', to: '/travel-smart' },
     ],
   },
   {
