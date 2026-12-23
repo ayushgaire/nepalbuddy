@@ -5,6 +5,7 @@ import { permits } from '@/data/permits'
 import { PageHeader } from './HotelsPage'
 import Reveal from '@/components/Reveal'
 import Seo from '@/components/Seo'
+import ReportError from '@/components/ReportError'
 
 const EMERGENCY = [
   { label: 'Police', number: '100' },
@@ -55,6 +56,7 @@ export default function PermitsPage() {
           Fees vary by season and nationality (SAARC vs foreign). Figures are indicative — confirm current rates
           with the Nepal Tourism Board or a licensed agency.
         </p>
+        <div className="mt-3"><ReportError context="Permits & fees" /></div>
         <Reveal className="mt-6 overflow-hidden rounded-2xl border border-ink-900/[0.07]">
           {permits.map((p, i) => (
             <div

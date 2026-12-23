@@ -32,6 +32,7 @@ import Reveal from '@/components/Reveal'
 import ElevationProfile from '@/components/trek/ElevationProfile'
 import WeatherIcon from '@/components/WeatherIcon'
 import Seo from '@/components/Seo'
+import ReportError from '@/components/ReportError'
 
 const TABS = ['Overview', 'Route & elevation', 'Agencies', 'Weather & map', 'Permits & costs', 'Good to know'] as const
 type Tab = (typeof TABS)[number]
@@ -294,6 +295,9 @@ export default function DestinationDetailPage() {
           {activeTab === 'Weather & map' && <WeatherTab dest={dest} />}
           {activeTab === 'Permits & costs' && <PermitsTab dest={dest} />}
           {activeTab === 'Good to know' && <GoodToKnowTab dest={dest} />}
+          <div className="mt-8 border-t border-ink-900/[0.06] pt-5">
+            <ReportError context={dest.name} />
+          </div>
         </div>
 
         {/* Booking sidebar */}
@@ -579,12 +583,15 @@ function WeatherTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
           />
         </div>
       ) : (
-        <div
-          className="mt-4 grid h-56 place-items-center rounded-2xl text-sm font-medium text-white"
+        <Link
+          to="/explore?view=map"
+          className="mt-4 grid h-56 place-items-center rounded-2xl px-6 text-center text-sm font-medium text-white transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           style={{ backgroundImage: categoryGradient(dest.category) }}
         >
-          <span className="rounded-full bg-black/30 px-4 py-2 backdrop-blur">Map coming soon — {dest.region}</span>
-        </div>
+          <span className="inline-flex items-center gap-2 rounded-full bg-black/30 px-4 py-2 backdrop-blur">
+            <MapPin size={15} /> {dest.name} isn't plotted yet — open the Nepal map
+          </span>
+        </Link>
       )}
 
       {/* nearby */}

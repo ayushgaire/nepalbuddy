@@ -10,6 +10,7 @@ import SmartImage from '@/components/SmartImage'
 import Seo from '@/components/Seo'
 import BookingActions from '@/components/listings/BookingActions'
 import SectionCallout from '@/components/listings/SectionCallout'
+import ReportError from '@/components/ReportError'
 
 const CATEGORIES: ('All' | StayCategory)[] = [
   'All',
@@ -174,6 +175,7 @@ export default function HotelsPage() {
           Details are provider-published and were checked on 7 December 2026. Providers confirm prices, availability, and reservations.
           Any payment is arranged with the property.
         </p>
+        <div className="mt-2"><ReportError context="Hotels" /></div>
 
         <SectionCallout
           title="List your property on NepalBuddy"

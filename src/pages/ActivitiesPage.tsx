@@ -10,6 +10,7 @@ import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
 import BookingActions from '@/components/listings/BookingActions'
 import SectionCallout from '@/components/listings/SectionCallout'
+import ReportError from '@/components/ReportError'
 
 export default function ActivitiesPage() {
   const { listings } = useBookingListings()
@@ -136,6 +137,7 @@ export default function ActivitiesPage() {
           Operator details are provider-published and were checked on 7 December 2026. Confirm prices, dates
           and safety arrangements directly with each operator — NepalBuddy takes no payment.
         </p>
+        <div className="mt-2"><ReportError context="Activities" /></div>
 
         <SectionCallout
           title="List your activity on NepalBuddy"
