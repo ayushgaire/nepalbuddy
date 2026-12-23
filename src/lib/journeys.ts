@@ -158,7 +158,7 @@ function build(trip: StarterTrip): Journey {
     trip,
     stops,
     mapped,
-    theme: themeOf(stops, trip.title),
+    theme: trip.theme ?? themeOf(stops, trip.title),
     length: lengthOf(trip.days.length),
     days: trip.days.length,
     spanKm: Math.round(span),
