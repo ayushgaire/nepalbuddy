@@ -4,6 +4,7 @@ import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom'
 import { AuthProvider } from '@/context/AuthContext'
 import { WishlistProvider } from '@/context/WishlistContext'
 import Layout from '@/components/layout/Layout'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
 
 // HomePage stays in the main bundle — it's the most common entry and the LCP
 // page, so we don't want a chunk round-trip before first paint. Everything else
@@ -61,11 +62,42 @@ function RouteFallback() {
   )
 }
 
+/** Shown when a page fails to load (e.g. a dropped connection mid-navigation). */
+function RouteError(reset: () => void) {
+  return (
+    <div className="container-px grid min-h-[60vh] place-items-center text-center">
+      <div className="max-w-sm">
+        <h1 className="h-luxe text-2xl text-ink-900">This page didn’t load</h1>
+        <p className="mt-2 text-sm text-muted">
+          The connection may have dropped. Check your network and try again.
+        </p>
+        <div className="mt-5 flex justify-center gap-2">
+          <button
+            type="button"
+            onClick={reset}
+            className="inline-flex min-h-10 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white transition hover:bg-brand-700"
+          >
+            Try again
+          </button>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex min-h-10 items-center rounded-full border border-line px-5 text-sm font-semibold text-ink-900 transition hover:bg-canvas"
+          >
+            Reload
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <WishlistProvider>
         <BookingListingsProvider>
+          <ErrorBoundary fallback={RouteError}>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route element={<Layout />}>
@@ -110,6 +142,7 @@ export default function App() {
               <Route path="/auth/reset" element={<ResetPasswordPage />} />
             </Routes>
           </Suspense>
+          </ErrorBoundary>
         </BookingListingsProvider>
       </WishlistProvider>
     </AuthProvider>

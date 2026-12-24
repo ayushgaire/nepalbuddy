@@ -1,17 +1,37 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense, lazy } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Map, MapPin, Route, Search } from 'lucide-react'
-import { askNepal, ASK_EXAMPLES, type AskResult, type AskFollowup } from '@/lib/search'
+import type { AskResult, AskFollowup } from '@/lib/search'
 import AskBar, { AskExamples } from '@/components/ask/AskBar'
 import AskResultBoard from '@/components/ask/AskResultBoard'
-import { getDestination } from '@/data/destinations'
 import { localImage } from '@/lib/images'
 import type { Destination } from '@/data/types'
 import SmartImage from '@/components/SmartImage'
-import HeroPlaceMap from '@/components/home/HeroPlaceMap'
 import { HERO_POOL, HERO_ROTATE_MS } from '@/components/home/heroPool'
-import TripFinder from '@/components/home/TripFinder'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
+
+// The hero paints from a tiny chunk. Everything data-heavy below it is deferred
+// so the full catalogue never lands in the initial download:
+//  - TripFinder pulls the journeys engine + starterTrips → its own lazy chunk.
+//  - HeroPlaceMap pulls the catalogue + Leaflet → lazy chunk (opened on tap).
+//  - the Ask engine (lib/search, which indexes the whole catalogue) is imported
+//    on first query, and the one destination the map modal needs is fetched on tap.
+const TripFinder = lazy(() => import('@/components/home/TripFinder'))
+const HeroPlaceMap = lazy(() => import('@/components/home/HeroPlaceMap'))
+
+/** Same outer shape as TripFinder, so deferring it causes no layout shift. */
+function FinderFallback() {
+  return (
+    <div
+      className="rounded-token-xl border border-white/10 bg-surface p-4 shadow-lift sm:p-5"
+      style={{ minHeight: 500 }}
+      aria-hidden
+    />
+  )
+}
+
+const HERO_FALLBACK_IMAGE = '/images/everest.jpg'
 
 /** A fresh random start on every visit, then a slow fade to the next photo. */
 function useHeroShot() {
@@ -35,22 +55,36 @@ function useHeroShot() {
 
 export default function AskNepalHero() {
   const { shot, prev } = useHeroShot()
-  const place = getDestination(shot.slug) ?? getDestination('everest-base-camp')!
   const [query, setQuery] = useState('')
   const [result, setResult] = useState<AskResult | null>(null)
   const [openPlace, setOpenPlace] = useState<Destination | null>(null)
+  const [examples, setExamples] = useState<string[]>([])
 
-  const run = (q: string) => {
+  // The Ask engine indexes the whole catalogue, so it is fetched on first use
+  // rather than shipped in the initial bundle.
+  const run = async (q: string) => {
     setQuery(q)
+    const { askNepal } = await import('@/lib/search')
     setResult(askNepal(q))
   }
-  const submit = () => {
-    if (query.trim()) setResult(askNepal(query))
+  const submit = async () => {
+    const q = query.trim()
+    if (!q) return
+    const { askNepal } = await import('@/lib/search')
+    setResult(askNepal(q))
   }
-  const onFollowup = (f: AskFollowup) => run(f.query)
+  const onFollowup = (f: AskFollowup) => {
+    void run(f.query)
+  }
   const reset = () => {
     setQuery('')
     setResult(null)
+  }
+  // The place-map modal needs one destination record; fetch it with the catalogue
+  // on tap so the hero never pulls the catalogue just to paint.
+  const openHeroPlace = async () => {
+    const { getDestination } = await import('@/data/destinations')
+    setOpenPlace(getDestination(shot.slug) ?? null)
   }
   // One box, two ways in: tap through the finder, or type a question.
   // The header search opens it as /?ask=1, or /?ask=<question>.
@@ -61,12 +95,19 @@ export default function AskNepalHero() {
   useEffect(() => {
     if (askParam == null) return
     setAsking(true)
-    if (askParam !== '1' && askParam.trim()) run(askParam)
+    if (askParam !== '1' && askParam.trim()) void run(askParam)
     const next = new URLSearchParams(params)
     next.delete('ask')
     setParams(next, { replace: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [askParam])
+
+  // Load the example prompts alongside the Ask engine the first time the panel opens.
+  useEffect(() => {
+    if (asking && examples.length === 0) {
+      void import('@/lib/search').then((m) => setExamples(m.ASK_EXAMPLES))
+    }
+  }, [asking, examples.length])
   const panel = asking ? (
     <div className="rounded-token-xl bg-surface p-4 text-ink shadow-lift sm:p-5">
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -78,10 +119,32 @@ export default function AskNepalHero() {
         </button>
       </div>
       <AskBar value={query} onChange={setQuery} onSubmit={submit} tone="dark" autoFocus placeholder="Places, treks, weekend trips…" />
-      {!result && <div className="mt-3"><AskExamples examples={ASK_EXAMPLES.slice(0, 3)} onPick={run} tone="dark" /></div>}
+      {!result && examples.length > 0 && (
+        <div className="mt-3"><AskExamples examples={examples.slice(0, 3)} onPick={run} tone="dark" /></div>
+      )}
     </div>
   ) : (
-    <TripFinder onAsk={() => setAsking(true)} />
+    // If the finder's chunk fails to load, keep the hero and offer the Ask path
+    // (which uses a different chunk) rather than blanking the panel.
+    <ErrorBoundary
+      fallback={() => (
+        <div className="rounded-token-xl bg-surface p-5 text-ink shadow-lift">
+          <p className="text-[15px] font-bold text-ink-900">The trip finder didn’t load</p>
+          <p className="mt-1 text-sm text-muted">Your connection may have dropped.</p>
+          <button
+            type="button"
+            onClick={() => setAsking(true)}
+            className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700"
+          >
+            <Search size={14} aria-hidden /> Ask Nepal instead
+          </button>
+        </div>
+      )}
+    >
+      <Suspense fallback={<FinderFallback />}>
+        <TripFinder onAsk={() => setAsking(true)} />
+      </Suspense>
+    </ErrorBoundary>
   )
 
   return (
@@ -99,7 +162,7 @@ export default function AskNepalHero() {
         )}
         <SmartImage
           key={shot.slug}
-          src={localImage(shot.slug) ?? place.image}
+          src={localImage(shot.slug) ?? HERO_FALLBACK_IMAGE}
           alt={shot.alt}
           eager
           className={`absolute inset-0 -z-20 h-full w-full ${prev ? 'motion-safe:animate-hero-fade' : ''}`}
@@ -133,7 +196,7 @@ export default function AskNepalHero() {
               </Link>
               <button
                 type="button"
-                onClick={() => setOpenPlace(place)}
+                onClick={() => void openHeroPlace()}
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/10 px-4 text-[13px] font-semibold text-white/95 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20"
               >
                 <MapPin size={14} /> {shot.label}
@@ -165,7 +228,13 @@ export default function AskNepalHero() {
         </div>
       )}
 
-      {openPlace && <HeroPlaceMap place={openPlace} onClose={() => setOpenPlace(null)} />}
+      {openPlace && (
+        <ErrorBoundary fallback={() => null}>
+          <Suspense fallback={null}>
+            <HeroPlaceMap place={openPlace} onClose={() => setOpenPlace(null)} />
+          </Suspense>
+        </ErrorBoundary>
+      )}
     </section>
   )
 }
