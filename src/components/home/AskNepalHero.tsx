@@ -9,6 +9,7 @@ import type { Destination } from '@/data/types'
 import SmartImage from '@/components/SmartImage'
 import { HERO_POOL, HERO_ROTATE_MS } from '@/components/home/heroPool'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
 
 // The hero paints from a tiny chunk. Everything data-heavy below it is deferred
 // so the full catalogue never lands in the initial download:
@@ -123,9 +124,27 @@ export default function AskNepalHero() {
       )}
     </div>
   ) : (
-    <Suspense fallback={<FinderFallback />}>
-      <TripFinder onAsk={() => setAsking(true)} />
-    </Suspense>
+    // If the finder's chunk fails to load, keep the hero and offer the Ask path
+    // (which uses a different chunk) rather than blanking the panel.
+    <ErrorBoundary
+      fallback={() => (
+        <div className="rounded-token-xl bg-surface p-5 text-ink shadow-lift">
+          <p className="text-[15px] font-bold text-ink-900">The trip finder didn’t load</p>
+          <p className="mt-1 text-sm text-muted">Your connection may have dropped.</p>
+          <button
+            type="button"
+            onClick={() => setAsking(true)}
+            className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700"
+          >
+            <Search size={14} aria-hidden /> Ask Nepal instead
+          </button>
+        </div>
+      )}
+    >
+      <Suspense fallback={<FinderFallback />}>
+        <TripFinder onAsk={() => setAsking(true)} />
+      </Suspense>
+    </ErrorBoundary>
   )
 
   return (
@@ -210,9 +229,11 @@ export default function AskNepalHero() {
       )}
 
       {openPlace && (
-        <Suspense fallback={null}>
-          <HeroPlaceMap place={openPlace} onClose={() => setOpenPlace(null)} />
-        </Suspense>
+        <ErrorBoundary fallback={() => null}>
+          <Suspense fallback={null}>
+            <HeroPlaceMap place={openPlace} onClose={() => setOpenPlace(null)} />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </section>
   )
