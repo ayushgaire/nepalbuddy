@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import Seo from '@/components/Seo'
 import SmartImage from '@/components/SmartImage'
+import Picture from '@/components/Picture'
 import ReportError from '@/components/ReportError'
 import { photo, smallPhoto, categoryGradient } from '@/lib/images'
 import {
@@ -295,7 +296,7 @@ function JourneyView({ journey }: { journey: Journey }) {
               <li key={j.trip.id}>
                 <Link to={`/journeys/${j.trip.id}`} className="group block">
                   <div className="overflow-hidden rounded-token-xl">
-                    <img src={photo(j.trip.photo)} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <Picture src={photo(j.trip.photo)} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
                   </div>
                   <p className="mt-2 font-bold text-ink-900 group-hover:text-brand-700">{j.trip.title}</p>
                   <p className="text-[13px] text-faint">{j.days} days · {THEME_LABEL[j.theme]}</p>
@@ -320,7 +321,7 @@ function StopRow({ stop }: { stop: JourneyStop }) {
   return (
     <li className="flex items-center gap-3 rounded-token bg-canvas p-2">
       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-[12px] font-bold text-white">{stop.n}</span>
-      <img src={smallPhoto(d.slug, 160, 120)} alt="" loading="lazy" className="h-12 w-16 shrink-0 rounded-md object-cover" />
+      <Picture src={smallPhoto(d.slug, 160, 120)} alt="" loading="lazy" className="h-12 w-16 shrink-0 rounded-md object-cover" />
       <div className="min-w-0 flex-1">
         <Link to={`/destinations/${d.slug}`} className="line-clamp-2 block text-[14px] font-bold leading-tight text-ink-900 hover:text-brand-700">
           {d.shortName ?? d.name}

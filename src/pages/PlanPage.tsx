@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUp, FileCheck2, Heart, List, Map as MapIcon, Plus, Route, X } from 'lucide-react'
 import Seo from '@/components/Seo'
+import Picture from '@/components/Picture'
 import { smallPhoto } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
@@ -370,7 +371,7 @@ function SavedPlaces({ days, onAdd }: { days: string[][]; onAdd: (slug: string) 
             const inPlan = days.some((day) => day.includes(d.slug))
             return (
               <li key={d.slug} className="flex min-w-0 items-center gap-3 rounded-xl border border-line bg-paper p-2">
-                <img src={smallPhoto(d.slug, 160, 120)} alt="" loading="lazy" className="h-11 w-14 shrink-0 rounded-md object-cover" />
+                <Picture src={smallPhoto(d.slug, 160, 120)} alt="" loading="lazy" className="h-11 w-14 shrink-0 rounded-md object-cover" />
                 <Link to={`/destinations/${d.slug}`} className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink-900 hover:text-brand-700">
                   {d.shortName ?? d.name}
                 </Link>
