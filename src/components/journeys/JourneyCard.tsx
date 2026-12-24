@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mountain } from 'lucide-react'
 import { photo } from '@/lib/images'
+import Picture from '@/components/Picture'
 import { MONTH_SHORT, nepalMonth, seasonFit, THEME_LABEL, type Journey } from '@/lib/journeys'
 import { MODE_ICON } from './ModeChips'
 import RouteSpark from './RouteSpark'
@@ -16,7 +17,7 @@ export default function JourneyCard({ journey, eager = false, month }: { journey
       className="nb-tilt group block rounded-token-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
     >
       <div className="nb-tilt-inner relative overflow-hidden rounded-token-xl bg-ink shadow-card">
-        <img
+        <Picture
           src={photo(trip.photo, 800, 1000)}
           alt=""
           loading={eager ? 'eager' : 'lazy'}

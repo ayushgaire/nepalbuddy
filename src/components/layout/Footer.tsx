@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Mail, Mountain } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { localImage } from '@/lib/images'
+import Picture from '@/components/Picture'
 
 /* Footer: ten links in two short columns. Everything else is in the menu. */
 const COLS = [
@@ -34,7 +35,7 @@ export default function Footer() {
       {/* real Himalaya backdrop, darkened so text stays crisp */}
       <div aria-hidden className="absolute inset-0">
         {backdrop && (
-          <img
+          <Picture
             src={backdrop}
             alt=""
             loading="lazy"
@@ -51,7 +52,7 @@ export default function Footer() {
         {/* friendly trek buddy, standing at the far-right edge of the footer */}
         <div className="pointer-events-none absolute bottom-0 right-0 z-0 hidden select-none lg:block lg:w-[12%]">
           <div className="relative">
-            <img
+            <Picture
               src="/images/mascot.png"
               alt=""
               loading="lazy"
