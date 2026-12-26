@@ -21,8 +21,6 @@ export interface CatalogItem {
   perDay?: { min: number; max: number }
   /** Nights the destination's own duration implies, for budget/day math. */
   nights?: { min: number; max: number }
-  /** Published nightly rate for hotels (reference only; nights not assumed). */
-  perNight?: number
 }
 
 const KIND_LABEL: Record<ItemKind, string> = {
@@ -35,7 +33,7 @@ export function kindLabel(kind: ItemKind): string {
   return KIND_LABEL[kind]
 }
 
-function parseNights(durationDays?: string): { min: number; max: number } | undefined {
+export function parseNights(durationDays?: string): { min: number; max: number } | undefined {
   if (!durationDays) return undefined
   const nums = durationDays.match(/\d+/g)?.map(Number) ?? []
   if (nums.length === 0) return undefined
@@ -71,6 +69,7 @@ function fromHotel(slug: string): CatalogItem | null {
     slug: h.slug,
     name: h.name,
     sub: `${h.category} · ${h.location}`,
+    href: `/hotels#${h.slug}`,
     image: h.image,
     gradient: categoryGradient('Heritage & Cities'),
   }
@@ -84,6 +83,7 @@ function fromActivity(slug: string): CatalogItem | null {
     slug: a.slug,
     name: a.name,
     sub: a.location,
+    href: `/activities#${a.slug}`,
     image: a.image,
     gradient: categoryGradient('Adventure'),
   }
@@ -107,47 +107,4 @@ export const catalog: Record<ItemKind, CatalogItem[]> = {
   activity: activities
     .map((a) => fromActivity(a.slug))
     .filter((x): x is CatalogItem => x !== null),
-}
-
-export interface BudgetEstimate {
-  hasAny: boolean
-  nights: { min: number; max: number }
-  perPerson: { min: number; max: number }
-  hotelNightly: number // sum of nightly rates of hotels in the trip (reference)
-}
-
-/**
- * Honest, transparent estimate that mirrors the existing Trip planner:
- * land cost = sum over destinations of (per-day × that trek's own days).
- * Hotels are summed separately as a nightly-rate reference (we don't assume how
- * many nights), and activities carry no price. Nothing here is a quote.
- */
-export function estimateBudget(items: CatalogItem[]): BudgetEstimate {
-  let nightsMin = 0
-  let nightsMax = 0
-  let perMin = 0
-  let perMax = 0
-  let hotelNightly = 0
-  let hasAny = false
-
-  for (const it of items) {
-    if (it.kind === 'destination' && it.perDay && it.nights) {
-      hasAny = true
-      nightsMin += it.nights.min
-      nightsMax += it.nights.max
-      perMin += it.perDay.min * it.nights.min
-      perMax += it.perDay.max * it.nights.max
-    }
-    if (it.kind === 'hotel' && it.perNight) {
-      hasAny = true
-      hotelNightly += it.perNight
-    }
-  }
-
-  return {
-    hasAny,
-    nights: { min: nightsMin, max: nightsMax },
-    perPerson: { min: perMin, max: perMax },
-    hotelNightly,
-  }
 }
