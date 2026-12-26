@@ -74,7 +74,7 @@ function ListingsPanel() {
   const [rows, setRows] = useState<BusinessListing[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [editing, setEditing] = useState<{ id?: string; draft: ListingDraft } | null>(null)
+  const [editing, setEditing] = useState<{ id?: string; draft: ListingDraft; original?: BusinessListing } | null>(null)
 
   async function load() {
     if (!user) return
@@ -137,6 +137,7 @@ function ListingsPanel() {
         <ListingForm
           value={editing.draft}
           isNew={!editing.id}
+          warnReverify={!!editing.original && editing.original.status === 'verified' && materialChanged(editing.draft, editing.original)}
           onChange={(draft) => setEditing({ ...editing, draft })}
           onSave={save}
           onCancel={() => setEditing(null)}
@@ -168,7 +169,7 @@ function ListingsPanel() {
                     {p.booking_requests_enabled ? 'Pause new bookings' : 'Accept booking requests'}
                   </button>
                 )}
-                <button onClick={() => setEditing({ id: p.id, draft: toListingDraft(p) })} aria-label={`Edit ${p.name}`} className="btn-ghost px-3 text-sm">
+                <button onClick={() => setEditing({ id: p.id, draft: toListingDraft(p), original: p })} aria-label={`Edit ${p.name}`} className="btn-ghost px-3 text-sm">
                   Edit
                 </button>
                 {p.status !== 'verified' && (
@@ -192,11 +193,21 @@ function ListingsPanel() {
   )
 }
 
+function materialChanged(d: ListingDraft, p: BusinessListing): boolean {
+  return (
+    d.name.trim() !== p.name ||
+    d.type !== p.type ||
+    (d.license_no.trim() || null) !== (p.license_no ?? null) ||
+    (d.license_authority.trim() || null) !== (p.license_authority ?? null)
+  )
+}
+
 function ListingForm({
-  value, isNew, onChange, onSave, onCancel,
+  value, isNew, warnReverify, onChange, onSave, onCancel,
 }: {
   value: ListingDraft
   isNew: boolean
+  warnReverify: boolean
   onChange: (d: ListingDraft) => void
   onSave: () => void
   onCancel: () => void
@@ -225,6 +236,14 @@ function ListingForm({
         <L label="Licence no."><input className={input} value={value.license_no} onChange={(e) => set('license_no', e.target.value)} placeholder="e.g. tourism board reg." /></L>
         <L label="Licence authority"><input className={input} value={value.license_authority} onChange={(e) => set('license_authority', e.target.value)} placeholder="e.g. Nepal Tourism Board" /></L>
       </div>
+      {warnReverify && (
+        <p className="mt-4 flex gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+          <Clock size={15} className="mt-0.5 shrink-0" />
+          This business is verified. Changing its name, type or licence details sends it back for
+          re-verification and hides its live products from the public until an administrator re-approves it.
+          Contact details (phone, email, website) can be updated without re-review.
+        </p>
+      )}
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <button onClick={onSave} disabled={!value.name.trim()} className="btn-primary text-sm disabled:opacity-50">
           {isNew ? 'Submit for review' : 'Save changes'}
