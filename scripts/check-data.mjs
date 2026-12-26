@@ -82,6 +82,22 @@ for (const p of d.destinations) {
   httpsUrl(`Place ${p.slug} official link`, p.officialUrl)
 }
 
+// A misplaced pin gives the wrong weather: Everest Base Camp once sat on the
+// summit and read -38°C. Reference points are from Wikipedia ("Everest base
+// camps"), and OpenStreetMap agrees to within 1.4 km.
+const REFERENCE_POINTS = { 'everest-base-camp': [28.0072, 86.8594] }
+const REFERENCE_TOLERANCE_KM = 2
+for (const [slug, [lat, lng]] of Object.entries(REFERENCE_POINTS)) {
+  const p = d.destinations.find((x) => x.slug === slug)
+  if (p?.lat == null || p?.lng == null) {
+    fail(`Place ${slug}: has a reference point but no coordinates`)
+    continue
+  }
+  // Flat-earth distance is plenty at this scale: 111 km to a degree of latitude.
+  const km = 111 * Math.hypot(p.lat - lat, (p.lng - lng) * Math.cos((lat * Math.PI) / 180))
+  if (km > REFERENCE_TOLERANCE_KM) fail(`Place ${slug}: pin is ${km.toFixed(1)} km from its reference point ${lat}, ${lng}`)
+}
+
 // Stays and things to do
 for (const [label, list] of [['Stay', d.hotels], ['Activity', d.activities]]) {
   unique(`${label} slug`, list, (x) => x.slug)

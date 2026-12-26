@@ -3,7 +3,7 @@
 // correct map marker and to compute real relative distances between places.
 export const COORDS: Record<string, [number, number]> = {
   // ── Flagship & big treks (point = base camp / pass / valley) ──
-  'everest-base-camp': [27.9881, 86.925],
+  'everest-base-camp': [28.0072, 86.8594],
   'annapurna-base-camp': [28.53, 83.88],
   'annapurna-circuit': [28.79, 83.94],
   'manaslu-circuit': [28.55, 84.56],
