@@ -9,6 +9,22 @@ export default {
   theme: {
     extend: {
       colors: {
+        /* Travel Hub warm-paper system (home + main nav), converged on the
+           Travel Hub design. `accent` is the terracotta from that design; the
+           rest of the site still uses the calm slate `brand` scale below. */
+        hub: {
+          bg: '#f6f4ed',
+          surface: '#fffefa',
+          ink: '#202b25',
+          muted: '#606a61',
+          line: '#dadcd2',
+          forest: '#315444',
+          'forest-dark': '#264235',
+          soft: '#e6ebdf',
+          accent: '#b74b1b',
+          'accent-dark': '#963c14',
+          apricot: '#f2ba86',
+        },
         /* ── Semantic design tokens (single source of truth) ──
            Named so components stop hard-coding brand hexes inline. These mirror
            the CSS custom properties in index.css (:root). Brief §D palette:
@@ -94,6 +110,7 @@ export default {
         container: '1200px',
       },
       boxShadow: {
+        desk: '0 18px 40px -24px rgba(32, 43, 37, 0.35)',
         card: '0 2px 24px -8px rgba(16, 16, 20, 0.18)',
         lift: '0 24px 60px -20px rgba(16, 16, 20, 0.45)',
       },

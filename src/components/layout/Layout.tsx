@@ -52,7 +52,9 @@ export default function Layout() {
         className={
           section
             ? 'flex-1 [&>.pt-16]:!pt-0 [&>.pt-24]:!pt-8 sm:[&>.pt-24]:!pt-10'
-            : 'flex-1'
+            // The header is 10px taller from lg up than the pt-16 pages allow
+            // for. Home sets its own offset so its photo meets the header.
+            : pathname === '/' ? 'flex-1' : 'flex-1 lg:pt-2.5'
         }
       >
         <Outlet />

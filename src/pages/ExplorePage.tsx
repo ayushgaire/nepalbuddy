@@ -18,6 +18,7 @@ import {
   asDurKey, asDiffKey, asRegionKey,
   durLabel, diffLabel, regionLabel, DUR_OPTIONS, REGION_OPTIONS,
 } from '@/lib/trekFilters'
+import { EXPLORE_THEMES, asExploreTheme, inTheme } from '@/lib/exploreThemes'
 
 const CATEGORIES: Category[] = [
   'Treks',
@@ -77,9 +78,11 @@ export default function ExplorePage() {
   const carriedDiff = asDiffKey(params.get('diff'))
   // "Hidden gems" entry from the home strip (?gem=1) → lesser-known places only.
   const gemOnly = params.get('gem') === '1'
+  // Nature or Culture, from the main menu and the home page (?theme=).
+  const theme = asExploreTheme(params.get('theme'))
   const hasCarried = Boolean(carriedDur || carriedRegion || carriedDiff || gemOnly)
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const activeFilters = [category, difficulty, carriedDur, carriedRegion, carriedDiff, gemOnly].filter(Boolean).length
+  const activeFilters = [category, theme, difficulty, carriedDur, carriedRegion, carriedDiff, gemOnly].filter(Boolean).length
 
   // "Search nearby": coordinates are stashed in sessionStorage (never the URL) by
   // the hero search; here we read them to sort by real distance, nearest first.
@@ -110,6 +113,7 @@ export default function ExplorePage() {
     next.delete('diff')
     next.delete('gem')
     next.delete('cat')
+    next.delete('theme')
     setParams(next, { replace: true })
     setDifficulty(null)
   }
@@ -123,6 +127,7 @@ export default function ExplorePage() {
   const results = useMemo(() => {
     let list = destinations.filter((d) => {
       if (category && d.category !== category) return false
+      if (theme && !inTheme(d.category, theme)) return false
       if (difficulty && d.difficulty !== difficulty) return false
       if (carriedDur && !inDuration(d, carriedDur)) return false
       if (carriedRegion && !inRegion(d, carriedRegion)) return false
@@ -155,8 +160,8 @@ export default function ExplorePage() {
       })
     }
     return list
-  }, [category, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff, gemOnly, nearPoint])
-  const page = usePaged(results, 24, JSON.stringify([category, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff, gemOnly, nearPoint]))
+  }, [category, theme, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff, gemOnly, nearPoint])
+  const page = usePaged(results, 24, JSON.stringify([category, theme, difficulty, query, sort, carriedDur, carriedRegion, carriedDiff, gemOnly, nearPoint]))
 
   const mappedResults = useMemo(
     () => results.filter((d) => d.lat != null && d.lng != null),
@@ -258,7 +263,7 @@ export default function ExplorePage() {
         <aside id="place-filters" className={cn('lg:sticky lg:top-24 lg:block lg:self-start', !filtersOpen && 'hidden')}>
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">Filters</h2>
-            {(category || difficulty || hasCarried) && (
+            {(category || theme || difficulty || hasCarried) && (
               <button
                 onClick={clearAll}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600"
@@ -330,9 +335,10 @@ export default function ExplorePage() {
             </div>
           )}
 
-          {hasCarried && (
+          {(hasCarried || theme) && (
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-ink-400">Filtered:</span>
+              {theme && <CarriedChip label={EXPLORE_THEMES[theme].label} onRemove={() => clearParam('theme')} />}
               {carriedDur && <CarriedChip label={durLabel(carriedDur)} onRemove={() => clearParam('dur')} />}
               {carriedRegion && (
                 <CarriedChip label={regionLabel(carriedRegion)} onRemove={() => clearParam('region')} />

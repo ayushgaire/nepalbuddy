@@ -56,11 +56,22 @@
     touch-action: manipulation;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   /* App-wide visible keyboard focus. :where() keeps specificity at 0, so any
      element that defines its own focus-visible style still overrides this. */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid theme('colors.brand.500');
     outline-offset: 2px;
+  }
+
+  /* Travel Hub surfaces ring in forest green. */
+  .hub :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: theme('colors.hub.forest');
   }
 }
 
@@ -107,6 +118,11 @@
   .btn-primary {
     @apply btn bg-brand-600 px-5 py-2.5 text-white shadow-[0_8px_24px_-8px_rgba(59,85,114,0.5)]
       hover:bg-brand-700;
+  }
+
+  /* Shared listing buttons pick up the hub accent on Travel Hub pages. */
+  .hub .btn-primary {
+    @apply bg-hub-accent shadow-none hover:bg-hub-accent-dark;
   }
 
   .btn-ghost {

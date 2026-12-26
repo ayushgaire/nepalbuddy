@@ -9,6 +9,8 @@ import {
   weatherLabel, nepalNow, offsetLabel,
 } from '@/lib/live'
 import WeatherIcon from '@/components/WeatherIcon'
+import WidgetBoundary from '@/components/WidgetBoundary'
+import MountainView from '@/components/home/MountainView'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
 
@@ -48,6 +50,9 @@ export default function ConditionsPage() {
         <Currency />
         <Conditions />
       </div>
+      <WidgetBoundary label="The sunrise forecast">
+        <MountainView />
+      </WidgetBoundary>
     </div>
   )
 }

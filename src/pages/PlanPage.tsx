@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUp, FileCheck2, Heart, List, Map as MapIcon
 import Seo from '@/components/Seo'
 import Picture from '@/components/Picture'
 import WidgetBoundary from '@/components/WidgetBoundary'
+import FlightRoutes from '@/components/plan/FlightRoutes'
 import { smallPhoto } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
@@ -142,6 +143,8 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
         days={draft.days}
         onAdd={(slug) => setDraft((current) => appendStop(current, slug))}
       />
+
+      <FlightRoutes />
 
       {starter && (starter.summary || starter.bestSeason || starter.costNote || starter.arrangeYourself?.length) && (
         <section aria-label="About this route" className="mt-5 rounded-token-xl border border-line bg-paper p-4 sm:p-5">

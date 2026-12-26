@@ -5,7 +5,7 @@ import { ROUTE_META } from '@/lib/routeMeta'
 import SmartImage from '@/components/SmartImage'
 import ReportError from '@/components/ReportError'
 import PlaceLine from '@/components/listings/PlaceLine'
-import { CURATED_EVENTS, EVENTS_CHECKED_ISO, FESTIVALS, eventLocation, eventSource, type Happening } from '@/data/events'
+import { CURATED_EVENTS, EVENTS_CHECKED_ISO, FESTIVALS, eventAnchor, eventLocation, eventSource, type Happening } from '@/data/events'
 import { downloadEvent } from '@/lib/eventCalendar'
 import { categoryGradient } from '@/lib/images'
 import { cn } from '@/lib/utils'
@@ -96,7 +96,7 @@ export default function EventsPage() {
               {list.map((e) => {
                 const src = eventSource(e)
                 return (
-                  <li key={`${e.date}-${e.name}`} className="flex flex-col overflow-hidden rounded-token-xl border border-line bg-surface">
+                  <li key={`${e.date}-${e.name}`} id={eventAnchor(e)} className="scroll-mt-24 flex flex-col overflow-hidden rounded-token-xl border border-line bg-surface">
                     <div className="relative">
                       <SmartImage src={e.image} alt="" gradient={categoryGradient('Heritage & Cities')} className="aspect-[16/9] w-full" />
                       <span className="absolute left-3 top-3 rounded-full bg-black/65 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
