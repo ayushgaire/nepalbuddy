@@ -80,6 +80,13 @@ for (const p of d.destinations) {
     fail(`Place ${p.slug}: coordinates ${p.lat}, ${p.lng} are outside Nepal`)
   }
   httpsUrl(`Place ${p.slug} official link`, p.officialUrl)
+  // The quick fact and the elevation chart must not disagree: no listed stop
+  // may be higher than the place's maximum altitude.
+  const metres = (text) => Number(text?.replace(/,/g, '').match(/(\d{3,4})\s*m\b/)?.[1] ?? 0)
+  const highest = Math.max(0, ...(p.route ?? []).map((s) => metres(s.altitude)))
+  if (p.maxAltitude && highest > metres(p.maxAltitude)) {
+    fail(`Place ${p.slug}: a route stop is at ${highest} m, above its maximum altitude ${p.maxAltitude}`)
+  }
 }
 
 // A misplaced pin gives the wrong weather: Everest Base Camp once sat on the
