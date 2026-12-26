@@ -91,7 +91,7 @@ export default function FlightResults({ values }: { values: DeskValues['flights'
           <ul className="mt-2 grid gap-x-3 sm:grid-cols-2">
             {AIRLINES.map((a) => (
               <li key={a.url}>
-                <a href={a.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-hub-ink hover:text-hub-accent">
+                <a href={a.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-hub-ink hover:text-brand-500">
                   {a.name} <ExternalLink size={13} aria-hidden />
                 </a>
               </li>

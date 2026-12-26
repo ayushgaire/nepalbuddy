@@ -6,8 +6,8 @@ import { Maximize2, Minimize2 } from 'lucide-react'
 import type { Category, Destination } from '@/data/types'
 import TileNotice from './TileNotice'
 import { hasCoords, useTileStatus, whenSized } from './mapSafety'
+import { ACCENT } from '@/lib/palette'
 
-const BLUE = '#5f7d9c'
 
 // A distinct, calm colour per category: slate, stone and umber, no neon.
 export const CATEGORY_COLOR: Record<Category, string> = {
@@ -24,7 +24,7 @@ export const CATEGORY_COLOR: Record<Category, string> = {
 }
 
 export function categoryColor(cat: Category): string {
-  return CATEGORY_COLOR[cat] ?? BLUE
+  return CATEGORY_COLOR[cat] ?? ACCENT
 }
 
 const NEPAL_CENTER: [number, number] = [28.1, 84.0]
@@ -276,7 +276,7 @@ export default function NepalMap({
     () =>
       places.filter(hasCoords).map((p, i) => {
         const active = p.slug === selectedSlug
-        const color = colorByCategory ? categoryColor(p.category) : active ? '#1f2d3d' : BLUE
+        const color = colorByCategory ? categoryColor(p.category) : active ? '#1f2d3d' : ACCENT
         const base = numbered ? 30 : 24
         const label = numbered ? String(i + 1) : undefined
         return (

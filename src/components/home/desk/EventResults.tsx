@@ -27,7 +27,7 @@ export default function EventResults({ values }: { values: DeskValues['explore']
         <ul className="grid gap-3 sm:grid-cols-2">
           {matches.slice(0, SHOWN).map((e) => (
             <li key={eventAnchor(e)} className={resultCard}>
-              <p className="text-[13px] font-bold text-hub-accent">
+              <p className="text-[13px] font-bold text-brand-500">
                 {formatDay(e.date)}
                 {'tentative' in e && e.tentative ? ' (date to be confirmed)' : ''}
               </p>

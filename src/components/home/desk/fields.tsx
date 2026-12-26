@@ -86,7 +86,7 @@ export function SubmitButton({ children }: { children: ReactNode }) {
   return (
     <button
       type="submit"
-      className="inline-flex h-12 w-full items-center justify-center gap-2 self-end rounded-xl bg-hub-accent px-6 text-[15px] font-bold text-white transition hover:bg-hub-accent-dark"
+      className="inline-flex h-12 w-full items-center justify-center gap-2 self-end rounded-xl bg-brand-500 px-6 text-[15px] font-bold text-white transition hover:bg-brand-700"
     >
       <Search size={17} aria-hidden /> {children}
     </button>

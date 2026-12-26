@@ -29,7 +29,7 @@ export default function SectionBar({ section }: { section: SiteSection }) {
                 className={({ isActive }) =>
                   cn(
                     'inline-flex min-h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
-                    isActive ? 'bg-brand-600 text-white' : 'text-ink-700 hover:bg-ink-900/5',
+                    isActive ? 'bg-brand-500 text-white' : 'text-ink-700 hover:bg-ink-900/5',
                   )
                 }
               >

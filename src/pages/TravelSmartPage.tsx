@@ -118,7 +118,7 @@ export default function TravelSmartPage() {
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {RULES.map((r, i) => (
                 <li key={r} className="flex items-start gap-3 rounded-token border border-line bg-canvas p-3.5">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white">{i + 1}</span>
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-500 text-xs font-bold text-white">{i + 1}</span>
                   <span className="text-sm leading-relaxed text-ink-700">{r}</span>
                 </li>
               ))}

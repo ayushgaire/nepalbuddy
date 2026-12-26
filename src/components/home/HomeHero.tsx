@@ -40,8 +40,8 @@ export default function HomeHero() {
       />
 
       <div className="container-px flex min-h-[27rem] flex-col justify-center pb-24 pt-10 sm:min-h-[29rem] lg:min-h-[31rem] lg:pb-20">
-        <p className="flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.22em] text-hub-apricot">
-          <span aria-hidden className="h-0.5 w-6 bg-hub-apricot" />
+        <p className="flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.22em] text-brand-300">
+          <span aria-hidden className="h-0.5 w-6 bg-brand-300" />
           Nepal Travel Hub
         </p>
         <h1
@@ -50,7 +50,7 @@ export default function HomeHero() {
         >
           <span className="block">Explore Nepal.</span>
           <span className="block">
-            Plan <span className="text-hub-apricot">everything.</span>
+            Plan <span className="text-brand-300">everything.</span>
           </span>
         </h1>
         <p className="mt-5 max-w-[31rem] text-base leading-relaxed text-white/95 [text-shadow:0_1px_10px_rgba(0,0,0,.45)] sm:text-[17px]">

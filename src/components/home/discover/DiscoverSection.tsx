@@ -21,7 +21,7 @@ export default function DiscoverSection() {
 
   return (
     <section aria-labelledby="discover-title" className="container-px pt-12 lg:pt-14">
-      <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-hub-accent">Explore Nepal</p>
+      <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-brand-500">Explore Nepal</p>
       <h2 id="discover-title" className="mt-2 font-display text-[34px] font-medium leading-tight tracking-[-0.015em] text-hub-ink sm:text-[40px]">
         Discover your next stop
       </h2>

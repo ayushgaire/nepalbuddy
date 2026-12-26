@@ -36,7 +36,7 @@ export default function DiscoverCard({ card }: { card: DiscoverCardData }) {
             title={saved ? 'Saved to My trip' : 'Save to My trip'}
             className={action}
           >
-            <Heart size={19} aria-hidden className={cn(saved && 'fill-hub-accent text-hub-accent')} />
+            <Heart size={19} aria-hidden className={cn(saved && 'fill-brand-500 text-brand-500')} />
           </button>
         )}
         {event && (
@@ -64,7 +64,7 @@ export default function DiscoverCard({ card }: { card: DiscoverCardData }) {
           <Link
             to={card.href}
             aria-label={`Details: ${card.title}`}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold text-hub-accent after:absolute after:inset-0 after:content-['']"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold text-brand-500 after:absolute after:inset-0 after:content-['']"
           >
             Details <ArrowRight size={16} aria-hidden className="transition group-hover:translate-x-0.5 motion-reduce:transition-none" />
           </Link>

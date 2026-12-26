@@ -82,7 +82,7 @@ function RouteError(reset: () => void) {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex min-h-10 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white transition hover:bg-brand-700"
+            className="inline-flex min-h-10 items-center rounded-full bg-brand-500 px-5 text-sm font-semibold text-white transition hover:bg-brand-700"
           >
             Try again
           </button>

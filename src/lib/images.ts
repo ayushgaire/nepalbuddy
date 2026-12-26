@@ -1,5 +1,6 @@
 import type { Category } from '@/data/types'
 import localSlugs from '@/data/local-images.json'
+import { ACCENT } from '@/lib/palette'
 
 /**
  * Slugs for which we have a real, freely-licensed local photo in
@@ -31,7 +32,7 @@ function slugToName(slug: string): string {
 export function placeholderImage(seed: string, w = 1200, h = 800): string {
   const name = slugToName(seed)
   const fontSize = Math.round(Math.min(w, h) / 11)
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5572"/><stop offset="1" stop-color="#5c4033"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><text x="50%" y="50%" fill="#ffffff" fill-opacity="0.96" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="${fontSize}" font-weight="700" text-anchor="middle" dominant-baseline="middle">${name.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text></svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ACCENT}"/><stop offset="1" stop-color="#5c4033"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><text x="50%" y="50%" fill="#ffffff" fill-opacity="0.96" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="${fontSize}" font-weight="700" text-anchor="middle" dominant-baseline="middle">${name.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text></svg>`
   return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 

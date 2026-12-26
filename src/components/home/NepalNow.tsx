@@ -144,7 +144,7 @@ export default function NepalNow() {
       <div className="rounded-[22px] border border-hub-line bg-hub-soft p-4 sm:p-6">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-6">
           <div>
-            <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-hub-accent">On the ground</p>
+            <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-brand-600">On the ground</p>
             <h2 id="now-title" className="mt-2 font-display text-[30px] font-medium leading-tight text-hub-ink sm:text-[34px]">
               Nepal Right Now
             </h2>

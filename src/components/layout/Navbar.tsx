@@ -69,7 +69,7 @@ export default function Navbar() {
           <LogoMark size={40} className="max-[429px]:max-h-8 max-[339px]:max-h-7" />
           <span className="text-[21px] font-extrabold tracking-tight max-[429px]:text-[18px] max-[339px]:text-[16px]">
             <span className="text-hub-ink">Nepal</span>
-            <span className="text-hub-accent">Buddy</span>
+            <span className="text-brand-500">Buddy</span>
           </span>
         </Link>
 
@@ -100,7 +100,7 @@ export default function Navbar() {
               aria-hidden
               className={cn(
                 'grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold',
-                count ? 'bg-hub-accent text-white' : 'bg-hub-soft text-hub-muted',
+                count ? 'bg-brand-500 text-white' : 'bg-hub-soft text-hub-muted',
               )}
             >
               {count}

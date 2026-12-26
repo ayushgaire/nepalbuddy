@@ -285,7 +285,7 @@ function Checklist({ dest, month }: { dest: Destination; month: number | null })
 
       {/* Next steps */}
       <div className="mt-6 flex flex-wrap gap-2">
-        <Link to={`/destinations/${dest.slug}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">
+        <Link to={`/destinations/${dest.slug}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">
           <Compass size={15} /> View {dest.shortName ?? dest.name}
         </Link>
         <Link to={`/plan?add=${dest.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-ink-900/10 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-brand-400 hover:text-brand-600">
