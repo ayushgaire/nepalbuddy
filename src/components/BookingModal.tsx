@@ -121,13 +121,13 @@ export default function BookingModal({ subject, onClose }: { subject: BookingSub
         ) : (
           <form onSubmit={submit} className="mt-5 space-y-3">
             <Field label="Your name">
-              <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="nb-input" />
+              <input required maxLength={200} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="nb-input" />
             </Field>
             <Field label="Email">
-              <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="nb-input" />
+              <input required type="email" maxLength={320} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="nb-input" />
             </Field>
             <Field label="Phone / WhatsApp (optional)">
-              <input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="nb-input" />
+              <input type="tel" maxLength={50} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="nb-input" />
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Approx. start date">
@@ -138,7 +138,7 @@ export default function BookingModal({ subject, onClose }: { subject: BookingSub
               </Field>
             </div>
             <Field label="Anything else? (optional)">
-              <textarea rows={2} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="nb-input resize-none" />
+              <textarea rows={2} maxLength={4000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="nb-input resize-none" />
             </Field>
             <label className="flex items-start gap-2.5 text-xs text-ink-600">
               <input
