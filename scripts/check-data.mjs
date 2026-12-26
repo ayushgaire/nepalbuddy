@@ -80,6 +80,29 @@ for (const p of d.destinations) {
     fail(`Place ${p.slug}: coordinates ${p.lat}, ${p.lng} are outside Nepal`)
   }
   httpsUrl(`Place ${p.slug} official link`, p.officialUrl)
+  // The quick fact and the elevation chart must not disagree: no listed stop
+  // may be higher than the place's maximum altitude.
+  const metres = (text) => Number(text?.replace(/,/g, '').match(/(\d{3,4})\s*m\b/)?.[1] ?? 0)
+  const highest = Math.max(0, ...(p.route ?? []).map((s) => metres(s.altitude)))
+  if (p.maxAltitude && highest > metres(p.maxAltitude)) {
+    fail(`Place ${p.slug}: a route stop is at ${highest} m, above its maximum altitude ${p.maxAltitude}`)
+  }
+}
+
+// A misplaced pin gives the wrong weather: Everest Base Camp once sat on the
+// summit and read -38°C. Reference points are from Wikipedia ("Everest base
+// camps"), and OpenStreetMap agrees to within 1.4 km.
+const REFERENCE_POINTS = { 'everest-base-camp': [28.0072, 86.8594] }
+const REFERENCE_TOLERANCE_KM = 2
+for (const [slug, [lat, lng]] of Object.entries(REFERENCE_POINTS)) {
+  const p = d.destinations.find((x) => x.slug === slug)
+  if (p?.lat == null || p?.lng == null) {
+    fail(`Place ${slug}: has a reference point but no coordinates`)
+    continue
+  }
+  // Flat-earth distance is plenty at this scale: 111 km to a degree of latitude.
+  const km = 111 * Math.hypot(p.lat - lat, (p.lng - lng) * Math.cos((lat * Math.PI) / 180))
+  if (km > REFERENCE_TOLERANCE_KM) fail(`Place ${slug}: pin is ${km.toFixed(1)} km from its reference point ${lat}, ${lng}`)
 }
 
 // Stays and things to do

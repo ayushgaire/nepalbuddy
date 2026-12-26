@@ -34,7 +34,7 @@ export const destinations: Destination[] = [
       'The Everest Base Camp trek is the ultimate bucket-list adventure, taking you through the legendary Khumbu region. From the mountain airstrip at Lukla you climb through Sherpa heartland — Namche Bazaar, Tengboche monastery and Dingboche — acclimatising steadily toward 5,364m. The payoff is the Khumbu Glacier, Kala Patthar sunrise and the amphitheatre of Everest, Lhotse and Nuptse.',
     difficulty: 'Challenging',
     durationDays: '12–14 days',
-    maxAltitude: '5,364m',
+    maxAltitude: '5,545m',
     startPoint: 'Lukla',
     bestSeason: 'Mar–May, Sep–Nov',
     costPerDayMin: 35,

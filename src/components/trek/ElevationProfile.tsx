@@ -24,7 +24,15 @@ const parseAlt = (s?: string): number | null => {
 
 type Pt = { i: number; day: string; name: string; alt: number; acclim: boolean; gain: number; fast: boolean }
 
-export default function ElevationProfile({ route, name }: { route: RouteStop[]; name: string }) {
+export default function ElevationProfile({
+  route,
+  name,
+  heading: Heading = 'h2',
+}: {
+  route: RouteStop[]
+  name: string
+  heading?: 'h2' | 'h3'
+}) {
   const uid = useId().replace(/[:]/g, '')
   const [hover, setHover] = useState<number | null>(null)
 
@@ -63,7 +71,7 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
   return (
     <div className="animate-fade-up">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-xl font-bold text-ink-900">Elevation &amp; acclimatisation</h2>
+        <Heading className="font-display text-xl font-bold text-ink-900">Elevation &amp; acclimatisation</Heading>
         <span className="rounded-full bg-brand-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-600">
           Built from this route
         </span>

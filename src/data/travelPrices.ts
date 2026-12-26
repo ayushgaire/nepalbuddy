@@ -1,5 +1,15 @@
 export const PRICE_CHECKED_ISO = '2026-12-17'
 export const landHimalayan = 'https://landhimalayan.com/kathmandu-to-pokhara-tourist-bus/'
+/* Published one-way fares between two of the route hubs (data/routes). */
+export const transportFares = [
+  {
+    title: 'Kathmandu to Pokhara tourist bus',
+    between: ['kathmandu', 'pokhara'],
+    kind: 'Operator-published · one way per person',
+    rates: [{ label: 'Land Himalayan · 2×2 sofa', amount: 1300 }, { label: 'Land Himalayan · 2×1 luxury sofa', amount: 1600 }],
+    sources: [{ name: 'Land Himalayan', url: landHimalayan }],
+  },
+]
 const heritage = 'https://ntb.gov.np/en/plan-your-trip/before-you-come/heritage-site-entry-fees'
 const parks = 'https://ntb.gov.np/en/plan-your-trip/before-you-come/park-entry-fees'
 

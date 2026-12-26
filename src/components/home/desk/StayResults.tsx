@@ -55,6 +55,11 @@ export default function StayResults({ values }: { values: DeskValues['stays'] })
         ))}
       </ul>
       <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        {place?.guide && (
+          <Link to={`/destinations/${place.guide}`} className={`inline-flex min-h-11 items-center ${textLink}`}>
+            Open the {place.label} guide
+          </Link>
+        )}
         {matches.length > SHOWN && (
           <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className={`min-h-11 ${textLink}`}>
             {all ? 'Show fewer' : `Show all ${matches.length}`}
