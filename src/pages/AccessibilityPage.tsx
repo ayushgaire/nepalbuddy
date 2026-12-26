@@ -1,14 +1,12 @@
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import { PageHeader } from './HotelsPage'
 import { Prose, ProseSection } from '@/components/InfoProse'
 
 export default function AccessibilityPage() {
   return (
     <div className="pt-16">
-      <Seo
-        title="Accessibility"
-        description="NepalBuddy's accessibility commitment — we aim to meet WCAG 2.2 AA so the guide works for everyone."
-      />
+      <Seo {...ROUTE_META['/accessibility']} />
       <PageHeader
         eyebrow="Legal"
         title="Accessibility"

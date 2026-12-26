@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import { Compass, Heart, Leaf, Mail, MessageSquareWarning, Store } from 'lucide-react'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import { PageHeader } from './HotelsPage'
 
 const LISTING_MAILTO =
@@ -40,10 +41,7 @@ export default function AboutPage() {
   useScrollToHash()
   return (
     <div className="pt-16">
-      <Seo
-        title="About NepalBuddy"
-        description="NepalBuddy is an independent travel guide for Nepal — helping travellers discover, prepare for and experience the country. Not a booking platform: no commissions, no paid rankings."
-      />
+      <Seo {...ROUTE_META['/about']} />
       <PageHeader
         eyebrow="Our story"
         title="About NepalBuddy"

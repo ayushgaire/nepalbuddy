@@ -10,6 +10,7 @@ import {
 } from '@/lib/live'
 import WeatherIcon from '@/components/WeatherIcon'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 
 const RED = '#8f564b'
 const INK = '#16213b'
@@ -17,10 +18,7 @@ const INK = '#16213b'
 export default function ConditionsPage() {
   return (
     <div className="min-h-screen bg-paper pt-16 text-[#16213b]">
-      <Seo
-        title="Nepal now — weather, forex & alerts"
-        description="Live weather, exchange rates, recent earthquakes and travel alerts for Nepal."
-      />
+      <Seo {...ROUTE_META['/conditions']} />
       {/* header */}
       <div className="border-b border-line bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ExternalLink, Plane, Bus, PlaneLanding, CarTaxiFront } from 'lucide-react'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import RouteFinder from '@/components/tools/RouteFinder'
 import { AIRLINES, BUSES, CITY_TRANSPORT, TRANSPORT_CHECKED, TRANSPORT_SOURCE, type BookingOutlet } from '@/data/transport'
 import { landHimalayan } from '@/data/travelPrices'
@@ -11,10 +12,7 @@ import { PageHeader } from './HotelsPage'
 export default function GettingAroundPage() {
   return (
     <div className="pt-16">
-      <Seo
-        title="Getting around Nepal: flights and buses"
-        description="How to get between Kathmandu, Pokhara, Chitwan, Lumbini, Lukla and more: flight and bus times, and where to book each one directly."
-      />
+      <Seo {...ROUTE_META['/getting-around']} />
       <PageHeader eyebrow="Getting around" title="From here to there" subtitle="Pick two places. See every way between them, then book with the airline or bus company." />
 
       <div className="container-px py-8">

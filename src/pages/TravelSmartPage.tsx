@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { PageHeader } from './HotelsPage'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import ReportError from '@/components/ReportError'
 import { SourceNote } from '@/components/SourceNote'
 
@@ -76,10 +77,7 @@ const RULES = [
 export default function TravelSmartPage() {
   return (
     <div className="pt-16 [&_section]:scroll-mt-16">
-      <Seo
-        title="Travel smart in Nepal — avoid scams"
-        description="The common tourist scams in Nepal and how to dodge them, fair taxi rates, and the golden rules for not overpaying."
-      />
+      <Seo {...ROUTE_META['/travel-smart']} />
       <PageHeader
         eyebrow="Travel smart"
         title="Avoid the common scams"

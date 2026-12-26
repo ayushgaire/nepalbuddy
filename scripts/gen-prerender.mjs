@@ -7,8 +7,10 @@
 // iMessage, WhatsApp, Facebook, LinkedIn, X, many AI crawlers) do NOT run JS —
 // so today every destination and journey link shares the same generic card.
 //
-// This step writes a static HTML file per indexable detail route with the
-// correct <head> baked in, so those scrapers get real per-page metadata. It
+// This step writes a static HTML file per indexable route — destination and
+// journey detail pages plus the fixed content pages (Explore, Culture, About,
+// legal, …) — with the correct <head> baked in, so those scrapers get real
+// per-page metadata. It
 // runs AFTER `vite build` (npm "postbuild") against the freshly built dist/,
 // so each file references the current hashed assets and the SPA boots normally
 // on top of it — the client <Seo /> simply updates the tags already present
@@ -40,10 +42,12 @@ const vite = await createServer({
 let destinations
 let journeys
 let localImage
+let ROUTE_META
 try {
   ;({ destinations } = await vite.ssrLoadModule('/src/data/destinations.ts'))
   ;({ journeys } = await vite.ssrLoadModule('/src/lib/journeys.ts'))
   ;({ localImage } = await vite.ssrLoadModule('/src/lib/images.ts'))
+  ;({ ROUTE_META } = await vite.ssrLoadModule('/src/lib/routeMeta.ts'))
 } finally {
   await vite.close()
 }
@@ -146,6 +150,16 @@ for (const j of journeys) {
   count++
 }
 
+// Fixed content pages (Explore, Culture, About, legal, …) — read from the same
+// ROUTE_META the pages' <Seo /> consumes, so the static <head> can't drift. No
+// per-page image, so the site fallback is used; type is "website" not "article".
+let staticCount = 0
+for (const [path, meta] of Object.entries(ROUTE_META)) {
+  write(path, buildHtml({ title: meta.title, description: meta.description, path, type: meta.type ?? 'website' }))
+  staticCount++
+}
+
 console.log(
-  `Prerendered ${count} route head blocks (${destinations.length} destinations + ${journeys.length} journeys)`,
+  `Prerendered ${count + staticCount} route head blocks ` +
+    `(${destinations.length} destinations + ${journeys.length} journeys + ${staticCount} content pages)`,
 )

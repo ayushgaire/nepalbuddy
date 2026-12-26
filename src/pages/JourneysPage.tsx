@@ -4,6 +4,7 @@ import ShowMore from '@/components/ShowMore'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Map as MapIcon, Sparkles } from 'lucide-react'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import JourneyCard from '@/components/journeys/JourneyCard'
 import {
   journeys, LENGTH_LABEL, MONTH_SHORT, THEME_COLOR, nepalMonth, seasonFit, THEME_LABEL, THEME_LABEL_NE,
@@ -52,10 +53,7 @@ export default function JourneysPage() {
 
   return (
     <div className="bg-paper pb-16 pt-24 text-ink sm:pt-28">
-      <Seo
-        title="Journeys across Nepal"
-        description={`${journeys.length} ready-made Nepal routes, each laid out day by day on a map with every stop, how you travel and where to stay.`}
-      />
+      <Seo {...ROUTE_META['/journeys']} />
       <div className="container-px">
         <header className="max-w-3xl">
           <p className="eyebrow-luxe mb-3">

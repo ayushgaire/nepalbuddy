@@ -6,6 +6,7 @@ import { EMERGENCY_ALL as EMERGENCY } from '@/lib/journeyTools'
 import { PageHeader } from './HotelsPage'
 import Reveal from '@/components/Reveal'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import ReportError from '@/components/ReportError'
 
 
@@ -32,10 +33,7 @@ export default function PermitsPage() {
 
   return (
     <div className="pt-16 [&_section]:scroll-mt-16">
-      <Seo
-        title="Permits & safety"
-        description="Trekking permits and fees, altitude sickness signs and emergency numbers for Nepal."
-      />
+      <Seo {...ROUTE_META['/permits']} />
       <PageHeader
         eyebrow="Traveller info"
         title="Permits & safety"
