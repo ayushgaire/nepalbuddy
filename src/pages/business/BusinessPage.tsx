@@ -1,9 +1,10 @@
 import BookingRequests from '@/components/listings/BookingRequests'
 import ConfirmAction from '@/components/listings/ConfirmAction'
+import ListingsManager from '@/components/business/ListingsManager'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import {
-  Store, Inbox, Plus, Trash2, RefreshCw, Building2, Clock, CheckCircle2, XCircle,
+  Store, Inbox, Plus, Trash2, RefreshCw, Building2, Clock, CheckCircle2, XCircle, Package,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { INQUIRY_STATUSES, PROVIDER_TYPES, type ProviderType } from '@/lib/admin'
@@ -18,7 +19,7 @@ const input =
 
 export default function BusinessPage() {
   const { user, loading, isBusiness, isAdmin } = useAuth()
-  const [tab, setTab] = useState<'listings' | 'inquiries' | 'bookings'>('listings')
+  const [tab, setTab] = useState<'listings' | 'products' | 'inquiries' | 'bookings'>('listings')
 
   if (loading) return <div className="container-px py-24 text-center text-ink-400">Loading…</div>
   if (!user) return <Navigate to="/auth/login" replace />
@@ -34,12 +35,18 @@ export default function BusinessPage() {
         List your agency, hotel or activity and manage the booking requests travellers send you.
       </p>
 
-      <div role="group" aria-label="Dashboard sections" className="mt-6 grid grid-cols-3 border-b border-ink-900/10 sm:flex sm:gap-2">
+      <div role="group" aria-label="Dashboard sections" className="mt-6 grid grid-cols-2 border-b border-ink-900/10 sm:flex sm:gap-2">
         <TabBtn active={tab === 'listings'} onClick={() => setTab('listings')} icon={Store} label="My listings" />
+        <TabBtn active={tab === 'products'} onClick={() => setTab('products')} icon={Package} label="Products" />
         <TabBtn active={tab === 'inquiries'} onClick={() => setTab('inquiries')} icon={Inbox} label="Inquiries" />
         <TabBtn active={tab === 'bookings'} onClick={() => setTab('bookings')} icon={CheckCircle2} label="Bookings" />
       </div>
-      <div className="mt-6">{tab === 'listings' ? <ListingsPanel /> : tab === 'inquiries' ? <InquiriesPanel /> : <BookingRequests key={user.id} userId={user.id} inbox />}</div>
+      <div className="mt-6">
+        {tab === 'listings' && <ListingsPanel />}
+        {tab === 'products' && <ListingsManager />}
+        {tab === 'inquiries' && <InquiriesPanel />}
+        {tab === 'bookings' && <BookingRequests key={user.id} userId={user.id} inbox />}
+      </div>
     </div>
   )
 }
