@@ -1,6 +1,6 @@
 import { BookingListingsProvider } from '@/context/BookingListings'
 import { lazy, Suspense } from 'react'
-import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { AuthProvider } from '@/context/AuthContext'
 import { WishlistProvider } from '@/context/WishlistContext'
 import Layout from '@/components/layout/Layout'
@@ -52,6 +52,13 @@ function SearchRedirect() {
   const [params] = useSearchParams()
   const q = params.get('q')?.trim()
   return <Navigate to={`/?ask=${encodeURIComponent(q || '1')}`} replace />
+}
+
+/* /places/pokhara is the same page as /destinations/pokhara. */
+function PlaceRedirect() {
+  const { slug = '' } = useParams()
+  const { search, hash } = useLocation()
+  return <Navigate to={`/destinations/${encodeURIComponent(slug)}${search}${hash}`} replace />
 }
 
 function RouteFallback() {
@@ -109,6 +116,7 @@ export default function App() {
                 <Route path="/when-to-go" element={<WhenToGoPage />} />
                 <Route path="/explore" element={<ExplorePage />} />
                 <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
+                <Route path="/places/:slug" element={<PlaceRedirect />} />
                 <Route path="/agencies" element={<AgenciesPage />} />
                 <Route path="/hotels" element={<HotelsPage />} />
                 <Route path="/activities" element={<ActivitiesPage />} />
