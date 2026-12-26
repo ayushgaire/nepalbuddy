@@ -49,8 +49,15 @@ export async function listTrips(): Promise<Trip[]> {
   return (data ?? []) as Trip[]
 }
 
-export async function getTrip(id: string): Promise<Trip | null> {
-  const { data, error } = await db().from('trips').select('*').eq('id', id).maybeSingle()
+/* Scoped to the owner on top of RLS: the database also lets admins read other
+   people's trips, and the workspace is only ever for your own. */
+export async function getTrip(id: string, userId: string): Promise<Trip | null> {
+  const { data, error } = await db()
+    .from('trips')
+    .select('*')
+    .eq('id', id)
+    .eq('user_id', userId)
+    .maybeSingle()
   if (error) throw error
   return (data as Trip) ?? null
 }
@@ -82,7 +89,8 @@ export async function deleteTrip(id: string): Promise<void> {
 /** Turn sharing on (mints an unguessable token) or off (clears it). */
 export async function setTripShared(id: string, shared: boolean): Promise<string | null> {
   const token = shared ? crypto.randomUUID() : null
-  const { error } = await db().from('trips').update({ share_token: token }).eq('id', id)
+  // .single() fails when no row was updated, so we never hand out a dead link.
+  const { error } = await db().from('trips').update({ share_token: token }).eq('id', id).select('id').single()
   if (error) throw error
   return token
 }
@@ -112,17 +120,36 @@ export async function addTripItem(
   return data as TripItem
 }
 
+/* An update or delete that row level security filters out is not an error to
+   Postgres: it just touches nothing. Ask for the row back and check. */
+function mustTouchRow(rows: unknown[] | null) {
+  if (!rows?.length) throw new Error('That stop was not changed.')
+}
+
 export async function updateTripItem(
+  tripId: string,
   id: string,
   patch: Partial<Pick<TripItem, 'day_index' | 'position' | 'notes'>>,
 ): Promise<void> {
-  const { error } = await db().from('trip_items').update(patch).eq('id', id)
+  const { data, error } = await db()
+    .from('trip_items')
+    .update(patch)
+    .eq('id', id)
+    .eq('trip_id', tripId)
+    .select('id')
   if (error) throw error
+  mustTouchRow(data)
 }
 
-export async function removeTripItem(id: string): Promise<void> {
-  const { error } = await db().from('trip_items').delete().eq('id', id)
+export async function removeTripItem(tripId: string, id: string): Promise<void> {
+  const { data, error } = await db()
+    .from('trip_items')
+    .delete()
+    .eq('id', id)
+    .eq('trip_id', tripId)
+    .select('id')
   if (error) throw error
+  mustTouchRow(data)
 }
 
 /** Public read of a shared trip via its token. Works signed-out (SECURITY DEFINER RPC). */

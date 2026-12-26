@@ -1,165 +1,127 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Calendar, Users, Wallet, MapPin, Map } from 'lucide-react'
-import SmartImage from '@/components/SmartImage'
-import { getSharedTrip, type SharedTrip } from '@/lib/trips'
-import { resolveItem, estimateBudget, kindLabel, type CatalogItem } from '@/lib/catalog'
+import { Printer } from 'lucide-react'
 import Seo from '@/components/Seo'
+import { getSharedTrip, type SharedTrip } from '@/lib/trips'
+import { dateFrom, dayCountOf, formatDay, stopsOn } from '@/lib/tripDays'
+import { tripCosts } from '@/lib/tripCosts'
+import { tripPermits } from '@/lib/tripPermits'
+import type { TravelerCategory } from '@/data/travelPrices'
+import DayTimeline from '@/components/trips/DayTimeline'
+import StopCard from '@/components/trips/StopCard'
+import CostRollup from '@/components/trips/CostRollup'
+import PermitRollup from '@/components/trips/PermitRollup'
+import PrintSheet from '@/components/trips/PrintSheet'
+import { button, card, heading, primaryButton } from '@/components/trips/styles'
+
+type State = { status: 'loading' | 'invalid' | 'failed' } | { status: 'ready'; trip: SharedTrip }
 
 export default function SharedTripPage() {
   const { token = '' } = useParams()
-  const [trip, setTrip] = useState<SharedTrip | null>(null)
-  const [status, setStatus] = useState<'loading' | 'ready' | 'notfound'>('loading')
+  const [state, setState] = useState<State>({ status: 'loading' })
+  const [attempt, setAttempt] = useState(0)
+  const [visitor, setVisitor] = useState<TravelerCategory | ''>('')
 
   useEffect(() => {
     let cancelled = false
+    setState({ status: 'loading' })
     ;(async () => {
       try {
-        const t = await getSharedTrip(token)
-        if (cancelled) return
-        if (!t) setStatus('notfound')
-        else {
-          setTrip(t)
-          setStatus('ready')
-        }
-      } catch {
-        if (!cancelled) setStatus('notfound')
+        const trip = await getSharedTrip(token)
+        if (!cancelled) setState(trip ? { status: 'ready', trip } : { status: 'invalid' })
+      } catch (e) {
+        // 22P02: the token isn't even the right shape, so retrying won't help.
+        const invalid = (e as { code?: string }).code === '22P02'
+        if (!cancelled) setState({ status: invalid ? 'invalid' : 'failed' })
       }
     })()
     return () => {
       cancelled = true
     }
-  }, [token])
+  }, [token, attempt])
 
-  const resolved = useMemo(
-    () => (trip ? trip.items.map((i) => resolveItem(i.kind, i.slug)).filter((x): x is CatalogItem => x !== null) : []),
-    [trip],
-  )
-  const budget = useMemo(() => estimateBudget(resolved), [resolved])
-
-  if (status === 'loading') return <div className="container-px py-24 text-center text-ink-400">Loading trip…</div>
-  if (status === 'notfound' || !trip) {
+  if (state.status !== 'ready') {
     return (
-      <div className="container-px py-24 text-center">
-        <p className="text-ink-500">This shared trip link isn't valid, or sharing was turned off.</p>
-        <Link to="/" className="btn-primary mt-5 inline-flex px-5 py-2.5">
-          Explore NepalBuddy
-        </Link>
+      <div className="hub min-h-[60vh] bg-hub-bg pt-16" aria-busy={state.status === 'loading'}>
+        <Seo title="Shared trip" noindex />
+        <div className="container-px py-20 text-center text-hub-muted">
+          {state.status === 'loading' && <p>Loading trip…</p>}
+          {state.status === 'invalid' && (
+            <>
+              <h1 className={heading}>This link doesn’t open a trip</h1>
+              <p className="mt-2">It may be mistyped, or the owner has stopped sharing it.</p>
+              <Link to="/" className={`${primaryButton} mt-5`}>Explore NepalBuddy</Link>
+            </>
+          )}
+          {state.status === 'failed' && (
+            <>
+              <h1 className={heading}>The trip didn’t load</h1>
+              <p className="mt-2">Check your connection and try again.</p>
+              <button type="button" className={`${primaryButton} mt-5`} onClick={() => setAttempt((n) => n + 1)}>Try again</button>
+            </>
+          )}
+        </div>
       </div>
     )
   }
 
-  const scheduled = trip.items.filter((i) => i.day_index !== null)
-  const maxDay = scheduled.reduce((m, i) => Math.max(m, i.day_index ?? 0), -1)
-  const days = Array.from({ length: maxDay + 1 }, (_, d) => ({
-    index: d,
-    items: trip.items.filter((i) => i.day_index === d).sort((a, b) => a.position - b.position),
-  })).filter((d) => d.items.length > 0)
-  const unscheduled = trip.items.filter((i) => i.day_index === null).sort((a, b) => a.position - b.position)
+  const { trip } = state
+  const dayCount = dayCountOf(trip.items)
+  const loose = stopsOn(trip.items, null)
+  const start = dateFrom(trip.start_date)
+  const costs = tripCosts(trip.items, trip.party_size, visitor)
+  const permits = tripPermits(trip.items)
 
   return (
-    <div className="pt-16">
-      <Seo title={trip.title} description={`A shared Nepal itinerary: ${trip.items.length} places.`} noindex />
-      <div className="border-b border-ink-900/[0.07] bg-white">
-        <div className="container-px py-10">
-          <p className="eyebrow mb-2 inline-flex items-center gap-2">
-            <Map size={14} /> Shared itinerary
-          </p>
-          <h1 className="font-display text-3xl font-bold text-ink-900 sm:text-4xl">{trip.title}</h1>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-ink-500">
-            <span className="inline-flex items-center gap-1">
-              <MapPin size={13} /> {trip.items.length} {trip.items.length === 1 ? 'place' : 'places'}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Users size={13} /> {trip.party_size} {trip.party_size === 1 ? 'traveller' : 'travellers'}
-            </span>
-            {trip.start_date && (
-              <span className="inline-flex items-center gap-1">
-                <Calendar size={13} /> {new Date(trip.start_date).toLocaleDateString()}
-              </span>
-            )}
-          </div>
-          {trip.notes && <p className="mt-3 max-w-2xl text-sm text-ink-500">{trip.notes}</p>}
-        </div>
-      </div>
-
-      <div className="container-px grid gap-8 py-8 lg:grid-cols-[1fr_320px]">
-        <div className="space-y-5">
-          {trip.items.length === 0 && <p className="text-ink-400">This trip has no places yet.</p>}
-          {days.map((day) => (
-            <ReadDay key={day.index} label={`Day ${day.index + 1}`} items={day.items} />
-          ))}
-          {unscheduled.length > 0 && <ReadDay label="Ideas (not scheduled)" items={unscheduled} muted />}
-        </div>
-
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-5">
-            <h2 className="font-display flex items-center gap-2 text-lg font-bold text-ink-900">
-              <Wallet size={17} /> Rough budget
-            </h2>
-            {!budget.hasAny ? (
-              <p className="mt-3 text-sm text-ink-400">No priced items to estimate from.</p>
-            ) : (
-              <dl className="mt-4 space-y-2.5 text-sm">
-                <div className="flex items-center justify-between">
-                  <dt className="text-ink-500">Trek days</dt>
-                  <dd className="font-semibold text-ink-800">{budget.nights.min ? `${budget.nights.min}–${budget.nights.max}` : '—'}</dd>
-                </div>
-                <div className="flex items-center justify-between">
-                  <dt className="text-ink-500">Land cost / person</dt>
-                  <dd className="font-semibold text-ink-800">{budget.perPerson.max ? `$${budget.perPerson.min}–$${budget.perPerson.max}` : '—'}</dd>
-                </div>
-                <div className="flex items-center justify-between">
-                  <dt className="text-ink-500">Total ({trip.party_size})</dt>
-                  <dd className="font-display text-lg font-bold text-brand-600">
-                    {budget.perPerson.max ? `$${budget.perPerson.min * trip.party_size}–$${budget.perPerson.max * trip.party_size}` : '—'}
-                  </dd>
-                </div>
-              </dl>
-            )}
-            <p className="mt-3 text-[11px] leading-relaxed text-ink-400">
-              Indicative land-cost estimate from published figures. Excludes flights &amp; gear. Not a quote.
+    <div className="hub bg-hub-bg pt-16 print:bg-white print:pt-0">
+      <Seo title={trip.title} description={`A shared Nepal itinerary with ${trip.items.length} stops.`} noindex />
+      <div className="print:hidden">
+        <header className="border-b border-hub-line bg-hub-surface">
+          <div className="container-px py-7 sm:py-10">
+            <p className="text-sm font-bold text-brand-700">Shared itinerary, read only</p>
+            <h1 className="mt-1 max-w-3xl break-words font-display text-[30px] font-medium leading-tight tracking-[-0.015em] text-hub-ink sm:text-[42px]">
+              {trip.title}
+            </h1>
+            <p className="mt-2 text-sm text-hub-muted">
+              {trip.items.length} {trip.items.length === 1 ? 'stop' : 'stops'}, {trip.party_size} {trip.party_size === 1 ? 'traveller' : 'travellers'}
+              {start && `, starting ${formatDay(start)}`}
             </p>
+            {trip.notes && <p className="mt-3 max-w-2xl whitespace-pre-wrap break-words text-hub-ink">{trip.notes}</p>}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button type="button" className={button} onClick={() => window.print()}>
+                <Printer size={16} aria-hidden /> Print or save as PDF
+              </button>
+              <Link to="/plan" className={button}>Plan your own trip</Link>
+            </div>
           </div>
-          <Link to="/" className="btn-outline mt-4 flex w-full justify-center py-2.5">
-            Plan your own trip
-          </Link>
-        </aside>
-      </div>
-    </div>
-  )
-}
+        </header>
 
-function ReadDay({ label, items, muted }: { label: string; items: SharedTrip['items']; muted?: boolean }) {
-  return (
-    <div className={`rounded-2xl border p-4 ${muted ? 'border-dashed border-ink-900/15 bg-canvas' : 'border-ink-900/[0.07] bg-white shadow-card'}`}>
-      <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink-500">{label}</h3>
-      <ul className="space-y-2">
-        {items.map((it) => {
-          const ci = resolveItem(it.kind, it.slug)
-          if (!ci) return null
-          return (
-            <li key={it.id} className="flex items-center gap-3 rounded-xl border border-ink-900/[0.06] bg-white p-2.5">
-              <SmartImage src={ci.image} alt={ci.name} gradient={ci.gradient} className="h-14 w-20 shrink-0 rounded-lg" />
-              <div className="min-w-0 flex-1">
-                <span className="rounded-full bg-ink-900/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink-500">
-                  {kindLabel(it.kind)}
-                </span>
-                {ci.href ? (
-                  <Link to={ci.href} className="mt-0.5 block truncate font-semibold text-ink-900 hover:text-brand-600">
-                    {ci.name}
-                  </Link>
-                ) : (
-                  <span className="mt-0.5 block truncate font-semibold text-ink-900">{ci.name}</span>
-                )}
-                <p className="flex items-center gap-1 truncate text-xs text-ink-400">
-                  <MapPin size={11} /> {ci.sub}
-                </p>
+        <div className="container-px grid gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8 lg:py-8">
+          <section aria-labelledby="itinerary-title" className="min-w-0">
+            <h2 id="itinerary-title" className={`${heading} mb-4`}>Itinerary</h2>
+            {!trip.items.length && <p className={`${card} border-dashed p-4 text-sm text-hub-muted`}>This trip has no stops yet.</p>}
+            {dayCount > 0 && (
+              <DayTimeline
+                stops={trip.items}
+                dayCount={dayCount}
+                startDate={trip.start_date}
+                renderStop={(stop) => <StopCard key={stop.id} stop={stop} />}
+              />
+            )}
+            {loose.length > 0 && (
+              <div className={dayCount ? 'mt-6' : ''}>
+                <h3 className="font-display text-xl font-medium text-hub-ink">Not on a day yet</h3>
+                <ul className="mt-2 space-y-2">{loose.map((stop) => <StopCard key={stop.id} stop={stop} />)}</ul>
               </div>
-            </li>
-          )
-        })}
-      </ul>
+            )}
+          </section>
+          <div className="min-w-0 space-y-6">
+            <CostRollup costs={costs} partySize={trip.party_size} visitor={visitor} onVisitor={setVisitor} />
+            <PermitRollup permits={permits} />
+          </div>
+        </div>
+      </div>
+      <PrintSheet trip={trip} stops={trip.items} costs={costs} permits={permits} />
     </div>
   )
 }
