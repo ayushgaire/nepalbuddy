@@ -10,7 +10,14 @@ import { supabase } from '@/lib/supabase'
    write only listings whose provider they own; the public sees a listing only
    when it is `published` AND its provider is `verified`. `seats_booked` is never
    writable from the client — the server-side booking flow owns it — so this
-   layer never sends it. These functions assume RLS is in force. */
+   layer never sends it. These functions assume RLS is in force.
+
+   Moderation (migration 20261226193000): owners never set `status` directly in
+   the payload — the `protect_listing_moderation` trigger clamps an owner to
+   draft/submitted/archived and reverts a materially-edited published listing to
+   `submitted`. Owners move a listing through the workflow with the transition
+   helpers below; only an admin publishes/rejects (via the `moderate_listing`
+   RPC in admin.ts). Confidential review notes live in `listing_moderation`. */
 
 export const LISTING_TYPES = ['tour', 'trek', 'activity', 'stay', 'transport', 'experience'] as const
 export type ListingType = (typeof LISTING_TYPES)[number]
@@ -21,8 +28,18 @@ export type Currency = (typeof CURRENCIES)[number]
 export const PRICING_UNITS = ['per_person', 'per_group', 'per_night'] as const
 export type PricingUnit = (typeof PRICING_UNITS)[number]
 
-export const LISTING_STATUSES = ['draft', 'published', 'archived'] as const
+export const LISTING_STATUSES = [
+  'draft',
+  'submitted',
+  'changes_requested',
+  'published',
+  'rejected',
+  'archived',
+] as const
 export type ListingStatus = (typeof LISTING_STATUSES)[number]
+
+/** Statuses an owner may set directly; the DB trigger enforces this server-side. */
+export const OWNER_SETTABLE_STATUSES = ['draft', 'submitted', 'archived'] as const
 
 export const DEPARTURE_STATUSES = ['open', 'closed', 'cancelled'] as const
 export type DepartureStatus = (typeof DEPARTURE_STATUSES)[number]
@@ -45,6 +62,14 @@ export interface Listing {
   status: ListingStatus
   created_at: string
   updated_at: string
+}
+
+/** Confidential moderation record (table `listing_moderation`), readable by the
+    listing's owner or an admin only. Owners see it to read a rejection reason. */
+export interface ListingModeration {
+  listing_id: string
+  review_note: string | null
+  reviewed_at: string | null
 }
 
 export interface ListingDeparture {
@@ -75,7 +100,6 @@ export interface ListingDraft {
   base_price: string
   pricing_unit: PricingUnit
   cover_url: string
-  status: ListingStatus
 }
 
 export const EMPTY_LISTING: ListingDraft = {
@@ -92,7 +116,6 @@ export const EMPTY_LISTING: ListingDraft = {
   base_price: '',
   pricing_unit: 'per_person',
   cover_url: '',
-  status: 'draft',
 }
 
 export function toListingDraft(l: Listing): ListingDraft {
@@ -110,7 +133,6 @@ export function toListingDraft(l: Listing): ListingDraft {
     base_price: centsToAmount(l.base_price_cents),
     pricing_unit: l.pricing_unit,
     cover_url: l.cover_url ?? '',
-    status: l.status,
   }
 }
 
@@ -188,7 +210,6 @@ function listingPayload(d: ListingDraft) {
     base_price_cents: amountToCents(d.base_price) ?? 0,
     pricing_unit: d.pricing_unit,
     cover_url: d.cover_url.trim() || null,
-    status: d.status,
   }
 }
 
@@ -223,6 +244,40 @@ export async function deleteListing(id: string): Promise<{ error?: string }> {
   if (!supabase) return { error: 'No backend' }
   const { error } = await supabase.from('listings').delete().eq('id', id)
   return { error: error?.message }
+}
+
+/* ── Owner status transitions ───────────────────────────────────────────────── */
+
+/** Single-row status update — atomic by nature. The DB trigger rejects any
+    status an owner is not allowed to set, so this never bypasses moderation. */
+async function setOwnerStatus(id: string, status: ListingStatus): Promise<{ error?: string }> {
+  if (!supabase) return { error: 'No backend' }
+  const { error } = await supabase.from('listings').update({ status }).eq('id', id)
+  return { error: error?.message }
+}
+
+/** draft / changes_requested / rejected → submitted (enter the review queue). */
+export const submitListingForReview = (id: string) => setOwnerStatus(id, 'submitted')
+/** submitted → draft (pull back out of the queue before a decision). */
+export const withdrawListing = (id: string) => setOwnerStatus(id, 'draft')
+/** published / anything owner-held → archived (hide from the public). */
+export const archiveListing = (id: string) => setOwnerStatus(id, 'archived')
+/** archived → draft (bring back to editing). */
+export const restoreListing = (id: string) => setOwnerStatus(id, 'draft')
+
+/** Fetch confidential moderation notes for the owner's own listings (RLS-gated). */
+export async function listModerationNotes(
+  listingIds: string[],
+): Promise<Record<string, ListingModeration>> {
+  if (!supabase || listingIds.length === 0) return {}
+  const { data, error } = await supabase
+    .from('listing_moderation')
+    .select('listing_id, review_note, reviewed_at')
+    .in('listing_id', listingIds)
+  if (error) throw error
+  const byListing: Record<string, ListingModeration> = {}
+  for (const row of (data ?? []) as ListingModeration[]) byListing[row.listing_id] = row
+  return byListing
 }
 
 /* ── Departures CRUD ────────────────────────────────────────────────────────── */

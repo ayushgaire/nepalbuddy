@@ -1,7 +1,8 @@
 import BookingListingsPanel from './BookingListingsPanel'
+import ListingModerationPanel from './ListingModerationPanel'
 import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import { Inbox, Store, ShieldCheck, Plus, Trash2, Check, X, RefreshCw } from 'lucide-react'
+import { Inbox, Store, ShieldCheck, Plus, Trash2, Check, X, RefreshCw, ClipboardCheck } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import {
   listInquiries,
@@ -24,7 +25,7 @@ const input =
 
 export default function AdminPage() {
   const { user, loading, isAdmin } = useAuth()
-  const [tab, setTab] = useState<'inquiries' | 'providers' | 'bookings'>('inquiries')
+  const [tab, setTab] = useState<'inquiries' | 'providers' | 'listings' | 'bookings'>('inquiries')
 
   if (loading) return <div className="container-px py-24 text-center text-ink-400">Loading…</div>
   if (!user) return <Navigate to="/auth/login" replace />
@@ -37,7 +38,7 @@ export default function AdminPage() {
     )
 
   return (
-    <div className="container-px mx-auto max-w-5xl py-12">
+    <div className="container-px mx-auto max-w-5xl pb-16 pt-24">
       <div className="flex items-center gap-2">
         <ShieldCheck size={22} className="text-brand-600" />
         <h1 className="font-display text-2xl font-bold text-ink-900">Admin</h1>
@@ -45,9 +46,20 @@ export default function AdminPage() {
       <div className="mt-6 flex flex-wrap gap-2 border-b border-ink-900/10">
         <TabBtn active={tab === 'inquiries'} onClick={() => setTab('inquiries')} icon={Inbox} label="Inquiries" />
         <TabBtn active={tab === 'providers'} onClick={() => setTab('providers')} icon={Store} label="Providers" />
+        <TabBtn active={tab === 'listings'} onClick={() => setTab('listings')} icon={ClipboardCheck} label="Listings" />
         <TabBtn active={tab === 'bookings'} onClick={() => setTab('bookings')} icon={Check} label="Booking listings" />
       </div>
-      <div className="mt-6">{tab === 'inquiries' ? <InquiriesPanel /> : tab === 'providers' ? <ProvidersPanel /> : <BookingListingsPanel />}</div>
+      <div className="mt-6">
+        {tab === 'inquiries' ? (
+          <InquiriesPanel />
+        ) : tab === 'providers' ? (
+          <ProvidersPanel />
+        ) : tab === 'listings' ? (
+          <ListingModerationPanel />
+        ) : (
+          <BookingListingsPanel />
+        )}
+      </div>
     </div>
   )
 }
