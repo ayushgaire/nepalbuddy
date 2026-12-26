@@ -8,7 +8,7 @@ import { categoryGradient, photo } from '@/lib/images'
 import SmartImage from '@/components/SmartImage'
 import Seo from '@/components/Seo'
 import BookingActions from '@/components/listings/BookingActions'
-import SectionCallout from '@/components/listings/SectionCallout'
+import ListYourBusiness from '@/components/business/ListYourBusiness'
 import ReportError from '@/components/ReportError'
 import PlaceLine from '@/components/listings/PlaceLine'
 
@@ -204,30 +204,11 @@ export default function HotelsPage() {
         </p>
         <div className="mt-2"><ReportError context="Hotels" /></div>
 
-        <SectionCallout
-          title="List your property on NepalBuddy"
-          buttonLabel="Email our listings team"
-          href={PROPERTY_MAILTO}
-        >
-          Run a hotel, lodge, resort, or homestay in Nepal? Email us your property name, location, and
-          a link where guests can learn more. Our team reviews submissions before they go live.
-        </SectionCallout>
+        <ListYourBusiness />
       </div>
     </div>
   )
 }
-
-const PROPERTY_MAILTO =
-  'mailto:team@codyza.com' +
-  '?subject=NepalBuddy%20property%20listing%20enquiry' +
-  '&body=' +
-  encodeURIComponent(
-    'Property name:\n' +
-      'Property type (hotel, lodge, resort, homestay):\n' +
-      'Town or district:\n' +
-      'Website, map, or booking link:\n' +
-      'Contact name (optional):\n',
-  )
 
 function StayRow({ h }: { h: Hotel }) {
   return (

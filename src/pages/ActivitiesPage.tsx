@@ -9,7 +9,7 @@ import PlaceLine from '@/components/listings/PlaceLine'
 import Seo from '@/components/Seo'
 import { PageHeader } from './HotelsPage'
 import BookingActions from '@/components/listings/BookingActions'
-import SectionCallout from '@/components/listings/SectionCallout'
+import ListYourBusiness from '@/components/business/ListYourBusiness'
 import ReportError from '@/components/ReportError'
 
 /* Kinds of thing to do. An activity's first tag is its home group; any tag
@@ -172,18 +172,7 @@ export default function ActivitiesPage() {
         </p>
         <div className="mt-2"><ReportError context="Activities" /></div>
 
-        <SectionCallout
-          title="List your activity on NepalBuddy"
-          buttonLabel="Email us about your activity"
-          href="mailto:team@codyza.com?subject=List%20my%20activity%20on%20NepalBuddy"
-        >
-          Offer a tour, class, safari, or adventure experience in Nepal? Email{' '}
-          <a href="mailto:team@codyza.com" className="font-semibold text-brand-600 hover:underline">
-            team@codyza.com
-          </a>{' '}
-          if you'd like your activity featured. Include the activity name, where it takes place, and how
-          travellers can book.
-        </SectionCallout>
+        <ListYourBusiness />
       </div>
     </div>
   )

@@ -61,7 +61,7 @@ function BusinessOnly() {
         your service and receive booking requests.
       </p>
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-        <Link to="/auth/register" className="btn-primary text-sm">Create a business account</Link>
+        <Link to="/auth/register?type=business" className="btn-primary text-sm">Create a business account</Link>
         <Link to="/account" className="btn-ghost text-sm">Back to account</Link>
       </div>
     </div>

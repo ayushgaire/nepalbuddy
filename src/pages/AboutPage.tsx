@@ -1,20 +1,9 @@
 import { useEffect, type ReactNode } from 'react'
 import { useLocation, Link } from 'react-router-dom'
-import { Compass, Heart, Leaf, Mail, MessageSquareWarning, Store } from 'lucide-react'
+import { Compass, Heart, Leaf, Mail, MessageSquareWarning } from 'lucide-react'
 import Seo from '@/components/Seo'
+import ListYourBusiness from '@/components/business/ListYourBusiness'
 import { PageHeader } from './HotelsPage'
-
-const LISTING_MAILTO =
-  'mailto:team@codyza.com' +
-  '?subject=NepalBuddy%20business%20listing%20enquiry' +
-  '&body=' +
-  encodeURIComponent(
-    'Business name:\n' +
-      'Business type (hotel, lodge, homestay, trek agency, experience):\n' +
-      'Town or district:\n' +
-      'Website, map, or booking link:\n' +
-      'Contact name (optional):\n',
-  )
 
 const REPORT_MAILTO =
   'mailto:team@codyza.com' +
@@ -127,21 +116,8 @@ export default function AboutPage() {
 
         {/* Sidebar: actions */}
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div id="list-business" className="scroll-mt-24 rounded-token-xl border border-line bg-surface p-5 shadow-card">
-            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink-900">
-              <Store size={18} className="text-brand-500" /> List your business
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-600">
-              Run a hotel, homestay, trek agency or local experience in Nepal? Send us your details and
-              a link where we can learn more. Our team reviews submissions before they go live.
-            </p>
-            <a href={LISTING_MAILTO} className="btn-primary mt-4 w-full justify-center">
-              <Mail size={16} /> Email the listings team
-            </a>
-            <a href="mailto:team@codyza.com" className="mt-2 block select-all text-center text-[13px] font-semibold text-brand-600 hover:text-brand-700">
-              team@codyza.com
-            </a>
-          </div>
+          <ListYourBusiness compact className="scroll-mt-24" />
+
 
           <div id="report" className="scroll-mt-24 rounded-token-xl border border-line bg-surface p-5 shadow-card">
             <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink-900">
