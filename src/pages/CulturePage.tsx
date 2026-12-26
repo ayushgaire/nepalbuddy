@@ -18,6 +18,7 @@ import { FESTIVALS, type Festival } from '@/data/events'
 import { destinations } from '@/data/destinations'
 import { PageHeader } from './HotelsPage'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import ReportError from '@/components/ReportError'
 import { SourceNote } from '@/components/SourceNote'
 
@@ -88,10 +89,7 @@ export default function CulturePage() {
 
   return (
     <div className="pt-16 [&_section]:scroll-mt-16">
-      <Seo
-        title="Culture & customs in Nepal"
-        description="Travel Nepal respectfully: etiquette essentials, the festivals happening during your trip, dishes to seek out, and authentic community experiences."
-      />
+      <Seo {...ROUTE_META['/culture']} />
       <PageHeader
         eyebrow="Culture & customs"
         title="Experience Nepal, respectfully"

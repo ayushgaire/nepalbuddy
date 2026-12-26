@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, CalendarDays } from 'lucide-react'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import JourneyCard from '@/components/journeys/JourneyCard'
 import { journeys, MONTH_SHORT, nepalMonth, seasonFit } from '@/lib/journeys'
 import { CURATED_EVENTS, FESTIVALS } from '@/data/events'
@@ -29,7 +30,7 @@ export default function WhenToGoPage() {
 
   return (
     <div className="pt-16">
-      <Seo title="When to go to Nepal, month by month" description="Pick a month to see Nepal's season, the routes at their best and the festivals on the calendar." />
+      <Seo {...ROUTE_META['/when-to-go']} />
       <PageHeader eyebrow="When to go" title="Pick your month" subtitle="See the season, the routes at their best and what's on." />
 
       <div className="container-px py-8">
