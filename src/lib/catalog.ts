@@ -17,10 +17,6 @@ export interface CatalogItem {
   image: string
   gradient: string
   href?: string
-  /** Indicative land-cost per person per day, where the source data has it. */
-  perDay?: { min: number; max: number }
-  /** Nights the destination's own duration implies, for budget/day math. */
-  nights?: { min: number; max: number }
 }
 
 const KIND_LABEL: Record<ItemKind, string> = {
@@ -45,7 +41,7 @@ export function parseNights(durationDays?: string): { min: number; max: number }
 function fromDestination(slug: string): CatalogItem | null {
   const d = getDestination(slug)
   if (!d) return null
-  const item: CatalogItem = {
+  return {
     kind: 'destination',
     slug: d.slug,
     name: d.name,
@@ -53,12 +49,7 @@ function fromDestination(slug: string): CatalogItem | null {
     image: d.image,
     gradient: categoryGradient(d.category),
     href: `/destinations/${d.slug}`,
-    nights: parseNights(d.durationDays),
   }
-  if (d.costPerDayMin || d.costPerDayMax) {
-    item.perDay = { min: d.costPerDayMin ?? 0, max: d.costPerDayMax ?? d.costPerDayMin ?? 0 }
-  }
-  return item
 }
 
 function fromHotel(slug: string): CatalogItem | null {

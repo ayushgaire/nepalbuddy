@@ -4,6 +4,8 @@ import { ArrowLeft, CalendarPlus, Loader2, Wand2 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import Seo from '@/components/Seo'
 import { useTripWorkspace } from '@/hooks/useTripWorkspace'
+import { useTripBudget } from '@/hooks/useTripBudget'
+import { budgetKey } from '@/lib/tripBudget'
 import type { TripItem } from '@/lib/trips'
 import { resolveItem } from '@/lib/catalog'
 import { dayCountOf, moveToDay, removeDay, reorder, stopsOn, suggestDays } from '@/lib/tripDays'
@@ -49,6 +51,7 @@ function Message({ children, busy }: { children: React.ReactNode; busy?: boolean
 function Workspace({ tripId, userId }: { tripId: string; userId: string }) {
   const { trip, items, status, error, saving, arrange, add, remove, patch, setShareToken, retry } =
     useTripWorkspace(tripId, userId)
+  const budget = useTripBudget(budgetKey(userId, tripId))
   const [extraDays, setExtraDays] = useState(0)
   const [visitor, setVisitor] = useState<TravelerCategory | ''>('')
   const [announcement, setAnnouncement] = useState('')
@@ -210,7 +213,7 @@ function Workspace({ tripId, userId }: { tripId: string; userId: string }) {
             </section>
 
             <AddPlaces inTrip={items} onAdd={(item) => { setAnnouncement(`${item.name} added.`); add(item) }} />
-            <CostRollup costs={costs} partySize={trip.party_size} visitor={visitor} onVisitor={setVisitor} />
+            <CostRollup costs={costs} partySize={trip.party_size} visitor={visitor} onVisitor={setVisitor} budget={budget} />
             <PermitRollup permits={permits} />
           </div>
 
@@ -220,7 +223,7 @@ function Workspace({ tripId, userId }: { tripId: string; userId: string }) {
           </aside>
         </div>
       </div>
-      <PrintSheet trip={trip} stops={items} costs={costs} permits={permits} />
+      <PrintSheet trip={trip} stops={items} costs={costs} permits={permits} budget={budget.budget} />
     </div>
   )
 }
