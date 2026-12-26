@@ -3,6 +3,8 @@ import { MapContainer, TileLayer, Marker, Polyline, Tooltip, ZoomControl, useMap
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import type { JourneyStop } from '@/lib/journeys'
+import TileNotice from '@/components/map/TileNotice'
+import { hasCoords, useTileStatus, whenSized } from '@/components/map/mapSafety'
 
 /* The route of one journey: numbered stops joined in order. Stops of the
    active day are lifted; tapping a pin calls onPick so the day list can follow. */
@@ -30,11 +32,13 @@ function FitTo({ points, focus }: { points: [number, number][]; focus: [number, 
   useEffect(() => {
     const target = focus.length ? focus : points
     if (!target.length) return
-    if (target.length === 1) {
-      map.flyTo(target[0], Math.max(map.getZoom(), focus.length ? 11 : 9), { duration: 0.6 })
-    } else {
-      map.flyToBounds(L.latLngBounds(target), { padding: [48, 48], maxZoom: 12, duration: 0.6 })
-    }
+    return whenSized(map, () => {
+      if (target.length === 1) {
+        map.flyTo(target[0], Math.max(map.getZoom(), focus.length ? 11 : 9), { duration: 0.6 })
+      } else {
+        map.flyToBounds(L.latLngBounds(target), { padding: [48, 48], maxZoom: 12, duration: 0.6 })
+      }
+    })
   }, [map, points, focus])
   return null
 }
@@ -50,12 +54,14 @@ export default function JourneyMap({
   onPick?: (stop: JourneyStop) => void
   className?: string
 }) {
-  const mapped = useMemo(() => stops.filter((s) => s.lat != null && s.lng != null), [stops])
-  const line = useMemo(() => mapped.map((s) => [s.lat!, s.lng!] as [number, number]), [mapped])
+  const mapped = useMemo(() => stops.filter(hasCoords), [stops])
+  const line = useMemo(() => mapped.map((s) => [s.lat, s.lng] as [number, number]), [mapped])
   const focus = useMemo(
-    () => (activeDay == null ? [] : mapped.filter((s) => s.day === activeDay).map((s) => [s.lat!, s.lng!] as [number, number])),
+    () => (activeDay == null ? [] : mapped.filter((s) => s.day === activeDay).map((s) => [s.lat, s.lng] as [number, number])),
     [mapped, activeDay],
   )
+
+  const tiles = useTileStatus()
 
   if (!mapped.length) {
     return (
@@ -80,6 +86,7 @@ export default function JourneyMap({
         <TileLayer
           url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
           attribution="Tiles &copy; Esri"
+          eventHandlers={tiles.handlers}
         />
         <ZoomControl position="bottomright" />
         {line.length > 1 && (
@@ -93,7 +100,7 @@ export default function JourneyMap({
           return (
             <Marker
               key={s.slug}
-              position={[s.lat!, s.lng!]}
+              position={[s.lat, s.lng]}
               icon={numberedPin(s.n, active)}
               zIndexOffset={active ? 500 : 0}
               eventHandlers={{ click: () => onPick?.(s) }}
@@ -110,6 +117,7 @@ export default function JourneyMap({
         })}
         <FitTo points={line} focus={focus} />
       </MapContainer>
+      {tiles.failed && <TileNotice />}
     </div>
   )
 }

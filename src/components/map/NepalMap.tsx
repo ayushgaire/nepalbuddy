@@ -4,6 +4,8 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { Maximize2, Minimize2 } from 'lucide-react'
 import type { Category, Destination } from '@/data/types'
+import TileNotice from './TileNotice'
+import { hasCoords, useTileStatus, whenSized } from './mapSafety'
 
 const BLUE = '#5f7d9c'
 
@@ -105,9 +107,12 @@ function NepalLayers({ fitOnLoad }: { fitOnLoad: boolean }) {
 
         const inner = L.latLngBounds(ring)
         const b = inner.pad(0.3)
-        map.setMaxBounds(b)
-        map.setMinZoom(map.getBoundsZoom(b))
-        if (fitOnLoad) map.fitBounds(inner.pad(0.08), { padding: [10, 10] })
+        // A hidden map has no size to fit to yet (mobile planner).
+        whenSized(map, () => {
+          map.setMaxBounds(b)
+          map.setMinZoom(map.getBoundsZoom(b))
+          if (fitOnLoad) map.fitBounds(inner.pad(0.08), { padding: [10, 10] })
+        })
       })
       .catch(() => {})
 
@@ -184,19 +189,21 @@ function Controller({
   fitToPlaces: boolean
 }) {
   const map = useMap()
-  useEffect(() => {
-    if (fitToPlaces) {
-      const pts = places
-        .filter((p) => p.lat != null && p.lng != null)
-        .map((p) => [p.lat as number, p.lng as number] as [number, number])
-      if (pts.length === 1) map.setView(pts[0], 12)
-      else if (pts.length > 1) map.fitBounds(pts, { padding: [48, 48], maxZoom: 13 })
-      return
-    }
-    if (selected?.lat != null && selected.lng != null) {
-      map.flyTo([selected.lat, selected.lng], 10, { duration: 0.9 })
-    }
-  }, [selected, places, fitToPlaces, map])
+  useEffect(
+    () =>
+      whenSized(map, () => {
+        if (fitToPlaces) {
+          const pts = places.filter(hasCoords).map((p) => [p.lat, p.lng] as [number, number])
+          if (pts.length === 1) map.setView(pts[0], 12)
+          else if (pts.length > 1) map.fitBounds(pts, { padding: [48, 48], maxZoom: 13 })
+          return
+        }
+        if (selected && hasCoords(selected)) {
+          map.flyTo([selected.lat, selected.lng], 10, { duration: 0.9 })
+        }
+      }),
+    [selected, places, fitToPlaces, map],
+  )
   useEffect(() => {
     const t = setTimeout(() => map.invalidateSize(), 120)
     return () => clearTimeout(t)
@@ -242,6 +249,7 @@ export default function NepalMap({
   const wrapRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
   const [isFull, setIsFull] = useState(false)
+  const tiles = useTileStatus()
 
   useEffect(() => {
     if (!wrapRef.current) return
@@ -266,7 +274,7 @@ export default function NepalMap({
 
   const markers = useMemo(
     () =>
-      places.map((p, i) => {
+      places.filter(hasCoords).map((p, i) => {
         const active = p.slug === selectedSlug
         const color = colorByCategory ? categoryColor(p.category) : active ? '#1f2d3d' : BLUE
         const base = numbered ? 30 : 24
@@ -274,7 +282,7 @@ export default function NepalMap({
         return (
           <Marker
             key={p.slug}
-            position={[p.lat!, p.lng!]}
+            position={[p.lat, p.lng]}
             icon={pin(color, active ? base + 10 : base, active, label)}
             zIndexOffset={active ? 1000 : 0}
             eventHandlers={{ click: () => onSelect(p.slug) }}
@@ -304,6 +312,7 @@ export default function NepalMap({
           url="https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}"
           attribution="Terrain &copy; Esri · Border: nepal-geojson (MIT)"
           maxZoom={16}
+          eventHandlers={tiles.handlers}
         />
         <ZoomControl position="bottomright" />
         <NepalLayers fitOnLoad={!selectedSlug && !fitToPlaces} />
@@ -311,6 +320,8 @@ export default function NepalMap({
         <Controller selected={selected} places={places} count={places.length} fitToPlaces={fitToPlaces} />
         <GrabMap onMap={(m) => (mapRef.current = m)} />
       </MapContainer>
+
+      {tiles.failed && <TileNotice />}
 
       {fullscreen && (
         <button
