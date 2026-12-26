@@ -40,18 +40,30 @@ export async function fetchWeather(): Promise<CityWeather[]> {
   })
 }
 
+const WEATHER_TIMEOUT_MS = 8_000
+
 /** Live current weather for a single point. */
 export async function fetchPointWeather(lat: number, lng: number): Promise<CityWeather> {
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&timezone=Asia%2FKathmandu`
-  const res = await fetch(url)
-  if (!res.ok) throw new Error('weather')
-  const j = await res.json()
-  const cur = j.current ?? {}
+  // AbortController rather than AbortSignal.timeout, which older Safari lacks.
+  const abort = new AbortController()
+  const timer = setTimeout(() => abort.abort(), WEATHER_TIMEOUT_MS)
+  let j
+  try {
+    const res = await fetch(url, { signal: abort.signal })
+    if (!res.ok) throw new Error('weather')
+    j = await res.json()
+  } finally {
+    clearTimeout(timer)
+  }
+  const cur = j.current
+  // No reading means unavailable, not the default "Clear" of code 0.
+  if (cur?.weather_code == null) throw new Error('weather-empty')
   return {
     name: '',
     tempC: cur.temperature_2m ?? null,
     feelsC: cur.apparent_temperature ?? null,
-    code: cur.weather_code ?? 0,
+    code: cur.weather_code,
     wind: cur.wind_speed_10m ?? null,
     humidity: cur.relative_humidity_2m ?? null,
   }
