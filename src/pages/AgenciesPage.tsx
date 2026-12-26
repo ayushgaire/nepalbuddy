@@ -4,6 +4,7 @@ import { ShieldCheck, MapPin, ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { agencies, AGENCY_DIRECTORIES, AGENCY_VERIFY_LINKS } from '@/data/agencies'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import { PageHeader } from './HotelsPage'
 import BookingActions from '@/components/listings/BookingActions'
 import ListYourBusiness from '@/components/business/ListYourBusiness'
@@ -27,10 +28,7 @@ export default function AgenciesPage() {
   const list = tag ? agencies.filter((a) => a.tags?.includes(tag)) : agencies
   return (
     <div className="pt-16">
-      <Seo
-        title="Trekking agencies in Nepal"
-        description="Licensed trekking operators by route and specialty, each linked to its official booking page and record."
-      />
+      <Seo {...ROUTE_META['/agencies']} />
       <PageHeader
         eyebrow="Trekking agencies"
         title="Find a licensed operator"

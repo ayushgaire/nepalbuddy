@@ -1,4 +1,5 @@
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import { Link } from 'react-router-dom'
 import { PageHeader } from './HotelsPage'
 import { Prose, ProseSection } from '@/components/InfoProse'
@@ -15,10 +16,7 @@ const SOURCES: { label: string; url: string }[] = [
 export default function DataSourcesPage() {
   return (
     <div className="pt-16">
-      <Seo
-        title="Data & source information"
-        description="How NepalBuddy sources, verifies and dates its information — official sources where possible, indicative prices, and clear labelling of what is live versus checked on a date."
-      />
+      <Seo {...ROUTE_META['/data-sources']} />
       <PageHeader
         eyebrow="Legal"
         title="Data & source information"

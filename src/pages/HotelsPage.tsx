@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { categoryGradient, photo } from '@/lib/images'
 import SmartImage from '@/components/SmartImage'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import BookingActions from '@/components/listings/BookingActions'
 import ListYourBusiness from '@/components/business/ListYourBusiness'
 import ReportError from '@/components/ReportError'
@@ -65,10 +66,7 @@ export default function HotelsPage() {
 
   return (
     <div className="pt-16">
-      <Seo
-        title="Where to stay in Nepal"
-        description="Heritage palaces, boutique houses, mountain lodges and wildlife camps across Nepal, with official booking and enquiry links."
-      />
+      <Seo {...ROUTE_META['/hotels']} />
       <PageHeader
         eyebrow="Where to stay"
         title="Stays across Nepal"

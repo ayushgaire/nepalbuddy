@@ -7,6 +7,7 @@ import type { Activity } from '@/data/types'
 import { activities } from '@/data/activities'
 import PlaceLine from '@/components/listings/PlaceLine'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import { PageHeader } from './HotelsPage'
 import BookingActions from '@/components/listings/BookingActions'
 import ListYourBusiness from '@/components/business/ListYourBusiness'
@@ -63,10 +64,7 @@ export default function ActivitiesPage() {
 
   return (
     <div className="pt-16">
-      <Seo
-        title="Things to do in Nepal"
-        description="Paragliding, rafting, jungle safaris, scenic flights, cooking classes and more — booked direct with each operator."
-      />
+      <Seo {...ROUTE_META['/activities']} />
       <PageHeader
         eyebrow="Things to do in Nepal"
         title="Activities & experiences"

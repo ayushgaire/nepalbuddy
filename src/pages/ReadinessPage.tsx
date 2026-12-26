@@ -5,6 +5,7 @@ import {
   Mountain, RotateCcw, ShieldCheck, TriangleAlert,
 } from 'lucide-react'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import { PageHeader } from './HotelsPage'
 import { destinations, getDestination } from '@/data/destinations'
 import type { Category, Destination } from '@/data/types'
@@ -67,10 +68,7 @@ export default function ReadinessPage() {
 
   return (
     <div className="pt-16">
-      <Seo
-        title="Trip readiness checklist"
-        description="Pick your trek or destination and get a tailored pre-departure checklist for Nepal — permits, the guide rule, altitude, insurance, best season, money and packing."
-      />
+      <Seo {...ROUTE_META['/readiness']} />
       <PageHeader
         eyebrow="Before you fly"
         title="Trip readiness checklist"

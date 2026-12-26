@@ -12,6 +12,7 @@ import SmartImage from '@/components/SmartImage'
 import WishlistButton from '@/components/WishlistButton'
 import NepalMap, { categoryColor } from '@/components/map/NepalMap'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import {
   inDuration, inRegion, inDifficulty,
   asDurKey, asDiffKey, asRegionKey,
@@ -180,10 +181,7 @@ export default function ExplorePage() {
 
   return (
     <div className="pt-16">
-      <Seo
-        title="Places in Nepal"
-        description={`${destinations.length} places across Nepal: treks, day hikes, temples, lakes, wildlife parks and old towns, each on the map.`}
-      />
+      <Seo {...ROUTE_META['/explore']} />
       {/* Header */}
       <div className="relative overflow-hidden border-b border-line bg-white">
         <div className="nb-contour pointer-events-none absolute inset-0" aria-hidden />

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { CalendarPlus, ExternalLink, Music, PartyPopper } from 'lucide-react'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import SmartImage from '@/components/SmartImage'
 import ReportError from '@/components/ReportError'
 import PlaceLine from '@/components/listings/PlaceLine'
@@ -53,7 +54,7 @@ export default function EventsPage() {
 
   return (
     <div className="bg-paper pb-16 pt-24 text-ink sm:pt-28">
-      <Seo title="What’s on in Nepal" description="Festivals and live music across Nepal, month by month, each with its source and a one-tap add to your calendar." />
+      <Seo {...ROUTE_META['/events']} />
       <div className="container-px">
         <header className="max-w-3xl">
           <p className="eyebrow-luxe mb-3">

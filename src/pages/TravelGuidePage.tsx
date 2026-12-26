@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Seo from '@/components/Seo'
+import { ROUTE_META } from '@/lib/routeMeta'
 import JustLanded from '@/components/arrival/JustLanded'
 import RupeeConverter from '@/components/tools/RupeeConverter'
 import { SourceNote, VerifiedBadge } from '@/components/SourceNote'
@@ -30,10 +31,7 @@ const prices = [
 
 export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }) {
   const isArrival = mode === 'arrival'
-  const title = isArrival ? 'First day in Nepal' : 'What things cost'
-  const description = isArrival
-    ? 'What to sort when you land at Tribhuvan airport in Kathmandu: visa, SIM, cash, taxi and staying safe, each with a source.'
-    : 'Published fares and entry fees in Nepalese rupees. Check the source for current prices, discounts and availability.'
+  const { title, description } = ROUTE_META[isArrival ? '/arrival' : '/prices']
 
   return (
     <div className="container-px pb-12 pt-24 sm:pt-28">
