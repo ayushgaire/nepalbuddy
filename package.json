@@ -10,6 +10,8 @@
     "check:data": "node scripts/check-data.mjs",
     "prebuild": "node scripts/check-data.mjs && node scripts/gen-sitemap.mjs",
     "build": "tsc -b && vite build",
+    "postbuild": "node scripts/gen-prerender.mjs",
+    "gen:prerender": "node scripts/gen-prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint ."
   },
