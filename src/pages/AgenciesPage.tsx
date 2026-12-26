@@ -7,7 +7,7 @@ import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
 import { PageHeader } from './HotelsPage'
 import BookingActions from '@/components/listings/BookingActions'
-import SectionCallout from '@/components/listings/SectionCallout'
+import ListYourBusiness from '@/components/business/ListYourBusiness'
 import ReportError from '@/components/ReportError'
 
 const chip =
@@ -154,18 +154,7 @@ export default function AgenciesPage() {
           <Link to="/permits" className="font-semibold text-brand-600 underline">permits each one needs</Link>.
         </p>
 
-        <SectionCallout
-          title="List your trekking agency on NepalBuddy"
-          buttonLabel="Email us about your trekking agency"
-          href="mailto:team@codyza.com?subject=List%20my%20trekking%20agency%20on%20NepalBuddy"
-        >
-          Run a trekking agency in Nepal? Email{' '}
-          <a href="mailto:team@codyza.com" className="font-semibold text-brand-600 hover:underline">
-            team@codyza.com
-          </a>{' '}
-          if you'd like your agency featured. Include your agency name, the routes you guide, and your official
-          website.
-        </SectionCallout>
+        <ListYourBusiness />
       </div>
     </div>
   )

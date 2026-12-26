@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Mountain, Compass, Building2, Check } from 'lucide-react'
 import { useAuth, type AccountType } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
@@ -17,7 +17,10 @@ const ACCOUNT_TYPES: {
 
 export default function RegisterPage() {
   const { signUp, enabled } = useAuth()
-  const [accountType, setAccountType] = useState<AccountType>('traveler')
+  const [params] = useSearchParams()
+  const [accountType, setAccountType] = useState<AccountType>(
+    params.get('type') === 'business' ? 'business' : 'traveler',
+  )
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

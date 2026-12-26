@@ -20,9 +20,13 @@ export interface InquiryInput {
 const MESSAGES: Record<string, string> = {
   consent_required: 'Please tick the consent box so we can pass your request on.',
   name_required: 'Please enter your name.',
+  name_too_long: 'Please shorten your name.',
   email_invalid: 'Please enter a valid email address.',
+  phone_too_long: 'Please enter a shorter phone number.',
+  subject_too_long: 'That subject line is too long.',
+  message_too_long: 'Please shorten your message (4000 characters max).',
   party_size_invalid: 'Number of travellers must be between 1 and 50.',
-  rate_limited: 'A few requests have already come from this email — please try again in a few minutes.',
+  rate_limited: 'Too many requests just now — please try again in a few minutes.',
 }
 
 export async function submitInquiry(input: InquiryInput): Promise<{ reference?: string; error?: string }> {

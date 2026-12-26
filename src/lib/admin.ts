@@ -105,3 +105,81 @@ export async function deleteProvider(id: string) {
   const { error } = await supabase.from('providers').delete().eq('id', id)
   return { error: error?.message }
 }
+
+/* ── Listing moderation ─────────────────────────────────────────────────────── */
+
+export const LISTING_MODERATION_STATUSES = [
+  'draft',
+  'submitted',
+  'changes_requested',
+  'published',
+  'rejected',
+  'archived',
+] as const
+export type ListingModerationStatus = (typeof LISTING_MODERATION_STATUSES)[number]
+
+/** Statuses an admin decision sets via the atomic `moderate_listing` RPC. */
+export type ModerationDecision = 'published' | 'rejected' | 'changes_requested' | 'archived'
+
+export interface AdminListing {
+  id: string
+  provider_id: string
+  type: string
+  slug: string
+  title: string
+  summary: string | null
+  location: string | null
+  currency: string
+  base_price_cents: number
+  pricing_unit: string
+  status: ListingModerationStatus
+  created_at: string
+  updated_at: string
+  provider: { name: string; status: ProviderStatus } | null
+  moderation: { review_note: string | null; reviewed_at: string | null } | null
+}
+
+// PostgREST embeds a to-one relation as an object, but its generated types widen
+// to an array; accept either shape and collapse to a single row.
+type Embedded<T> = T | T[] | null
+function firstOf<T>(value: Embedded<T>): T | null {
+  if (Array.isArray(value)) return value[0] ?? null
+  return value ?? null
+}
+
+interface RawAdminListing extends Omit<AdminListing, 'provider' | 'moderation'> {
+  provider: Embedded<{ name: string; status: ProviderStatus }>
+  moderation: Embedded<{ review_note: string | null; reviewed_at: string | null }>
+}
+
+export async function listListingsForModeration(): Promise<AdminListing[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase
+    .from('listings')
+    .select(
+      'id, provider_id, type, slug, title, summary, location, currency, base_price_cents, pricing_unit, status, created_at, updated_at, provider:providers(name, status), moderation:listing_moderation(review_note, reviewed_at)',
+    )
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return ((data ?? []) as unknown as RawAdminListing[]).map((row) => ({
+    ...row,
+    provider: firstOf(row.provider),
+    moderation: firstOf(row.moderation),
+  }))
+}
+
+/** Apply a moderation decision. The status change and the review note are written
+    in ONE transaction by the `moderate_listing` RPC (admin-gated server-side). */
+export async function moderateListing(
+  listingId: string,
+  status: ModerationDecision,
+  note?: string,
+): Promise<{ error?: string }> {
+  if (!supabase) return { error: 'No backend' }
+  const { error } = await supabase.rpc('moderate_listing', {
+    p_listing_id: listingId,
+    p_status: status,
+    p_note: note?.trim() ? note.trim() : null,
+  })
+  return { error: error?.message }
+}

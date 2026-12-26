@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Mail, Mountain } from 'lucide-react'
+import { Mountain, Store } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { localImage } from '@/lib/images'
 import Picture from '@/components/Picture'
@@ -81,9 +81,9 @@ export default function Footer() {
           <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-ink-300">
             <Mountain size={13} className="text-brand-400" /> Made with care for the Himalaya
           </p>
-          <a href="mailto:team@codyza.com" className="mt-3 inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand-300 hover:text-brand-200">
-            <Mail size={16} /> Listing enquiries
-          </a>
+          <Link to="/auth/register?type=business" className="mt-3 inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand-300 hover:text-brand-200">
+            <Store size={16} /> List your business
+          </Link>
         </div>
 
         {COLS.map((col) => (
