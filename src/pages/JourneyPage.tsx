@@ -8,6 +8,7 @@ import Seo from '@/components/Seo'
 import SmartImage from '@/components/SmartImage'
 import Picture from '@/components/Picture'
 import ReportError from '@/components/ReportError'
+import WidgetBoundary from '@/components/WidgetBoundary'
 import { photo, smallPhoto, categoryGradient } from '@/lib/images'
 import {
   getJourney, legModes, metres, routeMapsUrl, similarJourneys, staysFor, stopMapsUrl,
@@ -118,14 +119,20 @@ function JourneyView({ journey }: { journey: Journey }) {
       <div className="container-px grid grid-cols-1 gap-6 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10">
         {/* Map first on phones (sticky so it follows the days), right column on desktop */}
         <div className="sticky top-16 z-10 -mx-5 sm:-mx-6 lg:order-2 lg:mx-0 lg:top-24 lg:self-start">
-          <Suspense fallback={<div className="h-56 bg-canvas sm:h-72 lg:h-[calc(100svh-8rem)] lg:rounded-token-xl" />}>
-            <JourneyMap
-              stops={stops}
-              activeDay={activeDay}
-              onPick={pickStop}
-              className="h-56 border-y border-line shadow-card sm:h-72 lg:h-[calc(100svh-8rem)] lg:rounded-token-xl lg:border"
-            />
-          </Suspense>
+          <WidgetBoundary
+            label="The map"
+            link={mapsUrl ? { href: mapsUrl, text: 'Route in Google Maps' } : undefined}
+            className="h-56 sm:h-72 lg:h-[calc(100svh-8rem)] lg:rounded-token-xl"
+          >
+            <Suspense fallback={<div className="h-56 bg-canvas sm:h-72 lg:h-[calc(100svh-8rem)] lg:rounded-token-xl" />}>
+              <JourneyMap
+                stops={stops}
+                activeDay={activeDay}
+                onPick={pickStop}
+                className="h-56 border-y border-line shadow-card sm:h-72 lg:h-[calc(100svh-8rem)] lg:rounded-token-xl lg:border"
+              />
+            </Suspense>
+          </WidgetBoundary>
         </div>
 
         {/* Day table, like kimkim's brief itinerary: day, highlight, overnight.
@@ -181,9 +188,11 @@ function JourneyView({ journey }: { journey: Journey }) {
       {trekStop && (
         <section className="container-px pb-10" aria-labelledby="profile-h">
           <h2 id="profile-h" className="h-luxe mb-3 text-[26px] text-ink-900">How high it climbs</h2>
-          <Suspense fallback={<div className="h-48 rounded-token-xl bg-canvas" />}>
-            <ElevationProfile route={trekStop.dest.route!} name={trekStop.dest.name} />
-          </Suspense>
+          <WidgetBoundary label="The altitude chart" className="h-48 rounded-token-xl">
+            <Suspense fallback={<div className="h-48 rounded-token-xl bg-canvas" />}>
+              <ElevationProfile route={trekStop.dest.route!} name={trekStop.dest.name} />
+            </Suspense>
+          </WidgetBoundary>
         </section>
       )}
 

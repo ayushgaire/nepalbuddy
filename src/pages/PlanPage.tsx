@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUp, FileCheck2, Heart, List, Map as MapIcon, Plus, Route, X } from 'lucide-react'
 import Seo from '@/components/Seo'
 import Picture from '@/components/Picture'
+import WidgetBoundary from '@/components/WidgetBoundary'
 import { smallPhoto } from '@/lib/images'
 import { useWishlist } from '@/context/WishlistContext'
 import { useAuth } from '@/context/AuthContext'
@@ -259,9 +260,11 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
         <aside className="space-y-4 lg:sticky lg:top-24 print:static">
           <div className={`overflow-hidden rounded-token-xl border border-line bg-surface print:hidden ${showMobileMap ? '' : 'hidden lg:block'}`}>
             {pins.length ? (
-              <Suspense fallback={<p className="p-4 text-sm text-muted">Loading map…</p>}>
-                <NepalMap places={pins} selectedSlug={selected} onSelect={setSelected} showTooltip colorByCategory={false} fullscreen={false} className="h-[21rem] lg:h-[26rem]" />
-              </Suspense>
+              <WidgetBoundary label="The map" className="h-[21rem] lg:h-[26rem]">
+                <Suspense fallback={<p className="p-4 text-sm text-muted">Loading map…</p>}>
+                  <NepalMap places={pins} selectedSlug={selected} onSelect={setSelected} showTooltip colorByCategory={false} fullscreen={false} className="h-[21rem] lg:h-[26rem]" />
+                </Suspense>
+              </WidgetBoundary>
             ) : <p className="p-5 text-sm text-muted">Add a stop with a location to see it on the map.</p>}
             {chosen && <div className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
               <span className="font-bold">Day {draft.days.findIndex((day) => day.includes(chosen.slug)) + 1} · {chosen.shortName ?? chosen.name}</span>

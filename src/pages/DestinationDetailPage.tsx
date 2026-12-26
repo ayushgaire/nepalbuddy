@@ -9,27 +9,24 @@ import {
   MapPin,
   Check,
   Info,
-  CloudSun,
   FileText,
   Globe,
   ShieldCheck,
-  Wind,
-  Droplets,
   ArrowUpRight,
   ChevronRight,
 } from 'lucide-react'
 import { destinations, getDestination, nearby, RETIRED_PLACES } from '@/data/destinations'
 import { agencies, AGENCY_DIRECTORIES } from '@/data/agencies'
 import { categoryGradient, localImage } from '@/lib/images'
-import { fetchPointWeather, weatherLabel } from '@/lib/live'
-import { useAsync } from '@/hooks/useAsync'
 import SmartImage from '@/components/SmartImage'
 import WishlistButton from '@/components/WishlistButton'
 import DestinationCard from '@/components/DestinationCard'
 import NepalMap from '@/components/map/NepalMap'
 import Reveal from '@/components/Reveal'
 import ElevationProfile from '@/components/trek/ElevationProfile'
-import WeatherIcon from '@/components/WeatherIcon'
+import WidgetBoundary from '@/components/WidgetBoundary'
+import LiveWeatherCard from '@/components/destination/LiveWeatherCard'
+import { hasCoords } from '@/components/map/mapSafety'
 import Seo from '@/components/Seo'
 import JourneyCard from '@/components/journeys/JourneyCard'
 import { agenciesFor, journeys, listingsNear } from '@/lib/journeys'
@@ -52,6 +49,8 @@ const TAB_SLUGS: Record<Tab, string> = {
   'Permits & costs': 'permits',
   'Good to know': 'good-to-know',
 }
+const googleMapsUrl = (name: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ', Nepal')}`
 const tabElementId = (t: Tab) => `tab-${TAB_SLUGS[t]}`
 const TAB_PANEL_ID = 'destination-tabpanel'
 
@@ -235,7 +234,7 @@ function DestinationDetail() {
 
             <div className="mt-4 flex flex-wrap gap-2">
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest.name + ', Nepal')}`}
+                href={googleMapsUrl(dest.name)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-ink-800 backdrop-blur transition hover:bg-white"
@@ -514,14 +513,9 @@ function AgenciesTab({ dest }: { dest: NonNullable<ReturnType<typeof getDestinat
 
 function WeatherTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
   const navigate = useNavigate()
-  const hasCoords = dest?.lat != null && dest?.lng != null
-  const weather = useAsync(
-    () => (dest && hasCoords ? fetchPointWeather(dest.lat!, dest.lng!) : Promise.reject(new Error('no-coords'))),
-    10 * 60_000,
-  )
   if (!dest) return null
+  const mapped = hasCoords(dest)
   const near = nearby(dest.slug, 5)
-  const w = weather.data ? weatherLabel(weather.data.code) : null
 
   return (
     <div className="animate-fade-up">
@@ -529,40 +523,9 @@ function WeatherTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
 
       {/* live weather + best season */}
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        <div className="flex items-center gap-4 rounded-2xl border border-ink-900/[0.06] bg-white p-5">
-          {weather.loading && !weather.data ? (
-            <p className="text-sm text-ink-400">Loading live weather…</p>
-          ) : weather.error || !weather.data ? (
-            <div className="flex items-start gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-500/10 text-sky-600">
-                <CloudSun size={22} />
-              </span>
-              <p className="text-sm text-ink-500">Live weather is unavailable right now.</p>
-            </div>
-          ) : (
-            <>
-              <WeatherIcon code={weather.data.code} size={36} className="text-sky-600" strokeWidth={1.75} />
-              <div>
-                <p className="text-3xl font-extrabold text-ink-900">
-                  {weather.data.tempC != null ? Math.round(weather.data.tempC) : '—'}°C
-                </p>
-                <p className="text-sm font-medium text-ink-600">{w!.label} · right now</p>
-                <p className="mt-1 flex items-center gap-3 text-xs text-ink-500">
-                  {weather.data.wind != null && (
-                    <span className="inline-flex items-center gap-1">
-                      <Wind size={12} /> {Math.round(weather.data.wind)} km/h
-                    </span>
-                  )}
-                  {weather.data.humidity != null && (
-                    <span className="inline-flex items-center gap-1">
-                      <Droplets size={12} /> {Math.round(weather.data.humidity)}%
-                    </span>
-                  )}
-                </p>
-              </div>
-            </>
-          )}
-        </div>
+        <WidgetBoundary label="Live weather" link={{ href: 'https://www.dhm.gov.np/', text: 'Nepal weather office' }} className="rounded-2xl">
+          <LiveWeatherCard dest={dest} />
+        </WidgetBoundary>
 
         <div className="flex items-start gap-3 rounded-2xl border border-ink-900/[0.06] bg-white p-5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-600">
@@ -577,14 +540,16 @@ function WeatherTab({ dest }: { dest: ReturnType<typeof getDestination> }) {
       </div>
 
       {/* real map */}
-      {hasCoords ? (
+      {mapped ? (
         <div className="mt-4 overflow-hidden rounded-2xl border border-ink-900/[0.06]">
-          <NepalMap
-            places={[dest, ...near]}
-            selectedSlug={dest.slug}
-            onSelect={(s) => s !== dest.slug && navigate(`/destinations/${s}`)}
-            className="h-72 w-full"
-          />
+          <WidgetBoundary label="The map" link={{ href: googleMapsUrl(dest.name), text: 'Open in Google Maps' }} className="h-72">
+            <NepalMap
+              places={[dest, ...near]}
+              selectedSlug={dest.slug}
+              onSelect={(s) => s !== dest.slug && navigate(`/destinations/${s}`)}
+              className="h-72 w-full"
+            />
+          </WidgetBoundary>
         </div>
       ) : (
         <Link
