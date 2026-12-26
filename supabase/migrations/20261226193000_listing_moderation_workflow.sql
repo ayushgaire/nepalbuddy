@@ -169,6 +169,9 @@ notify pgrst, 'reload schema';
 --   drop function public.stamp_listing_moderation();
 --   drop trigger protect_listing_moderation on public.listings;
 --   drop function public.protect_listing_moderation();
+--   -- normalise new-only statuses first, or the narrower constraint re-add fails:
+--   update public.listings set status='draft'
+--     where status in ('submitted','changes_requested','rejected');
 --   alter table public.listings drop constraint listings_status_check;
 --   alter table public.listings add constraint listings_status_check
 --     check (status = any (array['draft','published','archived']));
