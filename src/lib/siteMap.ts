@@ -54,3 +54,35 @@ export const sectionLinks = (s: SiteSection) => s.groups.flatMap((g) => g.links)
 export function sectionFor(pathname: string): SiteSection | undefined {
   return SECTIONS.find((s) => sectionLinks(s).some((l) => l.to === pathname))
 }
+
+/** The main bar: one entry per thing a visitor comes to find. */
+export const PRIMARY_NAV: SiteLink[] = [
+  { to: '/explore', label: 'Explore' },
+  { to: '/?desk=flights#travel-desk', label: 'Flights' },
+  { to: '/hotels', label: 'Stays' },
+  { to: '/explore?theme=nature', label: 'Nature' },
+  { to: '/events', label: 'Events' },
+  { to: '/culture#food', label: 'Food' },
+  { to: '/activities', label: 'Experiences' },
+]
+
+/** Everything the main bar doesn't name, listed in the menu. */
+export const MENU_GROUPS: SiteGroup[] = [
+  {
+    label: 'Plan a route',
+    links: [
+      { to: '/journeys', label: 'Journeys' },
+      { to: '/explore?view=map', label: 'Places on the map' },
+      { to: '/?ask=1', label: 'Search or ask Nepal' },
+    ],
+  },
+  ...PLAN.groups,
+  {
+    label: 'More',
+    links: [
+      { to: '/culture', label: 'Culture & customs' },
+      { to: '/agencies', label: 'Trek agencies' },
+      { to: '/plan#saved', label: 'Saved places' },
+    ],
+  },
+]

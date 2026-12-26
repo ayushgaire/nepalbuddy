@@ -17,7 +17,7 @@ export default function SectionBar({ section }: { section: SiteSection }) {
     if (el && chip) el.scrollLeft = chip.offsetLeft - el.clientWidth / 2 + chip.offsetWidth / 2
   }, [pathname])
   return (
-    <nav aria-label={section.label} className="no-print border-b border-line bg-surface pt-16">
+    <nav aria-label={section.label} className="no-print border-b border-line bg-surface pt-16 lg:pt-[74px]">
       <div ref={row} className="container-px relative flex items-center gap-3 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{section.label}</span>
         <ul className="flex shrink-0 items-center gap-1.5">
@@ -29,7 +29,7 @@ export default function SectionBar({ section }: { section: SiteSection }) {
                 className={({ isActive }) =>
                   cn(
                     'inline-flex min-h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
-                    isActive ? 'bg-brand-600 text-white' : 'text-ink-700 hover:bg-ink-900/5',
+                    isActive ? 'bg-brand-500 text-white' : 'text-ink-700 hover:bg-ink-900/5',
                   )
                 }
               >

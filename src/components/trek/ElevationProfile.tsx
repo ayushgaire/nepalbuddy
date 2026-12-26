@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import { Mountain, TrendingUp, CalendarDays, AlertTriangle, Coffee } from 'lucide-react'
 import type { RouteStop } from '@/data/types'
+import { ACCENT } from '@/lib/palette'
 
 /**
  * Interactive elevation & acclimatisation profile for a trek.
@@ -13,6 +14,7 @@ import type { RouteStop } from '@/data/types'
  */
 const SAFE_GAIN = 500 // m/day above 3,000 m
 const HIGH = 3000 // m — altitude above which the gain rule applies
+const FAST = '#4f312b' // dark brick, so warnings stand apart from the accent line
 
 const parseAlt = (s?: string): number | null => {
   if (!s) return null
@@ -81,8 +83,8 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
           aria-label={`Altitude by day for ${name}: from ${minAlt} to ${maxAlt} metres.`}>
           <defs>
             <linearGradient id={`g-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#3b5572" stopOpacity="0.28" />
-              <stop offset="1" stopColor="#3b5572" stopOpacity="0.02" />
+              <stop offset="0" stopColor={ACCENT} stopOpacity="0.28" />
+              <stop offset="1" stopColor={ACCENT} stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -112,15 +114,15 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
           ))}
 
           <path d={area} fill={`url(#g-${uid})`} />
-          <path d={line} fill="none" stroke="#3b5572" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={line} fill="none" stroke={ACCENT} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
 
           {/* points */}
           {pts.map((p, i) => (
             <g key={i}>
               {p.acclim && <circle cx={x(i)} cy={y(p.alt)} r="7" fill="#8f7c65" opacity="0.14" />}
               <circle
-                cx={x(i)} cy={y(p.alt)} r={hover === i ? 5.5 : 4}
-                fill={p.fast ? '#8f564b' : p.acclim ? '#8f7c65' : '#3b5572'}
+                cx={x(i)} cy={y(p.alt)} r={hover === i ? 5.5 : p.fast ? 5 : 4}
+                fill={p.fast ? FAST : p.acclim ? '#8f7c65' : ACCENT}
                 stroke="#fff" strokeWidth="1.6"
               />
               <text x={x(i)} y={H - 16} textAnchor="middle" className="fill-ink-400" fontSize="9.5">
@@ -156,9 +158,9 @@ export default function ElevationProfile({ route, name }: { route: RouteStop[]; 
 
       {/* legend */}
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink-500">
-        <span className="inline-flex items-center gap-1.5"><Dot c="#3b5572" /> Altitude reached</span>
+        <span className="inline-flex items-center gap-1.5"><Dot c={ACCENT} /> Altitude reached</span>
         <span className="inline-flex items-center gap-1.5"><Dot c="#8f7c65" /> Acclimatisation day</span>
-        <span className="inline-flex items-center gap-1.5"><Dot c="#8f564b" /> Fast ascent (&gt;500 m above 3,000 m)</span>
+        <span className="inline-flex items-center gap-1.5"><Dot c={FAST} /> Fast ascent (&gt;500 m above 3,000 m)</span>
       </div>
 
       {/* acclimatisation cautions */}

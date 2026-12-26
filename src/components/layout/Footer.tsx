@@ -66,7 +66,7 @@ export default function Footer() {
           <Link to="/" className="inline-flex items-center gap-2.5">
             <LogoMark size={38} />
             <span className="flex items-end text-[19px] font-extrabold tracking-tight text-white">
-              Nepal<span className="text-brand-500">Buddy</span>
+              Nepal<span className="text-brand-400">Buddy</span>
             </span>
             <img
               src="/images/nepal-flag.svg"

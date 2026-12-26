@@ -34,6 +34,11 @@ export function eventSource(event: Happening) {
     : { label: 'Amazing Kathmandu', url: 'https://www.amazingkathmandu.com/nepal-festival-calendar/' }
 }
 
+/** The element id an event has on the events page, for links to it. */
+export function eventAnchor(event: Happening) {
+  return `${event.date}-${event.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+}
+
 export function eventLocation(event: Happening) {
   return 'venue' in event ? `${event.venue}, ${event.where}` : event.gatheringPlace ?? event.where
 }

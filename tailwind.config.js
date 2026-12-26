@@ -1,3 +1,5 @@
+import { TERRACOTTA } from './src/lib/palette'
+
 const SLATE = { 50: '#f1f4f6', 100: '#e0e7ec', 200: '#c4d0d9', 300: '#9fb1bf', 400: '#7189a0', 500: '#536d85', 600: '#43596e', 700: '#374859', 800: '#2e3c4a', 900: '#27323d', 950: '#1a2129' }
 const STONE = { 50: '#f7f4ef', 100: '#ede6db', 200: '#dccfbd', 300: '#c6b49b', 400: '#ad9779', 500: '#937c60', 600: '#7a654d', 700: '#63523f', 800: '#4f4234', 900: '#42382d', 950: '#2b241d' }
 const BRICK = { 50: '#f8f1ef', 100: '#efdfdb', 200: '#dfc0b8', 300: '#c79a8f', 400: '#ab7266', 500: '#8f564b', 600: '#77463d', 700: '#613a33', 800: '#4f312b', 900: '#432a25', 950: '#2b1a17' }
@@ -9,34 +11,32 @@ export default {
   theme: {
     extend: {
       colors: {
+        /* Travel Hub warm-paper surfaces (home). Its accent is `brand`. */
+        hub: {
+          bg: '#f6f4ed',
+          surface: '#fffefa',
+          ink: '#202b25',
+          muted: '#606a61',
+          line: '#dadcd2',
+          forest: '#315444',
+          'forest-dark': '#264235',
+          soft: '#e6ebdf',
+        },
         /* ── Semantic design tokens (single source of truth) ──
            Named so components stop hard-coding brand hexes inline. These mirror
            the CSS custom properties in index.css (:root). Brief §D palette:
-           slate blue #4a6888 · ink #16213b · paper #f6f4ef · slate navy #2b3f57 · line #e4e6ec */
+           terracotta (see src/lib/palette.ts) · ink #16213b · paper #f6f4ef · slate navy #2b3f57 · line #e4e6ec */
         paper: '#f6f4ef', // warm page background
         canvas: '#faf8f5', // lighter warm canvas for inset/section panels
         surface: '#ffffff', // cards / panels
         line: '#e4e6ec', // hairline borders
         muted: '#2b2f36', // secondary / body text — near-black (Max Contrast)
         faint: '#565b63', // tertiary text / icons — darkened for readability
-        verified: '#3b5572', // trust accent (used sparingly, reserved)
-        /* Calm Himalayan palette (Dec 2026): slate blue for actions, stone and
-           umber for warmth. No neon and no bright purple, yellow, green, red or
-           orange. The status colours below remap Tailwind's own names so every
-           existing green, amber or red class turns calm in one place. */
-        brand: {
-          50: '#f2f5f8',
-          100: '#e1e8ef',
-          200: '#c3d0de',
-          300: '#98adc4',
-          400: '#6a87a6',
-          500: '#4a6888', // Himalayan slate blue (primary accent)
-          600: '#3b5572',
-          700: '#31465d',
-          800: '#29394b',
-          900: '#222f3d',
-          950: '#151d27',
-        },
+        verified: SLATE[700], // trust status: a dark neutral slate, not an action colour
+        /* One accent site-wide: terracotta, from src/lib/palette.ts. The status
+           colours below remap Tailwind's own names so every existing green,
+           amber or red class turns calm in one place. */
+        brand: TERRACOTTA,
         flagblue: {
           DEFAULT: '#2b3f57',
           500: '#2b3f57',
@@ -94,6 +94,7 @@ export default {
         container: '1200px',
       },
       boxShadow: {
+        desk: '0 18px 40px -24px rgba(32, 43, 37, 0.35)',
         card: '0 2px 24px -8px rgba(16, 16, 20, 0.18)',
         lift: '0 24px 60px -20px rgba(16, 16, 20, 0.45)',
       },

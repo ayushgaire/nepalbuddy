@@ -1,6 +1,7 @@
 import Seo from '@/components/Seo'
 import type { ReactNode } from 'react'
 import authHero from '@/assets/illustrations/auth-hero.webp'
+import { ACCENT, accentAlpha } from '@/lib/palette'
 
 export default function AuthShell({
   title,
@@ -35,7 +36,7 @@ export default function AuthShell({
           <p className="mt-1.5 text-sm text-ink-500">{subtitle}</p>
           <div className="mt-6">{children}</div>
         </div>
-        <style>{`.nb-auth{width:100%;border-radius:0.75rem;border:1px solid rgba(27,28,32,0.12);background:#fff;padding:0.7rem 0.9rem;font-size:1rem;outline:none}.nb-auth:focus{border-color:#4a6888;box-shadow:0 0 0 3px rgba(59,85,114,0.15)}`}</style>
+        <style>{`.nb-auth{width:100%;border-radius:0.75rem;border:1px solid rgba(27,28,32,0.12);background:#fff;padding:0.7rem 0.9rem;font-size:1rem;outline:none}.nb-auth:focus{border-color:${ACCENT};box-shadow:0 0 0 3px ${accentAlpha(0.18)}}`}</style>
       </div>
     </div>
   )
