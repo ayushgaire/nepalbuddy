@@ -3,6 +3,8 @@ import { nepalToday } from '@/lib/travelDesk'
 import { DISCOVER_FILTERS, asDiscoverFilter, discoverCards, type DiscoverFilter } from './cards'
 import DiscoverCard from './DiscoverCard'
 
+const textLink = 'inline-flex min-h-11 items-center text-sm font-bold text-hub-forest underline underline-offset-4'
+
 export default function DiscoverSection() {
   const [params] = useSearchParams()
   const { hash } = useLocation()
@@ -54,9 +56,12 @@ export default function DiscoverSection() {
           Nothing is listed here right now.
         </p>
       )}
-      <p className="mt-3">
-        <Link to={more.to} className="inline-flex min-h-11 items-center text-sm font-bold text-hub-forest underline underline-offset-4">
+      <p className="mt-3 flex flex-wrap gap-x-6">
+        <Link to={more.to} className={textLink}>
           {more.text}
+        </Link>
+        <Link to="/destinations/pokhara" className={textLink}>
+          Open the Pokhara guide
         </Link>
       </p>
     </section>

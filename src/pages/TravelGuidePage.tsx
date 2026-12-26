@@ -6,15 +6,10 @@ import RupeeConverter from '@/components/tools/RupeeConverter'
 import { SourceNote, VerifiedBadge } from '@/components/SourceNote'
 import { ARRIVAL_CHECKED_ISO, ARRIVAL_STAGES } from '@/data/arrival'
 
-import { admissionPrices, landHimalayan, PRICE_CHECKED_ISO } from '@/data/travelPrices'
+import { admissionPrices, transportFares, PRICE_CHECKED_ISO } from '@/data/travelPrices'
 
 const prices = [
-  {
-    title: 'Kathmandu to Pokhara tourist bus',
-    kind: 'Operator-published · one way per person',
-    rates: [{ label: 'Land Himalayan · 2×2 sofa', amount: 1300 }, { label: 'Land Himalayan · 2×1 luxury sofa', amount: 1600 }],
-    sources: [{ name: 'Land Himalayan', url: landHimalayan }],
-  },
+  ...transportFares,
   ...admissionPrices.map((entry) => ({
     title: `${entry.name} admission`,
     kind: 'Official fee · per person, per entry',

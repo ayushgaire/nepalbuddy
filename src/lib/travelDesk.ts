@@ -12,21 +12,23 @@ export interface DeskPlace {
   q: string
   /** Matches a listing's free-text location. */
   match: RegExp
+  /** Slug of the destination page that guides this place, if there is one. */
+  guide?: string
 }
 
 export const DESK_PLACES: DeskPlace[] = [
   { id: 'kathmandu', label: 'Kathmandu Valley', q: 'Kathmandu', match: /kathmandu|lalitpur|bhaktapur|patan|nagarkot|dhulikhel|thamel|panauti|boudha/i },
-  { id: 'pokhara', label: 'Pokhara', q: 'Pokhara', match: /pokhara|sarangkot|kaski/i },
-  { id: 'chitwan', label: 'Chitwan', q: 'Chitwan', match: /chitwan|sauraha/i },
-  { id: 'lumbini', label: 'Lumbini', q: 'Lumbini', match: /lumbini/i },
+  { id: 'pokhara', label: 'Pokhara', q: 'Pokhara', match: /pokhara|sarangkot|kaski/i, guide: 'pokhara' },
+  { id: 'chitwan', label: 'Chitwan', q: 'Chitwan', match: /chitwan|sauraha/i, guide: 'chitwan-national-park' },
+  { id: 'lumbini', label: 'Lumbini', q: 'Lumbini', match: /lumbini/i, guide: 'lumbini' },
   { id: 'everest', label: 'Everest / Khumbu', q: 'Everest', match: /everest|khumbu|lukla|namche/i },
   { id: 'annapurna', label: 'Annapurna', q: 'Annapurna', match: /annapurna/i },
   { id: 'mustang', label: 'Mustang', q: 'Mustang', match: /mustang|jomsom/i },
   { id: 'langtang', label: 'Langtang', q: 'Langtang', match: /langtang|rasuwa/i },
   { id: 'bardia', label: 'Bardiya', q: 'Bardiya', match: /bardiy?a/i },
-  { id: 'ilam', label: 'Ilam', q: 'Ilam', match: /ilam/i },
+  { id: 'ilam', label: 'Ilam', q: 'Ilam', match: /ilam/i, guide: 'ilam' },
   { id: 'janakpur', label: 'Janakpur', q: 'Janakpur', match: /janakpur/i },
-  { id: 'rara', label: 'Rara', q: 'Rara', match: /rara|mugu/i },
+  { id: 'rara', label: 'Rara', q: 'Rara', match: /rara|mugu/i, guide: 'rara-lake' },
 ]
 
 export const deskPlace = (id: string): DeskPlace | undefined => DESK_PLACES.find((p) => p.id === id)

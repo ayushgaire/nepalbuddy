@@ -22,7 +22,7 @@ export function BookingListingsProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    if (!supabase || !/^(\/$|\/(hotels|activities|agencies)$|\/book\/)/.test(pathname)) return
+    if (!supabase || !/^(\/$|\/(hotels|activities|agencies)$|\/(book|destinations)\/)/.test(pathname)) return
     let active = true
     setLoading(true)
     void Promise.resolve(supabase.rpc('list_booking_listings')).then(
