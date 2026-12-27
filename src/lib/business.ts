@@ -74,8 +74,12 @@ export async function setBookingRequestsEnabled(id: string, enabled: boolean) {
 
 export async function listMyListings(ownerId: string): Promise<BusinessListing[]> {
   if (!supabase) return []
+  // Read via the providers_admin_owner view: the base-table SELECT grant for the
+  // authenticated role is display-only (migration 20261227030000), so the owner's
+  // own full-column rows (incl. phone/email/whatsapp for editing) come from the
+  // view, which exposes them only to the owner/admin.
   const { data, error } = await supabase
-    .from('providers')
+    .from('providers_admin_owner')
     .select('*')
     .eq('owner_id', ownerId)
     .order('created_at', { ascending: false })
