@@ -18,6 +18,7 @@ import StopControls from '@/components/trips/StopControls'
 import AddPlaces from '@/components/trips/AddPlaces'
 import CostRollup from '@/components/trips/CostRollup'
 import PermitRollup from '@/components/trips/PermitRollup'
+import TripBooking from '@/components/trips/TripBooking'
 import TrekToolsLink from '@/components/planning/TrekToolsLink'
 import TripDetails, { TitleField } from '@/components/trips/TripDetails'
 import SharePanel from '@/components/trips/SharePanel'
@@ -216,6 +217,7 @@ function Workspace({ tripId, userId }: { tripId: string; userId: string }) {
             <AddPlaces inTrip={items} onAdd={(item) => { setAnnouncement(`${item.name} added.`); add(item) }} />
             <CostRollup costs={costs} partySize={trip.party_size} visitor={visitor} onVisitor={setVisitor} budget={budget} />
             <PermitRollup permits={permits} />
+            <TripBooking trip={trip} items={items} />
             {[...new Set(items.filter((i) => i.kind === 'destination').map((i) => i.slug))].map((slug) => (
               <TrekToolsLink key={slug} slug={slug} label={resolveItem('destination', slug)?.name} />
             ))}
