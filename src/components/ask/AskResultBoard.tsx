@@ -2,11 +2,10 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Wallet, CornerDownRight } from 'lucide-react'
 import type { AskResult, AskFollowup } from '@/lib/search'
 import AskCard from '@/components/ask/AskCard'
-import { Estimate, NoVerifiedAnswer } from '@/components/trust/TrustChips'
+import { NoVerifiedAnswer } from '@/components/trust/TrustChips'
 
 /* The Ask Nepal result board — the "interactive travel experience" the answer
-   renders into, not a chat paragraph (brief §C). Visual place cards, an estimated
-   budget, contextual follow-up questions, honest sourcing, and browse paths that
+   renders into, not a chat paragraph (brief §C). Visual place cards, contextual follow-up questions, honest sourcing, and browse paths that
    keep the non-AI site reachable. Everything here is the REAL catalogue. */
 
 export default function AskResultBoard({
@@ -18,7 +17,7 @@ export default function AskResultBoard({
   onFollowup: (f: AskFollowup) => void
   onReset?: () => void
 }) {
-  const { items, interpreted, filtersApplied, totalMatches, estBudget, followups, alsoMatched, exploreHref } = result
+  const { items, interpreted, filtersApplied, totalMatches, followups, alsoMatched, exploreHref } = result
 
   return (
     <div className="text-left">
@@ -56,18 +55,14 @@ export default function AskResultBoard({
         </div>
       ) : (
         <>
-          {/* estimated budget — clearly an estimate, never a live quote */}
-          {estBudget && (
-            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-token border border-line bg-paper/70 px-3 py-2 text-[13px]">
-              <Wallet size={15} className="text-brand-600" />
-              <span className="font-bold text-ink">
-                {estBudget.tripMin
-                  ? `~$${estBudget.tripMin.toLocaleString()}–${estBudget.tripMax?.toLocaleString()} land cost`
-                  : `~$${estBudget.perDayMin}–${estBudget.perDayMax}/day`}
-              </span>
-              <Estimate>excl. permits &amp; flights</Estimate>
-            </div>
-          )}
+          {/* no sourced daily price exists, so say so instead of estimating */}
+          <p className="mt-3 flex items-start gap-2 rounded-token border border-line bg-paper/70 px-3 py-2 text-[13px] text-muted">
+            <Wallet size={15} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
+            <span>
+              <span className="font-bold text-ink">Daily and trip costs: Price not listed.</span>
+              {result.intent.budgetRaw && ` These results are not filtered or ranked by your ${result.intent.budgetRaw} budget.`}
+            </span>
+          </p>
 
           {/* the visual board */}
           <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">

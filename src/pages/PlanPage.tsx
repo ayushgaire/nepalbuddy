@@ -158,7 +158,7 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
             )}
             {starter.costNote && (
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Indicative cost</dt>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Cost</dt>
                 <dd className="mt-0.5 text-sm text-ink">{starter.costNote}</dd>
               </div>
             )}
@@ -171,7 +171,7 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
               </ul>
             </div>
           ) : null}
-          <p className="mt-3 text-xs text-muted">A self-guided plan — edit the days below. Costs are indicative estimates, not quotes; confirm transport, permits and stays before you book.</p>
+          <p className="mt-3 text-xs text-muted">A self-guided plan — edit the days below. Confirm prices, transport, permits and stays before you book.</p>
         </section>
       )}
 
