@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, MapPin } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
-import hills from './foothills.webp'
+import hills from './kanyam-1800.avif'
+import hillsSmall from './kanyam-900.avif'
 import './horizon.css'
 
 const groups = [
@@ -80,23 +81,50 @@ export default function HorizonFooter() {
           <Link to="/accessibility">Accessibility</Link>
         </div>
       </div>
-      <div className="horizon-landscape" aria-hidden="true">
-        <img className="horizon-hills" loading="lazy" src={hills} width="1800" height="720" alt="" />
-        <div className="horizon-ridge">
-          <span>nepalbuddy</span>
-        </div>
-        <picture>
-          <source type="image/avif" srcSet="/images/mascot.avif" />
+      <figure className="horizon-landscape">
+        <div className="horizon-photo">
           <img
-            className="horizon-buddy"
+            className="horizon-hills"
             loading="lazy"
-            src="/images/mascot.png"
-            width="184"
-            height="429"
-            alt=""
+            decoding="async"
+            src={hills}
+            srcSet={`${hillsSmall} 900w, ${hills} 1800w`}
+            sizes="100vw"
+            width="1800"
+            height="1196"
+            alt="A footpath winding between tea bushes on the hills of Kanyam"
           />
-        </picture>
-      </div>
+          <div className="horizon-ridge" aria-hidden="true">
+            <span>nepalbuddy</span>
+          </div>
+          <picture>
+            <source type="image/avif" srcSet="/images/mascot.avif" />
+            <img
+              className="horizon-buddy"
+              loading="lazy"
+              src="/images/mascot.png"
+              width="184"
+              height="429"
+              alt=""
+            />
+          </picture>
+        </div>
+        <figcaption className="horizon-caption">
+          <Link to="/destinations/kanyam" className="horizon-location">
+            <MapPin size={17} aria-hidden /> Kanyam, Ilam <ArrowUpRight size={17} aria-hidden />
+          </Link>
+          <div className="horizon-credit">
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Free_landscape.jpg"
+              title="Free landscape by Hari gurung77, resized and cropped"
+            >
+              Hari gurung77
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </div>
+        </figcaption>
+      </figure>
       <span aria-hidden="true" id="footer" className="absolute bottom-0" />
     </footer>
   )
