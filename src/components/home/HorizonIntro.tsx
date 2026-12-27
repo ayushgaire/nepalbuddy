@@ -11,6 +11,10 @@ export default function HorizonIntro({ plan }: { plan: () => void }) {
     const image = photo.current!
     if (image.complete) setReady(true)
     // Replay when the visitor returns from the footer. No scroll listeners.
+    if (!window.IntersectionObserver) {
+      setVisible(true)
+      return
+    }
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
     observer.observe(image)
     return () => observer.disconnect()
@@ -22,6 +26,8 @@ export default function HorizonIntro({ plan }: { plan: () => void }) {
         <img
           ref={photo}
           src="/summit/sunrise.webp"
+          width="1637"
+          height="961"
           alt=""
           onLoad={() => setReady(true)}
           onError={() => setReady(true)}

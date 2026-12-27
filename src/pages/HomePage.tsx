@@ -37,10 +37,8 @@ export default function HomePage() {
   if (asked && !askedBefore) setAskedBefore(true)
   const wantsAsk = asked || askedBefore
 
-  // The negative margin and padding carry the paper colour across the footer's
-  // top margin.
   return (
-    <div className="hub -mb-12 bg-hub-bg pb-12 text-hub-ink">
+    <div className="hub bg-hub-bg text-hub-ink">
       <Seo path="/" />
       <div className="np np-summit" id="home">
         <HomeHero plan={() => plan('')} />

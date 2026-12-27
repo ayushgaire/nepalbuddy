@@ -96,10 +96,8 @@ function DestinationHub({ dest }: { dest: Destination }) {
     },
   ]
 
-  // The negative margin and padding carry the paper colour across the footer's
-  // top margin, as on the home page.
   return (
-    <div className="hub -mb-12 bg-hub-bg pb-12 pt-16 text-hub-ink">
+    <div className="hub bg-hub-bg pt-16 text-hub-ink">
       <Seo
         title={dest.name}
         description={dest.summary}

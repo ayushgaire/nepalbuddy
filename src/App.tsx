@@ -152,10 +152,12 @@ export default function App() {
                 <Route path="/data-sources" element={<DataSourcesPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
-              <Route path="/auth/login" element={<LoginPage />} />
-              <Route path="/auth/register" element={<RegisterPage />} />
-              <Route path="/auth/forgot" element={<ForgotPasswordPage />} />
-              <Route path="/auth/reset" element={<ResetPasswordPage />} />
+              <Route element={<Layout auth />}>
+                <Route path="/auth/login" element={<LoginPage />} />
+                <Route path="/auth/register" element={<RegisterPage />} />
+                <Route path="/auth/forgot" element={<ForgotPasswordPage />} />
+                <Route path="/auth/reset" element={<ResetPasswordPage />} />
+              </Route>
             </Routes>
           </Suspense>
           </ErrorBoundary>

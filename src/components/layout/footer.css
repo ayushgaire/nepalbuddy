@@ -1,0 +1,299 @@
+.horizon-footer {
+  background: var(--nb-surface);
+  position: relative;
+  isolation: isolate;
+  color: var(--nb-ink);
+  font:
+    400 14px/1.5 Inter,
+    sans-serif;
+  letter-spacing: -0.022em;
+}
+.horizon-footer .nb-hash-flash {
+  animation: none;
+}
+.horizon-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.9fr 1fr 1fr 1.24fr 1fr auto;
+  gap: 2.4vw;
+  padding-block: 30px 18px;
+  border-top: 1px solid var(--nb-line);
+}
+.horizon-nav h2,
+.horizon-nav nav a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+.horizon-nav h2 {
+  font-weight: 630;
+  font-size: 15px;
+  margin-bottom: 7px;
+  letter-spacing: -0.032em;
+}
+.horizon-nav nav a,
+.horizon-brand p {
+  color: #455369;
+}
+.horizon-footer a {
+  width: fit-content;
+}
+.horizon-footer a:hover {
+  color: #183f7c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.horizon-brand .site-logo {
+  font-size: 19px;
+}
+.horizon-brand p {
+  max-width: 245px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+.horizon-brand a:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  font-weight: 570;
+}
+.horizon-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c7ced7;
+  border-radius: 50%;
+}
+.horizon-nav button:hover {
+  background: var(--nb-paper);
+}
+.horizon-notes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 14px 0;
+  color: #304159;
+  font-size: 12px;
+  border-top: 1px solid #152d4b20;
+}
+/* Keep the wordmark, sky matte and trail in the photograph's coordinates.
+   The outer figure crops the foreground on wide screens. */
+.horizon-landscape {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.27;
+  margin-top: -11vw;
+  background: var(--nb-surface);
+}
+.horizon-footer > .container-px {
+  position: relative;
+  z-index: 1;
+}
+.horizon-photo {
+  position: relative;
+  aspect-ratio: 1800 / 1196;
+}
+.horizon-hills {
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent 8%, black 23%);
+}
+.horizon-ridge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask: url('./kanyam-sky.png') center / 100% 100% no-repeat;
+}
+.horizon-ridge span {
+  position: absolute;
+  width: 100%;
+  bottom: calc(65% - 0.14em);
+  color: var(--nb-surface);
+  font-weight: 700;
+  font-size: 14.5vw;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: -0.04em;
+  padding-right: 0.04em;
+}
+.horizon-buddy {
+  position: absolute;
+  height: 23%;
+  width: auto;
+  left: 19%;
+  transform: translateX(-50%);
+  bottom: 36%;
+  filter: drop-shadow(2px 5px 3px #18220950);
+}
+.horizon-caption {
+  position: absolute;
+  right: clamp(16px, 4vw, 72px);
+  bottom: clamp(16px, 2.5vw, 54px);
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  padding: 4px 18px 7px;
+  border: 1px solid #ffffffb5;
+  border-radius: 16px;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .horizon-caption {
+    background: color-mix(in srgb, var(--nb-surface) 56%, transparent);
+    -webkit-backdrop-filter: blur(10px) saturate(1.25);
+    backdrop-filter: blur(10px) saturate(1.25);
+  }
+}
+.horizon-footer .horizon-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  font-weight: 580;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.horizon-location svg:last-child {
+  margin-left: auto;
+}
+.horizon-credit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-top: 1px solid #060d2030;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+.horizon-credit a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+.horizon-footer .horizon-caption a:hover {
+  color: inherit;
+}
+.horizon-footer :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .horizon-nav button,
+  .horizon-location {
+    transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .horizon-nav button:active,
+  .horizon-location:active {
+    transform: scale(0.97);
+  }
+}
+@media (min-width: 1041px) and (min-aspect-ratio: 5/3) {
+  .horizon-nav {
+    padding-block: 24px 10px;
+  }
+  .horizon-nav nav a,
+  .horizon-nav h2 {
+    min-height: 29px;
+  }
+  .horizon-notes {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 1040px) {
+  .horizon-nav {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding-block: 22px 16px;
+  }
+  .horizon-brand {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-right: 60px;
+  }
+  .horizon-brand p {
+    margin: 0;
+    font-size: 13px;
+  }
+  .horizon-brand a:last-child {
+    margin-left: auto;
+  }
+  .horizon-nav button {
+    position: absolute;
+    top: 20px;
+    right: 0;
+  }
+  .horizon-landscape {
+    aspect-ratio: 2;
+    margin-top: -9vw;
+  }
+}
+@media (max-width: 700px) {
+  .horizon-nav {
+    grid-template-columns: repeat(2, 1fr);
+    padding-block: 20px 12px;
+    gap: 12px 10px;
+  }
+  .horizon-nav button {
+    top: 16px;
+  }
+  .horizon-brand {
+    display: block;
+    padding-right: 0;
+  }
+  .horizon-brand p {
+    margin-top: 8px;
+    max-width: 36ch;
+  }
+  .horizon-nav h2 {
+    margin-bottom: 0;
+  }
+  .horizon-nav nav a {
+    min-height: 32px;
+    font-size: clamp(12px, 3.55vw, 14px);
+  }
+  .horizon-notes {
+    flex-wrap: wrap;
+    font-size: 12px;
+    padding: 10px 0 0;
+  }
+  .horizon-notes span:nth-child(2) {
+    order: 3;
+    width: 100%;
+  }
+  .horizon-landscape {
+    aspect-ratio: 1.8;
+    margin-top: -3vw;
+  }
+  .horizon-buddy {
+    height: 27%;
+  }
+  .horizon-caption {
+    padding: 0 12px 3px;
+    bottom: 12px;
+    right: 12px;
+  }
+  .horizon-footer .horizon-location {
+    font-size: 15px;
+  }
+  .horizon-credit {
+    gap: 5px;
+  }
+}
+@media (max-width: 420px) {
+  .horizon-landscape {
+    aspect-ratio: 1.63;
+  }
+}
+@media (pointer: coarse) {
+  .horizon-nav nav a,
+  .horizon-brand a:last-child,
+  .horizon-credit a,
+  .horizon-notes a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
