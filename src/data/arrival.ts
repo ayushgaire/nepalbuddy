@@ -8,7 +8,7 @@ export const ARRIVAL_CHECKED_ISO = '2026-12-18'
 export const ARRIVAL_STAGES = [
   {
     title: 'Visa on arrival',
-    body: 'Most nationalities get a tourist visa at Tribhuvan airport: 30 USD for 15 days, 50 USD for 30 days, 125 USD for 90 days, all multiple entry. Indian citizens are exempt and SAARC nationals get a free visa. Fill the online arrival form before you fly and bring clean USD cash as a backup for the fee counter.',
+    body: 'Most nationalities get a tourist visa at Tribhuvan airport: 30 USD for 15 days, 50 USD for 30 days, 125 USD for 90 days, all multiple entry. Indian nationals do not need a visa; the Immigration fee page lists no separate SAARC rate, so confirm the current provision if you hold a SAARC passport. Fill the online arrival form before you fly and bring clean USD cash as a backup for the fee counter.',
     source: 'Nepal Department of Immigration',
     url: 'https://immigration.gov.np/eta-visa-nepal',
   },
@@ -52,7 +52,7 @@ export interface ArrivalEssential {
 
 /** The four numbers a first-time arrival needs, shown as quick facts at home. */
 export const ARRIVAL_ESSENTIALS: ArrivalEssential[] = [
-  { label: 'Visa on arrival', value: '$30 · $50 · $125', note: '15, 30 or 90 days, multiple entry. Indians exempt, SAARC free.' },
+  { label: 'Visa on arrival', value: '$30 · $50 · $125', note: '15, 30 or 90 days, multiple entry. Indian nationals need no visa; SAARC rate not listed — confirm.' },
   { label: 'Tourist SIM', value: 'NPR 595–1,995', note: 'Ncell TouristPro, 7 to 28 days. Passport to register at arrivals.' },
   { label: 'Airport taxi', value: '≈ NPR 900', note: 'Prepaid to Thamel, about $6.25. A 20 to 45 minute ride.' },
   { label: 'Cash', value: 'Rupees, in hand', note: 'Withdraw in the city first. Cash is essential outside Kathmandu and Pokhara.' },
