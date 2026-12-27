@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Compass, Building2, Check } from 'lucide-react'
 import { useAuth, type AccountType } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
+import { bookingReturn } from './bookingReturn'
 import PasswordField from './PasswordField'
 
 const ACCOUNT_TYPES: {
@@ -18,6 +19,9 @@ const ACCOUNT_TYPES: {
 export default function RegisterPage() {
   const { signUp, enabled } = useAuth()
   const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const booking = bookingReturn(params)
+  const login = booking ? `/auth/login?next=${encodeURIComponent(booking)}` : '/auth/login'
   const [accountType, setAccountType] = useState<AccountType>(
     params.get('type') === 'business' ? 'business' : 'traveler',
   )
@@ -44,8 +48,9 @@ export default function RegisterPage() {
 
     setBusy(true)
     try {
-      const { error } = await signUp(name.trim(), email.trim(), password, accountType)
+      const { error, signedIn } = await signUp(name.trim(), email.trim(), password, accountType, booking)
       if (error) setError(error)
+      else if (signedIn) navigate(booking || (accountType === 'business' ? '/business' : '/'), { replace: true })
       else setDone(true)
     } catch {
       setError('Unable to create your account. Please try again.')
@@ -77,7 +82,7 @@ export default function RegisterPage() {
             Check your inbox to confirm your email, then sign in
             {accountType === 'business' ? ' to set up your business listing.' : '.'}
           </p>
-          <Link to="/auth/login" className="mt-3 block font-semibold underline">
+          <Link to={login} className="mt-3 block font-semibold underline">
             Go to sign in
           </Link>
         </div>
@@ -164,7 +169,7 @@ export default function RegisterPage() {
 
           <p className="mt-5 text-center text-sm text-ink-500">
             Already have an account?{' '}
-            <Link to="/auth/login" className="font-semibold text-brand-600 hover:text-brand-700">
+            <Link to={login} className="font-semibold text-brand-600 hover:text-brand-700">
               Sign in
             </Link>
           </p>

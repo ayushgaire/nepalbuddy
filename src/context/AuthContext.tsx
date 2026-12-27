@@ -28,7 +28,7 @@ interface AuthContextValue {
   isAdmin: boolean
   isBusiness: boolean
   signIn: (email: string, password: string) => Promise<Result>
-  signUp: (name: string, email: string, password: string, accountType: AccountType) => Promise<Result>
+  signUp: (name: string, email: string, password: string, accountType: AccountType, booking?: string) => Promise<Result & { signedIn?: boolean }>
   signOut: () => Promise<void>
   resetPassword: (email: string) => Promise<Result>
   updatePassword: (password: string) => Promise<Result>
@@ -97,19 +97,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: error?.message }
   }
 
-  async function signUp(name: string, email: string, password: string, accountType: AccountType) {
+  async function signUp(name: string, email: string, password: string, accountType: AccountType, booking = '') {
     if (!supabase) return { error: 'Sign-up needs Supabase to be configured (see .env.local).' }
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         // account_type is read by the handle_new_user DB trigger to set the
         // profile's account type. It is self-declared and never an authz claim.
         data: { name, account_type: accountType },
-        emailRedirectTo: `${window.location.origin}/auth/login`,
+        emailRedirectTo: `${window.location.origin}${booking || '/auth/login'}`,
       },
     })
-    return { error: error?.message }
+    return { error: error?.message, signedIn: !!data.session }
   }
 
   async function signOut() {

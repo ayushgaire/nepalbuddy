@@ -1,19 +1,21 @@
-import { useId, useState, type InputHTMLAttributes } from 'react'
+import { useId, useState, type ReactNode, type InputHTMLAttributes } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 
 interface PasswordFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string
   hint?: string
+  action?: ReactNode
 }
 
-export default function PasswordField({ label, hint, ...input }: PasswordFieldProps) {
+export default function PasswordField({ label, hint, action, ...input }: PasswordFieldProps) {
   const id = useId()
   const [visible, setVisible] = useState(false)
 
   return (
     <div>
       <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2 text-xs">
-        <label htmlFor={id} className="font-semibold text-ink-600">{label}</label>
+        <label htmlFor={id} className="text-sm font-semibold text-ink-600">{label}</label>
+        {action}
         {hint && <span id={`${id}-hint`} className="text-ink-500">{hint}</span>}
       </div>
       <div className="relative">

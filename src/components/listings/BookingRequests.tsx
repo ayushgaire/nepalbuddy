@@ -46,7 +46,7 @@ export default function BookingRequests({ userId, inbox = false }: { userId: str
           'id, provider_name, guest_email, start_date, end_date, guests, details, status, listing_title, event_start, reservation_reference, agreed_price, cancellation_terms',
         )
         if (inbox) {
-          const { data, error } = await client.from('providers').select('id').eq('owner_id', userId)
+          const { data, error } = await client.from('providers_admin_owner').select('id').eq('owner_id', userId)
           if (error) throw error
           if (!data?.length) {
             if (active) setRows([])
