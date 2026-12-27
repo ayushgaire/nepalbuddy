@@ -189,9 +189,6 @@ export default function ExplorePage() {
     <div className="pt-16">
       <Seo {...ROUTE_META['/explore']} />
       <PageHeader
-        image="/summit/sunrise.webp"
-        position="50% 50%"
-        eyebrow="Destinations"
         title={<>Places in <em>Nepal</em></>}
         subtitle={`${destinations.length} places, each on the map with its permits, weather and how to get there.`}
       />
@@ -201,9 +198,9 @@ export default function ExplorePage() {
             <input
               value={query}
               onChange={(e) => writeQuery(e.target.value)}
-              placeholder="Search this list — name, region, “easy trek”, “sunrise”…"
+              placeholder="Search places or regions"
               aria-label="Filter destinations"
-              className="h-11 w-full min-w-0 basis-full rounded-full border border-ink-900/10 bg-canvas px-5 text-sm sm:w-auto sm:flex-1 sm:basis-0 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="h-12 w-full min-w-0 basis-full rounded-xl border border-line bg-white px-4 placeholder:text-muted text-base sm:text-sm sm:w-auto sm:flex-1 sm:basis-0 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
             <select
               value={nearPoint ? 'featured' : sort}
@@ -211,17 +208,17 @@ export default function ExplorePage() {
               disabled={!!nearPoint}
               aria-label="Sort"
               title={nearPoint ? 'Sorted by distance — clear “Nearest to you” to change' : undefined}
-              className="h-11 rounded-full border border-ink-900/10 bg-white px-4 text-sm font-medium focus:border-brand-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-white px-2 sm:flex-none sm:px-4 text-sm font-medium focus:border-brand-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             >
               <option value="featured">Featured first</option>
               <option value="name">Name A–Z</option>
               <option value="duration">Shortest first</option>
               <option value="altitude">Highest first</option>
             </select>
-            <div className="flex h-11 items-center rounded-full border border-ink-900/10 bg-white p-1">
+            <div className="flex h-12 items-center rounded-xl border border-line bg-white p-0.5">
               <button
                 onClick={() => setView('grid')}
-                className={cn('grid h-9 w-9 place-items-center rounded-full', view === 'grid' ? 'bg-ink-900 text-white' : 'text-ink-500')}
+                className={cn('grid size-11 place-items-center rounded-[10px]', view === 'grid' ? 'bg-ink-900 text-white' : 'text-ink-500')}
                 aria-label="Grid view"
                 aria-pressed={view === 'grid'}
               >
@@ -229,7 +226,7 @@ export default function ExplorePage() {
               </button>
               <button
                 onClick={() => setView('list')}
-                className={cn('grid h-9 w-9 place-items-center rounded-full', view === 'list' ? 'bg-ink-900 text-white' : 'text-ink-500')}
+                className={cn('grid size-11 place-items-center rounded-[10px]', view === 'list' ? 'bg-ink-900 text-white' : 'text-ink-500')}
                 aria-label="List view"
                 aria-pressed={view === 'list'}
               >
@@ -237,7 +234,7 @@ export default function ExplorePage() {
               </button>
               <button
                 onClick={() => setView('map')}
-                className={cn('grid h-9 w-9 place-items-center rounded-full', view === 'map' ? 'bg-ink-900 text-white' : 'text-ink-500')}
+                className={cn('grid size-11 place-items-center rounded-[10px]', view === 'map' ? 'bg-ink-900 text-white' : 'text-ink-500')}
                 aria-label="Map view"
                 aria-pressed={view === 'map'}
               >
@@ -248,7 +245,7 @@ export default function ExplorePage() {
         </div>
       </div>
 
-      <div className="container-px grid gap-8 py-10 lg:grid-cols-[260px_1fr]">
+      <div className="container-px grid gap-4 py-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8 lg:py-8">
         {/* Sidebar. On phones the filters fold behind one button, so the
             results come first (as AllTrails and most travel apps do). */}
         <button
@@ -263,7 +260,7 @@ export default function ExplorePage() {
         </button>
         <aside id="place-filters" className={cn('lg:sticky lg:top-24 lg:block lg:self-start', !filtersOpen && 'hidden')}>
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">Filters</h2>
+            <h2 className="text-lg font-semibold tracking-tight text-ink">Filters</h2>
             {(category || theme || difficulty || hasCarried) && (
               <button
                 onClick={clearAll}
@@ -315,7 +312,7 @@ export default function ExplorePage() {
 
         {/* Results */}
         <div>
-          <p className="mb-3 text-sm text-ink-500">
+          <p role="status" className="mb-3 break-words text-sm text-muted">
             <span className="font-bold text-ink-900">{results.length}</span> {results.length === 1 ? "place" : "places"}
             {query.trim() && <> for “<span className="font-semibold text-ink-700">{query.trim()}</span>”</>}
           </p>
@@ -429,7 +426,7 @@ export default function ExplorePage() {
             </div>
           ) : view === 'grid' ? (
             <div>
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+              <div className="grid gap-5 min-[540px]:grid-cols-2 xl:grid-cols-3">
                 {page.visible.map((d) => (
                   <DestinationCard key={d.slug} dest={d} />
                 ))}
@@ -440,41 +437,42 @@ export default function ExplorePage() {
             <div className="flex flex-col gap-3">
               {page.visible.map((d) => {
                 return (
-                  <Link
-                    key={d.slug}
-                    to={`/destinations/${d.slug}`}
-                    className="group relative flex gap-4 overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white p-3 shadow-card transition hover:shadow-lift"
-                  >
-                    <SmartImage
-                      src={d.image}
-                      alt={d.name}
-                      gradient={categoryGradient(d.category)}
-                      className="h-28 w-36 shrink-0 rounded-xl"
-                    />
-                    <div className="min-w-0 flex-1 py-1">
-                      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-brand-600">
-                        {d.category}
-                      </div>
-                      <h3 className="mt-1 text-[15px] font-bold text-ink-900 group-hover:text-brand-600">{d.name}</h3>
-                      <p className="mt-1 line-clamp-1 text-[13px] text-ink-500">{d.summary}</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-500">
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin size={12} /> {d.region}
-                        </span>
-                        {d.durationDays && (
+                  <article className="relative" key={d.slug}>
+                    <Link
+                      to={`/destinations/${d.slug}`}
+                      className="group relative flex gap-3 overflow-hidden rounded-2xl border border-line bg-white p-3 transition-colors hover:border-ink-900/30"
+                    >
+                      <SmartImage
+                        src={d.image}
+                        alt={d.name}
+                        gradient={categoryGradient(d.category)}
+                        className="h-28 w-20 shrink-0 rounded-xl sm:w-36"
+                      />
+                      <div className="min-w-0 flex-1 py-1 pr-10">
+                        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-brand-600">
+                          {d.category}
+                        </div>
+                        <h3 className="mt-1 text-[15px] font-bold text-ink-900 group-hover:text-brand-600">{d.name}</h3>
+                        <p className="mt-1 line-clamp-1 text-[13px] text-ink-500">{d.summary}</p>
+                        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-500">
                           <span className="inline-flex items-center gap-1">
-                            <Clock size={12} /> {d.durationDays}
+                            <MapPin size={12} /> {d.region}
                           </span>
-                        )}
-                        {d.maxAltitude && (
-                          <span className="inline-flex items-center gap-1">
-                            <Mountain size={12} /> {d.maxAltitude}
-                          </span>
-                        )}
+                          {d.durationDays && (
+                            <span className="inline-flex items-center gap-1">
+                              <Clock size={12} /> {d.durationDays}
+                            </span>
+                          )}
+                          {d.maxAltitude && (
+                            <span className="inline-flex items-center gap-1">
+                              <Mountain size={12} /> {d.maxAltitude}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    <WishlistButton slug={d.slug} className="absolute right-3 top-3 h-8 w-8" size={15} />
-                  </Link>
+                    </Link>
+                    <WishlistButton slug={d.slug} className="absolute right-2 top-2 size-11" />
+                  </article>
                 )
               })}
               <ShowMore left={page.left} onClick={page.more} noun="places" />
@@ -505,7 +503,7 @@ function CarriedChip({ label, onRemove }: { label: string; onRemove: () => void 
 function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-6">
-      <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-ink-400">{title}</h3>
+      <h3 className="mb-3 text-sm font-medium text-muted">{title}</h3>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   )
@@ -518,7 +516,7 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'rounded-full border px-3 py-1.5 text-xs font-semibold transition',
+        'min-h-10 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors',
         active
           ? 'border-brand-500 bg-brand-500 text-white'
           : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25',

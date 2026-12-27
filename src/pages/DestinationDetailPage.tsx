@@ -38,7 +38,7 @@ export default function DestinationDetailPage() {
 function NotFound() {
   return (
     <div className="container-px flex min-h-[70vh] flex-col items-center justify-center pt-16 text-center">
-      <h1 className="text-2xl font-bold text-ink-900">Destination not found</h1>
+      <h1 className="summit-title summit-compact">Destination not found</h1>
       <p className="mt-2 text-ink-500">We couldn&apos;t find that one. Try exploring the full list.</p>
       <Link to="/explore" className="btn-primary mt-6">
         Back to Explore
@@ -97,7 +97,7 @@ function DestinationHub({ dest }: { dest: Destination }) {
   ]
 
   return (
-    <div className="hub bg-hub-bg pt-16 text-hub-ink">
+    <div className="hub bg-hub-bg text-hub-ink">
       <Seo
         title={dest.name}
         description={dest.summary}
@@ -136,7 +136,7 @@ function MoreToExplore({ dest }: { dest: Destination }) {
       {through.length > 0 && (
         <section aria-labelledby="journeys-here-h" className="mb-10">
           <h2 id="journeys-here-h" className={heading}>Journeys that stop here</h2>
-          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          <ul className="grid gap-5 min-[540px]:grid-cols-2 lg:grid-cols-3">
             {through.map((j) => (
               <li key={j.trip.id}>
                 <JourneyCard journey={j} />
@@ -148,7 +148,7 @@ function MoreToExplore({ dest }: { dest: Destination }) {
       {similar.length > 0 && (
         <section aria-labelledby="similar-h">
           <h2 id="similar-h" className={heading}>You might also like</h2>
-          <Reveal className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          <Reveal className="grid gap-5 min-[540px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {similar.map((d) => (
               <DestinationCard key={d.slug} dest={d} />
             ))}

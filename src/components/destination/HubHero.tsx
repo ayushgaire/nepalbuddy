@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, Calendar, Clock, Gauge, Info, MapPin, Mountain, Share2, type LucideIcon } from 'lucide-react'
 import SmartImage from '@/components/SmartImage'
-import { cn } from '@/lib/utils'
 import WishlistButton from '@/components/WishlistButton'
 import { categoryGradient } from '@/lib/images'
 import type { Destination } from '@/data/types'
@@ -23,17 +22,17 @@ const overImage = 'inline-flex min-h-11 items-center justify-center gap-2 rounde
 export default function HubHero({ dest }: { dest: Destination }) {
   return (
     <header>
-      <div className="relative flex min-h-[62vh] w-full overflow-hidden bg-ink-950 lg:min-h-[68vh]">
+      <div className="detail-photo relative flex min-h-[62vh] w-full overflow-hidden bg-ink-950 lg:min-h-[68vh]">
         <SmartImage
           src={dest.image}
           alt={HERO_ALT[dest.slug] ?? dest.name}
           gradient={categoryGradient(dest.category)}
           className="absolute inset-0 h-full w-full"
-          imgClassName={cn('motion-safe:animate-ken-burns', HERO_CROP[dest.slug])}
+          imgClassName={HERO_CROP[dest.slug]}
           eager
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25" aria-hidden />
-        <div className="container-px relative flex w-full flex-col justify-between gap-10 pb-16 pt-6">
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-ink/70" aria-hidden />
+        <div className="container-px relative flex w-full flex-col justify-between gap-10 pb-16 pt-20 lg:pt-32">
           <div className="flex items-center justify-between gap-3">
             <Link to="/explore" className={`${overImage} bg-black/45 text-white hover:bg-black/60`}>
               <ArrowLeft size={16} aria-hidden /> Explore
@@ -84,7 +83,7 @@ function QuickFacts({ dest }: { dest: Destination }) {
   return (
     <div className="container-px relative z-10 -mt-9">
       <div className={`${card} p-4 shadow-desk sm:p-6`}>
-        <dl className="flex flex-wrap gap-x-10 gap-y-4">
+        <dl className="grid grid-cols-2 gap-4 sm:flex sm:flex-wrap sm:gap-x-10">
           {facts
             .filter((f) => f.value)
             .map(({ label, value, icon: Icon }) => (
@@ -92,7 +91,7 @@ function QuickFacts({ dest }: { dest: Destination }) {
                 <dt className="flex items-center gap-1.5 text-[13px] text-hub-muted">
                   <Icon size={14} aria-hidden /> {label}
                 </dt>
-                <dd className="mt-0.5 font-display text-xl text-hub-ink">{value}</dd>
+                <dd className="mt-1 text-base font-medium tracking-tight text-hub-ink sm:text-xl">{value}</dd>
               </div>
             ))}
         </dl>

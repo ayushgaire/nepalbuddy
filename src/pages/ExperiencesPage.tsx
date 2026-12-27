@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BadgeCheck, Clock, MapPin, RefreshCw, Compass } from 'lucide-react'
+import { BadgeCheck, Clock, MapPin, RefreshCw } from 'lucide-react'
 import Seo from '@/components/Seo'
 import SmartImage from '@/components/SmartImage'
 import ReportError from '@/components/ReportError'
@@ -37,10 +37,9 @@ export default function ExperiencesPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/experiences']} />
-      <PageHeader image="/images/ghorepani-poon-hill.jpg" position="50% 45%"
-        eyebrow="Book with verified operators"
+      <PageHeader
         title={<>Experiences &amp; <em>tours</em></>}
-        subtitle="Treks, tours and activities run by licensed Nepali operators — with the real dates and prices they publish. You request direct; no payment is taken here."
+        subtitle="Check dates and prices published by local operators."
       />
       <div className="container-px py-8">
         {state.status === 'loading' && <SkeletonGrid />}
@@ -145,15 +144,9 @@ function SkeletonGrid() {
 
 function EmptyState() {
   return (
-    <div className="break-words rounded-2xl border border-dashed border-ink-900/15 bg-white p-8 text-center sm:p-12">
-      <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-600">
-        <Compass size={24} aria-hidden />
-      </span>
-      <p className="mt-4 text-[15px] font-semibold text-ink-900">No operator experiences published yet</p>
-      <p className="mx-auto mt-1 max-w-md text-sm text-ink-600">
-        Verified local operators are being onboarded. In the meantime, explore treks and places to stay, or
-        list your own business to be among the first.
-      </p>
+    <div className="mx-auto max-w-lg py-8 text-center">
+      <h2 className="text-2xl font-medium tracking-tight">No tours available right now</h2>
+      <p className="mt-3 text-muted">Browse places or contact an activity provider directly.</p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
         <Link to="/explore" className="btn-primary text-sm">Explore places</Link>
         <Link to="/activities" className="btn-outline text-sm">Things to do</Link>

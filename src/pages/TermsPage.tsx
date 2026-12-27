@@ -8,9 +8,8 @@ export default function TermsPage() {
     <div className="pt-16">
       <Seo {...ROUTE_META['/terms']} />
       <PageHeader
-        eyebrow="Legal"
         title={<>Terms <em>of Use</em></>}
-        subtitle="The basics of using NepalBuddy. Plain language, no surprises."
+        subtitle="How to use NepalBuddy and what to expect when contacting a provider."
       />
       <Prose updated="22 December 2026">
         <ProseSection title="What NepalBuddy is">

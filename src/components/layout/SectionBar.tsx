@@ -3,24 +3,20 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 import { sectionLinks, type SiteSection } from '@/lib/siteMap'
 
-/* A thin bar under the header on every page of a section (Plan, Things to
-   do). It names the section and lists its pages, so a visitor can move from
-   Permits to Costs to Arriving without opening the menu again. */
-export default function SectionBar({ section }: { section: SiteSection }) {
+export default function SectionBar({ section, belowPhoto = false }: { section: SiteSection; belowPhoto?: boolean }) {
   const links = sectionLinks(section)
   const row = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
-  // On a phone the row scrolls sideways: bring the current page's chip into view.
+  // On a phone the row scrolls sideways: bring the current page's tab into view.
   useEffect(() => {
     const el = row.current
-    const chip = el?.querySelector<HTMLElement>('[aria-current="page"]')
-    if (el && chip) el.scrollLeft = chip.offsetLeft - el.clientWidth / 2 + chip.offsetWidth / 2
+    const tab = el?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (el && tab) el.scrollLeft = tab.offsetLeft - el.clientWidth / 2 + tab.offsetWidth / 2
   }, [pathname])
   return (
-    <nav aria-label={section.label} className="no-print border-b border-line bg-surface pt-16 lg:pt-[74px]">
-      <div ref={row} className="container-px relative flex items-center gap-3 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{section.label}</span>
-        <ul className="flex shrink-0 items-center gap-1.5">
+    <nav aria-label={section.label} className={cn('no-print border-b border-line bg-surface', !belowPhoto && 'pt-16 lg:pt-[74px]')}>
+      <div ref={row} className="container-px relative flex items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="flex shrink-0 items-center gap-5 sm:gap-7">
           {links.map((l) => (
             <li key={l.to}>
               <NavLink
@@ -28,8 +24,8 @@ export default function SectionBar({ section }: { section: SiteSection }) {
                 end
                 className={({ isActive }) =>
                   cn(
-                    'inline-flex min-h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
-                    isActive ? 'bg-brand-500 text-white' : 'text-ink-700 hover:bg-ink-900/5',
+                    'inline-flex min-h-12 items-center whitespace-nowrap border-b-2 text-sm font-medium transition-colors focus-visible:outline-offset-[-3px]',
+                    isActive ? 'border-current text-ink-900' : 'border-transparent text-muted hover:text-ink-900',
                   )
                 }
               >

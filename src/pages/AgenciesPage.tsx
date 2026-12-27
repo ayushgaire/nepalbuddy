@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { ShieldCheck, MapPin, ArrowUpRight } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { CatalogSelect } from '@/components/CatalogFields'
 import { agencies, AGENCY_DIRECTORIES, AGENCY_VERIFY_LINKS } from '@/data/agencies'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
@@ -11,9 +11,9 @@ import ListYourBusiness from '@/components/business/ListYourBusiness'
 import ReportError from '@/components/ReportError'
 
 const chip =
-  'inline-flex items-center gap-1 rounded-full border border-ink-900/10 px-2.5 py-1 text-[11px] font-semibold text-ink-600 transition hover:border-brand-400 hover:text-brand-600'
+  'inline-flex min-h-10 items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-ink hover:underline'
 
-/* Route and specialty chips, most common first, from the agencies' own tags. */
+/* Routes and specialties, most common first, from the agencies' own tags. */
 const TAG_COUNTS = Object.entries(
   agencies.reduce<Record<string, number>>((acc, a) => {
     for (const t of a.tags ?? []) acc[t] = (acc[t] ?? 0) + 1
@@ -29,10 +29,9 @@ export default function AgenciesPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/agencies']} />
-      <PageHeader image="/summit/trekker.webp" position="50% 36%"
-        eyebrow="Trekking agencies"
+      <PageHeader
         title={<>Find a <em>licensed operator</em></>}
-        subtitle="Book guided treks, peak climbs and tailor-made trips through a government-licensed Nepal operator, chosen for route coverage and specialty."
+        subtitle="Compare local agencies for guided treks, climbs and custom trips."
       />
       <div className="container-px py-8">
         {/* Official, always-current directories */}
@@ -43,7 +42,7 @@ export default function AgenciesPage() {
               href={d.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl border border-ink-900/[0.08] bg-white p-5 shadow-card transition hover:border-brand-400/60"
+              className="group rounded-2xl border border-ink-900/[0.08] bg-white p-5 transition hover:border-brand-400/60"
             >
               <p className="flex items-center gap-2 font-bold text-ink-900">
                 <ShieldCheck size={17} className="text-emerald-600" /> {d.name}
@@ -63,48 +62,33 @@ export default function AgenciesPage() {
           </p>
         </div>
 
-        <div role="group" aria-label="Route or specialty" className="mt-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap">
-          {[['All', agencies.length] as [string, number], ...TAG_COUNTS].map(([t, n]) => {
-            const on = t === 'All' ? !tag : tag === t
-            return (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setTag(t === 'All' || tag === t ? null : t)}
-                className={cn('shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition sm:px-4 sm:text-sm', on ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25')}
-              >
-                {t} <span className="font-normal opacity-70">{n}</span>
-              </button>
-            )
-          })}
+        <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-3">
+          <div className="w-full sm:max-w-sm">
+            <CatalogSelect label="Route or specialty" value={tag} onChange={(v) => setTag(v || null)}>
+              <option value="">All specialties</option>
+              {TAG_COUNTS.map(([t, n]) => <option key={t} value={t}>{t} ({n})</option>)}
+            </CatalogSelect>
+          </div>
+          <p role="status" className="text-sm text-muted sm:py-3">{list.length} agencies</p>
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {list.map((a) => (
             <div
               key={a.slug}
-              className="flex flex-col rounded-2xl border border-ink-900/[0.06] bg-white p-5 shadow-card"
+              className="flex flex-col rounded-2xl border border-line bg-white p-5"
             >
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-col gap-2">
                 <div className="min-w-0">
-                  <h3 className="text-base font-bold text-ink-900">{a.name}</h3>
-                  <p className="mt-0.5 flex items-center gap-1 text-xs text-ink-400">
+                  <h3 className="text-xl font-semibold tracking-tight text-ink">{a.name}</h3>
+                  <p className="mt-0.5 flex items-center gap-1 text-sm text-muted">
                     <MapPin size={12} /> {a.base}
                   </p>
                 </div>
-                {a.tags?.length ? (
-                  <div className="flex shrink-0 flex-wrap justify-end gap-1">
-                    {a.tags.map((t) => (
-                      <span key={t} className="rounded-full bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold text-brand-700">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
+                {a.tags?.length ? <p className="text-sm font-medium text-muted">{a.tags.join(' · ')}</p> : null}
               </div>
 
-              <p className="mt-2 text-[13px] leading-relaxed text-ink-500">{a.bestFit}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{a.bestFit}</p>
 
               <div className="mt-4 border-t border-ink-900/5 pt-4">
                 <BookingActions
@@ -113,7 +97,7 @@ export default function AgenciesPage() {
                   info={{ ...a, officialUrl: a.website }}
                   name={a.name}
                 />
-                <div className="mt-2 flex flex-wrap gap-1.5">
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                   <a href={a.maps} target="_blank" rel="noopener noreferrer" className={chip}>
                     <MapPin size={12} /> Reviews on Google
                   </a>
@@ -123,7 +107,7 @@ export default function AgenciesPage() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-ink-900/[0.06] bg-canvas p-5 text-sm text-ink-500">
+        <div className="mt-8 rounded-2xl border border-line bg-canvas p-5 text-sm text-ink-500">
           <p>
             For a trek deposit, match the agency's legal name against TAAN's directory and ask for a written
             quote spelling out guide and porter arrangements, permits, transport, meals, cancellation terms and
@@ -149,7 +133,7 @@ export default function AgenciesPage() {
         {/* The next step after choosing an agency: the route and its permits. */}
         <p className="mt-8 text-sm text-ink-600">
           Still choosing a route?{' '}
-          <Link to="/journeys?theme=mountains" className="font-semibold text-brand-600 underline">See the treks on the map</Link>
+          <Link to="/journeys?theme=mountains&map=1" className="font-semibold text-brand-600 underline">See the treks on the map</Link>
           , then check the{' '}
           <Link to="/permits" className="font-semibold text-brand-600 underline">permits each one needs</Link>.
         </p>

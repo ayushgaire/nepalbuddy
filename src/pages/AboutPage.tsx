@@ -31,10 +31,9 @@ export default function AboutPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/about']} />
-      <PageHeader image="/summit/sunrise.webp" position="50% 51%"
-        eyebrow="Our story"
+      <PageHeader
         title={<>About <em>NepalBuddy</em></>}
-        subtitle="An independent travel companion for Nepal — built to help you discover, prepare for and experience the country, from landing to leaving."
+        subtitle="An independent guide to travelling in Nepal, from your first search to your last day on the trail."
       />
 
       <div className="container-px grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14 lg:py-14">

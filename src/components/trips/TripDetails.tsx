@@ -24,7 +24,7 @@ export function TitleField({ title, onSave }: { title: string; onSave: (title: s
       }}
       onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
       aria-label="Trip title"
-      className="min-h-11 w-full min-w-0 rounded-lg border border-transparent bg-transparent font-display text-[30px] font-medium leading-tight tracking-[-0.015em] text-hub-ink hover:border-hub-line focus:border-hub-forest focus:bg-white sm:text-[42px]"
+      className="min-h-11 w-full min-w-0 rounded-lg border border-transparent bg-transparent summit-title summit-compact text-hub-ink hover:border-hub-line focus:border-hub-forest focus:bg-white"
     />
   )
 }

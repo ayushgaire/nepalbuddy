@@ -29,7 +29,7 @@ export default function BusinessPage() {
     <div className="container-px mx-auto max-w-5xl break-words pb-8 pt-24 sm:pb-12 sm:pt-28">
       <div className="flex items-center gap-2">
         <Building2 size={22} className="shrink-0 text-brand-600" />
-        <h1 className="font-display text-2xl font-bold text-ink-900 sm:text-3xl">Business dashboard</h1>
+        <h1 className="summit-title summit-compact">Business <em>dashboard</em></h1>
       </div>
       <p className="mt-1 text-sm text-ink-500">
         List your agency, hotel or activity and manage the booking requests travellers send you.
@@ -55,7 +55,7 @@ function BusinessOnly() {
   return (
     <div className="container-px mx-auto max-w-lg py-24 text-center">
       <Building2 size={32} className="mx-auto text-ink-300" />
-      <h1 className="mt-4 font-display text-2xl font-bold text-ink-900">For business accounts</h1>
+      <h1 className="mt-4 summit-title summit-compact">For business accounts</h1>
       <p className="mt-2 text-ink-500">
         The dashboard is for agencies, hotels and activity operators. Create a business account to list
         your service and receive booking requests.

@@ -79,25 +79,24 @@ export default function TravelSmartPage() {
     <div className="pt-16 [&_section]:scroll-mt-16">
       <Seo {...ROUTE_META['/travel-smart']} />
       <PageHeader
-        eyebrow="Travel smart"
         title={<>Avoid the <em>common scams</em></>}
-        subtitle="Nepal is welcoming and overwhelmingly safe. A handful of tourist traps are worth knowing — here’s the setup and the simple move that beats each one."
+        subtitle="Common situations to watch for and what to do if you encounter one."
       />
 
       {/* Common scams */}
       <section id="scams" className="container-px py-10">
-        <h2 className="h-luxe text-[22px] text-ink-900">Know the setup, beat the trap</h2>
+        <h2 className="h-luxe text-[22px] text-ink-900">What to watch for</h2>
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SCAMS.map((s) => {
             const Icon = s.icon
             return (
-              <div key={s.title} className="flex flex-col rounded-token-xl border border-line bg-surface p-5">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-500/10 text-brand-600">
+              <div key={s.title} className="flex flex-col border-t border-line py-5 sm:pr-4">
+                <span className="text-muted">
                   <Icon size={19} />
                 </span>
                 <p className="mt-3 font-semibold text-ink-900">{s.title}</p>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-ink-600">{s.setup}</p>
-                <p className="mt-3 flex items-start gap-1.5 text-[13px] leading-relaxed text-verified">
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-600">{s.setup}</p>
+                <p className="mt-3 flex items-start gap-1.5 text-[15px] leading-relaxed text-verified">
                   <ShieldCheck size={15} className="mt-0.5 shrink-0" />
                   <span>{s.fix}</span>
                 </p>
@@ -137,14 +136,14 @@ export default function TravelSmartPage() {
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="rounded-token-xl border border-line bg-surface p-5">
             <p className="font-semibold text-ink-900">Airport → Thamel taxi</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-600">
+            <p className="mt-1 text-[15px] leading-relaxed text-ink-600">
               Prepaid counter around <span className="font-semibold text-ink-900">NPR 900</span>. Walk out to Ring Road and you can expect closer to <span className="font-semibold text-ink-900">NPR 600</span>.
             </p>
             <div className="mt-3"><SourceNote source={{ label: 'Lonely Planet · In Your Pocket', url: 'https://www.lonelyplanet.com/news/nepal-on-a-budget' }} /></div>
           </div>
           <div className="rounded-token-xl border border-dashed border-line bg-canvas p-5">
             <p className="font-semibold text-ink-900">More numbers, verified</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-600">Visa, SIM and ATM costs sit on Arrival; everyday budgets on What things cost.</p>
+            <p className="mt-1 text-[15px] leading-relaxed text-ink-600">Visa, SIM and ATM costs sit on Arrival; everyday budgets on What things cost.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Link to="/arrival" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">Arrival <ArrowRight size={14} /></Link>
               <span className="text-line">·</span>

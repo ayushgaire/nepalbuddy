@@ -13,7 +13,10 @@ export default function GettingAroundPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/getting-around']} />
-      <PageHeader image="/images/annapurna-circuit.jpg" position="50% 54%" eyebrow="Getting around" title={<>From here <em>to there</em></>} subtitle="Pick two places. See every way between them, then book with the airline or bus company." />
+      <PageHeader
+        title={<>From here <em>to there</em></>}
+        subtitle="Pick two places. See every way between them, then book with the airline or bus company."
+      />
 
       <div className="container-px py-8">
         <section aria-label="Route finder" className="rounded-token-xl border border-line bg-surface p-4 shadow-card sm:p-6">

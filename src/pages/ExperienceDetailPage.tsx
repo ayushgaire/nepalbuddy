@@ -64,7 +64,7 @@ export default function ExperienceDetailPage() {
   if (state.status === 'notfound') {
     return (
       <div className="container-px mx-auto max-w-3xl py-28 text-center">
-        <h1 className="font-display text-2xl font-bold text-ink-900">Experience not found</h1>
+        <h1 className="summit-title summit-compact">Experience not found</h1>
         <p className="mt-2 text-ink-600">It may have been removed or is no longer published.</p>
         <Link to="/experiences" className="btn-primary mt-6 inline-flex text-sm">Browse experiences</Link>
       </div>
@@ -99,7 +99,7 @@ export default function ExperienceDetailPage() {
           <AvailabilityBadge a={a} />
         </div>
 
-        <h1 className="mt-3 font-display text-3xl font-bold leading-tight text-ink-900">{e.title}</h1>
+        <h1 className="mt-3 summit-title summit-compact">{e.title}</h1>
         <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-700">
           {e.provider.name}
           <span className="inline-flex items-center gap-0.5 text-emerald-700"><BadgeCheck size={14} aria-hidden /> Verified operator</span>

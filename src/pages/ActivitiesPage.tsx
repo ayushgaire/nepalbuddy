@@ -1,8 +1,8 @@
 import { formatEventSession, useBookingListings } from '@/context/BookingListings'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ChevronRight, Compass, Flower2, Landmark, Mountain, PawPrint, Plane, Search as SearchIcon, Users, UtensilsCrossed, Waves, X, type LucideIcon } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { ArrowUpRight } from 'lucide-react'
+import { CatalogSearch, CatalogSelect } from '@/components/CatalogFields'
 import type { Activity } from '@/data/types'
 import { activities } from '@/data/activities'
 import PlaceLine from '@/components/listings/PlaceLine'
@@ -15,15 +15,15 @@ import ReportError from '@/components/ReportError'
 
 /* Kinds of thing to do. An activity's first tag is its home group; any tag
    matches the filter, so a family rafting trip shows under Water and Family. */
-const KINDS: { id: string; label: string; icon: LucideIcon; tone: string }[] = [
-  { id: 'adventure', label: 'Adventure', icon: Mountain, tone: 'bg-brand-50 text-brand-600' },
-  { id: 'water', label: 'On the water', icon: Waves, tone: 'bg-sky-50 text-sky-700' },
-  { id: 'air', label: 'In the air', icon: Plane, tone: 'bg-indigo-50 text-indigo-700' },
-  { id: 'wildlife', label: 'Wildlife', icon: PawPrint, tone: 'bg-emerald-50 text-emerald-700' },
-  { id: 'culture', label: 'Culture', icon: Landmark, tone: 'bg-brass-50 text-brass-700' },
-  { id: 'food', label: 'Food', icon: UtensilsCrossed, tone: 'bg-orange-50 text-orange-700' },
-  { id: 'wellness', label: 'Wellness', icon: Flower2, tone: 'bg-rose-50 text-rose-700' },
-  { id: 'family', label: 'Family', icon: Users, tone: 'bg-teal-50 text-teal-700' },
+const KINDS: { id: string; label: string }[] = [
+  { id: 'adventure', label: 'Adventure' },
+  { id: 'water', label: 'On the water' },
+  { id: 'air', label: 'In the air' },
+  { id: 'wildlife', label: 'Wildlife' },
+  { id: 'culture', label: 'Culture' },
+  { id: 'food', label: 'Food' },
+  { id: 'wellness', label: 'Wellness' },
+  { id: 'family', label: 'Family' },
 ]
 const kindOf = (a: Activity) => KINDS.find((k) => k.id === a.tags?.[0]) ?? KINDS[0]
 
@@ -31,10 +31,8 @@ export default function ActivitiesPage() {
   const { listings } = useBookingListings()
   const events = listings.filter((listing) => listing.kind === 'event')
   const [params, setParams] = useSearchParams()
-  const [query, setQuery] = useState(params.get('q') ?? '')
-  useEffect(() => setQuery(params.get('q') ?? ''), [params])
+  const query = params.get('q') ?? ''
   const writeQuery = (v: string) => {
-    setQuery(v)
     const next = new URLSearchParams(params)
     if (v) next.set('q', v)
     else next.delete('q')
@@ -61,29 +59,14 @@ export default function ActivitiesPage() {
     ? KINDS.filter((k) => k.id === kind).map((k) => ({ k, items: list }))
     : KINDS.map((k) => ({ k, items: list.filter((a) => kindOf(a).id === k.id) })).filter((g) => g.items.length)
 
-
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/activities']} />
-      <PageHeader image="/images/mardi-himal.jpg" position="50% 50%"
-        eyebrow="Things to do in Nepal"
+      <PageHeader
         title={<>Activities &amp; <em>experiences</em></>}
-        subtitle="Pick a kind, then book direct with the named operator."
+        subtitle="Explore by activity and book directly with the operator."
       />
-      <div className="container-px py-8">
-        <Link
-          to="/experiences"
-          className="mb-6 flex items-center gap-3 rounded-2xl border border-brand-200 bg-brand-50/60 p-4 transition hover:border-brand-300 hover:shadow-card"
-        >
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-600">
-            <Compass size={18} aria-hidden />
-          </span>
-          <span className="flex-1">
-            <span className="block font-semibold text-ink-900">Experiences from verified operators</span>
-            <span className="block text-sm text-ink-600">Guided tours and treks you can request with real dates, prices and availability.</span>
-          </span>
-          <ChevronRight size={18} className="shrink-0 text-ink-400" />
-        </Link>
+      <div className="container-px py-6">
         {events.length > 0 && (
           <section className="mb-8" aria-labelledby="events">
             <h2 id="events" className="mb-3 font-display text-2xl font-bold">Upcoming events</h2>
@@ -99,51 +82,19 @@ export default function ActivitiesPage() {
             </div>
           </section>
         )}
-        <div className="flex h-12 max-w-xl items-center gap-2 rounded-full border border-ink-900/10 bg-white pl-4 pr-1 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20">
-          <SearchIcon size={18} className="shrink-0 text-ink-400" />
-          <input
-            value={query}
-            onChange={(e) => writeQuery(e.target.value)}
-            placeholder="Activity, operator or place"
-            aria-label="Search experiences"
-            className="min-w-0 flex-1 bg-transparent focus:outline-none"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => writeQuery('')}
-              aria-label="Clear search"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink-500 hover:bg-ink-900/5 hover:text-ink-900"
-            >
-              <X size={15} />
-            </button>
-          )}
+        <div className="grid items-end gap-3 md:grid-cols-[2fr_1fr_auto] md:gap-5">
+          <CatalogSearch label="Search experiences" placeholder="Activity, place or operator" value={query} onChange={writeQuery} />
+          <CatalogSelect label="Activity type" value={kind} onChange={(v) => setKind(v || null)}>
+            <option value="">All activities</option>
+            {KINDS.map((k) => (
+              <option key={k.id} value={k.id}>{k.label} ({activities.filter((a) => a.tags?.includes(k.id)).length})</option>
+            ))}
+          </CatalogSelect>
+          <Link to="/experiences" className="btn-outline min-h-12">
+            Guided tours and treks <ArrowUpRight size={16} aria-hidden />
+          </Link>
         </div>
-
-        <div role="group" aria-label="Kind of activity" className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap">
-          <button
-            type="button"
-            aria-pressed={!kind}
-            onClick={() => setKind(null)}
-            className={cn('shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition sm:px-4 sm:text-sm', !kind ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25')}
-          >
-            All <span className="font-normal opacity-70">{activities.length}</span>
-          </button>
-          {KINDS.map((k) => (
-            <button
-              key={k.id}
-              type="button"
-              aria-pressed={kind === k.id}
-              onClick={() => setKind(kind === k.id ? null : k.id)}
-              className={cn('inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition sm:px-4 sm:text-sm', kind === k.id ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-900/10 bg-white text-ink-600 hover:border-ink-900/25')}
-            >
-              <k.icon size={14} aria-hidden /> {k.label}{' '}
-              <span className="font-normal opacity-70">{activities.filter((a) => a.tags?.includes(k.id)).length}</span>
-            </button>
-          ))}
-        </div>
-
-        <p role="status" className="my-4 text-sm font-medium text-ink-600">
+        <p role="status" className="my-5 text-sm font-medium text-muted">
           {list.length} {list.length === 1 ? 'experience' : 'experiences'}
         </p>
         {list.length === 0 ? (
@@ -153,8 +104,7 @@ export default function ActivitiesPage() {
             </p>
             <button
               onClick={() => {
-                writeQuery('')
-                setKind(null)
+                setParams({}, { replace: true })
               }}
               className="mt-4 rounded-full bg-ink-900 px-4 py-2 text-[13px] font-bold text-white hover:bg-brand-600"
             >
@@ -166,10 +116,9 @@ export default function ActivitiesPage() {
           {groups.map(({ k, items }) => (
             <section key={k.id} aria-labelledby={`kind-${k.id}`}>
               <h2 id={`kind-${k.id}`} className="mb-3 flex items-center gap-2.5 h-luxe text-[22px] text-ink-900 sm:text-[26px]">
-                <span className={cn('grid h-9 w-9 place-items-center rounded-full', k.tone)}><k.icon size={18} aria-hidden /></span>
                 {k.label} <span className="font-sans text-[14px] font-semibold text-faint">{items.length}</span>
               </h2>
-              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                 {items.map((act) => <ActivityRow key={act.slug} act={act} />)}
               </div>
             </section>
@@ -190,21 +139,19 @@ export default function ActivitiesPage() {
 }
 
 function ActivityRow({ act }: { act: Activity }) {
-  const k = kindOf(act)
   return (
     <article
       id={act.slug}
-      className="flex scroll-mt-24 flex-col rounded-2xl border border-ink-900/[0.07] bg-white p-4 shadow-card transition hover:shadow-lift"
+      className="flex scroll-mt-24 flex-col rounded-2xl border border-line bg-white p-5 sm:p-6"
     >
       <div className="flex items-start gap-3">
-        <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-full', k.tone)}><k.icon size={17} aria-hidden /></span>
         <div className="min-w-0">
-          <h3 className="font-bold leading-tight text-ink-900">{act.name}</h3>
+          <h3 className="text-xl font-semibold leading-tight tracking-tight text-ink-900">{act.name}</h3>
           <p className="mt-0.5 text-[13px] font-semibold text-ink-700">{act.operator}</p>
         </div>
       </div>
       <PlaceLine location={act.location} />
-      <p className="mb-3 mt-2 text-[14px] leading-snug text-ink-600">{act.description}</p>
+      <p className="mb-5 mt-3 text-[15px] leading-relaxed text-muted">{act.description}</p>
       <div className="mt-auto border-t border-ink-900/10 pt-3">
         <BookingActions kind="activity" slug={act.slug} info={act} name={`${act.name}, ${act.operator}`} />
       </div>

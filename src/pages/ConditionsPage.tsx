@@ -20,15 +20,14 @@ const INK = '#16213b'
 
 export default function ConditionsPage() {
   return (
-    <div className="min-h-screen bg-paper pt-16 text-[#16213b]">
+    <div className="min-h-screen bg-paper pt-16 text-ink">
       <Seo {...ROUTE_META['/conditions']} />
       <PageHeader
-        eyebrow="Live · official sources"
         title={<>Nepal <em>right now</em></>}
         subtitle="Local time, live weather, today’s exchange rates and the latest safety alerts, refreshed automatically."
       />
 
-      <div className="mx-auto grid max-w-7xl gap-4 px-4 py-8 sm:px-6 lg:grid-cols-3 lg:px-8">
+      <div className="container-px grid gap-5 py-8 lg:grid-cols-3">
         <LocalTime />
         <Weather />
         <Currency />
@@ -309,7 +308,7 @@ function Conditions() {
           href="https://www.nepaldisaster.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-semibold text-[#16213b] hover:text-brand-500"
+          className="inline-flex items-center gap-1 font-semibold text-ink hover:text-brand-500"
         >
           Nepal Disaster live feed <ExternalLink size={12} />
         </a>
@@ -317,7 +316,7 @@ function Conditions() {
           href="https://bipadportal.gov.np/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-semibold text-[#16213b] hover:text-brand-500"
+          className="inline-flex items-center gap-1 font-semibold text-ink hover:text-brand-500"
         >
           BIPAD Portal (NDRRMA) <ExternalLink size={12} />
         </a>

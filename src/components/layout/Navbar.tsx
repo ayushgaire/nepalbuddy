@@ -30,12 +30,12 @@ function scrollToHash(to: string) {
   if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' })
 }
 
-export default function Navbar() {
+export default function Navbar({ scenic = false }: { scenic?: boolean }) {
   const { pathname, search, hash } = useLocation()
   const { user } = useAuth()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(() => window.scrollY > 30)
-  const overPhoto = pathname === '/' && !scrolled && !open
+  const overPhoto = (pathname === '/' || scenic) && !scrolled && !open
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30)
     onScroll()
@@ -79,6 +79,7 @@ export default function Navbar() {
       ref={header}
       className="site-header hub no-print fixed inset-x-0 top-0 z-50"
       data-photo={overPhoto}
+      data-at-top={!scrolled && !open}
     >
       <div className="site-navbar">
         <Link

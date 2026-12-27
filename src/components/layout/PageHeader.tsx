@@ -1,24 +1,39 @@
-import type { ReactNode } from 'react'
+import type { ImgHTMLAttributes, ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
 import Picture from '@/components/Picture'
+import { sectionFor } from '@/lib/siteMap'
+import { sceneFor } from './scenes'
+import SectionBar from './SectionBar'
 
 type PageHeaderProps = {
-  eyebrow: ReactNode
   title: ReactNode
   subtitle?: ReactNode
-  image?: string
-  position?: string
+  nepali?: string
 }
 
-/** Photo introductions for discovery pages, compact white headings for tools and policies. */
-export function PageHeader({ eyebrow, title, subtitle, image, position }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, nepali }: PageHeaderProps) {
+  const { pathname } = useLocation()
+  const scene = sceneFor(pathname)
+  const section = sectionFor(pathname)
   return (
-    <header className="summit-heading" data-photo={!!image}>
-      {image && <Picture src={image} alt="" loading="eager" style={{ objectPosition: position }} />}
-      <div className="container-px">
-        <p className="summit-label">{eyebrow}</p>
-        <h1>{title}</h1>
-        {subtitle && <p className="summit-summary">{subtitle}</p>}
-      </div>
-    </header>
+    <>
+      <header className="summit-heading" data-photo={!!scene}>
+        {scene && (
+          <Picture
+            src={scene.image}
+            alt=""
+            loading="eager"
+            {...({ fetchpriority: 'high' } as ImgHTMLAttributes<HTMLImageElement>)}
+            style={{ objectPosition: scene.position }}
+          />
+        )}
+        <div className="container-px">
+          {nepali && <p lang="ne" className="mb-2 font-deva text-lg">{nepali}</p>}
+          <h1>{title}</h1>
+          {subtitle && <p className="summit-summary">{subtitle}</p>}
+        </div>
+      </header>
+      {scene && section && <SectionBar section={section} belowPhoto />}
+    </>
   )
 }

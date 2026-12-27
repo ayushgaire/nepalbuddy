@@ -31,7 +31,10 @@ export default function WhenToGoPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/when-to-go']} />
-      <PageHeader image="/images/sarangkot.jpg" position="50% 54%" eyebrow="When to go" title={<>Pick <em>your month</em></>} subtitle="See the season, the routes at their best and what's on." />
+      <PageHeader
+        title={<>Pick <em>your month</em></>}
+        subtitle="See the season, the routes at their best and what's on."
+      />
 
       <div className="container-px py-8">
         <div role="group" aria-label="Month" className="grid grid-cols-6 gap-1.5 sm:grid-cols-12">
@@ -57,7 +60,7 @@ export default function WhenToGoPage() {
 
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <div className="rounded-token-xl border border-line bg-surface p-4 sm:col-span-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{MONTH_SHORT[month]} is</p>
+            <p className="text-sm font-medium text-muted">{MONTH_SHORT[month]} is</p>
             <p className="mt-1 text-[24px] font-bold text-ink-900">
               {season.name} <span lang="ne" className="font-deva text-[18px] font-semibold text-brand-600">{season.ne}</span>
             </p>
@@ -82,7 +85,7 @@ export default function WhenToGoPage() {
 
         <h2 className="h-luxe mb-4 mt-10 text-[26px] text-ink-900">Best in {MONTH_SHORT[month]}</h2>
         {good.length ? (
-          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <ul className="grid gap-5 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {good.slice(0, 8).map((j) => <li key={j.trip.id}><JourneyCard journey={j} month={month} /></li>)}
           </ul>
         ) : (

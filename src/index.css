@@ -339,25 +339,6 @@
   }
 }
 
-/* ── 3D tilt postcards (journey cards). Pure CSS: a gentle lean on hover,
-      flat under reduced motion. ── */
-@layer components {
-  .nb-tilt {
-    perspective: 900px;
-  }
-  .nb-tilt-inner {
-    transform-style: preserve-3d;
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s;
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .nb-tilt:hover .nb-tilt-inner,
-    .nb-tilt:focus-visible .nb-tilt-inner {
-      transform: rotateX(4deg) rotateY(-6deg) translateY(-4px);
-      box-shadow: 18px 24px 40px -18px rgba(22, 24, 28, 0.45);
-    }
-  }
-}
-
 /* Print a journey as a clean day-by-day sheet: no menus, maps or buttons. */
 @media print {
   .no-print,
@@ -385,7 +366,7 @@
   color: var(--nb-ink);
   transition: background-color .2s, color .2s;
 }
-.site-header[data-photo=true] {
+:is(.site-header[data-photo=true], .site-frame:has(.detail-photo) .site-header[data-at-top=true]) {
   color: white;
   background: transparent;
   backdrop-filter: none;
@@ -409,12 +390,12 @@
 .site-actions > *, .site-navbar nav a {min-height: 42px; border-radius: 40px; justify-content: center; transition: background-color .2s}
 .site-navbar nav a {padding: 0 clamp(10px, 1.1vw, 22px); font-size: clamp(14px, 1.1vw, 18px); font-weight: 500}
 .site-actions > :hover, .site-navbar nav a:hover, .site-navbar nav a[aria-current] {background: #778eac20}
-.site-header[data-photo=true] :is(.site-actions > :hover, nav a:hover) {background: #ffffff24}
+:is(.site-header[data-photo=true], .site-frame:has(.detail-photo) .site-header[data-at-top=true]) :is(.site-actions > :hover, nav a:hover) {background: #ffffff24}
 .site-icon {width: 42px}
 .site-account {gap: 8px; padding-inline: 10px; text-transform: uppercase; font-size: 12px; letter-spacing: .01em}
 .site-account svg {padding: 4px; border-radius: 50%; border: 1px solid color-mix(in srgb,currentColor 48%,transparent)}
 .site-trip {gap: 7px; border: 1px solid #dce1e9; padding-inline: 15px; white-space: nowrap}
-.site-header[data-photo=true] .site-trip {border-color: #ffffff70}
+:is(.site-header[data-photo=true], .site-frame:has(.detail-photo) .site-header[data-at-top=true]) .site-trip {border-color: #ffffff70}
 .site-count {background: #edf2fa; border-radius: 22px; padding: 2px 7px; font-size: 12px; color: #060d20}
 @media (min-width: 1024px) {
   .site-navbar {height: 74px}
@@ -451,31 +432,37 @@
 .summit-heading {
   position: relative;
   isolation: isolate;
-  text-align: center;
-  border-bottom: 1px solid var(--nb-line);
   text-wrap: balance;
-  padding-block: clamp(34px, 3.8vw, 70px);
-  background: white;
+  padding-block: clamp(30px, 3.2vw, 52px);
   color: var(--nb-ink);
 }
 .summit-heading[data-photo=true] {
-  background: #091930;
+  display: grid;
+  align-items: center;
+  min-height: clamp(290px, 26vw, 440px);
+  padding-block: 98px 40px;
+  background: var(--nb-ink);
   color: white;
-  padding-block: clamp(42px, 5vw, 92px);
-  border: 0;
-  text-shadow: 0 1px 12px #060d2055;
+  text-align: center;
+  text-shadow: 0 1px 12px #060d2066;
+}
+.summit-heading[data-photo=true]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#060d20bf, #060d2066 34%, #060d2075 56%, #060d2099);
 }
 .summit-heading img {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   height: 100%;
   width: 100%;
   object-fit: cover;
-  opacity: .50;
 }
 .summit-heading h1, .summit-title {
-  font: 430 clamp(36px, 4.5vw, 80px)/1.04 Inter, system-ui, sans-serif;
+  font: 430 clamp(40px, 5.2vw, 88px)/1.04 Inter, system-ui, sans-serif;
   letter-spacing: -.065em;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -494,12 +481,6 @@
   color: var(--nb-ink);
   margin-bottom: 20px;
 }
-.summit-heading[data-photo=true] .summit-label {
-  background: #07183352;
-  border: 1px solid #ffffff52;
-  color: white;
-  backdrop-filter: blur(14px);
-}
 .summit-summary {
   max-width: 640px;
   margin: 16px auto 0;
@@ -507,9 +488,12 @@
   line-height: 1.5;
   letter-spacing: -.02em;
 }
-.summit-heading[data-photo=false] .summit-summary {color: #485973}
+.summit-heading[data-photo=false] .summit-summary {color: var(--nb-muted); margin: 12px 0 0; text-wrap: pretty}
+.summit-heading[data-photo=false] {padding-bottom: 0}
 .summit-heading[data-photo=false] h1 {font-size: clamp(34px, 3.55vw, 64px)}
 .summit-title {font-size: clamp(34px, 3.65vw, 64px)}
+.summit-compact {font-size: clamp(30px, 3vw, 44px); letter-spacing: -.05em}
+.site-frame:has(.detail-photo) > main {padding-top: 0}
 .summit-title-detail {font-size: clamp(38px, 5vw, 84px)}
 .summit-intro {max-width: 48rem; margin: 0 auto; text-align: center}
 .summit-intro + [role=group] {justify-content: center}
@@ -525,6 +509,6 @@
   #travel-desk > div {padding: 14px}
 }
 @media print {
-  .summit-heading[data-photo=true] {color: black; background: white; text-shadow: none}
-  .summit-heading img {display: none}
+  .summit-heading[data-photo=true] {padding-block: 1rem; min-height: 0; color: black; background: white; text-shadow: none}
+  .summit-heading img, .summit-heading[data-photo=true]::after {display: none}
 }

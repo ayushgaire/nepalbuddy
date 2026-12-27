@@ -66,7 +66,7 @@ function JourneyView({ journey }: { journey: Journey }) {
 
   const pickStop = (s: JourneyStop) => {
     setActiveDay(s.day)
-    dayRefs.current[s.day]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    dayRefs.current[s.day]?.scrollIntoView({ behavior: 'auto', block: 'center' })
   }
 
   return (
@@ -79,10 +79,10 @@ function JourneyView({ journey }: { journey: Journey }) {
       />
 
       {/* ── Hero ── */}
-      <header className="relative isolate flex min-h-[26rem] items-end overflow-hidden bg-ink sm:min-h-[32rem]">
+      <header className="detail-photo relative isolate flex min-h-[26rem] items-end overflow-hidden bg-ink sm:min-h-[32rem]">
         <SmartImage src={photo(trip.photo)} alt={trip.title} eager className="absolute inset-0 -z-20 h-full w-full" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
-        <div className="container-px w-full pb-10 pt-24 text-white sm:pb-14">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/70" />
+        <div className="container-px w-full pb-10 pt-24 text-white sm:pb-14 lg:pt-32">
           <Link to="/journeys" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white">
             <ArrowLeft size={16} /> All journeys
           </Link>
@@ -304,7 +304,7 @@ function JourneyView({ journey }: { journey: Journey }) {
       {similar.length > 0 && (
         <section className="container-px pb-12" aria-labelledby="more-h">
           <h2 id="more-h" className="h-luxe mb-4 text-[26px] text-ink-900">More journeys like this</h2>
-          <ul className="grid gap-4 sm:grid-cols-3">
+          <ul className="grid gap-5 min-[540px]:grid-cols-2 lg:grid-cols-3">
             {similar.map((j) => (
               <li key={j.trip.id}>
                 <Link to={`/journeys/${j.trip.id}`} className="group block">

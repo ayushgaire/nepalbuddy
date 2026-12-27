@@ -115,8 +115,7 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
     <div className="container-px pb-12 pt-24 sm:pt-28">
       <Seo title={starter?.title ?? 'My trip'} noindex />
       <header className="border-b border-line pb-5 sm:pb-7">
-        <p className="summit-label">Trip planner</p>
-        <h1 className="summit-title max-w-4xl text-ink">{starter?.title ?? <>My <em>trip</em></>}</h1>
+        <h1 className="summit-title max-w-4xl text-ink">{starter?.title ?? <>My <em>Nepal trip</em></>}</h1>
         <p className="mt-2 text-sm text-muted">
           {draft.days.length} {draft.days.length === 1 ? 'day' : 'days'} · {items.length} {items.length === 1 ? 'stop' : 'stops'}
         </p>
@@ -128,10 +127,10 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
         {/* One door for everything that is yours: this page holds the plan, the
             places you hearted (below) and, when signed in, your saved trips. */}
         <div className="mt-3 flex flex-wrap gap-2 print:hidden">
-          <a href="#saved" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
+          <a href="#saved" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
             <Heart size={14} aria-hidden /> Saved places{saved.length > 0 && ` (${saved.length})`}
           </a>
-          <Link to="/readiness" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
+          <Link to="/readiness" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-semibold text-ink-900 hover:border-brand-300">
             <FileCheck2 size={14} aria-hidden /> Before you fly
           </Link>
         </div>
@@ -139,12 +138,13 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
         {!storageAvailable && <p role="status" className="mt-2 text-sm text-muted">Browser storage is unavailable. This draft may be lost on refresh.</p>}
       </header>
 
-      <SavedPlaces
-        days={draft.days}
-        onAdd={(slug) => setDraft((current) => appendStop(current, slug))}
-      />
-
-      <FlightRoutes />
+      <div className="grid gap-x-5 lg:grid-cols-2 print:hidden">
+        <SavedPlaces
+          days={draft.days}
+          onAdd={(slug) => setDraft((current) => appendStop(current, slug))}
+        />
+        <FlightRoutes />
+      </div>
 
       {starter && (starter.summary || starter.bestSeason || starter.costNote || starter.arrangeYourself?.length) && (
         <section aria-label="About this route" className="mt-5 rounded-token-xl border border-line bg-paper p-4 sm:p-5">
@@ -181,7 +181,7 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
               planner points there instead of repeating all of them here. */}
           <Link
             to="/journeys"
-            className="flex items-center justify-between gap-4 rounded-token-xl border border-brass-500/40 bg-surface p-5 transition hover:shadow-card"
+            className="flex items-center justify-between gap-4 rounded-token-xl border border-line bg-surface p-5 transition hover:shadow-card"
           >
             <span>
               <span id="plan-starters" className="flex items-center gap-2 font-display text-xl font-bold text-ink">
@@ -372,7 +372,7 @@ function SavedPlaces({ days, onAdd }: { days: string[][]; onAdd: (slug: string) 
           <Link to="/explore" className="font-semibold text-brand-700 underline">Browse places</Link>
         </p>
       ) : (
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
           {places.map((d) => {
             const inPlan = days.some((day) => day.includes(d.slug))
             return (

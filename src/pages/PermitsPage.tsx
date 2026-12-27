@@ -38,7 +38,6 @@ export default function PermitsPage() {
     <div className="pt-16 [&_section]:scroll-mt-16">
       <Seo {...ROUTE_META['/permits']} />
       <PageHeader
-        eyebrow="Traveller info"
         title={<>Permits &amp; <em>safety</em></>}
         subtitle="Trekking permits and their fees, altitude sickness signs and every emergency number."
       />

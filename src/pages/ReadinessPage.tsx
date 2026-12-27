@@ -70,20 +70,19 @@ export default function ReadinessPage() {
     <div className="pt-16">
       <Seo {...ROUTE_META['/readiness']} />
       <PageHeader
-        eyebrow="Before you fly"
-        title={<>Trip readiness <em>checklist</em></>}
-        subtitle="Choose where you're headed and we'll build the exact pre-departure checklist for it — permits, the guide rule, altitude, insurance, timing, money and packing."
+        title={<>Your travel <em>checklist</em></>}
+        subtitle="Choose a destination to check permits, altitude, insurance, packing and when to go."
       />
 
       <div className="container-px py-8">
         {/* Picker */}
-        <div className="grid gap-3 rounded-2xl border border-ink-900/[0.06] bg-white p-4 shadow-card sm:grid-cols-[2fr_1fr] sm:p-5">
+        <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-500">Where are you going?</span>
+            <span className="mb-1.5 block text-sm font-medium text-ink">Where are you going?</span>
             <select
               value={destSlug}
               onChange={(e) => setParam('dest', e.target.value)}
-              className="h-11 w-full rounded-xl border border-ink-900/10 bg-white px-3 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="h-12 w-full rounded-xl border border-line bg-white px-3 text-base sm:text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             >
               <option value="">Select a trek or destination…</option>
               {grouped.map((g) => (
@@ -96,11 +95,11 @@ export default function ReadinessPage() {
             </select>
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-500">Travelling when?</span>
+            <span className="mb-1.5 block text-sm font-medium text-ink">Travelling when?</span>
             <select
               value={month ?? ''}
               onChange={(e) => setParam('month', e.target.value)}
-              className="h-11 w-full rounded-xl border border-ink-900/10 bg-white px-3 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="h-12 w-full rounded-xl border border-line bg-white px-3 text-base sm:text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             >
               <option value="">Any month</option>
               {MONTH_LABELS.map((label, i) => (

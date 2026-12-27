@@ -53,13 +53,11 @@ export default function TrekPlannerPage() {
       <Seo {...ROUTE_META['/trek-planner']} />
       <header className="border-b border-hub-line bg-hub-surface">
         <div className="container-px py-8 sm:py-10">
-          <p className="summit-label">Trek planner</p>
           <h1 className="summit-title">
-            Check the plan <em>before the trail</em>
+            Plan <em>your trek</em>
           </h1>
           <p className="mt-2 max-w-2xl text-hub-muted">
-            Permits, sleeping altitude, spare days, season and cash for one trek. Fees come from published sources; anything
-            we cannot confirm says so.
+            Check permits, sleeping altitude, spare days, season and costs. Unconfirmed fees are marked.
           </p>
 
           <form className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" onSubmit={(e) => e.preventDefault()}>

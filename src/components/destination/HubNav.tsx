@@ -68,8 +68,8 @@ export default function HubNav({
 
   return (
     <nav aria-label={`${name} sections`} className="no-print sticky top-16 z-30 mt-6 border-y border-hub-line bg-hub-bg/95 backdrop-blur lg:top-[74px]">
-      <div className="container-px flex items-center gap-3 py-1.5">
-        <ul ref={row} className="no-scrollbar relative flex min-w-0 flex-1 gap-1 overflow-x-auto py-0.5">
+      <div className="container-px flex items-center gap-3 py-1">
+        <ul ref={row} className="no-scrollbar relative flex min-w-0 flex-1 gap-5 overflow-x-auto sm:gap-7">
           {sections.map((s) => (
             <li key={s.id} className="shrink-0">
               <a
@@ -77,8 +77,8 @@ export default function HubNav({
                 onClick={(e) => click(e, s.id)}
                 aria-current={active === s.id ? 'location' : undefined}
                 className={cn(
-                  'inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm font-bold transition',
-                  active === s.id ? 'bg-hub-forest text-white' : 'text-hub-muted hover:bg-hub-soft hover:text-hub-ink',
+                  'inline-flex min-h-12 items-center whitespace-nowrap border-b-2 text-sm font-medium transition-colors focus-visible:outline-offset-[-3px]',
+                  active === s.id ? 'border-current text-ink' : 'border-transparent text-muted hover:text-ink',
                 )}
               >
                 {s.label}

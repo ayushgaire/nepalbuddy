@@ -18,7 +18,6 @@ export default function DataSourcesPage() {
     <div className="pt-16">
       <Seo {...ROUTE_META['/data-sources']} />
       <PageHeader
-        eyebrow="Legal"
         title={<>Data &amp; <em>source information</em></>}
         subtitle="Where our information comes from, how we check it, and how we label it honestly."
       />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { Plus, MapPin, Calendar, Users, Trash2, Loader2, Map } from 'lucide-react'
+import { Plus, MapPin, Calendar, Users, Trash2, Loader2 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { listTrips, createTrip, deleteTrip, listTripItems, type Trip } from '@/lib/trips'
 import Seo from '@/components/Seo'
@@ -69,9 +69,6 @@ export default function TripsPage() {
       <div className="border-b border-ink-900/[0.07] bg-white">
         <div className="container-px flex flex-wrap items-end justify-between gap-4 py-10">
           <div>
-            <p className="eyebrow mb-2 inline-flex items-center gap-2">
-              <Map size={14} /> Your trips
-            </p>
             <h1 className="summit-title">Your <em>Nepal trips</em></h1>
             <p className="mt-2 max-w-2xl text-ink-500">
               Build a day-by-day itinerary from the places you've saved, and add your own budget estimates. Share a

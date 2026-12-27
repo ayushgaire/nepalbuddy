@@ -1,17 +1,17 @@
 import { PageHeader } from '@/components/layout/PageHeader'
-import { lazy, Suspense, useMemo } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { usePaged } from '@/lib/usePaged'
 import ShowMore from '@/components/ShowMore'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Map as MapIcon, Sparkles } from 'lucide-react'
+import { Map as MapIcon, Plus } from 'lucide-react'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
 import JourneyCard from '@/components/journeys/JourneyCard'
 import {
-  journeys, LENGTH_LABEL, MONTH_SHORT, THEME_COLOR, nepalMonth, seasonFit, THEME_LABEL, THEME_LABEL_NE,
+  journeys, LENGTH_LABEL, MONTH_SHORT, nepalMonth, seasonFit, THEME_LABEL, THEME_LABEL_NE,
   type JourneyTheme, type LengthBucket,
 } from '@/lib/journeys'
-import { cn } from '@/lib/utils'
+import { CatalogSelect } from '@/components/CatalogFields'
 
 const JourneysOverviewMap = lazy(() => import('@/components/journeys/JourneysOverviewMap'))
 
@@ -22,6 +22,7 @@ const LENGTHS = Object.keys(LENGTH_LABEL) as LengthBucket[]
    Light on words: the photos, the route shapes and the map do the talking. */
 export default function JourneysPage() {
   const [params, setParams] = useSearchParams()
+  const [mapOpen, setMapOpen] = useState(() => params.get('map') === '1')
   const theme = (params.get('theme') as JourneyTheme | null) ?? null
   const length = (params.get('days') as LengthBucket | null) ?? null
   // ?month=1..12 picks any month; the older ?now=1 means this month in Nepal.
@@ -46,6 +47,7 @@ export default function JourneysPage() {
 
   const set = (key: 'theme' | 'days' | 'month' | 'alt', value: string | null) => {
     const next = new URLSearchParams(params)
+    if (params.get('now') === '1' && pickedMonth != null) next.set('month', String(pickedMonth + 1))
     next.delete('now')
     if (value) next.set(key, value)
     else next.delete(key)
@@ -56,83 +58,61 @@ export default function JourneysPage() {
     <div className="pb-16 pt-16 text-ink">
       <Seo {...ROUTE_META['/journeys']} />
       <PageHeader
-        image="/summit/trekker.webp" position="50% 37%"
-        eyebrow={<><span lang="ne" className="font-deva text-sm normal-case tracking-normal">कहाँ जाने?</span> · Journeys</>}
-        title={<>Pick <em>a journey.</em></>}
-        subtitle="Every stop is on the map. Choose a route and make it your own."
+        nepali="कहाँ जाने?"
+        title={<>Pick <em>a journey</em></>}
+        subtitle="Find a route for your season, pace and time in Nepal."
       />
       <div className="container-px">
-
-        {/* Filters */}
-        <div className="mt-7 space-y-3">
-          <FilterRow label="How long" ariaLabel="Trip length">
-            <Chip active={!length} onClick={() => set('days', null)}>Any length</Chip>
-            {LENGTHS.map((l) => (
-              <Chip key={l} active={length === l} onClick={() => set('days', length === l ? null : l)}>
-                {LENGTH_LABEL[l]}
-              </Chip>
-            ))}
-          </FilterRow>
-          <FilterRow label="When" ariaLabel="When you travel">
-            <Chip active={pickedMonth == null} onClick={() => set('month', null)}>Any time</Chip>
-            <Chip active={pickedMonth === thisMonth} onClick={() => set('month', pickedMonth === thisMonth ? null : String(thisMonth + 1))}>
-              Good now ({MONTH_SHORT[thisMonth]})
-            </Chip>
-            <label className="relative inline-flex shrink-0">
-              <span className="sr-only">Pick another month</span>
-              <select
-                value={pickedMonth != null && pickedMonth !== thisMonth ? String(pickedMonth + 1) : ''}
-                onChange={(e) => set('month', e.target.value || null)}
-                className={cn(
-                  'min-h-10 cursor-pointer rounded-full border px-4 text-[13px] font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500',
-                  pickedMonth != null && pickedMonth !== thisMonth ? 'border-ink-900 bg-ink-900 text-white' : 'border-line bg-surface text-ink-700',
-                )}
-              >
-                <option value="">Another month…</option>
-                {MONTH_SHORT.map((m, i) => (i === thisMonth ? null : <option key={m} value={i + 1}>Good in {m}</option>))}
-              </select>
-            </label>
-          </FilterRow>
-          <FilterRow label="Highest point" ariaLabel="Highest point">
-            <Chip active={!alt} onClick={() => set('alt', null)}>Any</Chip>
-            {ALT_BANDS.map((b) => (
-              <Chip key={b.id} active={alt === b.id} onClick={() => set('alt', alt === b.id ? null : b.id)}>
-                {b.label}
-              </Chip>
-            ))}
-          </FilterRow>
-          {alt === 'easy' && (
-            <p className="text-[12px] text-faint">
-              From the highest stop we list. City, jungle and lake routes with no listed height count as easy.
-            </p>
-          )}
-          <FilterRow label="What you love" ariaLabel="Journey style">
-            <Chip active={!theme} onClick={() => set('theme', null)}>Everything</Chip>
-            {THEMES.map((t) => (
-              <Chip key={t} active={theme === t} onClick={() => set('theme', theme === t ? null : t)}>
-                <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: THEME_COLOR[t] }} />
-                {THEME_LABEL[t]}
-                <span lang="ne" className="font-deva text-[12px] font-medium opacity-70">{THEME_LABEL_NE[t]}</span>
-              </Chip>
-            ))}
-          </FilterRow>
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          <CatalogSelect label="Trip length" value={length} onChange={(v) => set('days', v)}>
+            <option value="">Any length</option>
+            {LENGTHS.map((l) => <option key={l} value={l}>{LENGTH_LABEL[l]}</option>)}
+          </CatalogSelect>
+          <CatalogSelect label="Travel month" value={pickedMonth == null ? '' : String(pickedMonth + 1)} onChange={(v) => set('month', v)}>
+            <option value="">Any month</option>
+            {MONTH_SHORT.map((m, i) => <option key={m} value={i + 1}>{m}{i === thisMonth && ' (now)'}</option>)}
+          </CatalogSelect>
+          <CatalogSelect label="Highest point" value={alt} onChange={(v) => set('alt', v)}>
+            <option value="">Any altitude</option>
+            {ALT_BANDS.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+          </CatalogSelect>
+          <CatalogSelect label="Journey style" value={theme} onChange={(v) => set('theme', v)}>
+            <option value="">All styles</option>
+            {THEMES.map((t) => <option key={t} value={t}>{THEME_LABEL[t]} · {THEME_LABEL_NE[t]}</option>)}
+          </CatalogSelect>
         </div>
-
-        {/* Map of where each journey starts */}
-        <section aria-label="Map of journeys" className="mt-7">
-          <Suspense fallback={<div className="h-72 rounded-token-xl bg-canvas sm:h-96" />}>
-            <JourneysOverviewMap journeys={shown} className="h-72 rounded-token-xl border border-line shadow-card sm:h-96" />
-          </Suspense>
-          <p className="mt-2 flex items-center gap-1.5 text-[12px] text-faint">
-            <MapIcon size={13} aria-hidden /> Each dot is where a journey starts. Tap one to open it.
+        {alt === 'easy' && (
+          <p className="mt-3 text-sm text-muted">
+            Based on the highest listed stop. This includes city, jungle and lake routes with no listed height.
           </p>
-        </section>
-
-        <p className="mt-8 text-sm font-semibold text-muted" aria-live="polite">
-          {shown.length} {shown.length === 1 ? 'journey' : 'journeys'}
-        </p>
+        )}
+        <div className="my-3 flex flex-wrap items-center justify-between gap-x-3 text-sm font-medium">
+          <p className="py-2 text-muted" role="status">
+            {shown.length} {shown.length === 1 ? 'journey' : 'journeys'}
+            {theme && THEME_LABEL[theme] && <> · {THEME_LABEL[theme]}</>}
+            {alt && <> · {ALT_BANDS.find((b) => b.id === alt)?.label ?? alt}</>}
+          </p>
+          {shown.length > 0 && (
+            <div className="flex items-center gap-4">
+              {(length || theme || pickedMonth != null || alt) && (
+                <button className="min-h-11 underline underline-offset-4" onClick={() => setParams({}, { replace: true })}>Clear filters</button>
+              )}
+              <button className="btn-outline min-h-11" aria-expanded={mapOpen} onClick={() => setMapOpen(!mapOpen)}>
+                <MapIcon size={16} aria-hidden /> {mapOpen ? 'Hide map' : 'Show map'}
+              </button>
+            </div>
+          )}
+        </div>
+        {mapOpen && shown.length > 0 && (
+          <section aria-label="Map of journeys" className="mb-5">
+            <Suspense fallback={<div className="h-72 rounded-token-xl bg-canvas sm:h-96" />}>
+              <JourneysOverviewMap journeys={shown} className="h-72 rounded-token-xl border border-line sm:h-96" />
+            </Suspense>
+            <p className="mt-2 text-sm text-muted">Select a starting point to open a journey.</p>
+          </section>
+        )}
         {shown.length ? (
-          <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className="mt-4 grid gap-5 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {page.visible.map((j, i) => (
               <li key={j.trip.id}>
                 <JourneyCard journey={j} eager={i < 4} month={pickedMonth ?? undefined} />
@@ -143,7 +123,7 @@ export default function JourneysPage() {
         <ShowMore left={page.left} onClick={page.more} noun="journeys" />
         {shown.length ? null : (
           <div className="mt-4 rounded-token-xl border border-line bg-surface p-8 text-center">
-            <p className="font-semibold text-ink-900">No journey fits both picks yet.</p>
+            <p className="font-semibold text-ink-900">No journeys match those filters.</p>
             <button type="button" className="btn-outline mt-4" onClick={() => setParams({}, { replace: true })}>
               Clear filters
             </button>
@@ -156,38 +136,11 @@ export default function JourneysPage() {
             <p className="mt-1 text-[14px] text-muted">Start blank and add stops day by day.</p>
           </div>
           <Link to="/plan?starter=custom" className="btn-primary">
-            <Sparkles size={16} /> Build from scratch
+            <Plus size={16} /> Build from scratch
           </Link>
         </div>
       </div>
     </div>
-  )
-}
-
-function FilterRow({ label, ariaLabel, children }: { label: string; ariaLabel: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-      <span className="w-28 shrink-0 text-[12px] font-bold uppercase tracking-[0.12em] text-faint">{label}</span>
-      <div role="group" aria-label={ariaLabel} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-        {children}
-      </div>
-    </div>
-  )
-}
-
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={cn(
-        'inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
-        active ? 'border-ink-900 bg-ink-900 text-white' : 'border-line bg-surface text-ink-700 hover:border-ink-300',
-      )}
-    >
-      {children}
-    </button>
   )
 }
 

@@ -31,13 +31,23 @@ export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }
   return (
     <div className="container-px pb-12 pt-24 sm:pt-28">
       <Seo title={title} description={description} />
-      <header className="mb-7 max-w-2xl border-b border-line pb-5">
-        <h1 className="summit-title">{title}</h1>
-        <p className="mt-3 text-sm text-muted">{description}</p>
-        <div className="mt-3">
-          <VerifiedBadge date={isArrival ? ARRIVAL_CHECKED_ISO : PRICE_CHECKED_ISO} label="Sources checked" />
-        </div>
-      </header>
+      <div className="mb-8 grid items-center gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <header className="max-w-2xl">
+          <h1 className="summit-title">
+            {isArrival ? <>First day <em>in Nepal</em></> : <>What things <em>cost</em></>}
+          </h1>
+          <p className="mt-3 text-base text-muted">{description}</p>
+          <div className="mt-3">
+            <VerifiedBadge date={isArrival ? ARRIVAL_CHECKED_ISO : PRICE_CHECKED_ISO} label="Sources checked" />
+          </div>
+        </header>
+        {!isArrival && (
+          <div className="rounded-token-xl border border-line bg-surface p-5">
+            <h2 className="mb-3 text-lg font-semibold tracking-tight">Convert Nepali rupees</h2>
+            <RupeeConverter />
+          </div>
+        )}
+      </div>
       {isArrival ? (
         <>
         <JustLanded />
@@ -54,10 +64,6 @@ export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }
         </>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-token-xl border border-brand-300 bg-surface p-5 md:col-span-2 md:max-w-md">
-            <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-faint">Rupees in your money</p>
-            <RupeeConverter />
-          </div>
           {prices.map((entry) => (
             <article key={entry.title} className="rounded-token-xl border border-line bg-surface p-5">
               <h2 className="font-display text-xl font-bold">{entry.title}</h2>

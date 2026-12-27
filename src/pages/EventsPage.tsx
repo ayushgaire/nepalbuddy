@@ -1,6 +1,6 @@
 import { PageHeader } from '@/components/layout/PageHeader'
 import { useMemo, useState } from 'react'
-import { CalendarPlus, ExternalLink, Music, PartyPopper } from 'lucide-react'
+import { CalendarPlus, ExternalLink } from 'lucide-react'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
 import SmartImage from '@/components/SmartImage'
@@ -57,30 +57,28 @@ export default function EventsPage() {
     <div className="pb-16 pt-16 text-ink">
       <Seo {...ROUTE_META['/events']} />
       <PageHeader
-        image="/images/event-holi.jpg" position="50% 41%"
-        eyebrow={<><span lang="ne" className="font-deva text-sm normal-case tracking-normal">के छ?</span> · What’s on</>}
+        nepali="के छ?"
         title={<>Festivals and <em>live music</em></>}
-        subtitle=""
       />
       <div className="container-px">
 
         <div role="group" aria-label="Show" className="mt-6 flex flex-wrap gap-2">
           {([
-            ['all', 'Everything', null],
-            ['festival', 'Festivals', PartyPopper],
-            ['music', 'Live music', Music],
-          ] as const).map(([k, label, Icon]) => (
+            ['all', 'All'],
+            ['festival', 'Festivals'],
+            ['music', 'Live music'],
+          ] as const).map(([k, label]) => (
             <button
               key={k}
               type="button"
               aria-pressed={kind === k}
               onClick={() => setKind(k)}
               className={cn(
-                'inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-[13px] font-semibold transition',
+                'inline-flex min-h-11 items-center rounded-full border px-3 text-sm font-medium transition-colors sm:px-5',
                 kind === k ? 'border-ink-900 bg-ink-900 text-white' : 'border-line bg-surface text-ink-700 hover:border-ink-300',
               )}
             >
-              {Icon && <Icon size={15} aria-hidden />} {label}
+              {label}
             </button>
           ))}
         </div>

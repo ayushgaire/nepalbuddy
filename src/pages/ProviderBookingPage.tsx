@@ -4,7 +4,7 @@ import { useAuth } from '@/context/AuthContext'
 import { formatEventSession, useBookingListings, type BookingListing } from '@/context/BookingListings'
 import { supabase } from '@/lib/supabase'
 
-const field = 'block w-full rounded-lg border border-ink-900/15 bg-white px-3 py-2 text-sm'
+const field = 'mt-1.5 block min-h-12 w-full rounded-xl border border-line bg-white px-3 py-2 text-base sm:text-sm'
 
 export default function ProviderBookingPage() {
   const { kind, slug } = useParams()
@@ -15,10 +15,14 @@ export default function ProviderBookingPage() {
   return (
     <section className="container-px mx-auto max-w-xl py-24">
       {loading || authLoading ? <p>Loading booking details…</p> : !listing?.accepts_requests ? (
-        <p>This listing is currently unavailable for requests. <Link className="underline" to="/activities">Browse providers</Link>.</p>
+        <>
+          <h1 className="summit-title summit-compact">Booking <em>unavailable</em></h1>
+          <p className="mt-3 text-muted">This listing is currently unavailable for requests.</p>
+          <Link className="btn-primary mt-6" to="/activities">Browse providers</Link>
+        </>
       ) : (
         <>
-          <h1 className="font-display text-2xl font-bold">{listing.title}</h1>
+          <h1 className="summit-title summit-compact">{listing.title}</h1>
           <p className="mt-2 text-sm">{listing.provider_name} checks availability and confirms your request here. Any payment is arranged with the provider.</p>
           {listing.event_start && <p className="mt-2 text-sm font-semibold">{formatEventSession(listing.event_start)}</p>}
           {user ? (

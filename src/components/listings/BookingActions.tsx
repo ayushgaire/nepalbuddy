@@ -7,7 +7,7 @@ const telHref = (v: string) => `tel:${v.replace(/[^\d+]/g, '')}`
 const waHref = (v: string) => `https://wa.me/${v.replace(/[^\d]/g, '')}`
 
 const chip =
-  'inline-flex items-center gap-1 rounded-full border border-ink-900/10 px-2.5 py-1 text-[11px] font-semibold text-ink-600 transition hover:border-brand-400 hover:text-brand-600'
+  'inline-flex min-h-10 items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-ink hover:underline'
 
 export default function BookingActions({
   info,
@@ -50,7 +50,7 @@ export default function BookingActions({
             rel="noopener noreferrer"
             aria-label={`${label} — ${name}`}
             // Outlined, not solid: a list of 40 cards shouldn't be a wall of orange.
-            className="btn flex w-full items-center justify-center gap-1.5 border border-brand-500 bg-white px-2 py-2.5 text-center text-[13px] text-brand-700 hover:bg-brand-50 sm:text-sm"
+            className="btn flex min-h-11 w-full items-center justify-center gap-1.5 border border-brand-500 bg-white px-2 py-2.5 text-center text-[13px] text-brand-700 hover:bg-brand-50 sm:text-sm"
           >
             <span>{label}</span> <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
           </a>
@@ -59,7 +59,7 @@ export default function BookingActions({
       )}
 
       {hasContacts && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
           {info.phones?.map((p, i, all) => (
             <a
               key={p.value}
@@ -99,7 +99,7 @@ export default function BookingActions({
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[11px] font-medium text-ink-400 underline-offset-2 hover:text-brand-600 hover:underline"
+              className="text-xs font-medium text-muted underline-offset-2 hover:text-brand-600 hover:underline"
             >
               {s.label}
             </a>

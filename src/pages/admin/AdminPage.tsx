@@ -32,7 +32,7 @@ export default function AdminPage() {
   if (!isAdmin)
     return (
       <div className="container-px py-24 text-center">
-        <h1 className="font-display text-2xl font-bold text-ink-900">Admin only</h1>
+        <h1 className="summit-title summit-compact">Admin only</h1>
         <p className="mt-2 text-ink-500">This area is restricted to NepalBuddy administrators.</p>
       </div>
     )
@@ -41,7 +41,7 @@ export default function AdminPage() {
     <div className="container-px mx-auto max-w-5xl pb-16 pt-24">
       <div className="flex items-center gap-2">
         <ShieldCheck size={22} className="text-brand-600" />
-        <h1 className="font-display text-2xl font-bold text-ink-900">Admin</h1>
+        <h1 className="summit-title summit-compact">Admin</h1>
       </div>
       <div className="mt-6 flex flex-wrap gap-2 border-b border-ink-900/10">
         <TabBtn active={tab === 'inquiries'} onClick={() => setTab('inquiries')} icon={Inbox} label="Inquiries" />

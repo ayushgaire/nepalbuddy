@@ -1,13 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Hand,
-  Utensils,
-  DoorOpen,
-  RotateCw,
-  Camera,
-  Shirt,
-  Footprints,
   HeartHandshake,
   CalendarDays,
   MapPin,
@@ -29,21 +22,20 @@ import { SourceNote } from '@/components/SourceNote'
 
 type Tone = 'do' | 'mind'
 interface Etiquette {
-  icon: typeof Hand
   tone: Tone
   title: string
   detail: string
 }
 
 const ETIQUETTE: Etiquette[] = [
-  { icon: Hand, tone: 'do', title: 'Greet with Namaste', detail: 'Palms together, a slight bow — a warm, respectful hello everywhere.' },
-  { icon: Utensils, tone: 'do', title: 'Use your right hand', detail: 'Eat, give and receive with the right hand; the left is kept for washing.' },
-  { icon: DoorOpen, tone: 'do', title: 'Shoes off', detail: 'Remove shoes before entering temples, monasteries and family homes.' },
-  { icon: RotateCw, tone: 'do', title: 'Walk clockwise', detail: 'Circle stupas and shrines clockwise, keeping them on your right.' },
-  { icon: Shirt, tone: 'do', title: 'Dress modestly', detail: 'Cover shoulders and knees at religious and sacred sites.' },
-  { icon: Camera, tone: 'mind', title: 'Ask before photos', detail: 'Seek permission before photographing people, monks or temple interiors.' },
-  { icon: Footprints, tone: 'mind', title: 'Mind feet & head', detail: "Don't point your feet at people or shrines; never pat someone's head." },
-  { icon: HeartHandshake, tone: 'mind', title: "Don't give to children", detail: 'Handouts encourage begging — support a school or registered NGO instead.' },
+  { tone: 'do', title: 'Greet with Namaste', detail: 'Palms together, a slight bow — a warm, respectful hello everywhere.' },
+  { tone: 'do', title: 'Use your right hand', detail: 'Eat, give and receive with the right hand; the left is kept for washing.' },
+  { tone: 'do', title: 'Shoes off', detail: 'Remove shoes before entering temples, monasteries and family homes.' },
+  { tone: 'do', title: 'Walk clockwise', detail: 'Circle stupas and shrines clockwise, keeping them on your right.' },
+  { tone: 'do', title: 'Dress modestly', detail: 'Cover shoulders and knees at religious and sacred sites.' },
+  { tone: 'mind', title: 'Ask before photos', detail: 'Seek permission before photographing people, monks or temple interiors.' },
+  { tone: 'mind', title: 'Mind feet & head', detail: "Don't point your feet at people or shrines; never pat someone's head." },
+  { tone: 'mind', title: "Don't give to children", detail: 'Handouts encourage begging — support a school or registered NGO instead.' },
 ]
 
 interface Dish {
@@ -90,34 +82,26 @@ export default function CulturePage() {
   return (
     <div className="pt-16 [&_section]:scroll-mt-16">
       <Seo {...ROUTE_META['/culture']} />
-      <PageHeader image="/images/patan-durbar-square.jpg" position="50% 54%"
-        eyebrow="Culture & customs"
-        title={<>Experience Nepal, <em>respectfully</em></>}
-        subtitle="The essentials for travelling with respect — customs, festivals and flavours — kept short so you can get out and experience them."
+      <PageHeader
+        title={<>Culture <em>and customs</em></>}
+        subtitle="Local customs, festivals and food to know before you go."
       />
 
       {/* Etiquette essentials */}
       <section id="etiquette" className="container-px py-10">
         <h2 className="h-luxe text-[22px] text-ink-900">Etiquette essentials</h2>
-        <p className="mt-1 max-w-2xl text-sm text-muted">A few customs go a long way. Green are things to do; the rest are things to be mindful of.</p>
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {ETIQUETTE.map((e) => {
-            const Icon = e.icon
-            const isDo = e.tone === 'do'
-            return (
-              <div key={e.title} className="rounded-token-xl border border-line bg-surface p-4">
-                <span
-                  className={`grid h-10 w-10 place-items-center rounded-xl ${
-                    isDo ? 'bg-verified/10 text-verified' : 'bg-brass-500/15 text-brass-700'
-                  }`}
-                >
-                  <Icon size={19} />
-                </span>
-                <p className="mt-3 font-semibold text-ink-900">{e.title}</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-ink-600">{e.detail}</p>
-              </div>
-            )
-          })}
+        <div className="mt-6 grid gap-8 md:grid-cols-2">
+          {(['do', 'mind'] as const).map((tone) => (
+            <section key={tone}>
+              <h3 className="mb-2 text-lg font-medium text-muted">{tone === 'do' ? 'Good practice' : 'Keep in mind'}</h3>
+              {ETIQUETTE.filter((e) => e.tone === tone).map((e) => (
+                <div key={e.title} className="border-t border-line py-4">
+                  <h4 className="text-lg font-semibold tracking-tight">{e.title}</h4>
+                  <p className="mt-1 leading-relaxed text-ink-700">{e.detail}</p>
+                </div>
+              ))}
+            </section>
+          ))}
         </div>
         <div className="mt-4">
           <SourceNote source={{ label: 'Nepal Tourism Board — cultural etiquette', url: 'https://trade.ntb.gov.np/travel-essentials/cultural-etiquette' }} />

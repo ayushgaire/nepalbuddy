@@ -48,14 +48,14 @@ export default function SharedTripPage() {
           {state.status === 'loading' && <p>Loading trip…</p>}
           {state.status === 'invalid' && (
             <>
-              <h1 className={heading}>This link doesn’t open a trip</h1>
+              <h1 className="summit-title summit-compact text-ink">This link doesn’t open a trip</h1>
               <p className="mt-2">It may be mistyped, or the owner has stopped sharing it.</p>
               <Link to="/" className={`${primaryButton} mt-5`}>Explore NepalBuddy</Link>
             </>
           )}
           {state.status === 'failed' && (
             <>
-              <h1 className={heading}>The trip didn’t load</h1>
+              <h1 className="summit-title summit-compact text-ink">The trip didn’t load</h1>
               <p className="mt-2">Check your connection and try again.</p>
               <button type="button" className={`${primaryButton} mt-5`} onClick={() => setAttempt((n) => n + 1)}>Try again</button>
             </>
@@ -79,7 +79,7 @@ export default function SharedTripPage() {
         <header className="border-b border-hub-line bg-hub-surface">
           <div className="container-px py-7 sm:py-10">
             <p className="text-sm font-bold text-brand-700">Shared itinerary, read only</p>
-            <h1 className="mt-1 max-w-3xl break-words font-display text-[30px] font-medium leading-tight tracking-[-0.015em] text-hub-ink sm:text-[42px]">
+            <h1 className="mt-1 summit-title summit-compact">
               {trip.title}
             </h1>
             <p className="mt-2 text-sm text-hub-muted">

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { sceneFor } from './scenes'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import MobileCTA from './MobileCTA'
@@ -55,24 +56,19 @@ export default function Layout({ auth = false }: { auth?: boolean }) {
   }
 
   const section = sectionFor(pathname)
+  const scenic = !!sceneFor(pathname)
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="site-frame flex min-h-screen flex-col">
       <div className="print:hidden">
-        <Navbar />
+        <Navbar scenic={scenic} />
       </div>
-      {/* On a section page the bar takes the header's place in the flow, so the
-          page's own top padding (pt-16, or pt-24 on plain pages) is trimmed. */}
-      {section && <SectionBar section={section} />}
+      {section && !scenic && <SectionBar section={section} />}
       <main
         className={
-          section
+          scenic || section
             ? 'flex-1 [&>.pt-16]:!pt-0 [&>.pt-24]:!pt-8 sm:[&>.pt-24]:!pt-10'
-            : // The header is 10px taller from lg up than the pt-16 pages allow
-              // for. Home sets its own offset so its photo meets the header.
-              pathname === '/'
-              ? 'flex-1'
-              : 'flex-1 lg:pt-2.5'
+            : pathname === '/' ? 'flex-1' : 'flex-1 lg:pt-2.5'
         }
       >
         <Outlet />

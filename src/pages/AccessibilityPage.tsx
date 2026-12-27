@@ -8,7 +8,6 @@ export default function AccessibilityPage() {
     <div className="pt-16">
       <Seo {...ROUTE_META['/accessibility']} />
       <PageHeader
-        eyebrow="Legal"
         title={<><em>Accessibility</em></>}
         subtitle="We want NepalBuddy to be usable by everyone, on any device."
       />

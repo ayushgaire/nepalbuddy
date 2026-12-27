@@ -17,6 +17,7 @@ export default function WishlistButton({
   return (
     <button
       type="button"
+      aria-pressed={saved}
       aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
       title={saved ? 'Saved' : 'Add to wishlist'}
       onClick={(e) => {
@@ -25,7 +26,7 @@ export default function WishlistButton({
         toggle(slug)
       }}
       className={cn(
-        'grid place-items-center rounded-full bg-white/90 text-ink-700 shadow-sm backdrop-blur transition hover:scale-105 hover:bg-white',
+        'grid place-items-center rounded-full bg-white/90 text-ink-700 shadow-sm backdrop-blur transition-colors hover:bg-white',
         saved && 'text-brand-500',
         className,
       )}
