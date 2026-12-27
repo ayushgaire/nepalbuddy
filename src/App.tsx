@@ -22,6 +22,8 @@ const DestinationDetailPage = lazy(() => import('@/pages/DestinationDetailPage')
 const AgenciesPage = lazy(() => import('@/pages/AgenciesPage'))
 const HotelsPage = lazy(() => import('@/pages/HotelsPage'))
 const ActivitiesPage = lazy(() => import('@/pages/ActivitiesPage'))
+const ExperiencesPage = lazy(() => import('@/pages/ExperiencesPage'))
+const ExperienceDetailPage = lazy(() => import('@/pages/ExperienceDetailPage'))
 const PermitsPage = lazy(() => import('@/pages/PermitsPage'))
 const TravelGuidePage = lazy(() => import('@/pages/TravelGuidePage'))
 const PlanPage = lazy(() => import('@/pages/PlanPage'))
@@ -121,6 +123,8 @@ export default function App() {
                 <Route path="/agencies" element={<AgenciesPage />} />
                 <Route path="/hotels" element={<HotelsPage />} />
                 <Route path="/activities" element={<ActivitiesPage />} />
+                <Route path="/experiences" element={<ExperiencesPage />} />
+                <Route path="/experiences/:id" element={<ExperienceDetailPage />} />
                 <Route path="/book/:kind/:slug" element={<ProviderBookingPage />} />
                 <Route path="/permits" element={<PermitsPage />} />
                 <Route path="/arrival" element={<TravelGuidePage mode="arrival" />} />
