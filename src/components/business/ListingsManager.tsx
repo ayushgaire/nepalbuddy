@@ -330,7 +330,8 @@ function ListingForm({
         <button onClick={onCancel} className="btn-ghost text-sm">Cancel</button>
       </div>
       <p className="mt-2 text-xs text-ink-500">
-        Prices are set by you and charged at booking. NepalBuddy adds its commission on top at checkout.
+        You set the prices travellers see. Bookings are request-to-book for now — travellers send an
+        enquiry and you confirm availability and arrange payment with them directly. NepalBuddy takes no payment yet.
       </p>
     </div>
   )

@@ -4,7 +4,7 @@ import { LogoMark } from '@/components/Logo'
 import { localImage } from '@/lib/images'
 import Picture from '@/components/Picture'
 
-/* Footer: ten links in two short columns. Everything else is in the menu. */
+/* Footer: a short set of links in two columns. Everything else is in the menu. */
 const COLS = [
   {
     title: 'Your trip',
@@ -12,6 +12,7 @@ const COLS = [
       { label: 'Journeys', to: '/journeys' },
       { label: 'Places', to: '/explore' },
       { label: 'Stays', to: '/hotels' },
+      { label: 'Experiences', to: '/experiences' },
       { label: 'Flights & buses', to: '/getting-around' },
       { label: 'When to go', to: '/when-to-go' },
     ],

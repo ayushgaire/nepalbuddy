@@ -40,6 +40,11 @@ export const ROUTE_META = {
     description:
       'Paragliding, rafting, jungle safaris, scenic flights, cooking classes and more — booked direct with each operator.',
   },
+  '/experiences': {
+    title: 'Book experiences with verified Nepal operators',
+    description:
+      'Treks, tours and activities run by licensed Nepali operators, with the real dates and prices they publish. Request direct — no payment taken on NepalBuddy.',
+  },
   '/culture': {
     title: 'Culture & customs in Nepal',
     description:

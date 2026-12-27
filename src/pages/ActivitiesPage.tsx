@@ -1,7 +1,7 @@
 import { formatEventSession, useBookingListings } from '@/context/BookingListings'
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { Flower2, Landmark, Mountain, PawPrint, Plane, Search as SearchIcon, Users, UtensilsCrossed, Waves, X, type LucideIcon } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ChevronRight, Compass, Flower2, Landmark, Mountain, PawPrint, Plane, Search as SearchIcon, Users, UtensilsCrossed, Waves, X, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Activity } from '@/data/types'
 import { activities } from '@/data/activities'
@@ -71,6 +71,19 @@ export default function ActivitiesPage() {
         subtitle="Pick a kind, then book direct with the named operator."
       />
       <div className="container-px py-8">
+        <Link
+          to="/experiences"
+          className="mb-6 flex items-center gap-3 rounded-2xl border border-brand-200 bg-brand-50/60 p-4 transition hover:border-brand-300 hover:shadow-card"
+        >
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-600">
+            <Compass size={18} aria-hidden />
+          </span>
+          <span className="flex-1">
+            <span className="block font-semibold text-ink-900">Experiences from verified operators</span>
+            <span className="block text-sm text-ink-600">Guided tours and treks you can request with real dates, prices and availability.</span>
+          </span>
+          <ChevronRight size={18} className="shrink-0 text-ink-400" />
+        </Link>
         {events.length > 0 && (
           <section className="mb-8" aria-labelledby="events">
             <h2 id="events" className="mb-3 font-display text-2xl font-bold">Upcoming events</h2>
