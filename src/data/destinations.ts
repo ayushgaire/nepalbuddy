@@ -62,7 +62,7 @@ export const destinations: Destination[] = [
     ],
     permits: [
       { name: 'Sagarmatha National Park Entry', cost: 'NPR 3,000 (~$23)', note: 'Buy in Monjo or Kathmandu.' },
-      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', cost: 'NPR 2,000 (~$15)', note: 'Replaces the old TIMS in Khumbu.' },
+      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', cost: 'Fee not confirmed', note: 'Replaces the old TIMS in Khumbu.' },
     ],
     goodToKnow: [
       'Lukla flights are weather-dependent — build in buffer days.',
@@ -300,7 +300,7 @@ export const destinations: Destination[] = [
     durationBucket: 'long',
     contentStatus: 'complete',
     highlights: ['Walled city of Lo Manthang', 'Ancient cave monasteries', 'Tiji festival (spring)', 'Trekkable in monsoon'],
-    permits: [{ name: 'Upper Mustang Restricted Permit', cost: '$500 for 10 days, then $50/day', note: 'Guide and 2+ trekkers required.' }],
+    permits: [{ name: 'Upper Mustang Restricted Permit', cost: '$50 per person per day', note: 'Guide and 2+ trekkers required.' }],
   }),
   d({
     slug: 'tsum-valley',
@@ -319,7 +319,7 @@ export const destinations: Destination[] = [
     costPerDayMax: 55,
     gem: true,
     durationBucket: 'long',
-    permits: [{ name: 'Tsum Valley Restricted Permit', cost: 'From ~$40 (first 8 days)', note: 'Guide and 2+ trekkers required.' }],
+    permits: [{ name: 'Tsum Valley Restricted Permit', cost: '$40 for the first week (Sep–Nov), $30 other months, then $7 a day', note: 'Guide and 2+ trekkers required.' }],
   }),
   d({
     slug: 'nar-phu-valley',
@@ -521,7 +521,7 @@ export const destinations: Destination[] = [
     costPerDayMax: 90,
     gem: true,
     durationBucket: 'long',
-    permits: [{ name: 'Upper Dolpo Restricted Permit', cost: '$500 for 10 days, then $50/day' }],
+    permits: [{ name: 'Upper Dolpo Restricted Permit', cost: '$50 per person per day' }],
   }),
 
   // ─────────────────────────── Peak climbing ───────────────────────────
@@ -1295,7 +1295,7 @@ export const destinations: Destination[] = [
       { name: 'Climb to Nuwakot Durbar', altitude: '~900m', note: 'Short ascent to the fort complex.' },
       { name: 'Saat Tale Durbar & Bhairavi temple', note: 'River-valley views from the ramparts.' },
     ],
-    permits: [{ name: 'Durbar entry fee', cost: '~NPR 100–150', note: 'Small ticket for foreign visitors.' }],
+    permits: [{ name: 'Durbar entry fee', cost: 'Amount not confirmed', note: 'Small ticket for foreign visitors.' }],
     goodToKnow: [
       'Combine with Kakani or the Trishuli valley on the way back.',
       'Far quieter than the valley durbar squares — good for a slow half-day.',
@@ -1447,7 +1447,7 @@ export const destinations: Destination[] = [
       { name: 'National Botanical Garden', note: 'Easy walking, ponds, spring blooms.' },
       { name: 'Phulchowki summit hike', altitude: '2,765m', note: '~4–5 hr round trip; or drive part way.' },
     ],
-    permits: [{ name: 'Botanical Garden entry', cost: '~NPR 100–300', note: 'Small ticket; the Phulchowki trail itself is free.' }],
+    permits: [{ name: 'Botanical Garden entry', cost: 'Amount not confirmed', note: 'Small ticket; the Phulchowki trail itself is free.' }],
     goodToKnow: [
       'Spring (Mar–Apr) is best for rhododendron and migrant birds.',
       'Start the Phulchowki climb early — the summit clouds over by midday.',
@@ -1778,7 +1778,7 @@ export const destinations: Destination[] = [
     permits: [
       { name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)' },
       { name: 'TIMS Card', cost: 'NPR 2,000 (~$15)' },
-      { name: 'Upper Mustang Restricted Permit', cost: 'From USD 500 / 10 days', note: 'Only needed if you go north beyond Kagbeni.' },
+      { name: 'Upper Mustang Restricted Permit', cost: '$50 per person per day', note: 'Only needed if you go north beyond Kagbeni.' },
     ],
     goodToKnow: [
       'Kagbeni itself needs only the standard Annapurna permits — the costly restricted permit applies north of here.',
@@ -1976,7 +1976,7 @@ export const destinations: Destination[] = [
       { name: 'Hike down to the Kali Gandaki (~2–3 hrs)', note: 'Forest and village path; steep descent.' },
       { name: 'Rani Mahal palace', note: 'Riverside ruins; return uphill or by jeep.' },
     ],
-    permits: [{ name: 'Small entry fee', cost: '~NPR 100', note: 'Collected at the palace.' }],
+    permits: [{ name: 'Small entry fee', cost: 'Amount not confirmed', note: 'Collected at the palace.' }],
     goodToKnow: [
       'It is downhill to the palace and uphill back — carry water and allow time.',
       'Combine with a night in Tansen, itself a fine old Newar hill town.',
@@ -2007,7 +2007,7 @@ export const destinations: Destination[] = [
       { name: 'Ramparts & gateways', note: 'Walk the moated earthwork and the two city gates.' },
       { name: 'Kapilvastu museum', note: 'Finds from the Shakya-era site.' },
     ],
-    permits: [{ name: 'Site entry fee', cost: '~NPR 100–500', note: 'Ticket for foreign visitors.' }],
+    permits: [{ name: 'Site entry fee', cost: 'Amount not confirmed', note: 'Ticket for foreign visitors.' }],
     goodToKnow: [
       'Pair it with Lumbini and the nearby Kudan and Niglihawa sites.',
       'Mornings are cooler; the Terai gets very hot by midday.',
@@ -2228,7 +2228,7 @@ export const destinations: Destination[] = [
     ],
     permits: [
       { name: 'Sagarmatha National Park Entry', cost: 'NPR 3,000 (~$23)' },
-      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', cost: 'NPR 2,000 (~$15)' },
+      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', cost: 'Fee not confirmed' },
     ],
     goodToKnow: [
       'Ascend slowly — Khumjung is above 3,700m and is a classic acclimatisation stop.',
@@ -2390,7 +2390,7 @@ export const destinations: Destination[] = [
       { name: 'Tikapur Park', note: 'Gardens, ponds, lawns by the Karnali.' },
       { name: 'Tharu villages & riverbank', note: 'Local culture and birdwatching.' },
     ],
-    permits: [{ name: 'Park entry fee', cost: '~NPR 50–100', note: 'Small ticket.' }],
+    permits: [{ name: 'Park entry fee', cost: 'Amount not confirmed', note: 'Small ticket.' }],
     goodToKnow: [
       'Winter is the pleasant season; the Terai is very hot Apr–Jun.',
       'Combine with Bardia National Park, a couple of hours east.',
