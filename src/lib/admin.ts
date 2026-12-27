@@ -61,8 +61,12 @@ export async function setInquiryStatus(id: string, status: InquiryStatus) {
 
 export async function listProviders(): Promise<Provider[]> {
   if (!supabase) return []
+  // Full-column read via the providers_admin_owner view (migration 20261227030000):
+  // the authenticated base-table grant is display-only, and the view returns all
+  // rows to an admin (is_admin()) while keeping PII/payment columns off the public
+  // grant. Writes below still target the base `providers` table under admin RLS.
   const { data, error } = await supabase
-    .from('providers')
+    .from('providers_admin_owner')
     .select('*')
     .order('created_at', { ascending: false })
   if (error) throw error
