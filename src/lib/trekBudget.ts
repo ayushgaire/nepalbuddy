@@ -37,16 +37,17 @@ export interface Budget {
   lines: BudgetLine[]
   cash: number
   total: number
-  /** Labels of the fields left blank or unusable. */
+  /** Names of the amounts whose fields are blank or unusable. */
   missing: string[]
 }
 
-export const COST_FIELDS: { key: CostKey; label: string; help: string }[] = [
-  { key: 'living', label: 'Food and lodging, per person per day', help: 'Ask your lodges or agency.' },
-  { key: 'guide', label: 'Guide, per day for the group', help: 'From your agency. Enter 0 if included elsewhere.' },
-  { key: 'porter', label: 'Porters, per day for the group', help: 'Enter 0 if you are not hiring one.' },
-  { key: 'reserve', label: 'Emergency cash, for the group', help: 'For delays, a change of plan or a way down.' },
-  { key: 'travel', label: 'Flights and buses, for the group', help: 'Paid ahead, so kept out of trail cash.' },
+/** `label` names the input; `line` names the whole-stay amount worked out from it. */
+export const COST_FIELDS: { key: CostKey; label: string; line: string; help: string }[] = [
+  { key: 'living', label: 'Food and lodging, per person per day', line: 'Food and lodging', help: 'Ask your lodges or agency.' },
+  { key: 'guide', label: 'Guide, per day for the group', line: 'Guide', help: 'From your agency. Enter 0 if included elsewhere.' },
+  { key: 'porter', label: 'Porters, per day for the group', line: 'Porters', help: 'Enter 0 if you are not hiring one.' },
+  { key: 'reserve', label: 'Emergency cash, for the group', line: 'Emergency cash', help: 'For delays, a change of plan or a way down.' },
+  { key: 'travel', label: 'Flights and buses, for the group', line: 'Flights and buses', help: 'Paid ahead, so kept out of trail cash.' },
 ]
 
 export function trekBudget({ costs, people, days, gateFees }: BudgetQuery): Budget {
@@ -58,14 +59,14 @@ export function trekBudget({ costs, people, days, gateFees }: BudgetQuery): Budg
     travel: 1,
   }
   const missing: string[] = []
-  const lines = COST_FIELDS.flatMap<BudgetLine>(({ key, label }) => {
+  const lines = COST_FIELDS.flatMap<BudgetLine>(({ key, line }) => {
     const amount = parseAmount(costs[key])
     const times = multiplier[key]
     if (amount === null || times === null) {
-      missing.push(label)
+      missing.push(line)
       return []
     }
-    return [{ key, label, amount: amount * times, cash: key !== 'travel' }]
+    return [{ key, label: line, amount: amount * times, cash: key !== 'travel' }]
   })
   const all: BudgetLine[] = gateFees
     ? [...lines, { key: 'gate', label: 'Entry fees paid at the gate', amount: gateFees, cash: true }]

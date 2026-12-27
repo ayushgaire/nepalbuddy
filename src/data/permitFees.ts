@@ -107,7 +107,7 @@ export const PERMIT_FEES = {
     'NTB lists this by the Taplejung rural municipalities.',
   ),
   'makalu-rap': restricted(
-    'Makalu area restricted area permit',
+    'Makalu restricted area permit',
     same({ per: 'week', usd: 20, extra: { per: 'week', usd: 25, afterWeeks: 4 } }),
   ),
 } satisfies Record<string, PermitFee>

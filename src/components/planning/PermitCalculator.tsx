@@ -41,7 +41,7 @@ export default function PermitCalculator({ plan, totals, people, month, restrict
         <div className="mb-4 max-w-xs">
           <Field
             label="Days inside the restricted area"
-            help="Starts from our route outline. Ask your agency how many days your permit must cover."
+            help={`${plan.restrictedDays ? 'Starts from our route outline. ' : ''}Ask your agency how many days your permit must cover.`}
             error={daysError}
           >
             {(props) => (
