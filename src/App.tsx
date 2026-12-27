@@ -45,6 +45,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const ConditionsPage = lazy(() => import('@/pages/ConditionsPage'))
 const CulturePage = lazy(() => import('@/pages/CulturePage'))
 const TravelSmartPage = lazy(() => import('@/pages/TravelSmartPage'))
+const TrekPlannerPage = lazy(() => import('@/pages/TrekPlannerPage'))
 const ProviderBookingPage = lazy(() => import('@/pages/ProviderBookingPage'))
 
 /* The old /search page is now Ask Nepal on the home page: one search box. */
@@ -128,6 +129,7 @@ export default function App() {
                 <Route path="/saved" element={<Navigate to="/plan#saved" replace />} />
                 <Route path="/plan" element={<PlanPage />} />
                 <Route path="/readiness" element={<ReadinessPage />} />
+                <Route path="/trek-planner" element={<TrekPlannerPage />} />
                 <Route path="/trips" element={<TripsPage />} />
                 <Route path="/trips/:id" element={<TripBuilderPage />} />
                 <Route path="/trip/:token" element={<SharedTripPage />} />

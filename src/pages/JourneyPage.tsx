@@ -18,6 +18,8 @@ import ModeChips from '@/components/journeys/ModeChips'
 import SeasonStrip from '@/components/journeys/SeasonStrip'
 import JourneyTools from '@/components/journeys/JourneyTools'
 import { EMERGENCY, EMERGENCY_SOURCE, routePermits } from '@/lib/journeyTools'
+import TrekToolsLink from '@/components/planning/TrekToolsLink'
+import { TREKS } from '@/data/trekPlanning'
 import NotFoundPage from '@/pages/NotFoundPage'
 
 const JourneyMap = lazy(() => import('@/components/journeys/JourneyMap'))
@@ -212,6 +214,7 @@ function JourneyView({ journey }: { journey: Journey }) {
       {/* ── Before you go: permits on the route + who to call ── */}
       <section className="container-px pb-10" aria-labelledby="ready-h">
         <h2 id="ready-h" className="h-luxe mb-4 text-[26px] text-ink-900">Before you go</h2>
+        <TrekToolsLink slug={TREKS.find((t) => t.journey === trip.id)?.slug ?? ''} className="mb-3" />
         <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
           <div className="rounded-token-xl border border-line bg-surface p-4 sm:p-5">
             <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-faint">

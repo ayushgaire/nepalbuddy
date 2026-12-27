@@ -47,6 +47,11 @@ export default function PermitsPage() {
           Fees vary by season and nationality (SAARC vs foreign). Figures are indicative — confirm current rates
           with the Nepal Tourism Board or a licensed agency.
         </p>
+        <p className="mt-3 max-w-2xl text-sm text-ink-500">
+          For one trek, the{' '}
+          <Link to="/trek-planner" className="font-semibold text-brand-600 underline">trek planner</Link> adds up the fees
+          the Nepal Tourism Board publishes, with the date we read them.
+        </p>
         <div className="mt-3"><ReportError context="Permits & fees" /></div>
         <Reveal className="mt-6 overflow-hidden rounded-2xl border border-ink-900/[0.07]">
           {permits.map((p, i) => (

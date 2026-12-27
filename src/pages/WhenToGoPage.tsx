@@ -103,6 +103,9 @@ export default function WhenToGoPage() {
             </li>
           ))}
         </ul>
+        <Link to="/trek-planner#seasons" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700">
+          Trekking months by region <ArrowRight size={15} aria-hidden />
+        </Link>
       </div>
     </div>
   )

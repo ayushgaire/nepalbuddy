@@ -1,0 +1,30 @@
+// The outside sources behind the trek planner. `checked` is the day the page
+// was read; change it only after reading the page again.
+
+export interface PlanningSource {
+  name: string
+  url: string
+  checked: string
+}
+
+const CHECKED = '2026-12-26'
+const NTB = 'https://ntb.gov.np/en/plan-your-trip'
+
+export const SOURCES = {
+  parkFees: { name: 'Nepal Tourism Board: park entry fees', url: `${NTB}/before-you-come/park-entry-fees`, checked: CHECKED },
+  tims: { name: 'Nepal Tourism Board: TIMS card', url: 'https://ntb.gov.np/plan-your-trip/before-you-come/tims-card', checked: CHECKED },
+  restricted: { name: 'Nepal Tourism Board: trekking permits', url: `${NTB}/before-you-come/trekking-permit`, checked: CHECKED },
+  ntbSafety: { name: 'Nepal Tourism Board: safety in the mountains', url: `${NTB}/before-you-come/safety-in-the-mountains`, checked: CHECKED },
+  ntbClimate: { name: 'Nepal Tourism Board: climate', url: `${NTB}/about-nepal/climate`, checked: CHECKED },
+  cdc: {
+    name: 'CDC Yellow Book: high-altitude travel',
+    url: 'https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html',
+    checked: CHECKED,
+  },
+  fcdo: {
+    name: 'UK government travel advice: Nepal safety',
+    url: 'https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security',
+    checked: CHECKED,
+  },
+  gorakshep: { name: 'Wikipedia: Gorakshep', url: 'https://en.wikipedia.org/wiki/Gorakshep', checked: CHECKED },
+} satisfies Record<string, PlanningSource>

@@ -4,6 +4,7 @@ import { PRICE_CHECKED_ISO, admissionPrices, transportFares } from '@/data/trave
 import { PERMIT_LINKS, hubFor, relatedPermits, visaPermit } from '@/lib/destinationHub'
 import { formatVerified } from '@/lib/trust'
 import type { Destination, Permit } from '@/data/types'
+import TrekToolsLink from '@/components/planning/TrekToolsLink'
 import { ExternalTextLink, HubSection, card, subheading, textLink } from './ui'
 
 export default function PermitsCostsSection({ dest }: { dest: Destination }) {
@@ -97,6 +98,8 @@ export default function PermitsCostsSection({ dest }: { dest: Destination }) {
           </ul>
         </>
       )}
+
+      <TrekToolsLink slug={dest.slug} only={['permits', 'budget']} className="mt-6" />
 
       <p className="mt-4 flex flex-wrap gap-x-6">
         <Link to="/permits" className={textLink}>All permits and fees</Link>
