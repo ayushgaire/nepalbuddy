@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Mountain, Compass, Building2, Check } from 'lucide-react'
+import { Compass, Building2, Check } from 'lucide-react'
 import { useAuth, type AccountType } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
 import PasswordField from './PasswordField'
@@ -171,9 +171,6 @@ export default function RegisterPage() {
         </>
       )}
 
-      <span className="pointer-events-none absolute left-6 top-6 flex items-center gap-1.5 text-sm font-extrabold">
-        <Mountain size={16} className="text-brand-500" /> NepalBuddy
-      </span>
     </AuthShell>
   )
 }

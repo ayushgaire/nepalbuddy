@@ -31,9 +31,9 @@ export default function JourneyCard({ journey, eager = false, month }: { journey
             Good in {MONTH_SHORT[m]}
           </span>
         )}
-        <RouteSpark stops={journey.stops} className="absolute right-2 top-2 h-10 w-10 rounded-full bg-black/35 p-1 text-brass-300 backdrop-blur-sm sm:right-3 sm:top-3 sm:h-14 sm:w-14 sm:p-1.5" />
-        <div className="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
-          <p className="hidden text-[11px] font-bold uppercase tracking-[0.14em] text-brass-300 sm:block">{THEME_LABEL[journey.theme]}</p>
+        <RouteSpark stops={journey.stops} className="absolute right-2 top-2 h-10 w-10 rounded-full bg-black/35 p-1 text-white/90 backdrop-blur-sm sm:right-3 sm:top-3 sm:h-14 sm:w-14 sm:p-1.5" />
+        <div className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-ink/50 p-3 text-white backdrop-blur-md sm:p-4">
+          <p className="hidden text-[11px] font-bold uppercase tracking-[0.14em] text-white/90 sm:block">{THEME_LABEL[journey.theme]}</p>
           <h3 className="h-luxe text-[17px] leading-tight sm:mt-1 sm:text-[22px]">{trip.title}</h3>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-white/85 sm:mt-2 sm:text-[12px]">
             <span>{journey.days} days</span>

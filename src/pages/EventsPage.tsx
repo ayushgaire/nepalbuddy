@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import { useMemo, useState } from 'react'
 import { CalendarPlus, ExternalLink, Music, PartyPopper } from 'lucide-react'
 import Seo from '@/components/Seo'
@@ -53,16 +54,15 @@ export default function EventsPage() {
   }, [upcoming])
 
   return (
-    <div className="bg-paper pb-16 pt-24 text-ink sm:pt-28">
+    <div className="pb-16 pt-16 text-ink">
       <Seo {...ROUTE_META['/events']} />
+      <PageHeader
+        image="/images/event-holi.jpg" position="50% 41%"
+        eyebrow={<><span lang="ne" className="font-deva text-sm normal-case tracking-normal">के छ?</span> · What’s on</>}
+        title={<>Festivals and <em>live music</em></>}
+        subtitle=""
+      />
       <div className="container-px">
-        <header className="max-w-3xl">
-          <p className="eyebrow-luxe mb-3">
-            <span lang="ne" className="font-deva text-[16px] normal-case tracking-normal">के छ?</span>
-            <span aria-hidden className="h-3 w-px bg-brass-300/60" /> What’s on
-          </p>
-          <h1 className="h-luxe text-[40px] leading-[1.02] text-ink-900 sm:text-[56px]">Festivals and live music</h1>
-        </header>
 
         <div role="group" aria-label="Show" className="mt-6 flex flex-wrap gap-2">
           {([

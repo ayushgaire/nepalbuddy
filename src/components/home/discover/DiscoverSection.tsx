@@ -23,13 +23,15 @@ export default function DiscoverSection() {
 
   return (
     <section aria-labelledby="discover-title" className="container-px pt-12 lg:pt-14">
-      <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-brand-500">Explore Nepal</p>
-      <h2 id="discover-title" className="mt-2 font-display text-[34px] font-medium leading-tight tracking-[-0.015em] text-hub-ink sm:text-[40px]">
-        Discover your next stop
-      </h2>
-      <p className="mt-2 text-hub-muted">Nature, culture and local life, connected to your trip.</p>
+      <div className="summit-intro">
+        <p className="summit-label">Explore Nepal</p>
+        <h2 id="discover-title" className="summit-title">
+          Discover <em>your next stop</em>
+        </h2>
+        <p className="mt-2 text-hub-muted">Nature, culture and local life, connected to your trip.</p>
+      </div>
 
-      <div role="group" aria-label="Show" className="mt-4 flex flex-wrap gap-2">
+      <div role="group" aria-label="Show" className="mt-6 flex flex-wrap gap-2">
         {DISCOVER_FILTERS.map((f) => (
           <button
             key={f.id}
@@ -44,7 +46,7 @@ export default function DiscoverSection() {
       </div>
 
       {cards.length ? (
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((card) => (
             <li key={card.key}>
               <DiscoverCard card={card} />
@@ -56,7 +58,7 @@ export default function DiscoverSection() {
           Nothing is listed here right now.
         </p>
       )}
-      <p className="mt-3 flex flex-wrap gap-x-6">
+      <p className="mt-6 flex flex-wrap justify-center gap-x-6">
         <Link to={more.to} className={textLink}>
           {more.text}
         </Link>

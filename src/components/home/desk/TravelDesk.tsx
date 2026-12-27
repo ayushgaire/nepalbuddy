@@ -142,7 +142,7 @@ export default function TravelDesk() {
     <div className="rounded-[19px] border border-hub-line bg-hub-surface p-4 shadow-desk sm:p-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <h2 id="desk-title" className="font-display text-2xl font-medium text-hub-ink">
-          Travel desk
+          Travel <em className="summit-italic">desk</em>
         </h2>
         <div role="tablist" aria-labelledby="desk-title" onKeyDown={onTabKey} className="grid grid-cols-4 gap-1 sm:flex sm:gap-2">
           {DESK_TABS.map((id) => {

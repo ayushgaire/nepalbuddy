@@ -86,11 +86,11 @@ function JourneyView({ journey }: { journey: Journey }) {
           <Link to="/journeys" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white">
             <ArrowLeft size={16} /> All journeys
           </Link>
-          <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-brass-300 [text-shadow:0_1px_8px_rgba(0,0,0,.7)]">
+          <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,.7)]">
             <span>{THEME_LABEL[journey.theme]}</span>
             <span lang="ne" className="font-deva text-[15px] font-semibold text-white/90">{THEME_LABEL_NE[journey.theme]}</span>
           </p>
-          <h1 className="h-luxe max-w-3xl text-[40px] leading-[1.02] sm:text-6xl">{trip.title}</h1>
+          <h1 className="summit-title summit-title-detail max-w-4xl">{trip.title}</h1>
           <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/90">
             <div className="flex items-center gap-1.5"><CalendarDays size={16} aria-hidden /><dt className="sr-only">Length</dt><dd>{journey.days} days</dd></div>
             <div className="flex items-center gap-1.5"><Navigation size={16} aria-hidden /><dt className="sr-only">Stops</dt><dd>{stops.length} {stops.length === 1 ? 'stop' : 'stops'} · {trip.region}</dd></div>
@@ -104,7 +104,6 @@ function JourneyView({ journey }: { journey: Journey }) {
           )}
         </div>
       </header>
-      <div className="dhaka-band" aria-hidden />
 
       {/* ── Quick actions ── */}
       <div className="no-print container-px flex flex-wrap items-center gap-2.5 py-5">

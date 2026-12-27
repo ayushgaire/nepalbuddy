@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Mountain } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
 
@@ -68,9 +67,6 @@ export default function ForgotPasswordPage() {
           </p>
         </>
       )}
-      <span className="pointer-events-none absolute left-6 top-6 flex items-center gap-1.5 text-sm font-extrabold">
-        <Mountain size={16} className="text-brand-500" /> NepalBuddy
-      </span>
     </AuthShell>
   )
 }

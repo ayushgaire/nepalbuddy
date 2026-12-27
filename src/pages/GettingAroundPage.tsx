@@ -5,7 +5,7 @@ import { ROUTE_META } from '@/lib/routeMeta'
 import RouteFinder from '@/components/tools/RouteFinder'
 import { AIRLINES, BUSES, CITY_TRANSPORT, TRANSPORT_CHECKED, TRANSPORT_SOURCE, type BookingOutlet } from '@/data/transport'
 import { landHimalayan } from '@/data/travelPrices'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 
 /* Getting around: one place for flights and buses. Pick two places to see the
    ways between them, then book with the operator directly. */
@@ -13,7 +13,7 @@ export default function GettingAroundPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/getting-around']} />
-      <PageHeader eyebrow="Getting around" title="From here to there" subtitle="Pick two places. See every way between them, then book with the airline or bus company." />
+      <PageHeader image="/images/annapurna-circuit.jpg" position="50% 54%" eyebrow="Getting around" title={<>From here <em>to there</em></>} subtitle="Pick two places. See every way between them, then book with the airline or bus company." />
 
       <div className="container-px py-8">
         <section aria-label="Route finder" className="rounded-token-xl border border-line bg-surface p-4 shadow-card sm:p-6">

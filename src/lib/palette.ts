@@ -1,21 +1,19 @@
-/* The one accent for the whole site. tailwind.config.js uses this ramp as
-   `brand`; maps, charts and inline styles that cannot use a class import it.
-   500 is the terracotta itself, 600 and 700 are the text and hover shades. */
-export const TERRACOTTA = {
-  50: '#fcf3ee',
-  100: '#f9e4d8',
-  200: '#f2c6ad',
-  300: '#eea77c',
-  400: '#dc7a48',
-  500: '#b74b1b',
-  600: '#a94317',
-  700: '#963c14',
-  800: '#763012',
-  900: '#5f2912',
-  950: '#381507',
+/** Shared navy for actions. Map markers keep a contrasting blue. */
+export const SUMMIT = {
+  50: '#f1f5fb',
+  100: '#e3ecfb',
+  200: '#c7d9f4',
+  300: '#a5c4ed',
+  400: '#6496d2',
+  500: '#172f53',
+  600: '#163661',
+  700: '#264e80',
+  800: '#10223e',
+  900: '#0a1630',
+  950: '#060d20',
 } as const
 
-export const ACCENT = TERRACOTTA[500]
+export const ACCENT = '#2568b7'
 
 /** The accent as an rgba() string, for glows and focus halos. */
 export function accentAlpha(alpha: number): string {

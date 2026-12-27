@@ -1,4 +1,4 @@
-import { TERRACOTTA } from './src/lib/palette'
+import { SUMMIT } from './src/lib/palette'
 
 const SLATE = { 50: '#f1f4f6', 100: '#e0e7ec', 200: '#c4d0d9', 300: '#9fb1bf', 400: '#7189a0', 500: '#536d85', 600: '#43596e', 700: '#374859', 800: '#2e3c4a', 900: '#27323d', 950: '#1a2129' }
 const STONE = { 50: '#f7f4ef', 100: '#ede6db', 200: '#dccfbd', 300: '#c6b49b', 400: '#ad9779', 500: '#937c60', 600: '#7a654d', 700: '#63523f', 800: '#4f4234', 900: '#42382d', 950: '#2b241d' }
@@ -11,32 +11,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        /* Travel Hub warm-paper surfaces (home). Its accent is `brand`. */
+        /* Travel Hub surfaces. Its accent is `brand`. */
         hub: {
-          bg: '#f6f4ed',
-          surface: '#fffefa',
-          ink: '#202b25',
-          muted: '#606a61',
-          line: '#dadcd2',
-          forest: '#315444',
-          'forest-dark': '#264235',
-          soft: '#e6ebdf',
+          bg: '#fff',
+          surface: '#fff',
+          ink: '#060d20',
+          muted: '#536077',
+          line: '#e1e6ef',
+          forest: '#101f3b',
+          'forest-dark': '#060d20',
+          soft: '#eff3f9',
         },
         /* ── Semantic design tokens (single source of truth) ──
            Named so components stop hard-coding brand hexes inline. These mirror
            the CSS custom properties in index.css (:root). Brief §D palette:
-           terracotta (see src/lib/palette.ts) · ink #16213b · paper #f6f4ef · slate navy #2b3f57 · line #e4e6ec */
-        paper: '#f6f4ef', // warm page background
-        canvas: '#faf8f5', // lighter warm canvas for inset/section panels
+           navy (see src/lib/palette.ts) · ink #16213b · paper #f4f6f9 · slate navy #2b3f57 · line #e4e6ec */
+        paper: '#f4f6f9', // inset background
+        canvas: '#f8f9fc', // lighter canvas for inset/section panels
         surface: '#ffffff', // cards / panels
         line: '#e4e6ec', // hairline borders
-        muted: '#2b2f36', // secondary / body text — near-black (Max Contrast)
-        faint: '#565b63', // tertiary text / icons — darkened for readability
+        muted: '#46536a', // secondary / body text — near-black (Max Contrast)
+        faint: '#505d73', // tertiary text / icons — darkened for readability
         verified: SLATE[700], // trust status: a dark neutral slate, not an action colour
-        /* One accent site-wide: terracotta, from src/lib/palette.ts. The status
+        /* One accent site-wide: navy, from src/lib/palette.ts. The status
            colours below remap Tailwind's own names so every existing green,
            amber or red class turns calm in one place. */
-        brand: TERRACOTTA,
+        brand: SUMMIT,
         flagblue: {
           DEFAULT: '#2b3f57',
           500: '#2b3f57',
@@ -70,7 +70,7 @@ export default {
         red: BRICK,
         rose: BRICK,
         ink: {
-          DEFAULT: '#16181c', // near-black primary text (Max Contrast). Scale below is the neutral ramp.
+          DEFAULT: '#060d20', // near-black primary text (Max Contrast). Scale below is the neutral ramp.
           50: '#f6f6f7',
           100: '#e2e3e6',
           200: '#c5c7cd',
@@ -79,27 +79,29 @@ export default {
           500: '#2d3138', // darkened: main body/secondary text — near-black
           600: '#4e5059',
           700: '#404148',
-          800: '#2a2b30', // card dark
-          900: '#1b1c20', // surface dark
-          950: '#0e0f12', // page dark
+          800: '#19283e', // card dark
+          900: '#0a152a', // surface dark
+          950: '#060d20', // page dark
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        display: ['"Fraunces"', 'Georgia', 'Cambria', 'serif'],
-        luxe: ['"Fraunces"', 'Georgia', 'Cambria', 'serif'],
-        deva: ['"Noto Serif Devanagari"', '"Plus Jakarta Sans"', 'serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        display: ['"Inter"', 'system-ui', 'sans-serif'],
+        luxe: ['"Inter"', 'system-ui', 'sans-serif'],
+        deva: ['"Noto Serif Devanagari"', '"Inter"', 'serif'],
       },
       maxWidth: {
-        container: '1200px',
+        container: '1280px',
       },
       boxShadow: {
-        desk: '0 18px 40px -24px rgba(32, 43, 37, 0.35)',
-        card: '0 2px 24px -8px rgba(16, 16, 20, 0.18)',
-        lift: '0 24px 60px -20px rgba(16, 16, 20, 0.45)',
+        desk: '0 14px 48px -24px rgba(16, 42, 78, .2)',
+        card: '0 5px 22px -12px rgba(10, 28, 56, 0.17)',
+        lift: '0 18px 45px -18px rgba(10, 28, 56, 0.23)',
       },
       borderRadius: {
         xl2: '1.25rem',
+        '2xl': '1.25rem',
+        '3xl': '1.65rem',
         // Named radius tokens (brief §D). Keep component corners on this ramp.
         token: '0.75rem',
         'token-lg': '1.25rem',

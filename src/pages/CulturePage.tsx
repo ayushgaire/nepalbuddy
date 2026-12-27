@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import { FESTIVALS, type Festival } from '@/data/events'
 import { destinations } from '@/data/destinations'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
 import ReportError from '@/components/ReportError'
@@ -90,9 +90,9 @@ export default function CulturePage() {
   return (
     <div className="pt-16 [&_section]:scroll-mt-16">
       <Seo {...ROUTE_META['/culture']} />
-      <PageHeader
+      <PageHeader image="/images/patan-durbar-square.jpg" position="50% 54%"
         eyebrow="Culture & customs"
-        title="Experience Nepal, respectfully"
+        title={<>Experience Nepal, <em>respectfully</em></>}
         subtitle="The essentials for travelling with respect — customs, festivals and flavours — kept short so you can get out and experience them."
       />
 

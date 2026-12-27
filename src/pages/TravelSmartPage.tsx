@@ -10,7 +10,7 @@ import {
   Phone,
   ArrowRight,
 } from 'lucide-react'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
 import ReportError from '@/components/ReportError'
@@ -80,7 +80,7 @@ export default function TravelSmartPage() {
       <Seo {...ROUTE_META['/travel-smart']} />
       <PageHeader
         eyebrow="Travel smart"
-        title="Avoid the common scams"
+        title={<>Avoid the <em>common scams</em></>}
         subtitle="Nepal is welcoming and overwhelmingly safe. A handful of tourist traps are worth knowing — here’s the setup and the simple move that beats each one."
       />
 

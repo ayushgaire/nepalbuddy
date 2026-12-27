@@ -5,7 +5,7 @@ import { permits } from '@/data/permits'
 import PermitFeeLines from '@/components/planning/PermitFeeLines'
 import { permitFeeTexts, visaFeeText } from '@/lib/permitText'
 import { EMERGENCY_ALL as EMERGENCY } from '@/lib/journeyTools'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import Reveal from '@/components/Reveal'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
@@ -39,7 +39,7 @@ export default function PermitsPage() {
       <Seo {...ROUTE_META['/permits']} />
       <PageHeader
         eyebrow="Traveller info"
-        title="Permits & safety"
+        title={<>Permits &amp; <em>safety</em></>}
         subtitle="Trekking permits and their fees, altitude sickness signs and every emergency number."
       />
 

@@ -1,6 +1,6 @@
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import { Prose, ProseSection } from '@/components/InfoProse'
 
 export default function TermsPage() {
@@ -9,7 +9,7 @@ export default function TermsPage() {
       <Seo {...ROUTE_META['/terms']} />
       <PageHeader
         eyebrow="Legal"
-        title="Terms of Use"
+        title={<>Terms <em>of Use</em></>}
         subtitle="The basics of using NepalBuddy. Plain language, no surprises."
       />
       <Prose updated="22 December 2026">

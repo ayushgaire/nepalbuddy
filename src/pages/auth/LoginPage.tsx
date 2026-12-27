@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Mountain } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
 import PasswordField from './PasswordField'
@@ -83,9 +82,6 @@ export default function LoginPage() {
       <Link to="/" className="mt-3 block py-1 text-center text-sm text-ink-500 hover:text-ink-700">
         Continue as guest
       </Link>
-      <span className="pointer-events-none absolute left-6 top-6 flex items-center gap-1.5 text-sm font-extrabold">
-        <Mountain size={16} className="text-brand-500" /> NepalBuddy
-      </span>
     </AuthShell>
   )
 }

@@ -36,7 +36,7 @@ function pin(color: string, size: number, active = false, label?: string) {
   // Numbered label sits upright inside the rotated teardrop (counter-rotate +45°).
   const inner = label
     ? `<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-        transform:rotate(45deg);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;
+        transform:rotate(45deg);color:#fff;font-family:'Inter',sans-serif;
         font-weight:700;font-size:${Math.round(size * 0.42)}px;line-height:1;">${label}</span>`
     : ''
   return L.divIcon({

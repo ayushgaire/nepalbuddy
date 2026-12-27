@@ -31,7 +31,7 @@ export default function NavMenu({
     <nav
       id="site-menu"
       aria-label="Menu"
-      className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.625rem)] overflow-y-auto border-b border-hub-line bg-hub-surface px-4 py-3 shadow-desk lg:left-auto lg:right-[max(1rem,calc((100%-1200px)/2+2rem))] lg:mt-2 lg:w-[34rem] lg:rounded-2xl lg:border"
+      className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.625rem)] overflow-y-auto border-b border-hub-line bg-hub-surface px-4 py-3 shadow-desk lg:left-auto lg:right-[3.4vw] lg:mt-2 lg:w-[35rem] lg:rounded-3xl lg:border"
     >
       <div className="grid grid-cols-2 gap-x-2 border-b border-hub-line pb-2 lg:hidden">
         {PRIMARY_NAV.map((l) => link(l.to, l.label, 'text-[15px] font-bold'))}

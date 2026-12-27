@@ -6,7 +6,7 @@ import SmartImage from '@/components/SmartImage'
 import ReportError from '@/components/ReportError'
 import ListYourBusiness from '@/components/business/ListYourBusiness'
 import AvailabilityBadge from '@/components/experiences/AvailabilityBadge'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import { ROUTE_META } from '@/lib/routeMeta'
 import {
   listPublishedExperiences, availabilityOf, formatPrice, formatDuration, type Experience,
@@ -37,9 +37,9 @@ export default function ExperiencesPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/experiences']} />
-      <PageHeader
+      <PageHeader image="/images/ghorepani-poon-hill.jpg" position="50% 45%"
         eyebrow="Book with verified operators"
-        title="Experiences & tours"
+        title={<>Experiences &amp; <em>tours</em></>}
         subtitle="Treks, tours and activities run by licensed Nepali operators — with the real dates and prices they publish. You request direct; no payment is taken here."
       />
       <div className="container-px py-8">

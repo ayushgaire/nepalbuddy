@@ -7,7 +7,7 @@ import JourneyCard from '@/components/journeys/JourneyCard'
 import { journeys, MONTH_SHORT, nepalMonth, seasonFit } from '@/lib/journeys'
 import { CURATED_EVENTS, FESTIVALS } from '@/data/events'
 import { SEASONS, seasonOf } from '@/data/seasons'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import { cn } from '@/lib/utils'
 
 const calendar = [...FESTIVALS, ...CURATED_EVENTS].sort((a, b) => a.date.localeCompare(b.date))
@@ -31,7 +31,7 @@ export default function WhenToGoPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/when-to-go']} />
-      <PageHeader eyebrow="When to go" title="Pick your month" subtitle="See the season, the routes at their best and what's on." />
+      <PageHeader image="/images/sarangkot.jpg" position="50% 54%" eyebrow="When to go" title={<>Pick <em>your month</em></>} subtitle="See the season, the routes at their best and what's on." />
 
       <div className="container-px py-8">
         <div role="group" aria-label="Month" className="grid grid-cols-6 gap-1.5 sm:grid-cols-12">

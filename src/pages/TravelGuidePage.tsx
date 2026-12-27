@@ -32,7 +32,7 @@ export default function TravelGuidePage({ mode }: { mode: 'arrival' | 'prices' }
     <div className="container-px pb-12 pt-24 sm:pt-28">
       <Seo title={title} description={description} />
       <header className="mb-7 max-w-2xl border-b border-line pb-5">
-        <h1 className="font-display text-4xl font-bold sm:text-5xl">{title}</h1>
+        <h1 className="summit-title">{title}</h1>
         <p className="mt-3 text-sm text-muted">{description}</p>
         <div className="mt-3">
           <VerifiedBadge date={isArrival ? ARRIVAL_CHECKED_ISO : PRICE_CHECKED_ISO} label="Sources checked" />

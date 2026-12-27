@@ -17,7 +17,7 @@ export default function DestinationCard({ dest }: { dest: Destination }) {
   return (
     <Link
       to={`/destinations/${dest.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <SmartImage
@@ -36,7 +36,7 @@ export default function DestinationCard({ dest }: { dest: Destination }) {
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="text-[15px] font-bold leading-snug text-ink-900 group-hover:text-brand-600">
+        <h3 className="text-[19px] font-semibold leading-snug tracking-[-0.04em] text-ink-900 group-hover:text-brand-600">
           {dest.name}
         </h3>
         <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ink-500">{dest.summary}</p>

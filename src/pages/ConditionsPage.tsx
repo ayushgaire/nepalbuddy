@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -21,28 +22,11 @@ export default function ConditionsPage() {
   return (
     <div className="min-h-screen bg-paper pt-16 text-[#16213b]">
       <Seo {...ROUTE_META['/conditions']} />
-      {/* header */}
-      <div className="border-b border-line bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-500">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
-            </span>
-            Live · official sources
-          </p>
-          <h1
-            className="text-3xl font-extrabold sm:text-5xl"
-            style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif' }}
-          >
-            Nepal right now
-          </h1>
-          <p className="mt-2 max-w-2xl text-[15px] text-[#55607a]">
-            Local time, live weather, today's exchange rates and the latest safety
-            alerts — pulled straight from official sources and refreshed automatically.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Live · official sources"
+        title={<>Nepal <em>right now</em></>}
+        subtitle="Local time, live weather, today’s exchange rates and the latest safety alerts, refreshed automatically."
+      />
 
       <div className="mx-auto grid max-w-7xl gap-4 px-4 py-8 sm:px-6 lg:grid-cols-3 lg:px-8">
         <LocalTime />
@@ -122,7 +106,7 @@ function LocalTime() {
     <Card icon={Clock} title="Local time in Nepal">
       <p
         className="text-5xl font-extrabold tabular-nums"
-        style={{ fontFamily: 'Fraunces, Georgia, Cambria, serif', color: INK }}
+        style={{ fontFamily: 'Inter, system-ui, sans-serif', color: INK }}
       >
         {t.time}
       </p>

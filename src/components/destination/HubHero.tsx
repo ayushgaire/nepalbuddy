@@ -52,15 +52,15 @@ export default function HubHero({ dest }: { dest: Destination }) {
                 <MapPin size={15} aria-hidden /> {dest.region}
               </span>
             </p>
-            <h1 className="mt-3 font-display text-[44px] font-medium leading-[1.02] tracking-[-0.02em] text-white sm:text-[68px]">
+            <h1 className="summit-title summit-title-detail mt-3 text-white">
               {dest.name}
             </h1>
             <p className="mt-3 max-w-xl text-lg leading-snug text-white/95">{dest.tagline}</p>
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <Link to={`/plan?add=${dest.slug}`} className={`${overImage} bg-brand-500 text-white hover:bg-brand-700`}>
+              <Link to={`/plan?add=${dest.slug}`} className={`${overImage} bg-white text-hub-ink hover:bg-hub-soft`}>
                 Add to my trip plan
               </Link>
-              <Link to={`/readiness?dest=${dest.slug}`} className={`${overImage} bg-white text-hub-ink hover:bg-hub-soft`}>
+              <Link to={`/readiness?dest=${dest.slug}`} className={`${overImage} border border-white/40 bg-ink/45 text-white backdrop-blur-md hover:bg-ink/70`}>
                 Check trip readiness
               </Link>
             </div>

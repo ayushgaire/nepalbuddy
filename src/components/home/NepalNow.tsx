@@ -146,7 +146,7 @@ export default function NepalNow() {
           <div>
             <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-brand-600">On the ground</p>
             <h2 id="now-title" className="mt-2 font-display text-[30px] font-medium leading-tight text-hub-ink sm:text-[34px]">
-              Nepal Right Now
+              Nepal <em className="summit-italic">Right Now</em>
             </h2>
             <p className="mt-2 text-hub-muted">Check practical information for your route.</p>
             <a href="tel:1144" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-hub-forest/30 bg-hub-surface px-4 text-sm font-bold text-hub-ink">

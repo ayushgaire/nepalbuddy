@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import { useEffect, useMemo, useState } from 'react'
 import { usePaged } from '@/lib/usePaged'
 import ShowMore from '@/components/ShowMore'
@@ -187,16 +188,16 @@ export default function ExplorePage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/explore']} />
-      {/* Header */}
-      <div className="relative overflow-hidden border-b border-line bg-white">
-        <div className="nb-contour pointer-events-none absolute inset-0" aria-hidden />
-        <div className="container-px relative py-12 sm:py-14">
-          <p className="eyebrow-luxe mb-3">Destinations</p>
-          <h1 className="h-luxe text-[32px] leading-tight text-ink-900 sm:text-[42px]">Places in Nepal</h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted">
-            {destinations.length} places, each on the map with its permits, weather and how to get there.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+      <PageHeader
+        image="/summit/sunrise.webp"
+        position="50% 50%"
+        eyebrow="Destinations"
+        title={<>Places in <em>Nepal</em></>}
+        subtitle={`${destinations.length} places, each on the map with its permits, weather and how to get there.`}
+      />
+      <div className="border-b border-line bg-white">
+        <div className="container-px py-5">
+          <div className="flex flex-wrap items-center gap-3">
             <input
               value={query}
               onChange={(e) => writeQuery(e.target.value)}

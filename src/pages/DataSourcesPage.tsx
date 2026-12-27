@@ -1,7 +1,7 @@
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
 import { Link } from 'react-router-dom'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import { Prose, ProseSection } from '@/components/InfoProse'
 
 const SOURCES: { label: string; url: string }[] = [
@@ -19,7 +19,7 @@ export default function DataSourcesPage() {
       <Seo {...ROUTE_META['/data-sources']} />
       <PageHeader
         eyebrow="Legal"
-        title="Data & source information"
+        title={<>Data &amp; <em>source information</em></>}
         subtitle="Where our information comes from, how we check it, and how we label it honestly."
       />
       <Prose updated="22 December 2026">

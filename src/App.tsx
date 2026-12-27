@@ -12,6 +12,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary'
 // initial download.
 import HomePage from '@/pages/HomePage'
 
+const HomePreview = import.meta.env.DEV ? lazy(() => import('@/pages/previews/HomePreview')) : null
 const ExplorePage = lazy(() => import('@/pages/ExplorePage'))
 const JourneysPage = lazy(() => import('@/pages/JourneysPage'))
 const JourneyPage = lazy(() => import('@/pages/JourneyPage'))
@@ -110,6 +111,7 @@ export default function App() {
           <ErrorBoundary fallback={RouteError}>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
+              {HomePreview && <Route path="/preview/:design" element={<HomePreview />} />}
               <Route element={<Layout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/journeys" element={<JourneysPage />} />

@@ -1,0 +1,351 @@
+.np {
+  --ink: #060d20;
+  --paper: white;
+  --tint: #f6f6f7;
+  --edge: clamp(20px, 3.4vw, 76px);
+  font-family: Inter, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  letter-spacing: -.03em;
+  line-height: 1.3;
+}
+.np h1, .np h2 {font-weight: 400; letter-spacing: -.072em; line-height: .99}
+.np em {font: italic 650 1.02em/.95 "Source Serif 4", Georgia, serif; letter-spacing: -.05em; font-optical-sizing: auto}
+.np svg {flex: none; stroke-width: 1.6}
+.np :is(button, a, summary) {transition: opacity .2s, background-color .2s, color .2s, transform .25s}
+.np :is(button, a):active {transform: scale(.97)}
+.np :focus-visible {outline: 3px solid #eb853d; outline-offset: 3px}
+.np-pill, .np-round, .np-tag, .np-controls, .np-login, .np-login svg, .np-header nav, .np-header nav a,
+.np-switch summary, .np-switch a, .np footer, .np footer a {display: flex; align-items: center; justify-content: center}
+.np-pill {gap: 17px; background: white; color: var(--ink); border-radius: 99px; font-weight: 550; padding: 0 34px;
+  font-size: clamp(15px, 1.3vw, 20px); min-height: clamp(55px, 4.85vw, 80px); letter-spacing: -.035em; width: fit-content}
+.np-round {border: 1px solid; width: clamp(46px, 4.5vw, 72px); aspect-ratio: 1; border-radius: 100%}
+.np-round svg {width: 58%; height: 58%; stroke-width: 1.4}
+.np-tag {display: inline-flex; background: var(--tint); border-radius: 30px; padding: 1.05em 3.25em; font-size: clamp(10px, .86vw, 13px);
+  font-weight: 600; text-transform: uppercase; letter-spacing: .025em}
+.np-top {position: relative; isolation: isolate; color: white}
+.np-header {position: absolute; top: 0; width: 100%; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 0 var(--edge); height: clamp(80px, 7.45vw, 130px); font-size: clamp(14px, 1.14vw, 19px); font-weight: 500}
+.np-header > a:first-child {justify-self: start}
+.np:not(.np-finder) .np-header .text-brand-500, .np footer .text-brand-500 {color: white}
+.np-header nav {gap: clamp(22px, 3vw, 60px)}
+.np-header nav a {gap: 6px; padding: 12px 0}
+.np-header small {color: white; background: var(--ink); font-size: .66em; border-radius: 20px; padding: 3px 7px}
+.np-login {justify-self: end; gap: 10px; font-size: .92em; letter-spacing: .015em; text-transform: uppercase}
+.np-login svg {border: 1px solid #ffffff99; border-radius: 100%; padding: 5px}
+.np-menu {display: none}
+.np-switch {position: absolute; bottom: 20px; left: var(--edge); z-index: 6; font-size: 12px; font-weight: 500; color: white}
+.np-switch summary {list-style: none; cursor: pointer; gap: 8px; border-radius: 99px; background: #172235a6;
+  backdrop-filter: blur(18px); padding: 10px 14px; border: 1px solid #ffffff40}
+.np-switch summary::-webkit-details-marker {display: none}
+.np-switch nav {position: absolute; bottom: calc(100% + 8px); background: white; color: var(--ink); padding: 6px; width: 195px;
+  border-radius: 16px; box-shadow: 0 6px 30px #08132a24}
+.np-switch a {padding: 12px; font-size: 14px; justify-content: space-between; border-radius: 11px}
+.np-switch a:hover, .np-switch a[aria-current] {background: #edf1f6}
+.np-bg, .np-card img, .np-panels img, .np-portrait img {position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover}
+.np-bg {z-index: -1}
+.np-hero {color: white; background: #203c60; position: relative; height: clamp(620px, min(61vw, 96svh), 1100px); overflow: hidden; text-align: center; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between}
+.np-hero .np-bg {height: 118%; filter: brightness(.90); object-position: 50% 35%}
+.np-hero h1 {font-size: clamp(48px, min(4.95vw, 7.85svh), 94px); position: relative; top: 18.4%; text-shadow: 0 2px 16px #09265633}
+.np-hero h1 em {font-weight: 595}
+.np-action {position: relative; bottom: 10.3%; display: grid; justify-items: center; gap: clamp(28px, 3vw, 52px)}
+.np-action p {font-size: clamp(16px, 1.42vw, 24px); line-height: 1.22; max-width: 34em; text-wrap: balance; text-shadow: 0 1px 6px #0009}
+.np-action .np-pill {min-width: clamp(255px, 24.8vw, 420px)}
+.np-tours {text-align: center; padding-top: clamp(56px, 5.8vw, 112px); overflow: hidden}
+.np-tours h2 {font-size: clamp(56px, 6.25vw, 115px); margin: .46em auto .55em}
+.np-deck {width: min(100%, 1850px); margin: auto; position: relative; height: clamp(385px, 34.4vw, 636px);
+  container-type: inline-size; touch-action: pan-y pinch-zoom}
+.np-card {position: absolute; top: 0; left: 50%; width: 26%; height: 100%; border-radius: 2.35cqw; overflow: hidden;
+  text-align: left; color: white; background: #24334b; box-shadow: 0 1px 5px #030d2414;
+  transform: translateX(calc(-50% + var(--offset) * 1%)) scale(var(--scale)); opacity: 1;
+  transition: transform .55s cubic-bezier(.22, .72, .18, 1), opacity .4s}
+.np-card[data-slot="0"] {--offset: 0; --scale: 1; z-index: 3}
+.np-card[data-slot="-1"], .np-card[data-slot="1"] {--scale: .865; --offset: 82; z-index: 2}
+.np-card[data-slot="-1"] {--offset: -82}
+.np-card[data-slot="-2"], .np-card[data-slot="2"] {--scale: .74; --offset: 150; z-index: 1}
+.np-card[data-slot="-2"] {--offset: -150}
+.np-card[aria-hidden="true"] {--scale: .6; --offset: 0; opacity: 0; pointer-events: none; transition: none}
+.np-card img {height: 76%; object-position: 50% 64%}
+.np-card img[src*="trekker"] {object-position: 74% 50%}
+.np-card img[src*="langtang"] {height: 57%}
+.np-card img[src*="boats"] {height: 100%}
+.np-card > button {touch-action: pan-y pinch-zoom; position: absolute; inset: 0; width: 100%; height: 100%}
+.np-glass {position: absolute; bottom: 0; width: 100%; padding: 1.45cqw 1cqw 1cqw; background: #09121f87; backdrop-filter: blur(14px);
+  border-radius: 1.6cqw 1.6cqw 0 0; font-size: clamp(13px, 1.04cqw, 19px); line-height: 1.25}
+.np-glass > div {display: flex; align-items: center; justify-content: space-between; padding: 0 .6cqw}
+.np-glass h3 {font-size: 1.94cqw; font-weight: 500; letter-spacing: -.06em}
+.np-glass small {padding: .36em 1.2em; font-weight: 500; background: var(--ink); border-radius: 999px}
+.np-glass p {margin: .85em .6cqw 1.2em; height: 3.75em; color: #f3f6fa; text-wrap: pretty}
+.np-glass > span {display: inline-block; margin-left: .6cqw; font-size: .82em; letter-spacing: -.01em;
+  padding: .44em 1.1em; border-radius: 99px; background: #ffffff26}
+.np-glass a {position: relative; z-index: 1; display: block; border-radius: 99px; color: var(--ink); text-align: center; background: white;
+  margin-top: 1.12em; font-size: 1.25em; padding: .92em; font-weight: 500}
+.np-controls {gap: clamp(30px, 4.3vw, 90px); margin-top: 2.8vw; font-size: clamp(17px, 1.65vw, 28px); font-weight: 500}
+@media (min-width: 681px) {
+  /* Leave clear space under the next overlapping card. */
+  .np-card:not([data-slot="0"]) .np-glass {padding-inline: 4% 16%; font-size: clamp(12px, .98cqw, 18px)}
+  .np-card:is([data-slot="1"], [data-slot="2"]) .np-glass {padding-inline: 16% 4%}
+  .np-card:not([data-slot="0"]) h3 {font-size: 1.68em}
+  .np-card:not([data-slot="0"]) small {padding-inline: .7em}
+  .np-card:not([data-slot="0"]) p {height: 5em}
+}
+
+/* Guide and trip planning */
+.np-about {padding: clamp(84px, 10vw, 180px) 1.5vw 0; max-width: 1850px; margin: auto}
+.np-intro {display: grid; grid-template-columns: 1fr 1fr; justify-items: start; align-items: start; margin: 0 auto 5.3vw}
+.np-intro h2 {padding-left: 3vw; max-width: 42em; font-size: clamp(19px, 1.78vw, 34px); font-weight: 500; line-height: 1.16; letter-spacing: -.045em}
+.np-panels {display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8vw}
+.np-panels > * {display: flex; flex-direction: column; position: relative; min-height: clamp(300px, 26vw, 490px);
+  border-radius: clamp(25px, 2.7vw, 50px); overflow: hidden; padding: 1.5vw; color: white; justify-content: space-between}
+.np-panels > :first-child {background: var(--ink); gap: 20px}
+.np-panels > :first-child p {font-size: clamp(18px, 1.75vw, 33px); line-height: 1.18; letter-spacing: -.045em}
+.np-panels > :first-child button, .np-panels > a span, .np-portrait span {border-radius: 99px; padding: 1em; font-size: clamp(15px, 1.35vw, 22px);
+  display: flex; gap: 14px; justify-content: center; align-items: center; background: #ffffff24; backdrop-filter: blur(15px)}
+.np-panels > a span, .np-portrait span {background: #0a1b323d; text-shadow: 0 1px 6px #0004}
+.np-panels > :last-child {background: var(--tint); color: var(--ink); padding: 2.2vw 2.6vw; justify-content: center}
+.np-panels strong, .np-stats strong {font-size: clamp(36px, 3.9vw, 74px); letter-spacing: -.065em; font-weight: 500}
+.np-panels h3 {font-size: clamp(15px, 1.25vw, 21px); font-weight: 550}
+.np-panels > :last-child p, .np-stats p {font-size: clamp(13px, 1.04vw, 21px); color: #535969}
+.np-panels > :last-child p {margin: 1.5em 0}
+.np-panels > :last-child button {display: grid; grid-template-columns: 32% 1fr auto; align-items: center; text-align: left;
+  font-size: clamp(13px, 1.05vw, 18px); padding: .48em 0}
+.np-panels button span {display: flex; gap: .5vw; color: #2285ee}
+.np-stats {display: grid; text-align: center; grid-template-columns: repeat(4, 1fr); padding: 7.2vw 9%}
+.np-stats strong {display: block; color: var(--ink)}
+.np footer {background: var(--ink); color: white; gap: 3vw; font-size: 14px; padding: 36px var(--edge)}
+.np footer a {gap: 6px}
+.np footer a:first-child {margin-right: auto}
+
+/* Postcards */
+.np-feature {position: relative; isolation: isolate; height: clamp(660px, 86svh, 1000px); display: flex;
+  align-items: center; padding: 65px 7vw 0; touch-action: pan-y pinch-zoom; background: #102d34}
+.np-feature .np-bg {filter: brightness(.60); object-position: 50% 32%}
+.np-story {text-shadow: 0 2px 14px #07162959}
+.np-story span {display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500}
+.np-story h1 {font-size: clamp(72px, min(8.4vw, 13svh), 152px); line-height: .91; margin: .29em 0}
+.np-story h1 em {font-weight: 435}
+.np-story p {max-width: 28em; font-size: clamp(17px, 1.4vw, 22px); text-wrap: pretty; margin-bottom: 1.8em}
+.np-story .np-pill {text-shadow: none}
+.np-feature .np-controls {position: absolute; bottom: 6%; right: var(--edge); gap: 12px; font-size: 15px}
+.np-feature .np-controls span {margin-right: 14px}
+.np-postcards .np-tours {padding-inline: 5%; max-width: 1820px; margin: auto}
+.np-postcards .np-tours h2 {font-size: clamp(45px, 5vw, 92px)}
+.np-postcards .np-tours br {display: none}
+.np-postcards .np-tours em {word-spacing: .04em}
+.np-tabs {display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 32px 0}
+.np-tabs button {border-radius: 50px; border: 1px solid #d7dbe1; padding: 11px 23px; font-size: 15px}
+.np-tabs button[aria-pressed="true"], .np-gallery > .np-pill, .np-split .np-pill {color: white; background: var(--ink)}
+.np-grid {display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 2vw; text-align: left}
+.np-grid a div {border-radius: 22px; overflow: hidden; margin-bottom: 20px; aspect-ratio: 1.2}
+.np-grid img {width: 100%; height: 100%; object-fit: cover; transition: transform .5s}
+.np-grid small, .np-matches small {color: #586376; font-size: 14px}
+.np-grid h3 {display: flex; align-items: center; justify-content: space-between; font-size: clamp(23px, 2.2vw, 45px); letter-spacing: -.055em; margin-top: 6px}
+.np-gallery > .np-pill {margin: 50px auto 0}
+
+/* Trip Finder and shared planner */
+.np-finder {--paper: #faf8f3; --tint: #eeebe3; --ink: #102c27}
+.np-finder .np-top {color: var(--ink)}
+.np-finder .np-header {position: relative}
+.np-finder .np-login svg {border-color: #bac3c2}
+.np-finder .np-switch {bottom: auto; top: clamp(88px, 8.2vw, 144px); left: auto; right: calc(var(--edge) + 20px)}
+.np-finder .np-switch nav {bottom: auto; top: calc(100% + 8px); right: 0}
+.np-split, .np-finder .np-top .np-results {max-width: 1760px; margin: auto; padding-inline: var(--edge)}
+.np-split {display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw}
+.np-split > div {padding-block: 50px}
+.np-split h1 {font-size: clamp(54px, 6.2vw, 112px)}
+.np-split p {max-width: 25em; font-size: clamp(17px, 1.4vw, 24px); line-height: 1.45; margin: 1.6em 0 2em; color: #485751}
+.np-split .np-pill {margin-top: 16px}
+.np-portrait {position: relative; display: flex; align-items: end; min-height: clamp(520px, 72svh, 930px); height: 100%; padding: 22px; border-radius: 30px; overflow: hidden}
+.np-portrait span {color: white; background: #13272177; width: 100%; justify-content: space-between; padding-inline: 26px}
+.np-portrait img {object-position: 61% 50%}
+.np-filters {display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 560px}
+.np-filters label {position: relative; display: flex; align-items: center}
+.np-filters svg {position: absolute; left: 18px; pointer-events: none}
+.np-filters svg:last-child {left: auto; right: 16px}
+.np-filters select {appearance: none; width: 100%; font-size: 16px; color: var(--ink); padding: 18px 35px 18px 49px; background: white;
+  border: 1px solid #d8dcda; border-radius: 16px; cursor: pointer}
+.np-results {padding-top: 76px}
+.np-results h2, .np dialog h2 {font-size: clamp(40px, 4vw, 80px); margin-bottom: .65em}
+.np-matches {display: grid; grid-template-columns: 1fr 1fr; gap: 0 3vw}
+.np-matches a {display: flex; align-items: center; gap: 22px; padding: 18px 0; border-top: 1px solid #d8dcda}
+.np-matches a svg {margin-left: auto}
+.np-matches h3 {font-size: clamp(19px, 1.55vw, 28px); line-height: 1.15; margin-top: 6px; letter-spacing: -.04em}
+.np-matches img {width: 22%; border-radius: 14px; aspect-ratio: 1.3; object-fit: cover}
+.np-more, .np-blank {display: flex; align-items: center; justify-content: center; gap: 10px; margin: 24px auto 0; font-weight: 550; padding: 12px}
+.np dialog {width: min(610px, 94vw); max-height: 90svh; overflow-y: auto; border-radius: 28px; color: var(--ink); background: white; margin: auto; padding: 0}
+.np dialog > div {padding: 38px}
+.np dialog::backdrop {background: #0512278c; backdrop-filter: blur(7px)}
+body:has(.np dialog[open]) {overflow: hidden}
+.np dialog .np-close {position: absolute; top: 22px; right: 22px; width: 38px; border-color: #dfe1e5}
+.np dialog h2 {font-size: 40px; margin: 0 0 14px}
+.np dialog p {color: #536070; font-size: 15px; margin: 0 0 22px}
+.np dialog .np-results {padding-top: 25px}
+.np dialog .np-results h2 {font-size: 19px; letter-spacing: -.03em}
+.np dialog .np-matches {grid-template-columns: 1fr; max-height: 36svh; overflow-y: auto; padding: 4px; overscroll-behavior: contain}
+.np dialog .np-matches img {width: 70px}
+.np dialog .np-matches a {padding: 12px 0; gap: 15px}
+.np dialog .np-matches h3 {font-size: 17px; margin-top: 3px}
+.np dialog .np-more {font-size: 14px; margin-top: 5px}
+.np-blank {background: var(--ink); color: white; padding: 17px; border-radius: 99px; margin-top: 12px}
+@media (hover:hover) {
+  .np-header nav a:hover, .np-login:hover, .np footer a:hover, .np-controls a:hover {opacity: .76}
+  .np-pill:hover, .np-glass a:hover {transform: translateY(-3px); box-shadow: 0 6px 15px #08153025}
+  .np-round:hover, .np-panels > :first-child button:hover {background: #314362; color: white}
+  .np-feature .np-round:hover {background: white; color: var(--ink)}
+  .np-card:not([data-slot="0"]):hover img {filter: brightness(1.1)}
+  .np-grid a:hover img {transform: scale(1.045)}
+  .np-matches a:hover, .np-panels > :last-child button:hover {color: #27649c}
+  .np-tabs button:hover {border-color: var(--ink)}
+}
+@media (max-width: 1120px) {
+  .np-deck {height: 410px}
+  .np-card {width: 310px; border-radius: 26px}
+  .np-glass {padding: 17px 12px 12px; border-radius: 20px 20px 0 0; font-size: 13px}
+  .np-glass h3 {font-size: 23px}
+  .np-glass > div {padding: 0 6px}
+  .np-glass p {margin-inline: 6px}
+  .np-glass > span {margin-left: 6px}
+  .np-panels > * {padding: 18px}
+  .np-panels button span svg {width: 7px}
+  .np-split .np-filters label > svg:first-child {display: none}
+  .np-split .np-filters select {padding-left: 14px}
+}
+@media (min-width: 681px) and (max-width: 1120px) {
+  .np-card {width: min(38vw, 340px)}
+  .np-card[data-slot="-2"], .np-card[data-slot="2"] {visibility: hidden}
+  .np-card:not([data-slot="0"]) h3 {font-size: min(2.5vw, 22px)}
+  .np-card:not([data-slot="0"]) small {font-size: 10px}
+  .np-card:not([data-slot="0"]) .np-glass > span {padding-inline: .7em}
+  .np-glass p {height: 5em}
+}
+@media (max-width: 900px) {
+  .np-header {grid-template-columns: 1fr auto auto; gap: 22px}
+  .np-header nav {display: none}
+  .np-header nav[data-open="true"] {display: flex; position: absolute; top: 90%; left: var(--edge); right: var(--edge);
+    padding: 14px 24px; background: white; color: var(--ink); border-radius: 20px; box-shadow: 0 12px 32px #00133326;
+    flex-direction: column; gap: 0; align-items: stretch; font-size: 17px}
+  .np-header nav a {justify-content: start; padding: 15px 0}
+  .np-menu {display: grid; place-items: center; min-height: 44px; width: 40px}
+  .np-hero {height: clamp(650px, 80svh, 850px)}
+  .np-hero h1 {font-size: 5.9vw}
+  .np-action {bottom: 13%}
+  .np-action p {max-width: 29em}
+  .np-intro {grid-template-columns: 1fr 1.5fr}
+  .np-panels {grid-template-columns: 1fr 1fr; gap: 16px}
+  .np-panels > :last-child {grid-column: 1/-1; padding: 28px; min-height: auto}
+  .np-panels button span svg {width: 10px}
+  .np-about {padding-inline: var(--edge)}
+  .np-stats {padding-inline: 0}
+  .np-grid {grid-template-columns: 1fr 1fr}
+  .np-split .np-filters {grid-template-columns: 1fr}
+  .np-split .np-filters label > svg:first-child {display: block}
+  .np-split .np-filters select {padding-left: 50px}
+  .np-split h1 {font-size: 6.3vw}
+  .np-matches {grid-template-columns: 1fr}
+}
+@media (max-width: 680px) {
+  .np-header {height: 74px; gap: 9px}
+  .np-header img {max-height: 28px}
+  .np-header .font-extrabold {font-size: 17px}
+  .np-login {font-size: 12px}
+  .np-login svg {display: none}
+  .np-hero {height: clamp(615px, 87svh, 795px)}
+  .np-hero .np-bg {object-position: 49% 50%; height: 112%}
+  .np-hero h1 {font-size: clamp(31px, min(8.3vw, 6.1svh), 43px); top: 16%; width: 96%; text-wrap: balance; line-height: 1.03}
+  .np-hero h1 em {white-space: nowrap}
+  .np-action {bottom: 12%; padding: 0 18px; gap: 24px}
+  .np-action p {font-size: 15px; max-width: 24em; line-height: 1.4}
+  .np-action .np-pill {min-width: 225px}
+  .np-switch {bottom: 14px; left: 14px}
+  .np-switch summary {font-size: 11px; padding: 9px 12px}
+  .np-tag {padding: .92em 2.2em}
+  .np-tours h2 {font-size: clamp(37px, 9.9vw, 54px); margin: .6em 0 .8em}
+  .np-deck {height: min(108vw, 418px)}
+  .np-card {width: min(75%, 310px)}
+  .np-card:not([data-slot="0"]) .np-glass {visibility: hidden}
+  .np-card:not([data-slot="0"]) img {height: 100%; filter: brightness(.78)}
+  .np-card[data-slot="-1"] {--offset: -74}
+  .np-card[data-slot="1"] {--offset: 74}
+  .np-card[data-slot="-2"], .np-card[data-slot="2"] {visibility: hidden}
+  .np-glass h3 {font-size: min(5.8vw, 23px)}
+  .np-glass p {font-size: min(3.42vw, 13px); height: 5em}
+  .np-glass > span, .np-glass small {font-size: 10px}
+  .np-glass a {font-size: 15px}
+  .np-controls {margin-top: 23px}
+  .np-intro, .np-panels {grid-template-columns: 1fr}
+  .np-intro {gap: 24px; margin-bottom: 28px}
+  .np-intro h2 {font-size: 23px; padding-left: 0}
+  .np-panels > * {min-height: 285px}
+  .np-panels > :first-child p {font-size: 22px}
+  .np-panels > :last-child button {min-height: 44px; font-size: 15px}
+  .np-panels button span {gap: 6px}
+  .np-stats {grid-template-columns: 1fr 1fr; padding-block: 45px; gap: 26px 6px}
+  .np-stats strong {font-size: 32px}
+  .np footer {flex-wrap: wrap; justify-content: space-between; font-size: 12px}
+  .np footer a:first-child {width: 100%; justify-content: start; margin-bottom: 16px}
+  .np-feature {padding: 0 var(--edge); height: clamp(620px, 86svh, 840px)}
+  .np-feature .np-controls {bottom: 12px; gap: 8px}
+  .np-feature .np-controls span {font-size: 12px; margin-right: 4px}
+  .np-feature .np-round {width: 40px}
+  .np-feature .np-bg {object-position: 50% 52%}
+  .np-story h1 {font-size: clamp(54px, 15vw, 86px)}
+  .np-story p {font-size: 16px; line-height: 1.42}
+  .np-postcards .np-tours h2 {font-size: 9vw}
+  .np-tabs {gap: 6px}
+  .np-tabs button {font-size: 13px; padding: 11px 14px}
+  .np-grid {grid-template-columns: 1fr; gap: 28px}
+  .np-grid a div {aspect-ratio: 1.4; margin-bottom: 14px}
+  .np-split {display: flex; flex-direction: column-reverse; gap: 0}
+  .np-split > div {padding: 30px 0 0; width: 100%}
+  .np-split h1 {font-size: min(12.6vw, 70px)}
+  .np-split p {margin: 18px 0 22px; font-size: 16px}
+  .np-portrait {min-height: 0; aspect-ratio: 1.4; width: 100%; padding: 12px; border-radius: 22px}
+  .np-portrait span {font-size: 14px; padding: 9px 18px}
+  .np-portrait img {object-position: 58% 20%}
+  .np-finder .np-switch {right: 32px; top: 85px}
+  .np-split .np-filters, .np-filters {grid-template-columns: 1fr 1fr; gap: 8px}
+  .np-filters label > svg:first-child, .np-split .np-filters label > svg:first-child {display: none}
+  .np-filters svg:last-child {right: 8px}
+  .np-filters select, .np-split .np-filters select {font-size: 15px; padding: 15px 22px 15px 10px; border-radius: 12px}
+  .np-split .np-pill {width: 100%}
+  .np-results {padding-top: 50px}
+  .np-matches a {gap: 14px}
+  .np-matches img {width: 24%; aspect-ratio: 1}
+  .np-matches small {font-size: 12px}
+  .np-matches h3 {font-size: 17px}
+  .np dialog > div {padding: 28px 17px 18px}
+  .np dialog h2 {font-size: 32px}
+  .np dialog .np-close {right: 13px; top: 17px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .np *, .np :is(button,a,summary) {transition: none !important}
+}
+
+.summit-shortcuts {
+  position: absolute;
+  bottom: clamp(12px, 2.6vw, 40px);
+  inset-inline: var(--edge);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.summit-shortcuts > * {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: white;
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 500;
+  padding: 10px 16px;
+  min-height: 42px;
+  border: 1px solid #fff5;
+  background: #09192c38;
+  backdrop-filter: blur(14px);
+  border-radius: 99px;
+}
+.summit-shortcuts > *:hover {background: #ffffff24}
+@media (max-width: 680px) {
+  .summit-shortcuts > * {padding: 7px 11px; font-size: 12px; gap: 5px}
+  .np-hero:has(.summit-shortcuts) .np-action {bottom: 14%}
+}

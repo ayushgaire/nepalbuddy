@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 
 export default function PrivacyPage() {
   return (
@@ -9,7 +9,7 @@ export default function PrivacyPage() {
       <Seo {...ROUTE_META['/privacy']} />
       <PageHeader
         eyebrow="Privacy & booking terms"
-        title="Your data and how booking works"
+        title={<>Your data and <em>how booking works</em></>}
         subtitle="Plain-language terms: what we collect, how enquiries work, and what NepalBuddy is (and isn't)."
       />
       <div className="container-px py-10">

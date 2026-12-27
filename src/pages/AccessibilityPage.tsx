@@ -1,6 +1,6 @@
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import { Prose, ProseSection } from '@/components/InfoProse'
 
 export default function AccessibilityPage() {
@@ -9,7 +9,7 @@ export default function AccessibilityPage() {
       <Seo {...ROUTE_META['/accessibility']} />
       <PageHeader
         eyebrow="Legal"
-        title="Accessibility"
+        title={<><em>Accessibility</em></>}
         subtitle="We want NepalBuddy to be usable by everyone, on any device."
       />
       <Prose updated="22 December 2026">

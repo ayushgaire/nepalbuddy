@@ -21,7 +21,7 @@ function numberedPin(n: number, active: boolean) {
     className: 'nb-journey-pin',
     html: `<span style="display:grid;place-items:center;width:${size}px;height:${size}px;border-radius:999px;
       background:${bg};color:#fff;border:2px solid #fff;box-shadow:${ring};
-      font:700 ${active ? 14 : 12}px 'Plus Jakarta Sans',sans-serif">${n}</span>`,
+      font:700 ${active ? 14 : 12}px 'Inter',sans-serif">${n}</span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
   })

@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search as SearchIcon, X } from 'lucide-react'
@@ -67,9 +68,9 @@ export default function HotelsPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/hotels']} />
-      <PageHeader
+      <PageHeader image="/summit/boats.webp" position="50% 42%"
         eyebrow="Where to stay"
-        title="Stays across Nepal"
+        title={<>Stays across <em>Nepal</em></>}
         subtitle="Pick an area and a type, then book or enquire direct with the property."
       />
       <div className="container-px py-8">
@@ -229,18 +230,5 @@ function StayRow({ h }: { h: Hotel }) {
         />
       </div>
     </article>
-  )
-}
-
-export function PageHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
-  return (
-    <div className="relative overflow-hidden border-b border-line bg-white">
-      <div className="nb-contour pointer-events-none absolute inset-0" aria-hidden />
-      <div className="container-px relative py-12 sm:py-14">
-        <p className="eyebrow-luxe mb-3">{eyebrow}</p>
-        <h1 className="h-luxe text-[32px] leading-tight text-ink-900 sm:text-[42px]">{title}</h1>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{subtitle}</p>
-      </div>
-    </div>
   )
 }

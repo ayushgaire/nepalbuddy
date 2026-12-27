@@ -115,8 +115,8 @@ function PlanEditor({ planKey, addSlug }: { planKey: string; addSlug: string | n
     <div className="container-px pb-12 pt-24 sm:pt-28">
       <Seo title={starter?.title ?? 'My trip'} noindex />
       <header className="border-b border-line pb-5 sm:pb-7">
-        <p className="text-sm font-semibold text-brand-700">Trip planner</p>
-        <h1 className="mt-1 max-w-4xl font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">{starter?.title ?? 'My trip'}</h1>
+        <p className="summit-label">Trip planner</p>
+        <h1 className="summit-title max-w-4xl text-ink">{starter?.title ?? <>My <em>trip</em></>}</h1>
         <p className="mt-2 text-sm text-muted">
           {draft.days.length} {draft.days.length === 1 ? 'day' : 'days'} · {items.length} {items.length === 1 ? 'stop' : 'stops'}
         </p>

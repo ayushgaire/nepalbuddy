@@ -53,9 +53,9 @@ export default function TrekPlannerPage() {
       <Seo {...ROUTE_META['/trek-planner']} />
       <header className="border-b border-hub-line bg-hub-surface">
         <div className="container-px py-8 sm:py-10">
-          <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-brand-500">Trek planner</p>
-          <h1 className="mt-2 font-display text-[34px] font-medium leading-tight tracking-[-0.015em] text-hub-ink sm:text-[46px]">
-            Check the plan before the trail
+          <p className="summit-label">Trek planner</p>
+          <h1 className="summit-title">
+            Check the plan <em>before the trail</em>
           </h1>
           <p className="mt-2 max-w-2xl text-hub-muted">
             Permits, sleeping altitude, spare days, season and cash for one trek. Fees come from published sources; anything

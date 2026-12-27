@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import { lazy, Suspense, useMemo } from 'react'
 import { usePaged } from '@/lib/usePaged'
 import ShowMore from '@/components/ShowMore'
@@ -52,18 +53,15 @@ export default function JourneysPage() {
   }
 
   return (
-    <div className="bg-paper pb-16 pt-24 text-ink sm:pt-28">
+    <div className="pb-16 pt-16 text-ink">
       <Seo {...ROUTE_META['/journeys']} />
+      <PageHeader
+        image="/summit/trekker.webp" position="50% 37%"
+        eyebrow={<><span lang="ne" className="font-deva text-sm normal-case tracking-normal">कहाँ जाने?</span> · Journeys</>}
+        title={<>Pick <em>a journey.</em></>}
+        subtitle="Every stop is on the map. Choose a route and make it your own."
+      />
       <div className="container-px">
-        <header className="max-w-3xl">
-          <p className="eyebrow-luxe mb-3">
-            <span lang="ne" className="font-deva text-[16px] normal-case tracking-normal">कहाँ जाने?</span>
-            <span aria-hidden className="h-3 w-px bg-brass-300/60" /> Journeys
-          </p>
-          <h1 className="h-luxe text-[40px] leading-[1.02] text-ink-900 sm:text-[56px]">
-            Pick a journey. <em className="not-italic text-brand-600">Every stop is on the map.</em>
-          </h1>
-        </header>
 
         {/* Filters */}
         <div className="mt-7 space-y-3">

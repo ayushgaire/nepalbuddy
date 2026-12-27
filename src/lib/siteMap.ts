@@ -58,12 +58,10 @@ export function sectionFor(pathname: string): SiteSection | undefined {
 
 /** The main bar: one entry per thing a visitor comes to find. */
 export const PRIMARY_NAV: SiteLink[] = [
-  { to: '/explore', label: 'Explore' },
+  { to: '/explore', label: 'Destinations' },
+  { to: '/journeys', label: 'Tours' },
   { to: '/?desk=flights#travel-desk', label: 'Flights' },
   { to: '/hotels', label: 'Stays' },
-  { to: '/explore?theme=nature', label: 'Nature' },
-  { to: '/events', label: 'Events' },
-  { to: '/culture#food', label: 'Food' },
   { to: '/activities', label: 'Experiences' },
 ]
 
@@ -72,9 +70,19 @@ export const MENU_GROUPS: SiteGroup[] = [
   {
     label: 'Plan a route',
     links: [
-      { to: '/journeys', label: 'Journeys' },
+      { to: '/#travel-desk', label: 'Travel desk' },
+      { to: '/trips', label: 'My trips' },
       { to: '/explore?view=map', label: 'Places on the map' },
       { to: '/?ask=1', label: 'Search or ask Nepal' },
+    ],
+  },
+  {
+    label: 'Discover',
+    links: [
+      { to: '/explore?theme=nature', label: 'Nature' },
+      { to: '/events', label: 'Events' },
+      { to: '/culture#food', label: 'Food' },
+      { to: '/experiences', label: 'Guided tours' },
     ],
   },
   ...PLAN.groups,
@@ -84,6 +92,7 @@ export const MENU_GROUPS: SiteGroup[] = [
       { to: '/culture', label: 'Culture & customs' },
       { to: '/agencies', label: 'Trek agencies' },
       { to: '/plan#saved', label: 'Saved places' },
+      { to: '/about', label: 'About & contact' },
     ],
   },
 ]

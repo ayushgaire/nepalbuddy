@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import { destinations, getDestination } from '@/data/destinations'
 import type { Category, Destination } from '@/data/types'
 import {
@@ -71,7 +71,7 @@ export default function ReadinessPage() {
       <Seo {...ROUTE_META['/readiness']} />
       <PageHeader
         eyebrow="Before you fly"
-        title="Trip readiness checklist"
+        title={<>Trip readiness <em>checklist</em></>}
         subtitle="Choose where you're headed and we'll build the exact pre-departure checklist for it — permits, the guide rule, altitude, insurance, timing, money and packing."
       />
 

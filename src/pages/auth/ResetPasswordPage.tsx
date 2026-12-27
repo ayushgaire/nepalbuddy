@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Mountain } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import AuthShell from './AuthShell'
 import PasswordField from './PasswordField'
@@ -62,9 +61,6 @@ export default function ResetPasswordPage() {
       <Link to="/auth/login" className="mt-4 block py-1 text-center text-sm font-semibold text-brand-600 hover:text-brand-700">
         Back to sign in
       </Link>
-      <span className="pointer-events-none absolute left-6 top-6 flex items-center gap-1.5 text-sm font-extrabold">
-        <Mountain size={16} className="text-brand-500" /> NepalBuddy
-      </span>
     </AuthShell>
   )
 }

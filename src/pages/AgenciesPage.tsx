@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { agencies, AGENCY_DIRECTORIES, AGENCY_VERIFY_LINKS } from '@/data/agencies'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import BookingActions from '@/components/listings/BookingActions'
 import ListYourBusiness from '@/components/business/ListYourBusiness'
 import ReportError from '@/components/ReportError'
@@ -29,9 +29,9 @@ export default function AgenciesPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/agencies']} />
-      <PageHeader
+      <PageHeader image="/summit/trekker.webp" position="50% 36%"
         eyebrow="Trekking agencies"
-        title="Find a licensed operator"
+        title={<>Find a <em>licensed operator</em></>}
         subtitle="Book guided treks, peak climbs and tailor-made trips through a government-licensed Nepal operator, chosen for route coverage and specialty."
       />
       <div className="container-px py-8">

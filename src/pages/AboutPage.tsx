@@ -4,7 +4,7 @@ import { Compass, Heart, Leaf, Mail, MessageSquareWarning } from 'lucide-react'
 import Seo from '@/components/Seo'
 import ListYourBusiness from '@/components/business/ListYourBusiness'
 import { ROUTE_META } from '@/lib/routeMeta'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 
 const REPORT_MAILTO =
   'mailto:team@codyza.com' +
@@ -31,9 +31,9 @@ export default function AboutPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/about']} />
-      <PageHeader
+      <PageHeader image="/summit/sunrise.webp" position="50% 51%"
         eyebrow="Our story"
-        title="About NepalBuddy"
+        title={<>About <em>NepalBuddy</em></>}
         subtitle="An independent travel companion for Nepal — built to help you discover, prepare for and experience the country, from landing to leaving."
       />
 

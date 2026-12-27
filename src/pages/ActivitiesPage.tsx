@@ -8,7 +8,7 @@ import { activities } from '@/data/activities'
 import PlaceLine from '@/components/listings/PlaceLine'
 import Seo from '@/components/Seo'
 import { ROUTE_META } from '@/lib/routeMeta'
-import { PageHeader } from './HotelsPage'
+import { PageHeader } from '@/components/layout/PageHeader'
 import BookingActions from '@/components/listings/BookingActions'
 import ListYourBusiness from '@/components/business/ListYourBusiness'
 import ReportError from '@/components/ReportError'
@@ -65,9 +65,9 @@ export default function ActivitiesPage() {
   return (
     <div className="pt-16">
       <Seo {...ROUTE_META['/activities']} />
-      <PageHeader
+      <PageHeader image="/images/mardi-himal.jpg" position="50% 50%"
         eyebrow="Things to do in Nepal"
-        title="Activities & experiences"
+        title={<>Activities &amp; <em>experiences</em></>}
         subtitle="Pick a kind, then book direct with the named operator."
       />
       <div className="container-px py-8">
