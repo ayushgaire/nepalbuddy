@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FileText, Phone, Activity, AlertTriangle } from 'lucide-react'
 import { permits } from '@/data/permits'
+import PermitFeeLines from '@/components/planning/PermitFeeLines'
+import { permitFeeTexts, visaFeeText } from '@/lib/permitText'
 import { EMERGENCY_ALL as EMERGENCY } from '@/lib/journeyTools'
 import { PageHeader } from './HotelsPage'
 import Reveal from '@/components/Reveal'
@@ -18,6 +20,7 @@ const AMS = [
 ]
 
 export default function PermitsPage() {
+  const visa = visaFeeText()
   const { hash, key } = useLocation()
   const navigate = useNavigate()
   useEffect(() => {
@@ -44,15 +47,20 @@ export default function PermitsPage() {
       <section className="container-px py-10" id="permits">
         <h2 className="font-display text-2xl font-bold text-ink-900">Permit Center</h2>
         <p className="mt-2 max-w-2xl text-ink-500">
-          Fees vary by season and nationality (SAARC vs foreign). Figures are indicative — confirm current rates
-          with the Nepal Tourism Board or a licensed agency.
+          Each fee names the official page it came from and the day we read it. Rates change, so confirm at the
+          issuing office or with a licensed agency before you pay.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm text-ink-500">
+          For one trek, the{' '}
+          <Link to="/trek-planner" className="font-semibold text-brand-600 underline">trek planner</Link> adds these fees
+          up for your party and start month.
         </p>
         <div className="mt-3"><ReportError context="Permits & fees" /></div>
         <Reveal className="mt-6 overflow-hidden rounded-2xl border border-ink-900/[0.07]">
           {permits.map((p, i) => (
             <div
               key={p.slug}
-              className={`grid gap-1 p-5 sm:grid-cols-[1.4fr_1fr_1.2fr] sm:items-center ${
+              className={`grid gap-1 p-5 sm:grid-cols-[1.1fr_1.5fr_1.1fr] sm:items-start ${
                 i % 2 ? 'bg-white' : 'bg-canvas'
               } border-b border-ink-900/5 last:border-0`}
             >
@@ -62,7 +70,7 @@ export default function PermitsPage() {
                 </p>
                 <p className="mt-0.5 text-sm text-ink-500">{p.region}</p>
               </div>
-              <p className="text-sm font-bold text-ink-800">{p.cost}</p>
+              <PermitFeeLines fees={(p.slug === 'visa' && visa) ? [visa] : permitFeeTexts(p.fees)} />
               <div className="text-sm text-ink-500">
                 <p>{p.requiredFor}</p>
                 {p.notes && <p className="mt-0.5 text-xs text-ink-400">{p.notes}</p>}

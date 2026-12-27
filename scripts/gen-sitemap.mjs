@@ -23,6 +23,7 @@ const staticPaths = [
   '/travel-smart',
   '/conditions',
   '/readiness',
+  '/trek-planner',
   '/plan',
   '/about',
   '/privacy',

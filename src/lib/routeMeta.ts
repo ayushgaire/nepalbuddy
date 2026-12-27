@@ -83,6 +83,11 @@ export const ROUTE_META = {
     title: 'Nepal now — weather, forex & alerts',
     description: 'Live weather, exchange rates, recent earthquakes and travel alerts for Nepal.',
   },
+  '/trek-planner': {
+    title: 'Nepal trek planner: permits, altitude and cash',
+    description:
+      'Add up published permit fees, check how fast your sleeping altitude climbs, keep spare flight days and work out trail cash for one Nepal trek.',
+  },
   '/readiness': {
     title: 'Trip readiness checklist',
     description:

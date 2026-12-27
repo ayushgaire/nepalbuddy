@@ -61,8 +61,9 @@ export const destinations: Destination[] = [
       { day: 'Day 9', name: 'Kala Patthar sunrise, descend to Pheriche', altitude: '5,545m' },
     ],
     permits: [
-      { name: 'Sagarmatha National Park Entry', cost: 'NPR 3,000 (~$23)', note: 'Buy in Monjo or Kathmandu.' },
-      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', cost: 'NPR 2,000 (~$15)', note: 'Replaces the old TIMS in Khumbu.' },
+      { name: 'Sagarmatha National Park Entry', fees: ['sagarmatha-np'], note: 'Buy in Monjo or Kathmandu.' },
+      { name: 'TIMS Card', fees: ['tims'], note: 'NTB lists Everest routes as requiring a guide and TIMS card (revised provision, 31 March 2023).' },
+      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', fees: ['khumbu-local'], note: 'A separate municipal fee, cash only at Lukla or Monjo.' },
     ],
     goodToKnow: [
       'Lukla flights are weather-dependent — build in buffer days.',
@@ -99,8 +100,8 @@ export const destinations: Destination[] = [
       'Gurung culture in Ghandruk',
     ],
     permits: [
-      { name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)' },
-      { name: 'TIMS Card', cost: 'NPR 2,000 (~$15)' },
+      { name: 'ACAP Entry Permit', fees: ['acap'] },
+      { name: 'TIMS Card', fees: ['tims'] },
     ],
     goodToKnow: [
       'Avalanche risk on the final stretch after heavy snow — check conditions.',
@@ -128,8 +129,8 @@ export const destinations: Destination[] = [
     contentStatus: 'complete',
     highlights: ['Thorong La pass crossing', 'Manang valley & acclimatisation', 'Muktinath temple', 'Diverse climate zones'],
     permits: [
-      { name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)' },
-      { name: 'TIMS Card', cost: 'NPR 2,000 (~$15)' },
+      { name: 'ACAP Entry Permit', fees: ['acap'] },
+      { name: 'TIMS Card', fees: ['tims'] },
     ],
   }),
   d({
@@ -153,10 +154,10 @@ export const destinations: Destination[] = [
     contentStatus: 'complete',
     highlights: ['Larkya La pass', 'Restricted-area wilderness', 'Tibetan Buddhist culture', 'Budhi Gandaki gorge'],
     permits: [
-      { name: 'Manaslu Restricted Area Permit', cost: 'From ~$100 (Sep–Nov, first 7 days)', note: 'Guide and 2+ trekkers required.' },
-      { name: 'MCAP + ACAP Permits', cost: 'NPR 3,000 each (~$23)' },
+      { name: 'Manaslu Restricted Area Permit', fees: ['manaslu-rap'], note: 'Licensed guide and registered agency required.' },
+      { name: 'MCAP + ACAP Permits', fees: ['mcap', 'acap'] },
     ],
-    goodToKnow: ['Must be booked through an agency with a licensed guide.', 'No solo trekking — minimum two trekkers.'],
+    goodToKnow: ['Must be booked through an agency with a licensed guide.', 'The Immigration portal now accepts individual trekker requests; confirm the current minimum with your agency.'],
   }),
   d({
     slug: 'langtang-valley',
@@ -179,8 +180,8 @@ export const destinations: Destination[] = [
     contentStatus: 'complete',
     highlights: ['Kyanjin Ri / Tserko Ri viewpoints', 'Local yak-cheese factory', 'Tamang heritage', 'Quick access from Kathmandu'],
     permits: [
-      { name: 'Langtang National Park Entry', cost: 'NPR 3,000 (~$23)' },
-      { name: 'TIMS Card', cost: 'NPR 2,000 (~$15)' },
+      { name: 'Langtang National Park Entry', fees: ['langtang-np'] },
+      { name: 'TIMS Card', fees: ['tims'] },
     ],
   }),
   d({
@@ -300,7 +301,7 @@ export const destinations: Destination[] = [
     durationBucket: 'long',
     contentStatus: 'complete',
     highlights: ['Walled city of Lo Manthang', 'Ancient cave monasteries', 'Tiji festival (spring)', 'Trekkable in monsoon'],
-    permits: [{ name: 'Upper Mustang Restricted Permit', cost: '$500 for 10 days, then $50/day', note: 'Guide and 2+ trekkers required.' }],
+    permits: [{ name: 'Upper Mustang Restricted Permit', fees: ['mustang-rap'], note: 'Licensed guide and registered agency required.' }],
   }),
   d({
     slug: 'tsum-valley',
@@ -319,7 +320,7 @@ export const destinations: Destination[] = [
     costPerDayMax: 55,
     gem: true,
     durationBucket: 'long',
-    permits: [{ name: 'Tsum Valley Restricted Permit', cost: 'From ~$40 (first 8 days)', note: 'Guide and 2+ trekkers required.' }],
+    permits: [{ name: 'Tsum Valley Restricted Permit', fees: ['tsum-rap'], note: 'Licensed guide and registered agency required.' }],
   }),
   d({
     slug: 'nar-phu-valley',
@@ -338,7 +339,7 @@ export const destinations: Destination[] = [
     costPerDayMax: 60,
     gem: true,
     durationBucket: 'week',
-    permits: [{ name: 'Nar Phu Restricted Permit', cost: 'From ~$100 (Sep–Nov, per week)' }],
+    permits: [{ name: 'Nar Phu Restricted Permit', fees: ['nar-phu-rap'] }],
   }),
   d({
     slug: 'kanchenjunga-base-camp-trek',
@@ -358,7 +359,7 @@ export const destinations: Destination[] = [
     costPerDayMax: 60,
     featured: true,
     durationBucket: 'long',
-    permits: [{ name: 'Kanchenjunga Restricted Permit', cost: 'From ~$20/week', note: 'Guide and 2+ trekkers required.' }],
+    permits: [{ name: 'Kanchenjunga Restricted Permit', fees: ['kanchenjunga-rap'], note: 'Licensed guide and registered agency required.' }],
   }),
   d({
     slug: 'makalu-base-camp',
@@ -521,7 +522,7 @@ export const destinations: Destination[] = [
     costPerDayMax: 90,
     gem: true,
     durationBucket: 'long',
-    permits: [{ name: 'Upper Dolpo Restricted Permit', cost: '$500 for 10 days, then $50/day' }],
+    permits: [{ name: 'Upper Dolpo Restricted Permit', fees: ['upper-dolpo-rap'] }],
   }),
 
   // ─────────────────────────── Peak climbing ───────────────────────────
@@ -1171,7 +1172,7 @@ export const destinations: Destination[] = [
       { name: 'Down to Chitlang valley', altitude: '~1,500m', note: 'Short drive or walk down the old trail.' },
       { name: 'Homestay, cheese dairy & Markhu lake', note: 'Boat on Kulekhani, village walks.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'Doable as a weekend or even a long day trip from Kathmandu.',
       'Walking the old trade trail one way and driving back is a nice combination.',
@@ -1202,7 +1203,7 @@ export const destinations: Destination[] = [
       { name: 'Daman view tower', altitude: '~2,320m', note: 'Dawn panorama; coin-operated telescopes.' },
       { name: 'Rhododendron walks & meditation centre', note: 'Short forest strolls around the ridge.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'The view is best at dawn in clear autumn or winter weather — most people stay overnight.',
       'The old highway is winding; expect a slow, scenic drive.',
@@ -1232,7 +1233,7 @@ export const destinations: Destination[] = [
       { name: 'Old Newar quarter & temples', note: 'Narayan and Bhagwati temples, carved squares.' },
       { name: 'Sunrise viewpoint; walk to Namobuddha', note: '~3 hr ridge walk to the monastery.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'Stay up on the ridge for the dawn Himalayan view.',
       'The Dhulikhel–Namobuddha–Panauti walk is one of the best easy day hikes near Kathmandu.',
@@ -1263,7 +1264,7 @@ export const destinations: Destination[] = [
       { name: 'Old town & Indreshwor temple', note: 'Riverside ghats, pagoda squares, carved courtyards.' },
       { name: 'Optional homestay; walk to Namobuddha', note: '~2–3 hr ridge walk to the monastery.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—', note: 'A small heritage entry fee may be collected from foreign visitors.' }],
+    permits: [{ name: 'No permit required', note: 'A small heritage entry fee may be collected from foreign visitors.' }],
     goodToKnow: [
       'Combine it with the ridge walk to Namobuddha and Dhulikhel for a fuller loop.',
       'The homestay programme is the highlight — arrange a night with a Newar family.',
@@ -1295,7 +1296,7 @@ export const destinations: Destination[] = [
       { name: 'Climb to Nuwakot Durbar', altitude: '~900m', note: 'Short ascent to the fort complex.' },
       { name: 'Saat Tale Durbar & Bhairavi temple', note: 'River-valley views from the ramparts.' },
     ],
-    permits: [{ name: 'Durbar entry fee', cost: '~NPR 100–150', note: 'Small ticket for foreign visitors.' }],
+    permits: [{ name: 'Durbar entry fee', note: 'Small ticket for foreign visitors.' }],
     goodToKnow: [
       'Combine with Kakani or the Trishuli valley on the way back.',
       'Far quieter than the valley durbar squares — good for a slow half-day.',
@@ -1325,7 +1326,7 @@ export const destinations: Destination[] = [
       { name: 'Bagh Bhairab temple & old town', note: 'Hilltop shrine, carved courtyards, weavers.' },
       { name: 'Newari lunch', note: 'Try a traditional samay baji or buff set.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'Go hungry — Kirtipur is a Newari-food destination in its own right.',
       'Easy to combine with Chobhar and the Bagmati gorge.',
@@ -1356,7 +1357,7 @@ export const destinations: Destination[] = [
       { name: 'Bungamati: Machhindranath square & carving workshops', note: 'Watch woodcarvers at work.' },
       { name: 'Walk to Khokana (~15 min)', note: 'Mustard-oil mills and the single-street village plan.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'An easy half-day from Kathmandu; combine with Patan Durbar Square.',
       'Buy carvings and cold-pressed mustard oil direct from the makers.',
@@ -1386,7 +1387,7 @@ export const destinations: Destination[] = [
       { name: 'Asura & Yanglesho caves', note: 'Guru Rinpoche meditation caves and self-arisen images.' },
       { name: 'Dakshinkali temple', note: 'Busiest on Tuesday and Saturday sacrifice days.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'Dakshinkali involves animal sacrifice and is crowded on Tuesdays and Saturdays.',
       'The Tibetan monasteries welcome respectful visitors outside prayer times.',
@@ -1417,7 +1418,7 @@ export const destinations: Destination[] = [
       { name: 'Old town streets', note: 'Traditional Newar houses and temples.' },
       { name: 'Climb to Vajrayogini temple', note: '~30–40 min up through the forest.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'Wear shoes you can manage the forest stairway in.',
       'Quiet on weekdays — a calm half-day from the city.',
@@ -1447,7 +1448,7 @@ export const destinations: Destination[] = [
       { name: 'National Botanical Garden', note: 'Easy walking, ponds, spring blooms.' },
       { name: 'Phulchowki summit hike', altitude: '2,765m', note: '~4–5 hr round trip; or drive part way.' },
     ],
-    permits: [{ name: 'Botanical Garden entry', cost: '~NPR 100–300', note: 'Small ticket; the Phulchowki trail itself is free.' }],
+    permits: [{ name: 'Botanical Garden entry', note: 'Small ticket; the Phulchowki trail itself is free.' }],
     goodToKnow: [
       'Spring (Mar–Apr) is best for rhododendron and migrant birds.',
       'Start the Phulchowki climb early — the summit clouds over by midday.',
@@ -1477,7 +1478,7 @@ export const destinations: Destination[] = [
       { name: 'Jiri bazaar & Jirel villages', note: 'Market town, local cheese, terraced hills.' },
       { name: 'Optional: begin the Jiri → Lukla walk-in', note: '~6–7 days to reach the main Everest trail.' },
     ],
-    permits: [{ name: 'No permit for Jiri itself', cost: '—', note: 'Gaurishankar Conservation Area & Sagarmatha permits apply once you trek toward Everest.' }],
+    permits: [{ name: 'No permit for Jiri itself', note: 'Gaurishankar Conservation Area & Sagarmatha permits apply once you trek toward Everest.' }],
     goodToKnow: [
       'The Jiri walk-in adds days but gives superb acclimatisation and far fewer crowds.',
       'Buses leave Kathmandu early; it is a long mountain drive.',
@@ -1509,7 +1510,7 @@ export const destinations: Destination[] = [
       { name: 'Walk or jeep up to Sailung', altitude: '3,146m', note: 'A few hours through forest and grassland.' },
       { name: 'View tower & the hundred hillocks', note: 'Sunrise from Everest to Langtang; camp or homestay.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'Reachable from either Dolakha (Mude) or Ramechhap (Doramba).',
       'Nights are cold and open — bring warm layers even outside winter.',
@@ -1543,7 +1544,7 @@ export const destinations: Destination[] = [
       { name: 'Ghandruk village & museum', altitude: '1,940m', note: 'Old stone quarter, Gurung museum, sunrise on Annapurna South.' },
     ],
     permits: [
-      { name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)', note: 'NPR 1,000 for SAARC nationals. Buy in Pokhara or Kathmandu.' },
+      { name: 'ACAP Entry Permit', fees: ['acap'], note: 'Buy in Pokhara or Kathmandu.' },
     ],
     goodToKnow: [
       'A jeep road now reaches Kimche, so the walk up can be as short as 1–2 hours.',
@@ -1577,7 +1578,7 @@ export const destinations: Destination[] = [
       { name: 'Homestay, culture programme & village walks', note: 'Day hikes to viewpoints and toward Bhujung.' },
     ],
     permits: [
-      { name: 'No trekking permit for the village', cost: '—', note: 'ACAP applies only if you continue onto Annapurna conservation-area trails.' },
+      { name: 'No trekking permit for the village', note: 'ACAP applies only if you continue onto Annapurna conservation-area trails.' },
     ],
     goodToKnow: [
       'Book through the community homestay committee rather than roadside touts.',
@@ -1611,7 +1612,7 @@ export const destinations: Destination[] = [
       { name: 'Homestays, beekeeping & terraces', note: 'Walks toward Pasgaun and the Midim valley.' },
     ],
     permits: [
-      { name: 'No special village permit', cost: '—', note: 'ACAP applies if you push on to Annapurna trails.' },
+      { name: 'No special village permit', note: 'ACAP applies if you push on to Annapurna trails.' },
     ],
     goodToKnow: [
       'Road access is rough and weather-dependent; walking in can be easier in monsoon.',
@@ -1644,7 +1645,7 @@ export const destinations: Destination[] = [
       { name: 'Optional: trek to Kapuche Lake or Kori ridge', note: '1–2 extra days each.' },
     ],
     permits: [
-      { name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)', note: 'NPR 1,000 for SAARC. Buy in Pokhara.' },
+      { name: 'ACAP Entry Permit', fees: ['acap'], note: 'Buy in Pokhara.' },
     ],
     goodToKnow: [
       'The lower road village and the traditional upper village are a short climb apart.',
@@ -1677,7 +1678,7 @@ export const destinations: Destination[] = [
       { name: 'Sikles → Hugu/Kori junction → Kapuche', note: 'Steep forest trail; a long day or an overnight.' },
       { name: 'Kapuche Lake', altitude: '~2,500m', note: 'Turquoise water beneath the Annapurna II cliffs.' },
     ],
-    permits: [{ name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)', note: 'NPR 1,000 for SAARC. Buy in Pokhara.' }],
+    permits: [{ name: 'ACAP Entry Permit', fees: ['acap'], note: 'Buy in Pokhara.' }],
     goodToKnow: [
       'The trail is steep and can be slippery — poles help.',
       'Base at Sikles and start early; lodging near the lake is basic.',
@@ -1709,7 +1710,7 @@ export const destinations: Destination[] = [
       { name: 'Village stay; optional Barpak–Laprak trek', note: '2–3 day loop through Gurung country.' },
     ],
     permits: [
-      { name: 'No special permit for Barpak', cost: '—', note: 'The restricted Manaslu area further north needs its own permits.' },
+      { name: 'No special permit for Barpak', note: 'The restricted Manaslu area further north needs its own permits.' },
     ],
     goodToKnow: [
       'Roads are rough and slower after rain; allow buffer time.',
@@ -1742,8 +1743,8 @@ export const destinations: Destination[] = [
       { name: 'Village, orchards & Nhyu Gompa', note: 'Apple products, whitewashed lanes, hillside monastery.' },
     ],
     permits: [
-      { name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)' },
-      { name: 'TIMS Card', cost: 'NPR 2,000 (~$15)', note: 'Register trekker details.' },
+      { name: 'ACAP Entry Permit', fees: ['acap'] },
+      { name: 'TIMS Card', fees: ['tims'], note: 'Register trekker details.' },
     ],
     goodToKnow: [
       'Afternoons are windy in the Kali Gandaki — travel and fly in the morning.',
@@ -1776,9 +1777,9 @@ export const destinations: Destination[] = [
       { name: 'Village, monastery & Upper Mustang checkpost', note: 'Side trip up to Muktinath (3,760m).' },
     ],
     permits: [
-      { name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)' },
-      { name: 'TIMS Card', cost: 'NPR 2,000 (~$15)' },
-      { name: 'Upper Mustang Restricted Permit', cost: 'From USD 500 / 10 days', note: 'Only needed if you go north beyond Kagbeni.' },
+      { name: 'ACAP Entry Permit', fees: ['acap'] },
+      { name: 'TIMS Card', fees: ['tims'] },
+      { name: 'Upper Mustang Restricted Permit', fees: ['mustang-rap'], note: 'Only needed if you go north beyond Kagbeni.' },
     ],
     goodToKnow: [
       'Kagbeni itself needs only the standard Annapurna permits — the costly restricted permit applies north of here.',
@@ -1811,8 +1812,8 @@ export const destinations: Destination[] = [
       { name: 'Onward to Thorong La / Muktinath', note: 'For circuit trekkers continuing west.' },
     ],
     permits: [
-      { name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)' },
-      { name: 'TIMS Card', cost: 'NPR 2,000 (~$15)' },
+      { name: 'ACAP Entry Permit', fees: ['acap'] },
+      { name: 'TIMS Card', fees: ['tims'] },
     ],
     goodToKnow: [
       'Take the acclimatisation day here before the Thorong La — do not rush up.',
@@ -1846,8 +1847,8 @@ export const destinations: Destination[] = [
       { name: 'Mohare Danda viewpoint', altitude: '3,300m', note: 'Dawn over Dhaulagiri & Annapurna.' },
     ],
     permits: [
-      { name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)' },
-      { name: 'TIMS Card', cost: 'NPR 2,000 (~$15)' },
+      { name: 'ACAP Entry Permit', fees: ['acap'] },
+      { name: 'TIMS Card', fees: ['tims'] },
     ],
     goodToKnow: [
       'Lodges are community-owned — walking the route supports the villages directly.',
@@ -1879,7 +1880,7 @@ export const destinations: Destination[] = [
       { name: 'Climb through cloud forest', note: 'Orchids, rhododendron, village lodges.' },
       { name: 'Panchase summit & shrine', altitude: '2,500m', note: '360° Annapurna-to-Dhaulagiri arc at dawn.' },
     ],
-    permits: [{ name: 'ACAP Entry Permit', cost: 'NPR 3,000 (~$23)', note: 'Part of the Annapurna Conservation Area.' }],
+    permits: [{ name: 'ACAP Entry Permit', fees: ['acap'], note: 'Part of the Annapurna Conservation Area.' }],
     goodToKnow: [
       'An easy overnight from Pokhara — good for a first Himalayan sunrise.',
       'Spring brings orchids and rhododendron in the summit forest.',
@@ -1911,7 +1912,7 @@ export const destinations: Destination[] = [
       { name: 'Homestay, cultural evening & forest walks', note: 'Viewpoint day hikes nearby.' },
     ],
     permits: [
-      { name: 'No trekking permit required', cost: '—', note: 'Sirubari sits outside the conservation areas.' },
+      { name: 'No trekking permit required', note: 'Sirubari sits outside the conservation areas.' },
     ],
     goodToKnow: [
       'Arrange the stay through the village homestay committee in advance.',
@@ -1943,7 +1944,7 @@ export const destinations: Destination[] = [
       { name: 'Trek in to the Dhorpatan valley', altitude: '~2,900m', note: 'Several days through forest and pasture.' },
       { name: 'Dhorpatan hunting reserve', note: 'Blue sheep, alpine meadows, remote villages.' },
     ],
-    permits: [{ name: 'Hunting Reserve Entry Permit', cost: 'NPR 3,000 (~$23)', note: 'A separate paid licence is required for any hunting.' }],
+    permits: [{ name: 'Hunting Reserve Entry Permit', fees: ['dhorpatan'], note: 'A separate paid licence is required for any hunting.' }],
     goodToKnow: [
       'This is genuinely remote — go with a guide and be self-sufficient.',
       'Spring and autumn are the viable windows; the passes hold snow otherwise.',
@@ -1976,7 +1977,7 @@ export const destinations: Destination[] = [
       { name: 'Hike down to the Kali Gandaki (~2–3 hrs)', note: 'Forest and village path; steep descent.' },
       { name: 'Rani Mahal palace', note: 'Riverside ruins; return uphill or by jeep.' },
     ],
-    permits: [{ name: 'Small entry fee', cost: '~NPR 100', note: 'Collected at the palace.' }],
+    permits: [{ name: 'Small entry fee', note: 'Collected at the palace.' }],
     goodToKnow: [
       'It is downhill to the palace and uphill back — carry water and allow time.',
       'Combine with a night in Tansen, itself a fine old Newar hill town.',
@@ -2007,7 +2008,7 @@ export const destinations: Destination[] = [
       { name: 'Ramparts & gateways', note: 'Walk the moated earthwork and the two city gates.' },
       { name: 'Kapilvastu museum', note: 'Finds from the Shakya-era site.' },
     ],
-    permits: [{ name: 'Site entry fee', cost: '~NPR 100–500', note: 'Ticket for foreign visitors.' }],
+    permits: [{ name: 'Site entry fee', note: 'Ticket for foreign visitors.' }],
     goodToKnow: [
       'Pair it with Lumbini and the nearby Kudan and Niglihawa sites.',
       'Mornings are cooler; the Terai gets very hot by midday.',
@@ -2041,7 +2042,7 @@ export const destinations: Destination[] = [
       { name: 'Antu Danda viewpoint & pond', altitude: '~2,300m', note: 'Sunrise over the Terai and the hills.' },
       { name: 'Homestay among the tea', note: 'Stay with a local family; Darjeeling lights at night.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'Go for the dawn — clear autumn mornings bring out Kanchenjunga.',
       'Homestays are simple and friendly; carry cash.',
@@ -2071,7 +2072,7 @@ export const destinations: Destination[] = [
       { name: 'Walk the tea gardens', note: 'Rolling estates, swings, viewpoints.' },
       { name: 'Tea tasting', note: 'Buy fresh orthodox Ilam tea from the estates.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'The easiest of the Ilam spots to reach — right on the highway.',
       'Gardens are greenest after the monsoon (Sep–Nov).',
@@ -2103,7 +2104,7 @@ export const destinations: Destination[] = [
       { name: 'Ridge trek via Gorkhey / Phalut', note: 'Rhododendron forest along the frontier.' },
       { name: 'Sandakphu summit', altitude: '3,636m', note: 'Everest & Kanchenjunga on the skyline.' },
     ],
-    permits: [{ name: 'No Nepal permit on the Ilam side', cost: '—', note: 'The Indian (Singalila NP) side requires its own permit and often a registered guide.' }],
+    permits: [{ name: 'No Nepal permit on the Ilam side', note: 'The Indian (Singalila NP) side requires its own permit and often a registered guide.' }],
     goodToKnow: [
       'Clear autumn and spring mornings give the full four-8000er view.',
       'Nights on the ridge are very cold — come prepared even in season.',
@@ -2133,7 +2134,7 @@ export const destinations: Destination[] = [
       { name: 'Charles Point view tower', altitude: '~1,420m', note: 'Plains below, hills above.' },
       { name: 'Namaste Jharna & forest walks', note: 'Nearby waterfall and cool woods.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'Often misty — part of its charm, but views come and go.',
       'An easy hop up from Dharan for a cool afternoon.',
@@ -2163,7 +2164,7 @@ export const destinations: Destination[] = [
       { name: 'Historic bazaar', altitude: '~1,150m', note: 'Clean paved streets, old shops.' },
       { name: 'Day trip to Hile / Tinjure', note: 'Viewpoints and rhododendron forest.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'Orange season (winter) is a local highlight.',
       'A good staging point for the TMJ rhododendron ridge in spring.',
@@ -2194,7 +2195,7 @@ export const destinations: Destination[] = [
       { name: 'Tumlingtar → Khandbari → Chainpur by jeep', altitude: '~1,300m', note: 'Mountain road along the ridge.' },
       { name: 'Bazaar, metalwork & handloom workshops', note: 'Brassware, dhaka weaving, ridge views.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—', note: 'Makalu Barun National Park, further north, needs its own permits.' }],
+    permits: [{ name: 'No permit required', note: 'Makalu Barun National Park, further north, needs its own permits.' }],
     goodToKnow: [
       'Access is via Tumlingtar airport or a long eastern drive — build in travel time.',
       'A good cultural add-on to a Makalu-region or Arun valley trip.',
@@ -2227,8 +2228,9 @@ export const destinations: Destination[] = [
       { name: 'Return via Khunde or the Everest View Hotel', note: 'Ama Dablam and Everest panoramas.' },
     ],
     permits: [
-      { name: 'Sagarmatha National Park Entry', cost: 'NPR 3,000 (~$23)' },
-      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', cost: 'NPR 2,000 (~$15)' },
+      { name: 'Sagarmatha National Park Entry', fees: ['sagarmatha-np'] },
+      { name: 'TIMS Card', fees: ['tims'] },
+      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', fees: ['khumbu-local'] },
     ],
     goodToKnow: [
       'Ascend slowly — Khumjung is above 3,700m and is a classic acclimatisation stop.',
@@ -2263,7 +2265,7 @@ export const destinations: Destination[] = [
       { name: 'Jumla bazaar & Sinja valley', note: 'Red rice, apples, Khas heritage sites.' },
       { name: 'Onward to Rara Lake', note: '2–3 day trek or jeep north.' },
     ],
-    permits: [{ name: 'No permit for Jumla', cost: '—', note: 'Rara National Park charges its own entry further north.' }],
+    permits: [{ name: 'No permit for Jumla', note: 'Rara National Park charges its own entry further north.' }],
     goodToKnow: [
       'Flights are weather-dependent; keep buffer days.',
       'The main season is spring to autumn; winters are harsh.',
@@ -2295,7 +2297,7 @@ export const destinations: Destination[] = [
       { name: 'Simikot & upper Karnali trails', note: 'Gateway to the Limi valley and the Hilsa border.' },
       { name: 'Toward Kailash (Tibet)', note: 'Overland pilgrim route via Hilsa; a China permit is required.' },
     ],
-    permits: [{ name: 'Humla Restricted Area Permit', cost: 'From USD 50 / week', note: 'Required for upper Humla / Limi; arranged through an agency.' }],
+    permits: [{ name: 'Humla Restricted Area Permit', fees: ['humla-rap'], note: 'Required for upper Humla / Limi; arranged through an agency.' }],
     goodToKnow: [
       'Flights are frequently delayed by weather — allow generous buffer days.',
       'The Kailash leg crosses into Tibet and needs a separate Chinese permit and group tour.',
@@ -2326,7 +2328,7 @@ export const destinations: Destination[] = [
       { name: 'Bulbule lake & park', altitude: '~700m', note: 'Walking paths and boating in the city centre.' },
       { name: 'Kakrebihar ruins & Deuti Bajai', note: 'Carved medieval stonework and a hill temple.' },
     ],
-    permits: [{ name: 'No permit required', cost: '—' }],
+    permits: [{ name: 'No permit required' }],
     goodToKnow: [
       'A handy, comfortable base before heading deeper into Karnali.',
       'The valley is warm — pleasant in winter, hot in summer.',
@@ -2360,7 +2362,7 @@ export const destinations: Destination[] = [
       { name: 'Trek from Jhigrana to the plateau', altitude: '~3,000m', note: '~2 days up through forest to the meadows.' },
       { name: 'Khaptad Baba ashram & Khaptad Daha', note: 'Open grassland, shrine, sacred pond.' },
     ],
-    permits: [{ name: 'Khaptad National Park Entry', cost: 'NPR 3,000 (~$23)', note: 'NPR 1,500 for SAARC.' }],
+    permits: [{ name: 'Khaptad National Park Entry', fees: ['khaptad-np'] }],
     goodToKnow: [
       'Spring (Mar–Jun) brings wildflowers across the meadows.',
       'It is a sacred area — no meat, alcohol or loud behaviour in the core zone.',
@@ -2390,7 +2392,7 @@ export const destinations: Destination[] = [
       { name: 'Tikapur Park', note: 'Gardens, ponds, lawns by the Karnali.' },
       { name: 'Tharu villages & riverbank', note: 'Local culture and birdwatching.' },
     ],
-    permits: [{ name: 'Park entry fee', cost: '~NPR 50–100', note: 'Small ticket.' }],
+    permits: [{ name: 'Park entry fee', note: 'Small ticket.' }],
     goodToKnow: [
       'Winter is the pleasant season; the Terai is very hot Apr–Jun.',
       'Combine with Bardia National Park, a couple of hours east.',

@@ -1,3 +1,5 @@
+import type { PermitId } from './permitFees'
+
 export type Category =
   | 'Treks'
   | 'Day Hikes'
@@ -47,7 +49,8 @@ export interface Destination {
   highlights?: string[]
   route?: RouteStop[]
   /** Permits required with approximate costs (clearly marked when indicative). */
-  permits?: { name: string; cost: string; note?: string }[]
+  /** `fees` points into data/permitFees; without it the fee reads as not confirmed. */
+  permits?: { name: string; fees?: PermitId[]; note?: string }[]
   goodToKnow?: string[]
   /** Short trips grouping used on the "How long do you have?" home section. */
   durationBucket?: 'weekend' | 'week' | 'long'
@@ -141,7 +144,7 @@ export interface Permit {
   slug: string
   name: string
   region: string
-  cost: string
+  fees?: PermitId[]
   issuedBy: string
   requiredFor: string
   notes?: string

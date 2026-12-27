@@ -28,6 +28,7 @@ export const PLAN: SiteSection = {
     {
       label: 'Before you go',
       links: [
+        { to: '/trek-planner', label: 'Trek planner' },
         { to: '/when-to-go', label: 'When to go' },
         { to: '/permits', label: 'Permits & safety' },
         { to: '/prices', label: 'What things cost' },

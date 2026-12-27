@@ -1,6 +1,7 @@
 import { Mountain } from 'lucide-react'
 import ElevationProfile from '@/components/trek/ElevationProfile'
 import WidgetBoundary from '@/components/WidgetBoundary'
+import TrekToolsLink from '@/components/planning/TrekToolsLink'
 import type { Destination } from '@/data/types'
 import { HubSection, card, subheading } from './ui'
 
@@ -8,6 +9,7 @@ export default function RouteSection({ dest }: { dest: Destination }) {
   const route = dest.route ?? []
   return (
     <HubSection id="route" eyebrow="Route" title={route.length ? 'Day-by-day route' : 'Route and stops'}>
+      <TrekToolsLink slug={dest.slug} only={['altitude']} className="mb-6" />
       {route.length === 0 ? (
         <p className={`${card} border-dashed p-5 text-hub-muted`}>
           A day-by-day itinerary for {dest.name} hasn&apos;t been published yet.

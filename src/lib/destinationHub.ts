@@ -5,6 +5,7 @@
 
 import { permits } from '@/data/permits'
 import { CURATED_EVENTS, FESTIVALS, type Happening } from '@/data/events'
+import { SOURCES } from '@/data/planningSources'
 import { HUBS, HUB_ROUTES, type HubId, type HubRoute } from '@/data/routes'
 import { placeFor } from '@/lib/placeFor'
 import { DESK_PLACES, type DeskPlace } from '@/lib/travelDesk'
@@ -40,7 +41,7 @@ export const deskPlaceFor = (dest: Destination): DeskPlace | undefined =>
 
 const NTB = 'https://ntb.gov.np/en/plan-your-trip/before-you-come'
 const NTB_PARK_FEES = { label: 'Nepal Tourism Board: park entry fees', url: `${NTB}/park-entry-fees` }
-const NTB_RESTRICTED = { label: 'Nepal Tourism Board: trekking permits', url: `${NTB}/trekking-permit` }
+const DOI_RESTRICTED = { label: SOURCES.restricted.name, url: SOURCES.restricted.url }
 
 export const PERMIT_LINKS: Record<string, { label: string; url: string }> = {
   tims: {
@@ -51,11 +52,11 @@ export const PERMIT_LINKS: Record<string, { label: string; url: string }> = {
   'sagarmatha-np': NTB_PARK_FEES,
   'langtang-np': NTB_PARK_FEES,
   'chitwan-np': NTB_PARK_FEES,
-  'manaslu-rap': NTB_RESTRICTED,
-  'upper-mustang-rap': NTB_RESTRICTED,
-  'dolpo-rap': NTB_RESTRICTED,
-  'kanchenjunga-rap': NTB_RESTRICTED,
-  'nar-phu-rap': NTB_RESTRICTED,
+  'manaslu-rap': DOI_RESTRICTED,
+  'upper-mustang-rap': DOI_RESTRICTED,
+  'dolpo-rap': DOI_RESTRICTED,
+  'kanchenjunga-rap': DOI_RESTRICTED,
+  'nar-phu-rap': DOI_RESTRICTED,
   visa: { label: 'Department of Immigration', url: 'https://immigration.gov.np/eta-visa-nepal' },
 }
 
