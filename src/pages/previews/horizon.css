@@ -1,0 +1,409 @@
+/* The photo and the clipped text share the same coordinate system, even
+   when a narrow phone shows just the middle of the landscape. */
+.np-hero:has(.horizon-scene) {
+  container-type: size;
+  height: clamp(600px, min(60vw, 92svh), 1080px);
+  min-height: 47vw;
+}
+.horizon-scene {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100cqw, 170.35cqh);
+  aspect-ratio: 1637 / 961;
+}
+.horizon-scene img {
+  width: 100%;
+  height: 100%;
+}
+.horizon-sky,
+.horizon-ridge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.horizon-sky {
+  clip-path: polygon(
+    0 0,
+    0% 53.9%,
+    0.55% 53.38%,
+    1.47% 53.69%,
+    2.75% 52.55%,
+    3.85% 52.13%,
+    4.22% 51.51%,
+    4.95% 50.99%,
+    6.41% 48.8%,
+    7.7% 48.6%,
+    8.98% 46.83%,
+    9.71% 46.83%,
+    11% 45.27%,
+    11.91% 44.95%,
+    12.46% 44.22%,
+    13.19% 44.22%,
+    13.56% 43.81%,
+    13.93% 42.98%,
+    14.48% 42.56%,
+    14.84% 41.31%,
+    15.03% 41.1%,
+    16.13% 41.21%,
+    17.04% 42.35%,
+    18.14% 41.94%,
+    18.88% 42.77%,
+    19.24% 42.77%,
+    19.79% 42.04%,
+    21.62% 42.87%,
+    21.99% 42.46%,
+    22.36% 42.46%,
+    23.09% 42.87%,
+    24.37% 44.22%,
+    25.47% 44.85%,
+    25.84% 44.85%,
+    26.57% 44.12%,
+    28.04% 45.68%,
+    28.41% 46.41%,
+    29.32% 46.62%,
+    30.05% 46.2%,
+    31.89% 47.76%,
+    33.17% 48.39%,
+    34.45% 50.68%,
+    35.37% 51.2%,
+    35.92% 51.93%,
+    36.29% 51.93%,
+    37.39% 50.57%,
+    37.94% 49.43%,
+    38.67% 48.8%,
+    39.22% 47.87%,
+    39.77% 47.66%,
+    40.32% 47.03%,
+    41.05% 44.95%,
+    41.6% 43.81%,
+    42.15% 43.08%,
+    43.25% 42.25%,
+    43.98% 40.37%,
+    44.72% 39.96%,
+    45.27% 39.13%,
+    45.82% 36.94%,
+    46.55% 35.17%,
+    48.01% 32.88%,
+    48.75% 32.57%,
+    50.58% 33.82%,
+    51.86% 34.13%,
+    52.41% 34.86%,
+    53.15% 35.28%,
+    54.06% 36.84%,
+    54.98% 39.23%,
+    55.71% 40.27%,
+    56.44% 40.79%,
+    57.54% 42.66%,
+    57.73% 43.39%,
+    58.64% 44.75%,
+    63.59% 50.47%,
+    66.89% 53.49%,
+    69.64% 53.9%,
+    70.74% 53.8%,
+    71.11% 53.49%,
+    72.21% 54.21%,
+    73.12% 54.42%,
+    74.77% 54.01%,
+    75.14% 53.38%,
+    75.5% 52.34%,
+    75.87% 52.03%,
+    76.24% 51.2%,
+    77.52% 50.05%,
+    78.07% 49.22%,
+    79.17% 49.01%,
+    80.09% 49.53%,
+    81.37% 50.99%,
+    81.92% 50.99%,
+    82.47% 51.51%,
+    84.48% 54.84%,
+    85.22% 56.61%,
+    85.77% 57.13%,
+    86.68% 58.79%,
+    88.88% 59.63%,
+    89.62% 60.25%,
+    90.35% 61.29%,
+    91.26% 61.91%,
+    93.1% 61.19%,
+    94.56% 63.48%,
+    95.3% 63.37%,
+    97.31% 64.62%,
+    97.5% 65.14%,
+    97.86% 65.35%,
+    98.23% 66.49%,
+    98.41% 66.7%,
+    100% 65.14%,
+    100% 0
+  );
+}
+.np-hero .horizon-sky h1 {
+  position: absolute;
+  top: auto;
+  bottom: calc(55% - 0.14em);
+  width: 100%;
+  color: #fff;
+  font-size: min(27.8cqw, 43cqh);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.058em;
+  padding-right: 0.058em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .horizon-sky h1:not(.rise) {
+    transform: translateY(140%);
+  }
+  .horizon-sky .rise {
+    animation: horizon-rise 3.6s cubic-bezier(0.23, 0.52, 0.25, 1) both;
+  }
+}
+@keyframes horizon-rise {
+  from {
+    transform: translateY(140%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.horizon-invite {
+  position: absolute;
+  bottom: 11%;
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 2vw, 36px);
+}
+.horizon-invite p {
+  font-size: clamp(34px, 3.5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.058em;
+  text-shadow: 0 2px 8px #03091c80;
+}
+.horizon-invite .np-pill {
+  min-height: clamp(54px, 4.3vw, 74px);
+}
+@container (aspect-ratio < 1.3) {
+  .horizon-scene {
+    left: 56%;
+  }
+  .np-hero .horizon-sky h1 {
+    left: -6cqw;
+    bottom: calc(67.4% - 0.35em);
+  }
+}
+@media (max-width: 850px) {
+  .np-hero:has(.horizon-scene) {
+    height: clamp(584px, 84svh, 805px);
+  }
+  .horizon-invite {
+    bottom: 16%;
+  }
+  .horizon-invite p {
+    font-size: clamp(26px, 8vw, 40px);
+  }
+}
+.horizon-footer {
+  background: white;
+  position: relative;
+  margin-top: 3rem;
+  isolation: isolate;
+  color: var(--nb-ink);
+  font:
+    400 14px/1.5 Inter,
+    sans-serif;
+  letter-spacing: -0.022em;
+  border-top: 1px solid var(--nb-line);
+}
+.horizon-footer .nb-hash-flash {
+  animation: none;
+}
+.horizon-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.9fr 1fr 1fr 1.24fr 1fr auto;
+  gap: 2.4vw;
+  padding-block: clamp(44px, 5vw, 86px) 36px;
+}
+.horizon-nav h2,
+.horizon-nav nav a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+.horizon-nav h2 {
+  font-weight: 630;
+  font-size: 15px;
+  margin-bottom: 7px;
+  letter-spacing: -0.032em;
+}
+.horizon-nav nav a,
+.horizon-brand p {
+  color: #455369;
+}
+.horizon-footer a {
+  width: fit-content;
+}
+.horizon-footer a:hover {
+  color: #183f7c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.horizon-brand .site-logo {
+  font-size: 22px;
+}
+.horizon-brand p {
+  max-width: 245px;
+  margin: 16px 0;
+  line-height: 1.6;
+}
+.horizon-brand a:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  font-weight: 570;
+}
+.horizon-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c7ced7;
+  border-radius: 50%;
+}
+.horizon-nav button:hover {
+  background: var(--nb-paper);
+}
+.horizon-notes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 20px 0;
+  color: #304159;
+  font-size: 12px;
+  border-top: 1px solid #152d4b20;
+}
+.horizon-landscape {
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  aspect-ratio: 2.5;
+  margin-top: -7vw;
+  mask-image: linear-gradient(transparent, #000 37%);
+}
+.horizon-hills {
+  width: 100%;
+  height: 100%;
+}
+.horizon-ridge {
+  clip-path: polygon(
+    0 0,
+    0% 63.89%,
+    2.22% 63.89%,
+    5.56% 63.19%,
+    13.61% 60.97%,
+    19.72% 60.56%,
+    25.56% 61.53%,
+    36.11% 64.86%,
+    45.28% 61.39%,
+    49.72% 60.56%,
+    54.44% 60.42%,
+    59.17% 61.11%,
+    68.61% 64.72%,
+    71.11% 64.44%,
+    76.11% 62.64%,
+    79.17% 61.94%,
+    85.56% 61.94%,
+    90.83% 63.33%,
+    97.78% 66.39%,
+    100% 67.08%,
+    100% 0
+  );
+}
+.horizon-ridge span {
+  position: absolute;
+  width: 100%;
+  bottom: calc(35.5% - 0.14em);
+  color: white;
+  font-weight: 700;
+  font-size: 17.85vw;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: -0.078em;
+  padding-right: 0.078em;
+}
+.horizon-buddy {
+  position: absolute;
+  height: 39%;
+  width: auto;
+  left: 79%;
+  transform: translateX(-50%);
+  bottom: 3%;
+  filter: drop-shadow(2px 5px 3px #18220950);
+}
+/* Keep the top row of links clear of the sticky header on laptop screens. */
+@media (min-width: 1041px) and (min-aspect-ratio: 5/3) {
+  .horizon-nav {
+    padding-block: 32px 22px;
+  }
+  .horizon-landscape {
+    aspect-ratio: 2.8;
+    margin-top: -9.5vw;
+  }
+}
+@media (max-width: 1040px) {
+  .horizon-nav {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .horizon-brand {
+    grid-column: 1/-1;
+  }
+  .horizon-brand p {
+    max-width: none;
+    margin: 10px 0 4px;
+  }
+  .horizon-nav button {
+    position: absolute;
+    top: 44px;
+    right: 0;
+  }
+}
+@media (max-width: 700px) {
+  .horizon-nav {
+    grid-template-columns: repeat(2, 1fr);
+    padding-block: 24px 16px;
+    gap: 12px 10px;
+  }
+  .horizon-nav button {
+    top: 22px;
+  }
+  .horizon-brand p {
+    max-width: 240px;
+  }
+  .horizon-nav h2 {
+    margin-bottom: 0;
+  }
+  .horizon-nav nav a {
+    min-height: 36px;
+    font-size: clamp(12px, 3.55vw, 14px);
+  }
+  .horizon-notes {
+    flex-wrap: wrap;
+    font-size: 11px;
+    padding: 18px 0 0;
+  }
+  .horizon-notes span:nth-child(2) {
+    order: 3;
+    width: 100%;
+  }
+  .horizon-landscape {
+    aspect-ratio: 1.85;
+    margin-top: -3vw;
+  }
+  .horizon-buddy {
+    height: 36%;
+  }
+}

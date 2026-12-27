@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
@@ -6,8 +6,11 @@ import MobileCTA from './MobileCTA'
 import SectionBar from './SectionBar'
 import { sectionFor } from '@/lib/siteMap'
 
+const HorizonFooter = import.meta.env.DEV ? lazy(() => import('@/pages/previews/HorizonFooter')) : null
+
 export default function Layout() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, search } = useLocation()
+  const horizon = HorizonFooter && pathname === '/' && new URLSearchParams(search).get('look') === 'horizon'
 
   useEffect(() => {
     if (hash) return
@@ -59,7 +62,15 @@ export default function Layout() {
       >
         <Outlet />
       </main>
-      <div className="print:hidden"><Footer /></div>
+      <div className="print:hidden">
+        {horizon && HorizonFooter ? (
+          <Suspense fallback={null}>
+            <HorizonFooter />
+          </Suspense>
+        ) : (
+          <Footer />
+        )}
+      </div>
       {pathname === '/' && <MobileCTA />}
     </div>
   )
