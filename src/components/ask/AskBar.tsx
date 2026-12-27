@@ -12,7 +12,7 @@ export default function AskBar({
   onChange,
   onSubmit,
   tone = 'light',
-  placeholder = 'Ask Nepal anything — “a calm week near Pokhara under $40/day”',
+  placeholder = 'Ask Nepal anything — “a calm week near Pokhara”',
   autoFocus = false,
 }: {
   value: string

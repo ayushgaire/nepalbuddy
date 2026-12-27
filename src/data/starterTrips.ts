@@ -81,7 +81,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'kanyam',
     summary: 'Tea estates, misty ridges and a Kanchenjunga sunrise in Nepal’s far-eastern hills, flying in via Bhadrapur.',
     bestSeason: 'Oct–Nov and Mar–Apr for clear mountain views and green tea gardens. Skip the Jun–Sep monsoon haze.',
-    costNote: 'Indicative only: roughly US$35–70 per day on the ground for a mid-range stay, local transport and meals, excluding the Kathmandu–Bhadrapur flights. Confirm current rates locally.',
+    costNote: 'Price not listed. Plan for a stay, local transport, meals and the Kathmandu–Bhadrapur flights. Confirm current rates locally.',
     arrangeYourself: [
       'Kathmandu–Bhadrapur flights (both directions)',
       'Private jeep or shared vehicle from Bhadrapur to Ilam',
@@ -120,7 +120,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'bardia-national-park',
     summary: 'Nepal’s quieter western safari park — tigers, wild elephants and Tharu culture on the Karnali plains.',
     bestSeason: 'Oct–Apr (clear and cooler); Mar–Apr gives the best grassland visibility. Avoid the Jun–Aug monsoon, when parts of the park can be inaccessible.',
-    costNote: 'Indicative only: safari lodges around US$40–120 per day including a guide and park activities; park entry and guide fees are usually extra. Excludes flights. Confirm current rates with your lodge.',
+    costNote: 'Price not listed. Plan for a safari lodge, a guide, park activities, park entry and flights. Confirm current rates with your lodge.',
     arrangeYourself: [
       'Kathmandu–Nepalgunj flights',
       'Lodge and guided-safari package in Thakurdwara',
@@ -164,7 +164,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'janaki-mandir',
     summary: 'A short break in Nepal’s Mithila heartland: the Janaki Mandir pilgrimage temple and the bright folk art of the Terai.',
     bestSeason: 'Oct–Mar for comfortable Terai weather. Vivaha Panchami (around Nov–Dec) and Chhath fill the city, but those dates shift every year — check before planning a trip around a festival.',
-    costNote: 'Indicative only: roughly US$25–50 per day on the ground for a comfortable stay, meals and local transport, excluding flights. Confirm locally.',
+    costNote: 'Price not listed. Plan for a stay, meals, local transport and flights. Confirm current rates locally.',
     arrangeYourself: [
       'Kathmandu–Janakpur flights',
       'Accommodation in Janakpur',
@@ -191,7 +191,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'lumbini',
     summary: 'The Buddha’s birthplace and ancient Kapilavastu, paired with the Newari hill town of Tansen and its Kali Gandaki palace.',
     bestSeason: 'Oct–Mar. The Terai is hot Apr–Jun, and the Butwal–Palpa road is landslide-prone in the Jun–Sep monsoon — allow extra time in the rains.',
-    costNote: 'Indicative only: roughly US$30–60 per day on the ground for mid-range stays, meals and local transport, excluding flights. Confirm locally.',
+    costNote: 'Price not listed. Plan for a stay, meals, local transport and flights. Confirm current rates locally.',
     arrangeYourself: [
       'Kathmandu–Bhairahawa flights',
       'A vehicle for the Lumbini–Tilaurakot day trip and the road up to Tansen',
@@ -236,7 +236,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'ghorepani-poon-hill',
     summary: 'Nepal’s best-loved short teahouse trek — rhododendron forest, Gurung villages and the Poon Hill sunrise over Dhaulagiri and Annapurna.',
     bestSeason: 'Oct–Nov and Mar–Apr for clear skies (spring adds the rhododendron bloom). Winter is cold but doable; the Jun–Sep monsoon brings cloud, mud and leeches.',
-    costNote: 'Indicative only: budget roughly US$30–55 per day on the trail for teahouse lodging, meals and a guide/porter, excluding transport to Pokhara and permits. ACAP and TIMS fees are extra — confirm current rates. Costs are estimates, not quotes.',
+    costNote: 'Price not listed. Plan for teahouse lodging, meals, a guide or porter, transport to Pokhara, and ACAP and TIMS fees. Confirm current rates.',
     arrangeYourself: [
       'Transport Kathmandu ↔ Pokhara',
       'ACAP and TIMS trekking permits',
@@ -288,7 +288,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'muktinath',
     summary: 'The windswept Kali Gandaki valley north of the Annapurnas — apple-orchard Marpha, medieval Kagbeni and the sacred temple of Muktinath.',
     bestSeason: 'Mar–Jun and Sep–Nov. Jomsom flights are morning-only and wind-dependent, so build in a buffer day. Winter is cold and snow can close the road.',
-    costNote: 'Indicative only: budget roughly US$40–80 per day on the ground including lodging, meals, a guide and the valley jeeps, excluding the Pokhara–Jomsom flights and permits. Lower Mustang needs an ACAP permit; beyond Kagbeni, Upper Mustang needs a separate restricted-area permit via a registered agency. Confirm current fees.',
+    costNote: 'Price not listed. Plan for lodging, meals, a guide, the valley jeeps, the Pokhara–Jomsom flights and permits. Lower Mustang needs an ACAP permit; beyond Kagbeni, Upper Mustang needs a separate restricted-area permit via a registered agency. Confirm current fees.',
     arrangeYourself: [
       'Pokhara–Jomsom flights (or the Beni jeep alternative)',
       'ACAP permit (plus the restricted-area permit if going beyond Kagbeni)',
@@ -334,7 +334,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'everest-base-camp',
     summary: 'The classic trek to the foot of the world’s highest mountain — Namche Bazaar, Tengboche monastery and the Khumbu glacier to Everest Base Camp and Kala Patthar.',
     bestSeason: 'Oct–Nov (clearest) and Mar–May. Avoid the Jun–Sep monsoon and deep winter. This is serious high-altitude trekking — proper acclimatization is essential and altitude sickness can be life-threatening.',
-    costNote: 'Indicative only: guided packages commonly run from several hundred to US$1,500+ per person depending on service and whether flights are included; on the trail, budget roughly US$40–90 per day for lodging and meals. Park and local permits are extra. Costs are estimates, not quotes — confirm with your operator.',
+    costNote: 'Price not listed. Plan for lodging, meals, park and local permits and, if you book a package, the operator’s fee. Check whether flights are included and confirm with your operator.',
     arrangeYourself: [
       'Kathmandu–Lukla flights (often via Ramechhap/Manthali in peak season) with buffer days',
       'A licensed guide (required in this region) and a porter',
@@ -422,7 +422,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'bhaktapur-durbar-square',
     summary: 'A slower loop through the valley’s living Newar heritage — Patan and Bhaktapur, the old towns of Panauti and Dhulikhel, Namobuddha monastery and a Himalayan sunrise at Nagarkot.',
     bestSeason: 'Year-round, but Oct–Apr gives the clearest mountain views from Nagarkot. The Jun–Sep monsoon is green but often cloudy.',
-    costNote: 'Indicative only: budget roughly US$30–70 per day including a comfortable stay, meals and a car with driver, excluding monument entry fees (Patan and Bhaktapur Durbar Squares charge foreign-visitor tickets). Costs are estimates — confirm locally.',
+    costNote: 'Price not listed. Plan for a stay, meals, a car with driver and monument entry fees (Patan and Bhaktapur Durbar Squares charge foreign-visitor tickets). Confirm current rates locally.',
     arrangeYourself: [
       'A car with driver (or local buses) for the valley loop',
       'Accommodation in Kathmandu, Bhaktapur or on the Dhulikhel/Nagarkot ridge',
@@ -461,7 +461,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'rara-lake',
     summary: 'A remote-feeling trip to the deep-blue Rara Lake high in Karnali, reached by a mountain flight and a short walk through forest and meadow.',
     bestSeason: 'Mar–May and Sep–Nov for clear skies and open trails. Avoid the Jun–Aug monsoon (muddy trails, flight disruption) and deep winter snow.',
-    costNote: 'Indicative only: budget roughly US$60–110 per day on the ground including a guide, basic lodge/camp, meals and local transport, excluding the Kathmandu–Nepalgunj–Talcha flights. Build in buffer days and confirm current rates.',
+    costNote: 'Price not listed. Plan for a guide, a basic lodge or camp, meals, local transport and the Kathmandu–Nepalgunj–Talcha flights. Build in buffer days and confirm current rates.',
     arrangeYourself: [
       'Kathmandu–Nepalgunj and Nepalgunj–Talcha flights (weather-dependent — keep buffer days)',
       'Trekking guide and basic lodge or camping at the lake',
@@ -506,7 +506,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'khaptad',
     summary: 'The rolling meadows and forest of the far-west’s sacred plateau — a quiet trek to the Khaptad Baba ashram and open grasslands, well off the usual trail.',
     bestSeason: 'Mar–May (meadows in bloom) and Oct–Nov. Skip the Jun–Sep monsoon and Dec–Feb, when the plateau can be under snow.',
-    costNote: 'Indicative only: budget roughly US$50–90 per day on the ground including a guide/porter, camping or basic lodge, meals and the jeep legs, excluding the Kathmandu–Dhangadhi flights. Confirm current rates.',
+    costNote: 'Price not listed. Plan for a guide or porter, camping or a basic lodge, meals, the jeep legs and the Kathmandu–Dhangadhi flights. Confirm current rates.',
     arrangeYourself: [
       'Kathmandu–Dhangadhi flights',
       'Jeep: Dhangadhi → Silgadhi (Doti) → Jhigrana gate',
@@ -558,7 +558,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'shuklaphanta',
     summary: 'Nepal’s far-western grassland park — vast open phantas famous for swamp-deer herds and rich birdlife — paired with the riverside gardens of Tikapur.',
     bestSeason: 'Roughly mid-Feb–Jun and Sep–Dec. Avoid the monsoon. Access note: flood damage to safari tracks was reported in 2024–25 — confirm the park is open with the park office / DNPWC before you plan.',
-    costNote: 'Indicative only: budget roughly US$40–90 per day on the ground including a guide and park activities, meals and local transport, excluding flights and park fees. Confirm current rates and park status.',
+    costNote: 'Price not listed. Plan for a guide, park activities and fees, meals, local transport and flights. Confirm current rates and park status.',
     arrangeYourself: [
       'Kathmandu–Dhangadhi flights (schedule varies — confirm current frequency)',
       'Vehicle from Dhangadhi to the park and back, via Tikapur',
@@ -598,7 +598,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'langtang-valley',
     summary: 'The closest big-mountain valley to Kathmandu — a forested climb to the glaciers and monastery of Kyanjin Gompa, reached by road without a flight.',
     bestSeason: 'Oct–Nov and Mar–May. Avoid the Jun–Sep monsoon and the deep winter snow on the upper valley.',
-    costNote: 'Indicative only: budget roughly US$30–60 per day on the trail for teahouse lodging, meals and a guide/porter, excluding transport and permits. Langtang National Park entry and TIMS are extra — confirm current fees. Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for teahouse lodging, meals, a guide or porter, transport, and Langtang National Park entry and TIMS. Confirm current fees.',
     arrangeYourself: [
       'Kathmandu ↔ Syabrubesi transport (jeep or bus)',
       'Langtang National Park permit and TIMS card',
@@ -656,7 +656,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'annapurna-base-camp',
     summary: 'Into the Annapurna Sanctuary — Gurung villages, bamboo forest and a glacial amphitheatre of peaks at the 4,130 m base camp, with a hot-spring soak on the way out.',
     bestSeason: 'Oct–Nov and Mar–Apr. Avoid the Jun–Sep monsoon (cloud, leeches and avalanche risk in the upper gorge) and heavy winter snow.',
-    costNote: 'Indicative only: budget roughly US$30–55 per day on the trail for teahouse lodging, meals and a guide/porter, excluding transport to Pokhara and permits (ACAP + TIMS). Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for teahouse lodging, meals, a guide or porter, transport to Pokhara and permits (ACAP + TIMS).',
     arrangeYourself: [
       'Transport Kathmandu ↔ Pokhara',
       'ACAP permit and TIMS card',
@@ -720,7 +720,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'manaslu-circuit',
     summary: 'A remote teahouse circuit around the world’s eighth-highest mountain, crossing the Larkya La at 5,106 m — a restricted-area trek through Tibetan-influenced villages.',
     bestSeason: 'Sep–Nov and Mar–May. The Larkya La can be snowbound outside these windows. This is a high, remote trek — acclimatization is essential.',
-    costNote: 'Indicative only: guided packages commonly run from several hundred to US$1,200+ per person depending on service; on the trail budget roughly US$30–60 per day. Restricted-area and conservation permits are extra. Estimates, not quotes — confirm with your agency.',
+    costNote: 'Price not listed. Plan for lodging, meals, restricted-area and conservation permits and, if you book a package, the agency’s fee. Confirm with your agency.',
     arrangeYourself: [
       'A registered trekking agency — the Manaslu Restricted Area Permit (RAP), MCAP and ACAP must be arranged through one, and a licensed guide is mandatory',
       'Kathmandu ↔ trailhead transport (jeep)',
@@ -808,7 +808,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'bandipur',
     summary: 'A heritage road trip through the central hills between Kathmandu and Pokhara — the Manakamana cable-car temple, the fortress-palace of Gorkha, and the car-free Newari town of Bandipur.',
     bestSeason: 'Year-round; Oct–Apr gives the clearest hill and mountain views. The Jun–Sep monsoon is green but hazy.',
-    costNote: 'Indicative only: budget roughly US$30–70 per day including a car with driver, a comfortable stay and meals, excluding the Manakamana cable-car fare and temple donations. Estimates — confirm locally.',
+    costNote: 'Price not listed. Plan for a car with driver, a stay, meals, the Manakamana cable-car fare and temple donations. Confirm current rates locally.',
     arrangeYourself: [
       'A car with driver (or Prithvi Highway buses)',
       'Manakamana cable-car tickets',
@@ -847,7 +847,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'gosaikunda',
     summary: 'A sacred-lake crossing close to Kathmandu — forest to the alpine lakes of Gosaikunda, over the Laurebina La and down into the Hyolmo villages of Helambu.',
     bestSeason: 'Oct–Nov and Mar–May. The Laurebina La can be snowbound in winter and treacherous in the Jun–Sep monsoon. Acclimatize before the pass.',
-    costNote: 'Indicative only: budget roughly US$30–55 per day on the trail for teahouse lodging, meals and a guide/porter, excluding transport and permits. Langtang National Park (plus a Shivapuri Nagarjun permit for the Helambu exit) are extra — confirm current fees. Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for teahouse lodging, meals, a guide or porter, transport and permits: Langtang National Park, plus a Shivapuri Nagarjun permit for the Helambu exit. Confirm current fees.',
     arrangeYourself: [
       'Kathmandu ↔ trailhead transport (jeep or bus)',
       'Langtang National Park permit (plus Shivapuri Nagarjun for the Sundarijal exit)',
@@ -905,7 +905,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'annapurna-circuit',
     summary: 'The classic Himalayan circuit — from green lower valleys up through Manang to the Thorong La at 5,416 m, then down the Kali Gandaki past Muktinath and Marpha.',
     bestSeason: 'Oct–Nov and Mar–Apr. The Thorong La is dangerous in winter snow and the monsoon. This is high-altitude trekking — the Manang acclimatization day is essential.',
-    costNote: 'Indicative only: budget roughly US$30–60 per day on the trail for teahouse lodging, meals and a guide/porter, excluding transport, the Jomsom flight and permits (ACAP + TIMS). Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for teahouse lodging, meals, a guide or porter, transport, the Jomsom flight and permits (ACAP + TIMS).',
     arrangeYourself: [
       'Kathmandu ↔ Besisahar transport and the valley jeeps',
       'ACAP permit and TIMS card',
@@ -975,7 +975,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'mardi-himal',
     summary: 'A short, steep ridge trek under the fishtail peak of Machhapuchhre — forest camps rising to the Mardi Himal viewpoint at 4,200 m, close to Pokhara.',
     bestSeason: 'Oct–Nov and Mar–Apr for clear mountain views. The upper ridge is cold and can hold snow in winter; the monsoon brings cloud and leeches.',
-    costNote: 'Indicative only: budget roughly US$30–50 per day on the trail for teahouse lodging, meals and a guide/porter, excluding transport to Pokhara and permits (ACAP + TIMS). Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for teahouse lodging, meals, a guide or porter, transport to Pokhara and permits (ACAP + TIMS).',
     arrangeYourself: [
       'Transport Kathmandu ↔ Pokhara and the Kande/Siding jeeps',
       'ACAP permit and TIMS card',
@@ -1021,7 +1021,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'gokyo-lakes',
     summary: 'The quieter Everest-region trek — up the glacial Gokyo valley to its turquoise lakes and the summit of Gokyo Ri, with a four-8,000m-peak panorama.',
     bestSeason: 'Oct–Nov (clearest) and Mar–May. Avoid the monsoon and deep winter. This is high-altitude trekking — acclimatization is essential and altitude sickness can be serious.',
-    costNote: 'Indicative only: guided packages commonly run from several hundred to US$1,400+ per person depending on service and whether flights are included; on the trail budget roughly US$40–90 per day. Park and local permits are extra. Estimates, not quotes — confirm with your operator.',
+    costNote: 'Price not listed. Plan for lodging, meals, park and local permits and, if you book a package, the operator’s fee. Check whether flights are included and confirm with your operator.',
     arrangeYourself: [
       'Kathmandu–Lukla flights (often via Ramechhap/Manthali in peak season) with buffer days',
       'A licensed guide (required in this region) and a porter',
@@ -1103,7 +1103,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'upper-mustang',
     summary: 'The old Tibetan-Buddhist kingdom beyond the Himalaya — the walled capital of Lo Manthang, cave monasteries and red-cliff villages in Nepal’s arid trans-Himalayan north.',
     bestSeason: 'Mar–Nov, the summer monsoon included — Upper Mustang lies in the rain shadow, so it stays relatively dry. Spring brings the Tiji festival at Lo Manthang; winter is very cold.',
-    costNote: 'Indicative only: one of Nepal’s priciest treks because of the restricted-area permit — commonly around US$500 per person for the first 10 days (plus about US$50 a day beyond), on top of ACAP, guide, agency and the Jomsom flights. Confirm current fees and rules with a registered agency. Estimates, not quotes.',
+    costNote: 'Price not listed. Needs a restricted-area permit on top of ACAP, plus a guide, agency and the Jomsom flights. Confirm current fees and rules with a registered agency.',
     arrangeYourself: [
       'A registered trekking agency — the Upper Mustang restricted-area permit and ACAP must be arranged through one, with a licensed guide',
       'Pokhara–Jomsom flights (or the Beni jeep alternative)',
@@ -1173,7 +1173,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'tsum-valley',
     summary: 'A sacred “hidden valley” on the Tibetan border — the Buddhist gompas, mani walls and Ganesh Himal views of the restricted Tsum, branching off the Manaslu trail.',
     bestSeason: 'Sep–Nov and Mar–May. This is a high, remote restricted-area trek — acclimatize in the upper valley.',
-    costNote: 'Indicative only: on the trail budget roughly US$30–55 per day; the Tsum restricted-area permit (priced per week), MCAP and guide/agency fees are extra. Confirm current fees with a registered agency. Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for lodging, meals, the Tsum restricted-area permit (priced per week), MCAP and guide or agency fees. Confirm current fees with a registered agency.',
     arrangeYourself: [
       'A registered trekking agency — the Tsum restricted-area permit and MCAP must be arranged through one, with a licensed guide',
       'Kathmandu ↔ trailhead transport (jeep)',
@@ -1249,7 +1249,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'khopra-danda',
     summary: 'A quieter community-run alternative to Poon Hill — rhododendron forest and the Khopra ridge below a close wall of Dhaulagiri and Annapurna South, with an optional climb to sacred Khayer Lake.',
     bestSeason: 'Oct–Nov and Mar–Apr. The upper ridge and Khayer Lake are cold and snow-prone in winter; the monsoon brings cloud and leeches.',
-    costNote: 'Indicative only: budget roughly US$30–55 per day on the trail for lodging, meals and a guide/porter, excluding transport to Pokhara and permits (ACAP + TIMS). The Khopra ridge uses community lodges. Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for lodging, meals, a guide or porter, transport to Pokhara and permits (ACAP + TIMS). The Khopra ridge uses community lodges.',
     arrangeYourself: [
       'Transport Kathmandu ↔ Pokhara and the Ghandruk jeeps',
       'ACAP permit and TIMS card',
@@ -1301,7 +1301,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'pathibhara',
     summary: 'A far-eastern journey most visitors miss — the tea gardens of Ilam and the ridge-top Shakti temple of Pathibhara, high above the hills of Taplejung.',
     bestSeason: 'Roughly mid-Feb to mid-Nov; Oct–Nov and spring give the clearest hill and mountain views. The upper ridge is cold and can be foggy.',
-    costNote: 'Indicative only: budget roughly US$30–60 per day including road transport, a comfortable stay and meals, excluding the Kathmandu–Bhadrapur flights and temple offerings. Estimates — confirm locally.',
+    costNote: 'Price not listed. Plan for road transport, a stay, meals, the Kathmandu–Bhadrapur flights and temple offerings. Confirm current rates locally.',
     arrangeYourself: [
       'Kathmandu–Bhadrapur flights (or the long-distance bus) and eastern-hills road transport',
       'Accommodation in Ilam and Taplejung',
@@ -1346,7 +1346,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'everest-three-passes',
     summary: 'The full Khumbu horseshoe — the three passes above 5,300 m (Kongma La, Cho La and Renjo La) linked with Everest Base Camp and the Gokyo lakes. One of the most demanding teahouse treks in Nepal.',
     bestSeason: 'Oct–Nov and Mar–May. The passes hold snow and ice and can close after storms; winter is very cold and often impassable.',
-    costNote: 'Indicative only: budget roughly US$40–70 per day on the trail plus the Lukla flight, the Khumbu Pasang Lhamu Rural Municipality permit and the Sagarmatha National Park fee. A guide and proper acclimatisation are strongly advised. Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for lodging, meals, the Lukla flight, the Khumbu Pasang Lhamu Rural Municipality permit and the Sagarmatha National Park fee. A guide and proper acclimatisation are strongly advised.',
     arrangeYourself: [
       'Kathmandu ↔ Lukla flights (often delayed by weather; build in buffer days)',
       'Sagarmatha National Park permit and the local Khumbu permit',
@@ -1405,7 +1405,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'tilicho-lake',
     summary: 'A high side-trip off the Annapurna Circuit to Tilicho Lake (~4,920 m), often described as one of the highest lakes of its size in the world, set beneath the Grande Barrière.',
     bestSeason: 'Oct–Nov and Mar–Apr. The exposed traverse to Tilicho Base Camp is prone to rockfall and snow; avoid it in bad weather.',
-    costNote: 'Indicative only: budget roughly US$30–55 per day on the trail, plus transport to Besisahar and the ACAP permit and TIMS card. Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for lodging, meals, transport to Besisahar, the ACAP permit and a TIMS card.',
     arrangeYourself: [
       'Kathmandu ↔ Besisahar transport and the jeep up the valley',
       'ACAP permit and TIMS card',
@@ -1446,7 +1446,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'nar-phu-valley',
     summary: 'A restricted, Tibetan-influenced side valley off the Annapurna Circuit — medieval villages at Phu and Nar, old gompas and the Kang La pass, with far fewer trekkers than the main trail.',
     bestSeason: 'Mar–May and Sep–Nov. Winter snow can close the Kang La; the Nar Khola gorge carries landslide risk in the monsoon.',
-    costNote: 'Indicative only: as a restricted area, Nar Phu needs a special permit on top of ACAP, and a licensed guide and a group of at least two are required by the rules; permit fees change by season. Budget well above a standard teahouse trek. Confirm current rules and fees with a licensed operator or the Department of Immigration — estimates, not quotes.',
+    costNote: 'Price not listed. As a restricted area, Nar Phu needs a special permit on top of ACAP, and a licensed guide and a group of at least two are required by the rules; permit fees change by season. Budget well above a standard teahouse trek. Confirm current rules and fees with a licensed operator or the Department of Immigration.',
     arrangeYourself: [
       'Restricted Area Permit (via a registered agency) plus the ACAP permit',
       'A licensed guide and a minimum group of two (required)',
@@ -1487,7 +1487,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'kanchenjunga-base-camp-trek',
     summary: 'A long, remote restricted-area trek in the far east to the base camps of the world\u2019s third-highest peak — Pangpema in the north and Oktang in the south, through Ghunsa and Limbu and Sherpa country.',
     bestSeason: 'Mar–May and Sep–Nov. The high camps are cold and snow-prone; this is a committing, multi-week trek far from roads.',
-    costNote: 'Indicative only: a restricted-area permit plus the Kanchenjunga Conservation Area permit are required, a licensed guide is mandatory, and the trek runs roughly 20+ days. Budget well above a standard teahouse trek and confirm current fees with a licensed operator — estimates, not quotes.',
+    costNote: 'Price not listed. A restricted-area permit plus the Kanchenjunga Conservation Area permit are required, a licensed guide is mandatory, and the trek runs roughly 20+ days. Budget well above a standard teahouse trek and confirm current fees with a licensed operator.',
     arrangeYourself: [
       'Restricted Area Permit (via a registered agency) and the KCAP permit',
       'A licensed guide (mandatory) and porters',
@@ -1540,7 +1540,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'makalu-base-camp',
     summary: 'A wild, lightly-trodden trek through the Makalu Barun to the base of the world\u2019s fifth-highest peak, climbing from subtropical valleys to a high glacial basin over three passes in a single big day.',
     bestSeason: 'Mar–May and Sep–Nov. Remote and strenuous, with long exposed sections and basic lodges.',
-    costNote: 'Indicative only: the trek needs a Makalu Barun National Park permit and a local rural-municipality entry permit, and runs roughly 15–21 days. Budget above a standard teahouse trek and confirm current fees with the park authority or a licensed operator — estimates, not quotes.',
+    costNote: 'Price not listed. The trek needs a Makalu Barun National Park permit and a local rural-municipality entry permit, and runs roughly 15–21 days. Budget above a standard teahouse trek and confirm current fees with the park authority or a licensed operator.',
     arrangeYourself: [
       'Makalu Barun National Park permit and the local entry permit',
       'Flights Kathmandu ↔ Tumlingtar and the jeep to Num',
@@ -1587,7 +1587,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'dhaulagiri-circuit',
     summary: 'A serious, largely tented circuit around the world\u2019s seventh-highest peak — the Chonbarden gorge, Dhaulagiri Base Camp, and two passes above 5,200 m (French Pass and Dhampus Pass) into Hidden Valley, finishing at Jomsom.',
     bestSeason: 'Oct–Nov and Apr–May. Snow conditions on the passes decide whether the route is feasible; it is not a beginner trek.',
-    costNote: 'Indicative only: this is mostly a camping expedition with crew, not a teahouse walk, so budget well above a lodge trek. Needs the ACAP permit (and TIMS). High-altitude, wilderness experience is expected. Confirm costs with a licensed operator — estimates, not quotes.',
+    costNote: 'Price not listed. This is mostly a camping expedition with crew, not a teahouse walk, so budget well above a lodge trek. Needs the ACAP permit (and TIMS). High-altitude, wilderness experience is expected. Confirm costs with a licensed operator.',
     arrangeYourself: [
       'A full camping crew (guide, cook, porters) through a licensed operator',
       'ACAP permit and TIMS card',
@@ -1635,7 +1635,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'shey-phoksundo-lake',
     summary: 'A remote trek in Dolpo to the turquoise Shey Phoksundo Lake, Nepal\u2019s deepest, inside Shey Phoksundo National Park — Tibetan-Buddhist and Bon villages, with the roadless Ringmo settlement above the water.',
     bestSeason: 'May–Oct is the usual window; winter snow above ~2,500 m makes the trail hard. Flights to Juphal are weather-dependent.',
-    costNote: 'Indicative only: needs a Shey Phoksundo National Park permit and a Lower Dolpo restricted-area permit, and a licensed guide is required. Budget above a standard teahouse trek; confirm current permit rules with a licensed operator — estimates, not quotes.',
+    costNote: 'Price not listed. Needs a Shey Phoksundo National Park permit and a Lower Dolpo restricted-area permit, and a licensed guide is required. Budget above a standard teahouse trek; confirm current permit rules with a licensed operator.',
     arrangeYourself: [
       'National park permit and the Lower Dolpo restricted-area permit',
       'A licensed guide (required) and porters',
@@ -1682,7 +1682,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'pikey-peak',
     summary: 'A short, low-altitude ridge trek in the lower Solu region to Pikey Peak (~4,065 m) — a wide Himalaya panorama from Dhaulagiri to Everest and Kanchenjunga, through Sherpa villages and rhododendron forest.',
     bestSeason: 'Oct–Nov and Mar–Apr for the clearest mountain views; winter is cold but possible, with a chance of snow on the summit.',
-    costNote: 'Indicative only: budget roughly US$25–45 per day on the trail plus transport. A relatively easy, flexible trek (versions run ~4–9 days). Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for lodging, meals and transport. A relatively easy, flexible trek (versions run ~4–9 days).',
     arrangeYourself: [
       'Kathmandu ↔ Dhap (or Jiri) jeep transport',
       'A guide and/or porter (optional on this well-marked route)',
@@ -1722,7 +1722,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'ghalegaun',
     summary: 'A gentle community homestay trek on the Gurung Heritage Trail in Lamjung — tidy stone villages, terraced hills and Annapurna and Lamjung Himal views, with nights hosted in family homes.',
     bestSeason: 'Mid-Oct to May; spring rhododendrons and clear autumn skies are the highlights. Avoid the monsoon for leeches and cloud.',
-    costNote: 'Indicative only: community homestays are inexpensive — budget roughly US$20–35 per day including meals, plus transport to Besisahar. An ACAP entry permit applies on parts of the route. Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for a community homestay, meals and transport to Besisahar. An ACAP entry permit applies on parts of the route.',
     arrangeYourself: [
       'Kathmandu / Pokhara ↔ Besisahar transport and the local jeep',
       'ACAP entry permit where it applies',
@@ -1756,7 +1756,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'kapuche-lake',
     summary: 'A short trek from Pokhara through the large Gurung village of Sikles to Kapuche Lake, a low-altitude glacial lake below Annapurna II and Lamjung Himal — easy days and big close-up walls.',
     bestSeason: 'Oct–Apr for clear views; the valley is green but wet and leech-prone in the monsoon.',
-    costNote: 'Indicative only: a short trip (most versions 3–5 days) — budget roughly US$25–45 per day including the jeep from Pokhara. An ACAP entry permit applies. Operators\u2019 \u201cworld\u2019s lowest glacial lake\u201d billing is marketing, not a verified ranking. Estimates, not quotes.',
+    costNote: 'Price not listed. A short trip (most versions 3–5 days). Plan for lodging, meals and the jeep from Pokhara. An ACAP entry permit applies. Operators\u2019 \u201cworld\u2019s lowest glacial lake\u201d billing is marketing, not a verified ranking.',
     arrangeYourself: [
       'Pokhara ↔ Sikles jeep (part off-road)',
       'ACAP entry permit',
@@ -1790,7 +1790,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'mohare-danda',
     summary: 'A community-owned eco-trek on a quiet ridge in the Annapurna foothills — Magar villages, rhododendron forest and a Poon-Hill-style sunrise on Dhaulagiri and Annapurna South, staying in village-run lodges.',
     bestSeason: 'Oct–Nov and Mar–Apr. Winter is cold on the ridge; the monsoon brings cloud and leeches.',
-    costNote: 'Indicative only: budget roughly US$25–45 per day on the trail in community lodges, plus transport from Pokhara. Permit requirements vary by route — confirm ACAP/TIMS applicability with a local operator. Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for community lodges, meals and transport from Pokhara. Permit requirements vary by route — confirm ACAP/TIMS applicability with a local operator.',
     arrangeYourself: [
       'Pokhara ↔ Galeshwor / trailhead transport',
       'ACAP permit and TIMS card where they apply (confirm locally)',
@@ -1836,7 +1836,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'sandakphu',
     summary: 'A tea-country-to-ridge trek in the far east, climbing from Ilam\u2019s gardens to Sandakphu (~3,636 m) on the Nepal\u2013India border — the \u201cSleeping Buddha\u201d profile of Kanchenjunga and, on clear days, a line of the world\u2019s highest peaks.',
     bestSeason: 'Oct–Nov and Mar–Apr for the clearest Kanchenjunga views; winter can bring snow to the ridge.',
-    costNote: 'Indicative only: budget roughly US$25–45 per day on the trail plus the flight to Bhadrapur and transfers. The route hugs the border with India\u2019s Singalila; confirm current Nepal-side permit requirements with a local operator. Estimates, not quotes.',
+    costNote: 'Price not listed. Plan for lodging, meals, the flight to Bhadrapur and transfers. The route hugs the border with India\u2019s Singalila; confirm current Nepal-side permit requirements with a local operator.',
     arrangeYourself: [
       'Flights Kathmandu ↔ Bhadrapur and the drive to Ilam',
       'Any conservation / trek permits for the region (confirm locally)',
@@ -1876,7 +1876,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'pashupatinath-temple',
     summary: 'A slower loop around the valley\u2019s living religious sites and Newar craft towns — Pashupatinath, hilltop and cave shrines, and the woodcarving and metalwork villages that supply the city\u2019s temples.',
     bestSeason: 'Year-round; Oct–Apr is driest. Mornings are best at Pashupatinath and the hill shrines.',
-    costNote: 'Indicative only: valley site fees are modest and foreigners pay an entry fee at Pashupatinath. Budget for taxis or a hired car between the sites. Estimates, not quotes — and timings at active temples change around festivals.',
+    costNote: 'Price not listed. Valley site fees are modest and foreigners pay an entry fee at Pashupatinath. Budget for taxis or a hired car between the sites. Timings at active temples change around festivals.',
     arrangeYourself: [
       'Taxis or a hired car/day driver between sites',
       'Entry fees at Pashupatinath and some temples',
@@ -1917,7 +1917,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'chandragiri-hills',
     summary: 'A short escape to the forested hills ringing the valley — the Chandragiri cable car and ridge, a night in the old Newar village of Chitlang over the pass, and a forest hike in Shivapuri Nagarjun National Park.',
     bestSeason: 'Oct–Apr for the clearest ridge views; the forest is green but wet in the monsoon.',
-    costNote: 'Indicative only: the Chandragiri cable car and Shivapuri park charge entry fees; Chitlang stays are inexpensive homestays. Budget for taxis or a hired car. Estimates, not quotes — confirm cable car hours before you go.',
+    costNote: 'Price not listed. The Chandragiri cable car and Shivapuri park charge entry fees; Chitlang stays are inexpensive homestays. Budget for taxis or a hired car. Confirm cable car hours before you go.',
     arrangeYourself: [
       'Taxis or a hired car to the trailheads and cable car base',
       'Chandragiri cable car ticket and the Shivapuri park fee',
@@ -1952,7 +1952,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'world-peace-pagoda',
     summary: 'A no-trek city break built from Pokhara\u2019s own sights — the World Peace Pagoda above Phewa Lake, the Bindhyabasini temple, Devi\u2019s Fall and the Gupteshwor cave, and the International Mountain Museum.',
     bestSeason: 'Oct–Apr for clear Annapurna and Machhapuchhre views over the lake; the falls are fullest just after the monsoon.',
-    costNote: 'Indicative only: most sights charge a small entry fee, and a boat across Phewa to the pagoda trail is inexpensive. Budget for taxis between sights. Estimates, not quotes.',
+    costNote: 'Price not listed. Most sights charge a small entry fee, and a boat across Phewa to the pagoda trail is inexpensive. Budget for taxis between sights.',
     arrangeYourself: [
       'A boat across Phewa Lake for the Peace Pagoda',
       'Taxis between the sights',
@@ -1993,7 +1993,7 @@ export const starterTrips: StarterTrip[] = [
     photo: 'koshi-tappu',
     summary: 'A birding-and-hills loop in the east — the wetlands of Koshi Tappu, a Ramsar site and one of Nepal\u2019s best birdwatching reserves, paired with the cool bazaar towns of Bhedetar and Dhankuta above Dharan.',
     bestSeason: 'Oct–Mar for migratory birds and clear hill air; the reserve floods and is hard to visit in the monsoon.',
-    costNote: 'Indicative only: the reserve charges an entry permit and a local guide is recommended for birding; budget for the flight to Biratnagar and transfers. Estimates, not quotes.',
+    costNote: 'Price not listed. The reserve charges an entry permit and a local guide is recommended for birding; budget for the flight to Biratnagar and transfers.',
     arrangeYourself: [
       'Flights Kathmandu ↔ Biratnagar and road transfers',
       'Koshi Tappu reserve entry permit and a birding guide',

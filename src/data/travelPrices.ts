@@ -31,3 +31,7 @@ export const admissionPrices = [
   ...entry,
   rates: travelerCategories.map(({ id, label }) => ({ label, amount: entry[id] })),
 }))
+
+/** The fee most foreign visitors pay, worded so it never overstates who pays it. */
+export const foreignEntryFee = (fee: (typeof admissionPrices)[number]) =>
+  `NPR ${fee.foreign.toLocaleString('en-US')} for foreign visitors outside ${fee.chinese === fee.foreign ? 'SAARC' : 'SAARC and China'}`

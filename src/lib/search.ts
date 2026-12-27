@@ -202,10 +202,11 @@ export function searchSuggestions(
 /* ═══════════════════════════════════════════════════════════════════════════
    Ask Nepal — grounded discovery (rung 1: structured + keyword, NO LLM)
 
-   Turns a natural-language query ("3 calm days near Pokhara under NPR 10k") into
+   Turns a natural-language query ("3 calm days near Pokhara") into
    a visual result board over the REAL src/data catalogue. It parses intent into
-   structured filters, scores destinations, and returns cards with an estimated
-   budget, how well they fit the current season, and a Verified mark. It never
+   structured filters, scores destinations, and returns cards with how well they
+   fit the current season. Places have no sourced daily price, so a budget in the
+   query is acknowledged but never used to filter or rank. It never
    invents a place, price or fact: no match → an honest empty result. This is the
    de-risked MVP from docs/REDESIGN-STRATEGY.md §6 — the AI compose layer (rung 3)
    can later sit ON TOP of exactly this retrieval without changing the UI.
@@ -217,8 +218,7 @@ export interface AskIntent {
   region?: string // canonical region label we recognised
   durationBucket?: 'weekend' | 'week' | 'long'
   dayCount?: number // explicit "N days" if given
-  maxUsdPerDay?: number // budget cap, in USD/day (NPR converted at an indicative rate)
-  budgetRaw?: string // how the user wrote the budget, for honest echo
+  budgetRaw?: string // a budget the user named; not applied, only acknowledged
   category?: 'Treks' | 'Stays' | 'Experiences'
   moods: Mood[]
   wantsInSeason: boolean // "good now", "right now", "this month", "in season"
@@ -234,7 +234,6 @@ export interface AskResultItem {
   href: string
   difficulty?: Difficulty
   durationDays?: string
-  costPerDay?: { min: number; max?: number }
   seasonFit: SeasonFit
   bestSeason?: string
   gem?: boolean
@@ -256,8 +255,6 @@ export interface AskResult {
   totalMatches: number
   /** Side counts so browsing paths stay visible (stays/experiences also matched). */
   alsoMatched: { stays: number; experiences: number }
-  /** Indicative land-cost estimate for the matched set (never a live quote). */
-  estBudget?: { perDayMin: number; perDayMax: number; tripMin?: number; tripMax?: number }
   followups: AskFollowup[]
   exploreHref: string
   empty: boolean
@@ -360,32 +357,20 @@ function parseIntent(raw: string, month: number): AskIntent {
   } else if (/\b(two weeks|2 weeks|fortnight)\b/.test(q)) { durationBucket = 'long'; dayCount = 14 }
   else if (/\b(a week|one week|1 week|week)\b/.test(q)) { durationBucket = 'week'; dayCount = 7 }
 
-  // budget → USD/day (costPerDay in data is USD). NPR converted at an indicative rate.
-  let maxUsdPerDay: number | undefined
+  // budget → only remembered so the board can say it was not applied.
   let budgetRaw: string | undefined
-  const npr = q.match(/(?:npr|rs\.?|rupees?)\s*([\d,]+)\s*(k)?/) || q.match(/([\d,]+)\s*(k)?\s*(?:npr|rupees?)/)
+  const npr = q.match(/\b(?:npr|rs\.?|rupees?)\s*([\d,]+)\s*(k)?/) || q.match(/([\d,]+)\s*(k)?\s*(?:npr|rupees?)/)
   const usd = q.match(/\$\s*([\d,]+)\s*(k)?/) || q.match(/([\d,]+)\s*(k)?\s*(?:usd|dollars?|bucks)/)
   const toNum = (s: string, k?: string) => {
     const n = parseInt(s.replace(/,/g, ''), 10)
     return k ? n * 1000 : n
   }
-  if (usd) { maxUsdPerDay = toNum(usd[1], usd[2]); budgetRaw = `$${toNum(usd[1], usd[2]).toLocaleString()}` }
-  else if (npr) {
-    const nprAmount = toNum(npr[1], npr[2])
-    maxUsdPerDay = Math.round(nprAmount / 133) // indicative NPR→USD
-    budgetRaw = `NPR ${nprAmount.toLocaleString()}`
-  }
-  // A large number almost certainly means a trip total, not a day-rate. If a day
-  // count is known, divide it down; otherwise cap the implied day-rate so we
-  // don't silently exclude everything.
-  if (maxUsdPerDay && maxUsdPerDay > 150) {
-    if (dayCount) maxUsdPerDay = Math.round(maxUsdPerDay / dayCount)
-    else maxUsdPerDay = Math.round(maxUsdPerDay / 7)
-  }
+  if (usd) budgetRaw = `$${toNum(usd[1], usd[2]).toLocaleString()}`
+  else if (npr) budgetRaw = `NPR ${toNum(npr[1], npr[2]).toLocaleString()}`
 
   const wantsInSeason = /\b(now|right now|this month|in season|good now|currently|these days)\b/.test(q)
 
-  return { region, durationBucket, dayCount, maxUsdPerDay, budgetRaw, category, moods, wantsInSeason }
+  return { region, durationBucket, dayCount, budgetRaw, category, moods, wantsInSeason }
 }
 
 const BIG_REGIONS = ['everest', 'khumbu', 'annapurna', 'langtang', 'manaslu', 'kathmandu', 'pokhara', 'chitwan']
@@ -408,7 +393,6 @@ function scoreDestination(d: Destination, words: string[], intent: AskIntent, mo
     if (m === 'hidden' && (d.gem || !BIG_REGIONS.some((r) => d.region.toLowerCase().includes(r)))) score += 2
   }
 
-  if (intent.maxUsdPerDay && d.costPerDayMin && d.costPerDayMin <= intent.maxUsdPerDay) score += 1
   if (fitFor(d.bestSeason, month) === 'in') score += intent.wantsInSeason ? 3 : 1
   if (d.popular) score += 1
   if (d.featured) score += 0.5
@@ -431,7 +415,6 @@ export function askNepal(query: string, now: Date = new Date()): AskResult {
   let pool = destinations.filter((d) => {
     if (intent.category === 'Treks' && d.category !== 'Treks') return false
     if (intent.durationBucket && d.durationBucket && d.durationBucket !== intent.durationBucket) return false
-    if (intent.maxUsdPerDay && d.costPerDayMin && d.costPerDayMin > intent.maxUsdPerDay) return false
     if (intent.wantsInSeason && fitFor(d.bestSeason, month) === 'off') return false
     return true
   })
@@ -465,7 +448,6 @@ export function askNepal(query: string, now: Date = new Date()): AskResult {
     href: `/destinations/${d.slug}`,
     difficulty: d.difficulty,
     durationDays: d.durationDays,
-    costPerDay: d.costPerDayMin ? { min: d.costPerDayMin, max: d.costPerDayMax } : undefined,
     seasonFit: fitFor(d.bestSeason, month),
     bestSeason: d.bestSeason,
     gem: d.gem,
@@ -477,7 +459,6 @@ export function askNepal(query: string, now: Date = new Date()): AskResult {
     experiences: raw ? activities.filter((a) => matches(`${a.name} ${a.operator} ${a.location}`, raw.toLowerCase())).length : 0,
   }
 
-  const estBudget = buildEstBudget(top, intent)
   const monthName = now.toLocaleDateString('en-GB', { month: 'long' })
 
   return {
@@ -488,24 +469,9 @@ export function askNepal(query: string, now: Date = new Date()): AskResult {
     items: top,
     totalMatches: scored.length,
     alsoMatched,
-    estBudget,
     followups: buildFollowups(intent, monthName),
     exploreHref: buildResultsHref(raw, intent.category ?? 'All'),
     empty: top.length === 0,
-  }
-}
-
-function buildEstBudget(items: AskResultItem[], intent: AskIntent): AskResult['estBudget'] {
-  const withCost = items.filter((i) => i.costPerDay)
-  if (withCost.length === 0) return undefined
-  const perDayMin = Math.min(...withCost.map((i) => i.costPerDay!.min))
-  const perDayMax = Math.max(...withCost.map((i) => i.costPerDay!.max ?? i.costPerDay!.min))
-  const days = intent.dayCount
-  return {
-    perDayMin,
-    perDayMax,
-    tripMin: days ? perDayMin * days : undefined,
-    tripMax: days ? perDayMax * days : undefined,
   }
 }
 
@@ -516,7 +482,6 @@ function describeIntent(intent: AskIntent, raw: string, monthName: string): stri
   if (intent.region) parts.push(`in ${intent.region}`)
   if (intent.moods.length) parts.push(MOOD_WORD[intent.moods[0]])
   if (intent.durationBucket) parts.push(DUR_WORD[intent.durationBucket])
-  if (intent.maxUsdPerDay) parts.push(`around ${intent.budgetRaw ?? `$${intent.maxUsdPerDay}`}/day`)
   if (intent.wantsInSeason) parts.push('good right now')
   return parts.join(' · ')
 }
@@ -535,14 +500,12 @@ function filtersAsChips(intent: AskIntent): string[] {
   if (intent.region) chips.push(intent.region)
   for (const m of intent.moods) chips.push(MOOD_WORD[m])
   if (intent.durationBucket) chips.push(DUR_WORD[intent.durationBucket])
-  if (intent.maxUsdPerDay) chips.push(`≤ ${intent.budgetRaw ?? `$${intent.maxUsdPerDay}`}/day`)
   if (intent.wantsInSeason) chips.push('in season')
   return chips
 }
 
 function buildFollowups(intent: AskIntent, monthName: string): AskFollowup[] {
   const out: AskFollowup[] = []
-  if (!intent.maxUsdPerDay) out.push({ label: 'Under $40/day', query: 'under $40 a day' })
   if (!intent.region) out.push({ label: 'Near Pokhara', query: 'near Pokhara' })
   if (!intent.durationBucket) out.push({ label: 'Just a weekend', query: 'weekend trip' })
   if (!intent.moods.includes('hidden')) out.push({ label: 'Off the beaten path', query: 'hidden places off the beaten path' })
@@ -566,7 +529,6 @@ export function goodRightNow(now: Date = new Date(), limit = 8): { count: number
       href: `/destinations/${d.slug}`,
       difficulty: d.difficulty,
       durationDays: d.durationDays,
-      costPerDay: d.costPerDayMin ? { min: d.costPerDayMin, max: d.costPerDayMax } : undefined,
       seasonFit: 'in',
       bestSeason: d.bestSeason,
       gem: d.gem,
@@ -576,7 +538,7 @@ export function goodRightNow(now: Date = new Date(), limit = 8): { count: number
 
 /** Real, runnable example queries for the hero's empty state. */
 export const ASK_EXAMPLES: string[] = [
-  'A calm week near Pokhara under $40/day',
+  'A calm week near Pokhara',
   "What's good to trek right now?",
   'Sacred sites in Kathmandu Valley',
 ]

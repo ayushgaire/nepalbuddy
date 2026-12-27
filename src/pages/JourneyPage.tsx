@@ -201,7 +201,7 @@ function JourneyView({ journey }: { journey: Journey }) {
         <section className="container-px pb-10" aria-label="Good to know">
           <div className="grid gap-3 sm:grid-cols-3">
             {trip.bestSeason && <Fact icon={CalendarDays} label="Best time" text={trip.bestSeason} />}
-            {trip.costNote && <Fact icon={Wallet} label="Rough cost" text={trip.costNote} />}
+            {trip.costNote && <Fact icon={Wallet} label="Cost" text={trip.costNote} />}
             {trip.arrangeYourself?.length ? (
               <Fact icon={Sparkles} label="You book" text={trip.arrangeYourself.join(' · ')} />
             ) : null}

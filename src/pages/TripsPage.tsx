@@ -74,7 +74,7 @@ export default function TripsPage() {
             </p>
             <h1 className="font-display text-3xl font-bold text-ink-900 sm:text-4xl">Your Nepal trips</h1>
             <p className="mt-2 max-w-2xl text-ink-500">
-              Build a day-by-day itinerary from the places you've saved, with a rough budget. Share a
+              Build a day-by-day itinerary from the places you've saved, and add your own budget estimates. Share a
               read-only link when you want a second opinion.
             </p>
           </div>

@@ -1,4 +1,6 @@
 import type { Destination } from '@/data/types'
+import { admissionPrices, foreignEntryFee, PRICE_CHECKED_ISO } from '@/data/travelPrices'
+import { formatVerified } from '@/lib/trust'
 
 /**
  * Trip-readiness logic: turns a chosen destination (plus an optional travel
@@ -315,13 +317,15 @@ export function buildReadiness(dest: Destination, month: number | null): ReadySe
           detail: 'Cards are accepted in cities but not everywhere; keep cash for taxis, entry fees and small shops.',
         },
   )
-  if (dest.costPerDayMin != null || dest.costPerDayMax != null) {
-    money.push({
-      id: 'budget',
-      label: `Budget roughly ${formatCostRange(dest.costPerDayMin, dest.costPerDayMax)} per day`,
-      detail: 'Indicative on-the-ground cost excluding permits, guide and international flights.',
-    })
-  }
+  const fee = admissionPrices.find((p) => p.slug === dest.slug)
+  money.push({
+    id: 'budget',
+    label: 'Work out your daily budget',
+    detail: [
+      'Daily costs: Price not listed. Check current rates for stays, food and transport.',
+      fee && `Entry fee: ${foreignEntryFee(fee)} (Nepal Tourism Board, checked ${formatVerified(PRICE_CHECKED_ISO)}).`,
+    ].filter(Boolean).join(' '),
+  })
   money.push({
     id: 'sim',
     label: 'Get a local SIM (Ncell or Nepal Telecom)',
@@ -386,13 +390,6 @@ function seasonFitDetail(fit: SeasonFit, month: number | null): string | undefin
     default:
       return undefined
   }
-}
-
-export function formatCostRange(min?: number, max?: number): string {
-  if (min != null && max != null) return `$${min}–$${max}`
-  if (min != null) return `from $${min}`
-  if (max != null) return `up to $${max}`
-  return '—'
 }
 
 /** All item ids across the built sections, for progress totals. */
