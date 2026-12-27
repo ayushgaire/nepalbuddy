@@ -3,6 +3,7 @@ import { Globe, MapPin } from 'lucide-react'
 import { agencies, AGENCY_DIRECTORIES } from '@/data/agencies'
 import { agenciesFor } from '@/lib/journeys'
 import type { Destination } from '@/data/types'
+import TrekBooking from './TrekBooking'
 import { ExternalTextLink, HubSection, card, textLink } from './ui'
 
 const chip = 'inline-flex min-h-11 items-center gap-1.5 rounded-full border border-hub-line px-4 text-xs font-bold text-hub-ink transition hover:border-hub-forest'
@@ -17,6 +18,9 @@ export default function AgenciesSection({ dest }: { dest: Destination }) {
       title="Book through a licensed operator"
       intro={`${matched.length ? `Licensed operators that list ${dest.region.split(/[/(]/)[0].trim()} among their routes.` : 'Licensed Nepal trekking operators.'} This isn't an endorsement: read reviews on each firm's Google listing and confirm its current licence via TAAN before paying a deposit.`}
     >
+      <div className="mb-6">
+        <TrekBooking kind="destination" slug={dest.slug} label={dest.name} />
+      </div>
       <ul className="grid gap-3 lg:grid-cols-2">
         {list.map((a) => (
           <li key={a.name} className={`${card} flex flex-wrap items-center justify-between gap-3 p-4`}>

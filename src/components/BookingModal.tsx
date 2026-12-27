@@ -11,7 +11,23 @@ export interface BookingSubject {
   providerId?: string | null
 }
 
-export default function BookingModal({ subject, onClose }: { subject: BookingSubject; onClose: () => void }) {
+/** Carried over from where the request started (e.g. a saved trip's dates and
+    party size) so the traveller doesn't re-type what we already know. */
+export interface BookingPrefill {
+  date?: string | null
+  partySize?: number | null
+  message?: string | null
+}
+
+export default function BookingModal({
+  subject,
+  prefill,
+  onClose,
+}: {
+  subject: BookingSubject
+  prefill?: BookingPrefill
+  onClose: () => void
+}) {
   const { user, profile } = useAuth()
   const [reference, setReference] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -21,9 +37,9 @@ export default function BookingModal({ subject, onClose }: { subject: BookingSub
     name: profile?.full_name ?? '',
     email: user?.email ?? '',
     phone: '',
-    date: '',
-    people: '2',
-    message: '',
+    date: prefill?.date ?? '',
+    people: prefill?.partySize ? String(prefill.partySize) : '2',
+    message: prefill?.message ?? '',
     consent: false,
   })
 
@@ -39,13 +55,15 @@ export default function BookingModal({ subject, onClose }: { subject: BookingSub
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
+    // Guard against a double submit (rapid clicks / Enter) creating two requests.
+    if (submitting || reference) return
     setError(null)
     if (!form.consent) {
       setError('Please tick the consent box so we can pass your request on.')
       return
     }
     setSubmitting(true)
-    const { reference, error } = await submitInquiry({
+    const { reference: result, error } = await submitInquiry({
       name: form.name,
       email: form.email,
       phone: form.phone,
@@ -60,7 +78,7 @@ export default function BookingModal({ subject, onClose }: { subject: BookingSub
     })
     setSubmitting(false)
     if (error) setError(error)
-    else if (reference) setReference(reference)
+    else if (result) setReference(result)
   }
 
   return (

@@ -86,8 +86,12 @@ export default function HubNav({
             </li>
           ))}
         </ul>
-        <Link to={`/plan?add=${slug}`} className="btn-primary hidden min-h-11 shrink-0 px-4 py-0 text-sm md:inline-flex">
-          <Plus size={16} aria-hidden /> Add to trip
+        <Link
+          to={`/plan?add=${slug}`}
+          aria-label="Add to trip"
+          className="btn-primary inline-flex min-h-11 shrink-0 items-center gap-1.5 px-3 py-0 text-sm sm:px-4"
+        >
+          <Plus size={16} aria-hidden /> <span className="hidden min-[420px]:inline">Add to trip</span>
         </Link>
       </div>
     </nav>
