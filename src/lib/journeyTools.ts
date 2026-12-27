@@ -1,3 +1,4 @@
+import type { Destination } from '@/data/types'
 import { icsFold, icsText, icsUtc } from '@/lib/eventCalendar'
 import type { Journey } from '@/lib/journeys'
 
@@ -81,7 +82,7 @@ export function familyText(j: Journey, start: string | null, pageUrl: string): s
 
 /** Every permit named by the stops on the route, once each. */
 export function routePermits(j: Journey) {
-  const seen = new Map<string, { name: string; cost: string; note?: string; where: string[] }>()
+  const seen = new Map<string, NonNullable<Destination['permits']>[number] & { where: string[] }>()
   for (const s of j.stops) {
     for (const p of s.dest.permits ?? []) {
       const hit = seen.get(p.name)

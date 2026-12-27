@@ -13,7 +13,7 @@ const NTB = 'https://ntb.gov.np/en/plan-your-trip'
 export const SOURCES = {
   parkFees: { name: 'Nepal Tourism Board: park entry fees', url: `${NTB}/before-you-come/park-entry-fees`, checked: CHECKED },
   tims: { name: 'Nepal Tourism Board: TIMS card', url: 'https://ntb.gov.np/plan-your-trip/before-you-come/tims-card', checked: CHECKED },
-  restricted: { name: 'Nepal Tourism Board: trekking permits', url: `${NTB}/before-you-come/trekking-permit`, checked: CHECKED },
+  restricted: { name: 'Department of Immigration: trekking routes and permit fees', url: 'https://immigration.gov.np/trekking-route-and-permit-fee', checked: CHECKED },
   ntbSafety: { name: 'Nepal Tourism Board: safety in the mountains', url: `${NTB}/before-you-come/safety-in-the-mountains`, checked: CHECKED },
   ntbClimate: { name: 'Nepal Tourism Board: climate', url: `${NTB}/about-nepal/climate`, checked: CHECKED },
   cdc: {

@@ -35,7 +35,7 @@ export default function PermitCalculator({ plan, totals, people, month, restrict
       id="permits"
       eyebrow="Permits and fees"
       title="What this route asks you to carry"
-      intro="Only fees the Nepal Tourism Board publishes are added up. Fees change, so verify each one at the issuing office before you pay."
+      intro="Only fees the Department of Immigration or the Nepal Tourism Board publishes are added up. Fees change, so verify each one at the issuing office before you pay."
     >
       {restricted && (
         <div className="mb-4 max-w-xs">
@@ -92,6 +92,7 @@ function Line({ line, people, onToggle }: { line: PermitLine; people: number; on
       <div className="min-w-0">
         <p className="font-semibold text-hub-ink">{fee.name}</p>
         {fee.note && <p className="text-sm text-hub-muted">{fee.note}</p>}
+        {fee.conflict && <p className="text-sm text-hub-ink">{fee.conflict}</p>}
         {line.working && <p className="text-sm text-hub-muted">{line.working}, per person</p>}
         {line.check && (
           <>

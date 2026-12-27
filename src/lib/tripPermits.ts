@@ -1,13 +1,12 @@
 // Which permits and entry tickets the trip's destinations list. A destination
 // with nothing on file is reported as unknown, never as "no permit needed".
-// A fee is shown only when we hold a source and the date it was checked; the
-// undated amounts in the destination records are not repeated here.
+// A fee is shown only when data/permitFees holds it with a source and the date
+// it was checked.
 
 import { permits } from '@/data/permits'
 import { getDestination } from '@/data/destinations'
-import { ARRIVAL_CHECKED_ISO, ARRIVAL_ESSENTIALS, ARRIVAL_STAGES } from '@/data/arrival'
-import { admissionPrices, PRICE_CHECKED_ISO } from '@/data/travelPrices'
-import { feeRates } from '@/lib/tripCosts'
+import type { PermitId } from '@/data/permitFees'
+import { permitFeeTexts, visaFeeText, type FeeText } from '@/lib/permitText'
 import { PERMIT_LINKS, relatedPermits, visaPermit } from '@/lib/destinationHub'
 import type { ItemKind } from '@/lib/catalog'
 
@@ -39,42 +38,29 @@ export interface TripPermits {
 /* Destination records that word a permit differently from data/permits. */
 const SAME_AS: Record<string, string> = { 'Upper Dolpo Restricted Permit': 'dolpo-rap' }
 
-/* Permits whose fee is among the entry fees we have checked. */
-const CHECKED_FEE: Record<string, string> = { 'Chitwan National Park Entry': 'chitwan-national-park' }
-
-function verifiedFee(name: string): VerifiedFee | undefined {
-  const fee = admissionPrices.find((p) => p.slug === CHECKED_FEE[name])
-  return fee && {
-    text: feeRates(fee),
-    source: { name: 'Nepal Tourism Board', url: fee.source },
-    checked: PRICE_CHECKED_ISO,
+/* One record can name two permits (MCAP + ACAP); their fees read as one line. */
+function verifiedFee(texts: FeeText[]): VerifiedFee | undefined {
+  const known = texts.filter((f) => f.source)
+  const source = known[0]?.source
+  return source && {
+    text: known.map((f) => (known.length > 1 ? `${f.name}: ${f.text}` : f.text)).join(' · '),
+    source: { name: source.name, url: source.url },
+    checked: source.checked,
   }
 }
 
-function visaFee(): VerifiedFee | undefined {
-  const stage = ARRIVAL_STAGES.find((s) => s.title === 'Visa on arrival')
-  const quick = ARRIVAL_ESSENTIALS.find((e) => e.label === 'Visa on arrival')
-  return stage && quick && {
-    text: `${quick.value} (${quick.note.replace(/\.$/, '')})`,
-    source: { name: stage.source, url: stage.url },
-    checked: ARRIVAL_CHECKED_ISO,
-  }
-}
-
-const lineFor = (name: string): PermitLine => {
+const lineFor = (name: string, ids: PermitId[] | undefined): PermitLine => {
   const known = permits.find((p) => p.name === name || p.slug === SAME_AS[name])
+  const texts = permitFeeTexts(ids)
   return {
     name,
-    fee: verifiedFee(name),
-    notes: [],
+    fee: verifiedFee(texts),
+    notes: texts.flatMap((f) => f.conflict ?? []),
     places: [],
     issuedBy: known?.issuedBy,
     link: known && PERMIT_LINKS[known.slug],
   }
 }
-
-/* Some notes carry an amount of their own; those are undated too. */
-const hasAmount = (note?: string) => /NPR|USD|\$/.test(note ?? '')
 
 const add = (list: string[], value?: string) => (value && !list.includes(value) ? [...list, value] : list)
 
@@ -91,7 +77,7 @@ export function tripPermits(stops: readonly { kind: ItemKind; slug: string }[]):
     // Chitwan's record carries no permit, but its park ticket is in data/permits.
     // (Pokhara's related list is only for people who trek on from there.)
     const listed = slug === 'chitwan-national-park'
-      ? relatedPermits(dest)?.list.map((p) => ({ name: p.name, note: p.requiredFor }))
+      ? relatedPermits(dest)?.list.map((p) => ({ name: p.name, fees: p.fees, note: p.requiredFor }))
       : dest.permits
     if (!listed?.length) {
       unknown.push(place)
@@ -102,14 +88,16 @@ export function tripPermits(stops: readonly { kind: ItemKind; slug: string }[]):
         none.push({ place, says: p.name })
         continue
       }
-      const line = lines.get(p.name) ?? lineFor(p.name)
+      const line = lines.get(p.name) ?? lineFor(p.name, p.fees)
       lines.set(p.name, {
         ...line,
-        notes: add(line.notes, hasAmount(p.note) ? undefined : p.note),
+        notes: add(line.notes, p.note),
         places: add(line.places, place),
       })
     }
   }
+
+  const visa = visaFeeText()
 
   return {
     lines: [...lines.values()],
@@ -117,7 +105,7 @@ export function tripPermits(stops: readonly { kind: ItemKind; slug: string }[]):
     unknown,
     visa: visaPermit && {
       name: visaPermit.name,
-      fee: visaFee(),
+      fee: visa && verifiedFee([visa]),
       notes: [visaPermit.requiredFor],
       places: [],
       issuedBy: visaPermit.issuedBy,

@@ -18,7 +18,9 @@ import ModeChips from '@/components/journeys/ModeChips'
 import SeasonStrip from '@/components/journeys/SeasonStrip'
 import JourneyTools from '@/components/journeys/JourneyTools'
 import { EMERGENCY, EMERGENCY_SOURCE, routePermits } from '@/lib/journeyTools'
+import PermitFeeLines from '@/components/planning/PermitFeeLines'
 import TrekToolsLink from '@/components/planning/TrekToolsLink'
+import { needsNoPermit, permitFeeTexts } from '@/lib/permitText'
 import { TREKS } from '@/data/trekPlanning'
 import NotFoundPage from '@/pages/NotFoundPage'
 
@@ -223,10 +225,10 @@ function JourneyView({ journey }: { journey: Journey }) {
             {permits.length ? (
               <ul className="mt-3 divide-y divide-line">
                 {permits.map((p) => (
-                  <li key={p.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5">
-                    <span className="text-[14px] font-semibold text-ink-900">{p.name}</span>
-                    <span className="text-[13px] font-bold text-ink-700">{p.cost}</span>
-                    <span className="w-full text-[12px] text-faint">For {p.where.join(', ')}</span>
+                  <li key={p.name} className="py-2.5">
+                    <p className="text-[14px] font-semibold text-ink-900">{p.name}</p>
+                    {!needsNoPermit(p.name) && <PermitFeeLines fees={permitFeeTexts(p.fees)} className="mt-1" />}
+                    <p className="mt-0.5 text-[12px] text-faint">For {p.where.join(', ')}</p>
                   </li>
                 ))}
               </ul>

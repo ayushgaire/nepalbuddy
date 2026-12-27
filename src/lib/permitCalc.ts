@@ -37,13 +37,22 @@ export interface PermitTotals {
   missing: number
 }
 
-/** September to November, the months NTB prices separately in Manaslu, Tsum and Nar Phu. */
+/** September to November, priced separately in Manaslu, Tsum and Nar Phu. */
 export const isAutumnRate = (month: number) => month >= 8 && month <= 10
 
 /** One person's restricted-area fee for a stay. A started week counts as a week. */
 export function restrictedFee(rate: RestrictedRate, days: number): { usd: number; working: string } {
   const count = (n: number) => `${n} day${n === 1 ? '' : 's'}`
   if (rate.per === 'day') return { usd: rate.usd * days, working: `USD ${rate.usd} × ${count(days)}` }
+  if (rate.per === 'block') {
+    const more = Math.max(0, days - rate.days)
+    return {
+      usd: rate.usd + rate.extraPerDay * more,
+      working: more
+        ? `USD ${rate.usd} for ${rate.days} days + USD ${rate.extraPerDay} × ${count(more)}`
+        : `USD ${rate.usd} for up to ${count(rate.days)}`,
+    }
+  }
   const { extra } = rate
   const weeks = Math.ceil(days / 7)
   if (extra.per === 'day') {
@@ -68,7 +77,7 @@ function priceLine(fee: PermitFee, q: PermitQuery): Pick<PermitLine, 'amount' | 
     const npr = rule.npr[q.visitor]
     return npr === undefined ? { unknown: 'No published fee for this visitor type' } : { amount: { currency: 'NPR', each: npr } }
   }
-  if (q.visitor === 'nepali') return { unknown: 'NTB does not say whether Nepali citizens need this permit' }
+  if (q.visitor === 'nepali') return { unknown: 'The Immigration Department sets this permit for foreign visitors' }
   if (q.restrictedDays === null) return { unknown: 'Enter the days your permit covers' }
   const { usd, working } = restrictedFee(isAutumnRate(q.month) ? rule.autumn : rule.rest, q.restrictedDays)
   return { amount: { currency: 'USD', each: usd }, working }

@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { FileText } from 'lucide-react'
 import { PRICE_CHECKED_ISO, admissionPrices, transportFares } from '@/data/travelPrices'
-import { PERMIT_LINKS, hubFor, relatedPermits, visaPermit } from '@/lib/destinationHub'
+import { hubFor, relatedPermits, visaPermit } from '@/lib/destinationHub'
+import { needsNoPermit, permitFeeTexts, visaFeeText } from '@/lib/permitText'
 import { formatVerified } from '@/lib/trust'
 import type { Destination, Permit } from '@/data/types'
+import PermitFeeLines from '@/components/planning/PermitFeeLines'
 import TrekToolsLink from '@/components/planning/TrekToolsLink'
 import { ExternalTextLink, HubSection, card, subheading, textLink } from './ui'
 
@@ -34,14 +36,12 @@ export default function PermitsCostsSection({ dest }: { dest: Destination }) {
       {own.length > 0 && (
         <ul className={`${card} divide-y divide-hub-line`}>
           {own.map((p) => (
-            <li key={p.name} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 p-4">
-              <div>
-                <p className="flex items-center gap-2 font-semibold text-hub-ink">
-                  <FileText size={15} className="shrink-0 text-brand-500" aria-hidden /> {p.name}
-                </p>
-                {p.note && <p className="mt-1 text-sm text-hub-muted">{p.note}</p>}
-              </div>
-              <span className="text-sm font-bold text-hub-ink">{p.cost}</span>
+            <li key={p.name} className="p-4">
+              <p className="flex items-center gap-2 font-semibold text-hub-ink">
+                <FileText size={15} className="shrink-0 text-brand-500" aria-hidden /> {p.name}
+              </p>
+              {p.note && <p className="mt-1 text-sm text-hub-muted">{p.note}</p>}
+              {!needsNoPermit(p.name) && <PermitFeeLines fees={permitFeeTexts(p.fees)} className="mt-2" />}
             </li>
           ))}
         </ul>
@@ -110,21 +110,16 @@ export default function PermitsCostsSection({ dest }: { dest: Destination }) {
 }
 
 function PermitCard({ permit }: { permit: Permit }) {
-  const source = PERMIT_LINKS[permit.slug]
+  const visa = permit.slug === 'visa' ? visaFeeText() : undefined
   return (
     <li className={`${card} flex flex-col p-5`}>
       <h4 className="flex items-center gap-2 font-bold text-hub-ink">
         <FileText size={15} className="shrink-0 text-brand-500" aria-hidden /> {permit.name}
       </h4>
-      <p className="mt-2 font-display text-lg text-hub-ink">{permit.cost}</p>
+      <PermitFeeLines fees={visa ? [visa] : permitFeeTexts(permit.fees)} className="mt-2" />
       <p className="mt-1 text-sm text-hub-muted">
         Needed for: {permit.requiredFor}. Issued by {permit.issuedBy}.{permit.notes && ` ${permit.notes}`}
       </p>
-      {source && (
-        <div className="mt-auto pt-2">
-          <ExternalTextLink href={source.url}>{source.label}</ExternalTextLink>
-        </div>
-      )}
     </li>
   )
 }

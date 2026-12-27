@@ -1,3 +1,4 @@
+import { feeSentence, needsNoPermit } from '@/lib/permitText'
 import type { Destination } from '@/data/types'
 import { admissionPrices, foreignEntryFee, PRICE_CHECKED_ISO } from '@/data/travelPrices'
 import { formatVerified } from '@/lib/trust'
@@ -202,8 +203,8 @@ export function buildReadiness(dest: Destination, month: number | null): ReadySe
   for (const p of permits) {
     permitItems.push({
       id: `permit-${slugify(p.name)}`,
-      label: `Get your ${p.name}`,
-      detail: [p.cost, p.note].filter(Boolean).join(' · ') || undefined,
+      label: needsNoPermit(p.name) ? p.name : `Get your ${p.name}`,
+      detail: [needsNoPermit(p.name) ? undefined : feeSentence(p.fees), p.note].filter(Boolean).join(' · ') || undefined,
     })
   }
   permitItems.push({

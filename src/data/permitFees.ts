@@ -1,9 +1,11 @@
-// Permit and park fees as the Nepal Tourism Board publishes them. These are the
-// only fees the trek planner adds up; anything without a published figure has
-// no `rule` and is shown as not confirmed. The NTB pages carry no publication
-// date, so the date in data/planningSources is when we read them.
+// The one list of permit and park fees the site shows. Restricted-area fees are
+// the Department of Immigration's (the office that issues those permits); park,
+// conservation-area and TIMS fees are the Nepal Tourism Board's. A permit with
+// no published figure has no `rule` and reads as not confirmed. `checked` in
+// data/planningSources is the day we read each page.
 
 import { SOURCES, type PlanningSource } from './planningSources'
+import { admissionPrices } from './travelPrices'
 
 export type Visitor = 'foreign' | 'saarc' | 'nepali'
 
@@ -17,6 +19,8 @@ export const VISITORS: { id: Visitor; label: string }[] = [
 export type RestrictedRate =
   | { per: 'day'; usd: number }
   | { per: 'week'; usd: number; extra: { per: 'day' | 'week'; usd: number; afterWeeks: number } }
+  /** One price covers the first `days` days. */
+  | { per: 'block'; usd: number; days: number; extraPerDay: number }
 
 export type FeeRule =
   /** A fixed amount in rupees per person. A missing visitor type is not published. */
@@ -31,6 +35,8 @@ export interface PermitFee {
   source?: PlanningSource
   /** A short fact the traveller needs with this line. */
   note?: string
+  /** Where the official pages disagree; shown wherever the fee is. */
+  conflict?: string
   /** True when NTB says it may be paid at the entry point. */
   atGate?: boolean
 }
@@ -51,12 +57,14 @@ const weekThenDay = (usd: number, extraUsd: number): RestrictedRate => ({
   extra: { per: 'day', usd: extraUsd, afterWeeks: 1 },
 })
 
-const restricted = (name: string, rule: FeeRule, note?: string): PermitFee => ({
+const restricted = (name: string, rule: FeeRule, extra?: Pick<PermitFee, 'note' | 'conflict'>): PermitFee => ({
   name,
   rule,
   source: SOURCES.restricted,
-  note,
+  ...extra,
 })
+
+const chitwan = admissionPrices.find((p) => p.slug === 'chitwan-national-park')!
 
 export const PERMIT_FEES = {
   tims: {
@@ -71,6 +79,8 @@ export const PERMIT_FEES = {
   'rara-np': park('Rara National Park entry', 3000, 1500, 100),
   'shey-phoksundo-np': park('Shey Phoksundo National Park entry', 3000, 1500, 100),
   'khaptad-np': park('Khaptad National Park entry', 3000, 1500, 100),
+  'chitwan-np': park('Chitwan National Park entry', chitwan.foreign, chitwan.saarc, chitwan.nepali),
+  dhorpatan: park('Dhorpatan Hunting Reserve entry', 3000, 1500, 100),
   'shivapuri-np': park('Shivapuri Nagarjun National Park entry', 1000, 600, 100),
   acap: park('Annapurna Conservation Area entry', 3000, 1000, 100),
   mcap: park('Manaslu Conservation Area entry', 3000, 1000, 100),
@@ -93,18 +103,22 @@ export const PERMIT_FEES = {
   'nar-phu-rap': restricted(
     'Nar Phu restricted area permit',
     { type: 'restricted', autumn: weekThenDay(100, 15), rest: weekThenDay(75, 15) },
-    'NTB lists this under the Narpa rural municipality, Manang district.',
+    { note: 'For the Narpa and Nasho rural municipalities, Manang district.' },
   ),
   'mustang-rap': restricted('Upper Mustang restricted area permit', same({ per: 'day', usd: 50 })),
-  'upper-dolpo-rap': restricted('Upper Dolpo restricted area permit', same({ per: 'day', usd: 50 })),
-  'lower-dolpo-rap': restricted(
-    'Lower Dolpo restricted area permit',
-    same({ per: 'week', usd: 20, extra: { per: 'week', usd: 5, afterWeeks: 1 } }),
+  'upper-dolpo-rap': restricted(
+    'Upper Dolpo restricted area permit',
+    same({ per: 'block', usd: 500, days: 10, extraPerDay: 50 }),
+    { conflict: 'The Nepal Tourism Board page shows USD 50 a day instead. We use the Immigration Department figure; confirm with your agency.' },
   ),
+  'lower-dolpo-rap': restricted('Lower Dolpo restricted area permit', same(weekThenDay(20, 5)), {
+    conflict: 'The Nepal Tourism Board page shows USD 5 a week, not a day, after the first week. Confirm with your agency.',
+  }),
+  'humla-rap': restricted('Humla restricted area permit', same(weekThenDay(50, 10))),
   'kanchenjunga-rap': restricted(
     'Kanchenjunga restricted area permit',
     same({ per: 'week', usd: 20, extra: { per: 'week', usd: 25, afterWeeks: 4 } }),
-    'NTB lists this by the Taplejung rural municipalities.',
+    { note: 'Listed by the Taplejung rural municipalities.' },
   ),
   'makalu-rap': restricted(
     'Makalu restricted area permit',
