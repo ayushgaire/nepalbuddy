@@ -56,7 +56,7 @@ export const permits: Permit[] = [
     fees: ['manaslu-rap', 'tsum-rap'],
     issuedBy: 'Department of Immigration (via agency)',
     requiredFor: 'Manaslu Circuit, Tsum Valley',
-    notes: 'Requires a licensed guide and a minimum of two trekkers. No solo trekking.',
+    notes: 'A licensed guide through a government-registered agency is required. The Immigration portal now accepts individual trekker requests, so confirm the current minimum group size with your agency.',
   },
   {
     slug: 'upper-mustang-rap',
@@ -65,7 +65,7 @@ export const permits: Permit[] = [
     fees: ['mustang-rap'],
     issuedBy: 'Department of Immigration (via agency)',
     requiredFor: 'Lo Manthang / Upper Mustang trek',
-    notes: 'Guide and two-trekker minimum required.',
+    notes: 'A licensed guide through a registered agency is required. Confirm the current minimum group size with your agency — the Immigration portal now accepts individual trekker requests.',
   },
   {
     slug: 'dolpo-rap',

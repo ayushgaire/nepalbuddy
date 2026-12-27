@@ -1,9 +1,8 @@
 // How a permit fee reads anywhere on the site: the figure from data/permitFees
 // with its source and the day we read it, or "Fee not confirmed".
 
-import { ARRIVAL_CHECKED_ISO, ARRIVAL_ESSENTIALS, ARRIVAL_STAGES } from '@/data/arrival'
 import { PERMIT_FEES, type PermitFee, type PermitId, type RestrictedRate } from '@/data/permitFees'
-import type { PlanningSource } from '@/data/planningSources'
+import { SOURCES, type PlanningSource } from '@/data/planningSources'
 import { formatVerified } from '@/lib/trust'
 
 export const NOT_CONFIRMED = 'Fee not confirmed'
@@ -53,14 +52,12 @@ export function permitFeeTexts(ids: readonly PermitId[] | undefined): FeeText[] 
   })
 }
 
-/** The tourist visa, from the arrival guide's own dated record. */
-export function visaFeeText(): FeeText | undefined {
-  const stage = ARRIVAL_STAGES.find((s) => s.title === 'Visa on arrival')
-  const quick = ARRIVAL_ESSENTIALS.find((e) => e.label === 'Visa on arrival')
-  return stage && quick && {
+/** The tourist visa, from the Immigration Department's own fee page. */
+export function visaFeeText(): FeeText {
+  return {
     name: 'Nepal Tourist Visa',
-    text: `${quick.value} (${quick.note.replace(/\.$/, '')})`,
-    source: { name: stage.source, url: stage.url, checked: ARRIVAL_CHECKED_ISO },
+    text: '$30 for 15 days · $50 for 30 days · $125 for 90 days, multiple entry',
+    source: SOURCES.visaFees,
   }
 }
 

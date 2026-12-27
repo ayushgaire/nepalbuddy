@@ -8,12 +8,14 @@ export interface PlanningSource {
 }
 
 const CHECKED = '2026-12-26'
+const CHECKED_27 = '2026-12-27'
 const NTB = 'https://ntb.gov.np/en/plan-your-trip'
 
 export const SOURCES = {
-  parkFees: { name: 'Nepal Tourism Board: park entry fees', url: `${NTB}/before-you-come/park-entry-fees`, checked: CHECKED },
-  tims: { name: 'Nepal Tourism Board: TIMS card', url: 'https://ntb.gov.np/plan-your-trip/before-you-come/tims-card', checked: CHECKED },
-  restricted: { name: 'Department of Immigration: trekking routes and permit fees', url: 'https://immigration.gov.np/trekking-route-and-permit-fee', checked: CHECKED },
+  parkFees: { name: 'Nepal Tourism Board: park entry fees', url: `${NTB}/before-you-come/park-entry-fees`, checked: CHECKED_27 },
+  tims: { name: 'Nepal Tourism Board: TIMS card', url: 'https://ntb.gov.np/plan-your-trip/before-you-come/tims-card', checked: CHECKED_27 },
+  restricted: { name: 'Department of Immigration: trekking routes and permit fees', url: 'https://immigration.gov.np/trekking-route-and-permit-fee', checked: CHECKED_27 },
+  visaFees: { name: 'Department of Immigration: visa fees', url: 'https://immigration.gov.np/visa-fees-and-documents', checked: CHECKED_27 },
   ntbSafety: { name: 'Nepal Tourism Board: safety in the mountains', url: `${NTB}/before-you-come/safety-in-the-mountains`, checked: CHECKED },
   ntbClimate: { name: 'Nepal Tourism Board: climate', url: `${NTB}/about-nepal/climate`, checked: CHECKED },
   cdc: {

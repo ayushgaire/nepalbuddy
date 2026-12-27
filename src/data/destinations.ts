@@ -62,7 +62,8 @@ export const destinations: Destination[] = [
     ],
     permits: [
       { name: 'Sagarmatha National Park Entry', fees: ['sagarmatha-np'], note: 'Buy in Monjo or Kathmandu.' },
-      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', fees: ['khumbu-local'], note: 'Ask your agency whether you also need a TIMS card.' },
+      { name: 'TIMS Card', fees: ['tims'], note: 'NTB lists Everest routes as requiring a guide and TIMS card (revised provision, 31 March 2023).' },
+      { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', fees: ['khumbu-local'], note: 'A separate municipal fee, cash only at Lukla or Monjo.' },
     ],
     goodToKnow: [
       'Lukla flights are weather-dependent — build in buffer days.',
@@ -153,10 +154,10 @@ export const destinations: Destination[] = [
     contentStatus: 'complete',
     highlights: ['Larkya La pass', 'Restricted-area wilderness', 'Tibetan Buddhist culture', 'Budhi Gandaki gorge'],
     permits: [
-      { name: 'Manaslu Restricted Area Permit', fees: ['manaslu-rap'], note: 'Guide and 2+ trekkers required.' },
+      { name: 'Manaslu Restricted Area Permit', fees: ['manaslu-rap'], note: 'Licensed guide and registered agency required.' },
       { name: 'MCAP + ACAP Permits', fees: ['mcap', 'acap'] },
     ],
-    goodToKnow: ['Must be booked through an agency with a licensed guide.', 'No solo trekking — minimum two trekkers.'],
+    goodToKnow: ['Must be booked through an agency with a licensed guide.', 'The Immigration portal now accepts individual trekker requests; confirm the current minimum with your agency.'],
   }),
   d({
     slug: 'langtang-valley',
@@ -300,7 +301,7 @@ export const destinations: Destination[] = [
     durationBucket: 'long',
     contentStatus: 'complete',
     highlights: ['Walled city of Lo Manthang', 'Ancient cave monasteries', 'Tiji festival (spring)', 'Trekkable in monsoon'],
-    permits: [{ name: 'Upper Mustang Restricted Permit', fees: ['mustang-rap'], note: 'Guide and 2+ trekkers required.' }],
+    permits: [{ name: 'Upper Mustang Restricted Permit', fees: ['mustang-rap'], note: 'Licensed guide and registered agency required.' }],
   }),
   d({
     slug: 'tsum-valley',
@@ -319,7 +320,7 @@ export const destinations: Destination[] = [
     costPerDayMax: 55,
     gem: true,
     durationBucket: 'long',
-    permits: [{ name: 'Tsum Valley Restricted Permit', fees: ['tsum-rap'], note: 'Guide and 2+ trekkers required.' }],
+    permits: [{ name: 'Tsum Valley Restricted Permit', fees: ['tsum-rap'], note: 'Licensed guide and registered agency required.' }],
   }),
   d({
     slug: 'nar-phu-valley',
@@ -358,7 +359,7 @@ export const destinations: Destination[] = [
     costPerDayMax: 60,
     featured: true,
     durationBucket: 'long',
-    permits: [{ name: 'Kanchenjunga Restricted Permit', fees: ['kanchenjunga-rap'], note: 'Guide and 2+ trekkers required.' }],
+    permits: [{ name: 'Kanchenjunga Restricted Permit', fees: ['kanchenjunga-rap'], note: 'Licensed guide and registered agency required.' }],
   }),
   d({
     slug: 'makalu-base-camp',
@@ -2228,6 +2229,7 @@ export const destinations: Destination[] = [
     ],
     permits: [
       { name: 'Sagarmatha National Park Entry', fees: ['sagarmatha-np'] },
+      { name: 'TIMS Card', fees: ['tims'] },
       { name: 'Khumbu Pasang Lhamu Rural Municipality Permit', fees: ['khumbu-local'] },
     ],
     goodToKnow: [

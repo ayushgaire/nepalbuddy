@@ -92,7 +92,7 @@ export default function PermitsCostsSection({ dest }: { dest: Destination }) {
       {visaPermit && (
         <>
           <h3 className={`mt-8 ${subheading}`}>Entering Nepal</h3>
-          <p className="mt-1 text-sm text-hub-muted">Indian citizens are exempt and SAARC nationals get a free visa.</p>
+          <p className="mt-1 text-sm text-hub-muted">Indian nationals do not need a visa to enter Nepal.</p>
           <ul className="mt-3 grid gap-4 md:grid-cols-2">
             <PermitCard permit={visaPermit} />
           </ul>

@@ -43,15 +43,7 @@ export interface TrekPlan {
 }
 
 const TIMS: TrekPermit = { id: 'tims' }
-const KHUMBU: TrekPermit[] = [
-  { id: 'sagarmatha-np' },
-  { id: 'khumbu-local' },
-  {
-    id: 'tims',
-    check:
-      'NTB lists Everest routes for TIMS, while our earlier route notes say the Khumbu municipality permit replaced it here. We could not confirm that officially.',
-  },
-]
+const KHUMBU: TrekPermit[] = [{ id: 'sagarmatha-np' }, { id: 'khumbu-local' }, TIMS]
 const ANNAPURNA: TrekPermit[] = [{ id: 'acap' }, TIMS]
 const LANGTANG: TrekPermit[] = [{ id: 'langtang-np' }, TIMS]
 
@@ -111,6 +103,7 @@ export const TREKS: TrekPlan[] = [
     journey: 'gosaikunda-helambu-trek',
     daily: true,
     permits: [...LANGTANG, { id: 'shivapuri-np', check: 'Only if you walk out through the park to Sundarijal.' }],
+    note: 'The Department of Immigration lists part of Gosaikunda rural municipality (ward 1 and part of 2) as a restricted area. We can’t confirm from official sources whether this route enters it — ask your agency.',
   },
   {
     slug: 'manaslu-circuit',

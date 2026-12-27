@@ -87,7 +87,7 @@ export const PERMIT_FEES = {
   kcap: park('Kanchenjunga Conservation Area entry', 2000, 500, 100),
   'khumbu-local': {
     name: 'Khumbu Pasang Lhamu municipality fee',
-    note: 'We found no official notice of the amount. Ask your agency or at Lukla or Monjo, and carry cash for it.',
+    note: 'NTB’s revised TIMS provision lists Everest routes as needing a licensed guide and a TIMS card; this municipal fee is separate, collected at Lukla or Monjo. We found no official notice of its amount and cannot confirm whether it replaces TIMS in practice — carry cash and ask your agency.',
     atGate: true,
   },
   'manaslu-rap': restricted('Manaslu restricted area permit', {
