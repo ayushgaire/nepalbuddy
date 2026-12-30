@@ -133,6 +133,15 @@ export default function App() {
                 <Route path="/prices" element={<TravelGuidePage mode="prices" />} />
                 <Route path="/search" element={<SearchRedirect />} />
                 <Route path="/saved" element={<Navigate to="/plan#saved" replace />} />
+                {/* Guessable singular section paths (the primary-nav labels) don't
+                    live here — they map to the pages below. Redirect so a typed or
+                    shared /destinations, /tours, /stays, /flights never 404s. The
+                    production 301s also live in vercel.json; these keep dev and
+                    preview in step. */}
+                <Route path="/destinations" element={<Navigate to="/explore" replace />} />
+                <Route path="/tours" element={<Navigate to="/journeys" replace />} />
+                <Route path="/stays" element={<Navigate to="/hotels" replace />} />
+                <Route path="/flights" element={<Navigate to="/getting-around" replace />} />
                 <Route path="/plan" element={<PlanPage />} />
                 <Route path="/readiness" element={<ReadinessPage />} />
                 <Route path="/trek-planner" element={<TrekPlannerPage />} />

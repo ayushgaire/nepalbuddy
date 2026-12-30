@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/destinations", "destination": "/explore", "permanent": true },
+    { "source": "/tours", "destination": "/journeys", "permanent": true },
+    { "source": "/stays", "destination": "/hotels", "permanent": true },
+    { "source": "/flights", "destination": "/getting-around", "permanent": true }
+  ],
   "rewrites": [{ "source": "/((?!assets/|api/).*)", "destination": "/index.html" }],
   "headers": [
     {
