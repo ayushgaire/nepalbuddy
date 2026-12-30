@@ -129,7 +129,7 @@ export const FESTIVALS: Festival[] = [
 ]
 
 // Update only after checking the individual listings below.
-export const EVENTS_CHECKED_ISO = '2026-12-15'
+export const EVENTS_CHECKED_ISO = '2026-12-29'
 
 const concertPhoto = {
   image: '/images/event-music.jpg',
@@ -160,5 +160,41 @@ export const CURATED_EVENTS: CuratedEvent[] = [
     ...concertPhoto,
     sourceUrl: 'https://www.bandsintown.com/e/109229609-muna-rokka-at-ujjwal-durbar-banquet-pvt.-ltd.?came_from=281',
     sourceLabel: 'Bandsintown',
+  },
+  {
+    name: 'Wangden Sherpa & The Cowboys',
+    subtitle: 'New Year’s Day live',
+    date: '2027-01-01',
+    startTime: '21:00',
+    venue: 'XO Club',
+    where: 'Kathmandu',
+    blurb: 'Wangden Sherpa & The Cowboys play live at XO Club in Thamel on New Year’s Day, with The Soul Nepal opening the night.',
+    ...concertPhoto,
+    sourceUrl: 'https://events.khalti.com/events/ET265RRLVHV2',
+    sourceLabel: 'Khalti Events',
+  },
+  {
+    name: 'Wrazan Presents HipHop Night',
+    subtitle: 'Live hip-hop',
+    date: '2027-01-13',
+    startTime: '19:00',
+    venue: 'Club NOVA',
+    where: 'Kathmandu',
+    blurb: 'A night of live hip-hop at Club NOVA in Thamel, presented by Wrazan.',
+    ...concertPhoto,
+    sourceUrl: 'https://events.khalti.com/events/ET26EJSJSU7S',
+    sourceLabel: 'Khalti Events',
+  },
+  {
+    name: 'Yama Buddha Holographic Concert',
+    subtitle: 'Holographic tribute',
+    date: '2027-01-15',
+    startTime: '16:00',
+    venue: 'Sallaghari Ground',
+    where: 'Bhaktapur',
+    blurb: 'A holographic tribute show brings the late Nepali rapper Yama Buddha back to the stage.',
+    ...concertPhoto,
+    sourceUrl: 'https://events.khalti.com/events/ET26D2HQ4HTJ',
+    sourceLabel: 'Khalti Events',
   },
 ]
