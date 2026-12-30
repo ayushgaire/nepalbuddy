@@ -9,5 +9,9 @@ npm-debug.log*
 .vite
 *.tsbuildinfo
 
+# Generated at build time by scripts/gen-sitemap.mjs (prebuild), so the deploy
+# always ships a current sitemap. Tracking it only produced lastmod/date churn.
+public/sitemap.xml
+
 # Supabase CLI temporary files
 supabase/.temp/
